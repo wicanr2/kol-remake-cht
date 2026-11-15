@@ -34,13 +34,15 @@ type table struct {
 
 // Table 是一種語言的 UI 字串查表。
 type Table struct {
-	Language   string
-	entries    map[string]Entry
-	names      map[string]string
-	upperNames map[string]string
-	paragraphs map[string]string
-	spellWords *magic.WordTable
-	spellSub   func(class, sub int) string
+	Language         string
+	entries          map[string]Entry
+	interfaceEntries map[string]Entry
+	missingInterface map[string]bool
+	names            map[string]string
+	upperNames       map[string]string
+	paragraphs       map[string]string
+	spellWords       *magic.WordTable
+	spellSub         func(class, sub int) string
 }
 
 // Load 讀取字串表。
@@ -71,6 +73,12 @@ func Load(path string) (*Table, error) {
 // T 回傳譯文；查不到就原樣回傳，不猜。
 func (t *Table) T(en string) string {
 	if t == nil {
+		return en
+	}
+	if strings.HasPrefix(en, "remake.") {
+		return t.interfaceText(en)
+	}
+	if t.IsEnglish() {
 		return en
 	}
 	if e, ok := t.entries[en]; ok && e.Zh != "" {
@@ -142,7 +150,7 @@ func (t *Table) LoadSpellWords(path string, subName func(class, sub int) string)
 // SpellGloss 是法術名的中文注解；名字不是可解析的精靈語音節串就回空字串。
 // 法術名本身不翻譯：它就是法術構成規則，玩家在編輯器輸入的也是這些詞。
 func (t *Table) SpellGloss(name string) string {
-	if t == nil || t.spellWords == nil {
+	if t.IsEnglish() || t.spellWords == nil {
 		return ""
 	}
 	w, ok := t.spellWords.Parse(name)
@@ -160,7 +168,7 @@ func (t *Table) SpellGloss(name string) string {
 
 // DisplayName 僅翻譯完整的資料原名；玩家自取的姓名與法術名不在表內。
 func (t *Table) DisplayName(en string) string {
-	if t == nil {
+	if t.IsEnglish() {
 		return en
 	}
 	if zh, ok := t.names[en]; ok {

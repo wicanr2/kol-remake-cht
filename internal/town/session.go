@@ -48,6 +48,12 @@ const (
 
 // Session 是一次城鎮遊玩。
 type Session struct {
+	ForgeCatalog  *ForgeCatalog
+	forge         *forgeFlow
+	material      *materialFlow
+	localeEnglish bool
+	// InterfaceText 只查重製介面文字表，不用於物品、任務識別或保存。
+	InterfaceText func(string) string
 	// DisplayName 只在中文模式設定：把代入對話句的資料原名（例如教派名）換成
 	// 顯示譯名（SPEC-033）。nil 時照原名；遊戲狀態與存檔永遠存原名。
 	DisplayName func(string) string
@@ -137,7 +143,8 @@ type Session struct {
 	asking bool
 	// pending 是「按空白鍵才會出現」的下一段文字。原版每段話之間都會停在
 	// `sub_144C3`——圖示列縮成一格 SPACEBAR，等玩家讀完。
-	pending []string
+	pending       []string
+	pendingSource lineSource
 	// leaving 等待 SPEC-024 多人隊伍的建築告別確認，不屬於存檔資料。
 	leaving bool
 	topic   *BuildingTopics
@@ -288,6 +295,8 @@ func (s *Session) acceptInside() {
 	}
 	id := s.Inside.Icons[s.Inside.Selected] - 3
 	switch {
+	case s.Servicing() && !s.ShowingSheet():
+		s.serviceAnswer(id)
 	case s.arena != nil:
 		switch id {
 		case IconYes:
@@ -515,6 +524,7 @@ func (s *Session) enter() {
 	s.greeted = false
 	s.greetWait, s.askingWho = greetNone, false
 	s.pending = nil
+	s.pendingSource = nil
 	s.topic = nil
 	if s.Topics != nil {
 		s.topic = s.Topics.Building(town, door.Index)
@@ -589,6 +599,10 @@ func (s *Session) Continue() {
 	if len(s.Inside.Icons) != 1 || s.Inside.Icons[0] != IconSprite(IconSpacebar) {
 		return
 	}
+	if s.Servicing() && !s.ShowingSheet() {
+		s.serviceAnswer(IconSpacebar)
+		return
+	}
 	if s.leaving {
 		s.finishLeaveDoor()
 		return
@@ -607,13 +621,24 @@ func (s *Session) Continue() {
 		s.askBet()
 		return
 	}
+	// 競技場沒有城鎮door；無人合格或拒絕入場的結束頁讀完就返回野外。
+	if s.arena != nil && s.arena.stage == arenaDone {
+		s.LeaveArena()
+		return
+	}
 	if s.door == nil {
 		return
 	}
 	if s.pending != nil {
-		s.Inside.Dialog = s.pending
+		now, source := s.pending, s.pendingSource
+		s.setDialog(func(v *Session) []string { return now })
+		if source != nil {
+			s.Inside.dialogSource = source
+		}
+
 		s.Inside.DialogZh = nil
 		s.pending = nil
+		s.pendingSource = nil
 		return
 	}
 	// 接任務的敘述有兩頁，讀完才問「Will you do this?」（RE-110）。
@@ -655,7 +680,8 @@ func (s *Session) Continue() {
 	} else if !s.turnInChecked {
 		s.turnInChecked = true
 		if s.swapFirstQuestItem(s.door) {
-			s.Inside.Dialog = append(s.message(6), s.message(7)...)
+			s.setDialog(func(v *Session) []string { return append(v.message(6), v.message(7)...) })
+
 			s.Inside.DialogZh = nil
 			s.setInsideIcons([]int{IconSpacebar})
 			s.turnInAwaitingReport = true
@@ -788,9 +814,11 @@ func (s *Session) heard(who string, category int) string {
 
 // say 顯示一段話並把圖示列縮成一格 SPACEBAR；next 是按空白鍵之後才出現的下一段。
 func (s *Session) say(now, next []string) {
-	s.Inside.Dialog = now
+	s.setDialog(func(v *Session) []string { return now })
+
 	s.Inside.DialogZh = nil
 	s.pending = next
+	s.pendingSource = nil
 	s.setInsideIcons([]int{IconSpacebar})
 }
 
@@ -848,11 +876,14 @@ func (s *Session) Listen() bool {
 		// （`sub_11A93:0x1258C` 是 `jz` 繼續、非零才重試）。
 		if slot != nil && slot.Topic == 0 && !s.told[n] {
 			s.told[n] = true
-			lines := s.message(AskMessage)
-			if lead := s.uiRecord(ListenLeadInBase + slot.Category); lead != "" {
-				lines = append(lines, lead)
-			}
-			s.say(lines, s.message(TopicMessageBase+n))
+			record, category := TopicMessageBase+n, slot.Category
+			s.saySource(func(v *Session) []string {
+				lines := append([]string(nil), v.message(AskMessage)...)
+				if lead := v.uiRecord(ListenLeadInBase + category); lead != "" {
+					lines = append(lines, lead)
+				}
+				return lines
+			}, func(v *Session) []string { return v.message(record) })
 			return true
 		}
 		n = (n - 1 + TopicSlots) % TopicSlots
@@ -861,8 +892,12 @@ func (s *Session) Listen() bool {
 		}
 	}
 	if ask := s.uiRecord(ListenExhaustedAsk); ask != "" {
-		s.say(append(s.message(AskMessage), ask),
-			[]string{s.uiRecord(ListenExhaustedReply)})
+		s.saySource(func(v *Session) []string {
+			return append(append([]string(nil), v.message(AskMessage)...), v.uiRecord(ListenExhaustedAsk))
+		}, func(v *Session) []string {
+			return []string{v.uiRecord(ListenExhaustedReply)}
+		},
+		)
 	}
 	return false
 }
@@ -876,7 +911,9 @@ func (s *Session) Ask(question string) bool {
 	town := s.Outdoor.Town
 	key, ok := s.Topics.Lookup(town, question)
 	if !ok {
-		s.say(s.message(UnknownMessage), nil)
+		s.saySource(func(v *Session) []string {
+			return v.message(UnknownMessage)
+		}, nil)
 		return true
 	}
 	if s.topic != nil {
@@ -887,15 +924,21 @@ func (s *Session) Ask(question string) bool {
 			if slot == QuestSlot && s.offerQuest() {
 				return true
 			}
-			s.say(s.message(TopicMessageBase+slot), nil)
+			s.saySource(func(v *Session) []string {
+				return v.message(TopicMessageBase + slot)
+			}, nil)
 			return true
 		}
 	}
 	if who := s.Topics.AskWho(town, key.Topic); who != "" && s.UIText != nil {
-		s.say([]string{s.heard(who, key.Category)}, nil)
+		s.saySource(func(v *Session) []string {
+			return []string{v.heard(who, key.Category)}
+		}, nil)
 		return true
 	}
-	s.say(s.message(UnknownMessage), nil)
+	s.saySource(func(v *Session) []string {
+		return v.message(UnknownMessage)
+	}, nil)
 	return true
 }
 
@@ -915,7 +958,7 @@ func (s *Session) leaveDoor() {
 			for i := range s.Inside.Party {
 				s.Inside.Party[i].Speaker = false
 			}
-			s.say(lines, nil)
+			s.saySource(func(v *Session) []string { return v.message(17) }, nil)
 			return
 		}
 	}
@@ -925,6 +968,7 @@ func (s *Session) leaveDoor() {
 func (s *Session) finishLeaveDoor() {
 	s.leaving = false
 	s.pending = nil
+	s.pendingSource = nil
 	s.Inside = nil
 	s.Outdoor.AtDoorCell = false
 	s.Outdoor.AtEdge = false

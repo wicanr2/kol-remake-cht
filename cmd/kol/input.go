@@ -424,6 +424,13 @@ func recruitTargets(in *town.Inn, cjk bool) []input.Target {
 		l := town.CJKInn
 		x, y, w, step = l.DialogTextX, l.DialogTextY, l.DialogW-32, 16
 	}
+	if in.Service != nil {
+		scale := 1
+		if cjk {
+			scale = book.CJKScale
+		}
+		x, y, w, step = 20*scale, (78+len(in.Service.Lines)*10)*scale, 224*scale, 10*scale
+	}
 	var targets []input.Target
 	for i := range in.List.Rows {
 		if i >= town.ListRows {

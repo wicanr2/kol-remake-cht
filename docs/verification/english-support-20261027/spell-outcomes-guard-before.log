@@ -1,0 +1,15 @@
+XGB: conn.go:47: Could not get authority info: open /home/hr/.Xauthority: no such file or directory
+XGB: conn.go:48: Trying connection without authority info...
+XGB: conn.go:47: Could not get authority info: open /home/hr/.Xauthority: no such file or directory
+XGB: conn.go:48: Trying connection without authority info...
+=== RUN   TestSpellGuardUsesSavedPartyWardAfterBattleEntry
+=== RUN   TestSpellGuardUsesSavedPartyWardAfterBattleEntry/blocked
+    battle_locale_test.go:122: 保存角色的法術分類未帶入參戰者 16 0
+=== RUN   TestSpellGuardUsesSavedPartyWardAfterBattleEntry/allowed
+    battle_locale_test.go:122: 保存角色的法術分類未帶入參戰者 16 0
+--- FAIL: TestSpellGuardUsesSavedPartyWardAfterBattleEntry (0.00s)
+    --- FAIL: TestSpellGuardUsesSavedPartyWardAfterBattleEntry/blocked (0.00s)
+    --- FAIL: TestSpellGuardUsesSavedPartyWardAfterBattleEntry/allowed (0.00s)
+FAIL
+FAIL	github.com/wicanr2/kol-remake-cht/cmd/kol	0.046s
+FAIL

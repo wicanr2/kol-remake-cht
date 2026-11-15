@@ -109,9 +109,15 @@ func (m *Member) SwapQuestItem(b *QuestBuilding) (slot int) {
 
 // Inn 是旅店畫面的完整狀態。
 type Inn struct {
-	Schema   string   `json:"schema"`
-	Party    []Member `json:"party"`
-	Portrait struct {
+	Service      *ServicePage `json:"service,omitempty"`
+	Preview      *Good        `json:"preview,omitempty"`
+	dialogSource lineSource
+	titleSource  lineSource
+	detailSource detailSource
+	listSource   listSource
+	Schema       string   `json:"schema"`
+	Party        []Member `json:"party"`
+	Portrait     struct {
 		Archive string `json:"archive"`
 		Index   int    `json:"index"`
 	} `json:"portrait"`

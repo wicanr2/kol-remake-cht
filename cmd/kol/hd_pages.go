@@ -62,6 +62,9 @@ func nativeInnPage(in *town.Inn) bool {
 	if in == nil {
 		return false
 	}
+	if in.Service != nil {
+		return true
+	}
 	if in.SpellEdit != nil {
 		return true
 	}

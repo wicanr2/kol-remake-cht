@@ -66,7 +66,9 @@ func (s *Session) SubmitAsk() bool {
 	// 讀入函式收工前把筆尖那一格的橫槓蓋掉（RE-114，`sub_1B5C8` 結尾的
 	// `sub_1C2DA(' ')`），所以不論問句是否為空，游標都要從對話框消失。
 	if s.Inside != nil {
-		s.Inside.Dialog = append(append([]string(nil), s.mouth.prompt...), string(s.mouth.buf))
+		typed := string(s.mouth.buf)
+		s.setDialog(func(v *Session) []string { return append(append([]string(nil), v.message(AskMessage)...), typed) })
+
 		s.Inside.DialogZh = nil
 	}
 	s.mouth = nil
@@ -85,8 +87,9 @@ func (s *Session) refreshMouth() {
 	if s.mouth == nil || s.Inside == nil {
 		return
 	}
-	lines := append([]string(nil), s.mouth.prompt...)
-	lines = append(lines, string(s.mouth.buf)+TextCaret)
-	s.Inside.Dialog = lines
+	s.setDialog(func(v *Session) []string {
+		return append(append([]string(nil), v.message(AskMessage)...), string(v.mouth.buf)+TextCaret)
+	})
+
 	s.Inside.DialogZh = nil
 }

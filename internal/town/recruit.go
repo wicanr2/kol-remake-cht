@@ -291,8 +291,9 @@ func (s *Session) StartRecruit() {
 	}
 	s.asking = true
 	s.recruit = nil
-	s.Inside.List = nil
-	s.Inside.Dialog = s.uiLines(AskDiskRecord)
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return v.uiLines(AskDiskRecord) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -302,9 +303,11 @@ func (s *Session) openList() {
 	s.asking = false
 	s.recruit = &Recruit{Candidates: s.candidatesHere()}
 	s.recordRosterList(s.recruit.Candidates)
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.List = s.recruit.View()
+	s.setList(func(v *Session) *InnList { return v.recruit.View() })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -314,7 +317,8 @@ func (s *Session) MoveList(delta int) {
 		return
 	}
 	s.recruit.Move(delta)
-	s.Inside.List = s.recruit.View()
+	s.setList(func(v *Session) *InnList { return v.recruit.View() })
+
 }
 
 // joinSelected 把反白那一位加進隊伍，成為新的發言者，畫面回到建築內的一般狀態。
@@ -331,7 +335,8 @@ func (s *Session) joinSelected() {
 	s.Party = append(s.Party, c.member())
 	s.syncParty()
 	s.recruit, s.asking = nil, false
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	s.greeted = true
 	// 新加入的人就是發言者：原版跳回 `0x11E8E`，先看建築喜不喜歡他（RE-166）。
 	s.speakerGreeting()
@@ -343,8 +348,9 @@ func (s *Session) cancelRecruit() {
 	if s.Inside == nil {
 		return
 	}
-	s.Inside.List = nil
-	s.Inside.Dialog = s.greeting()
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }

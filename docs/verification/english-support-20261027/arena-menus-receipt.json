@@ -1,0 +1,5936 @@
+{
+  "status": "PASS",
+  "binary_sha256": "60063130ca3b08aa6c2ba9322bb15a53013967a70693b52ec9229f38705f0b4e",
+  "verifier_sha256": "1e5cd4c2b3e3b9db5f4153b23a5548619ebc6e946fc9a4af9029a1db92151f43",
+  "run_options": {
+    "menus_only": true,
+    "battle_only": false,
+    "save_after": false
+  },
+  "return_plan": null,
+  "plan": {
+    "seed": 1,
+    "scope": "既有競技場英文／繁中受控GUI；不改規則、不新增金屬錠",
+    "controlled_changes": [
+      "世界準備於實際競技場55,13，仍以DOOR進入",
+      "沿前輪正常建立的14／15角色及原保存Kenneth，使用三人隊伍",
+      "角色14沿前輪強化stats255，但技能還原初始Greatsword100/50及Halberd50/50，實得位階1，帳面準備0",
+      "觀眾帳面位階設成實得以便測不合格選擇，金冠分別準備50及60，非新費用／獎勵提案",
+      "不合格副本帳面位階1；單人／多人兩種拒絕訊息分開驗"
+    ],
+    "expectations": {
+      "initial_gold": [
+        1499,
+        50,
+        60
+      ],
+      "initial_ranks": [
+        0,
+        1,
+        1
+      ],
+      "fighter": 0,
+      "opponent_level": 2,
+      "bets": [
+        0,
+        25,
+        -10
+      ],
+      "result": "依固定seed1實際流程記錄，不重擲或強制勝利",
+      "victory_rank_gain": 1,
+      "no_arena_adventure_or_gold_reward": true
+    },
+    "source_inputs": {
+      "party-reported.json": "a2e0aefa49cc588c9cb4bee1f5546955700deb2d68c79b635f7db2f23183e783",
+      "party-base.json": "eac7bcbc37125db93651106a8d5ba0499ba49f2c0533da464ba4316b3c2ace99"
+    },
+    "fixtures": {
+      "none-solo.json": "72dee0bdb74e7b0e06dde3e2dd7adedf27e1cf4e2e0afd896fae39bc79b18055",
+      "none-many.json": "0461c32ac1a8278f16b5c8723db70b53096065dc9ded27f9b696f3c63bc0f074",
+      "ready.json": "0b3c816df025550f59851473028049b0cb66d6735f1909affa878d270011ae9d",
+      "solo.json": "67c7eb13450a3fa915306b184e7a33664c5fa5aa450aff76335383829391d394",
+      "plan.json": "5cc37631bd10106ec3e15ecfbcb614465c0da03e381057e5232b8d650eb38aaa"
+    },
+    "original_parity_claimed": false
+  },
+  "inputs": {
+    "none-solo.json": "72dee0bdb74e7b0e06dde3e2dd7adedf27e1cf4e2e0afd896fae39bc79b18055",
+    "none-many.json": "0461c32ac1a8278f16b5c8723db70b53096065dc9ded27f9b696f3c63bc0f074",
+    "ready.json": "0b3c816df025550f59851473028049b0cb66d6735f1909affa878d270011ae9d",
+    "solo.json": "67c7eb13450a3fa915306b184e7a33664c5fa5aa450aff76335383829391d394",
+    "plan.json": "8530776bcf5b0ef6ca09c3302bd4eb34b3a4cd01205f2995f8479a47c7202d93"
+  },
+  "checks": [
+    {
+      "name": "none-solo",
+      "model": "705740badc2becd6cb50600cb791c16b1237e8e69f1ea876fb56c02472c5e217",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1
+        ],
+        "gold": [
+          1499
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "none-many",
+      "model": "a67acaa17cf7673ec4d17a6068d841293ec725bc5d346a140e48f4a97a11e1e9",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "single-confirm",
+      "model": "1be970b55692fed757d61d5d7c1bce0067126a6015c1777fcbabe564aa9bfe27",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1
+        ],
+        "gold": [
+          1499
+        ],
+        "ranks": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "single-refused",
+      "model": "1be970b55692fed757d61d5d7c1bce0067126a6015c1777fcbabe564aa9bfe27",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1
+        ],
+        "gold": [
+          1499
+        ],
+        "ranks": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "fighter-list",
+      "model": "cbd747fc413cc5fa8acaa9198b321e69be0a058d827947edb76e24ffe816318e",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "ineligible-selection",
+      "model": "cbd747fc413cc5fa8acaa9198b321e69be0a058d827947edb76e24ffe816318e",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "multiple-confirm",
+      "model": "cbd747fc413cc5fa8acaa9198b321e69be0a058d827947edb76e24ffe816318e",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-booth",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-question",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-self-refused",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-amount-empty",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-amount-99",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-insufficient",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-zero-cancelled",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-amount-draft",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-backspace",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-win-side",
+      "model": "cc86bf4c474481e5f9b1a10c52f6fce7e9ae56b83c9e56c3507992b8737aed82",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-win-recorded",
+      "model": "072c2fe9b287813096b81204007c852882f12531c8280a0c74f5ebf0861f8533",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-repeat-refused",
+      "model": "072c2fe9b287813096b81204007c852882f12531c8280a0c74f5ebf0861f8533",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-loss-side",
+      "model": "072c2fe9b287813096b81204007c852882f12531c8280a0c74f5ebf0861f8533",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "bet-loss-recorded",
+      "model": "ee745186ff21e6f0193d719066e0f41dead46b642b99c1b906996c204f1d60c9",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 2,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "arena-encounter",
+      "model": "31903dd733eeaf10e9f73c773e4f9bd076abddeca3872b528eafe5e08bbaa67c",
+      "before": {
+        "battle": {
+          "actors": 18,
+          "bar": null,
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "encounter_text": [
+            "YOU ENCOUNTER THE",
+            "FEARSOME CREATURES OF",
+            "YOUR QUEST!"
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 0,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 0,
+          "selected": 0,
+          "site": -1,
+          "stage": 1,
+          "turn": 0,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "battle": {
+          "actors": 18,
+          "bar": null,
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "encounter_text": [
+            "YOU ENCOUNTER THE",
+            "FEARSOME CREATURES OF",
+            "YOUR QUEST!"
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 0,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 0,
+          "selected": 0,
+          "site": -1,
+          "stage": 1,
+          "turn": 0,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "battle": {
+          "actors": 18,
+          "bar": null,
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "encounter_text": [
+            "YOU ENCOUNTER THE",
+            "FEARSOME CREATURES OF",
+            "YOUR QUEST!"
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 0,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 0,
+          "selected": 0,
+          "site": -1,
+          "stage": 1,
+          "turn": 0,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "arena-field",
+      "model": "9c96336b0a60fdd5dd6b553fd6405f0a193c6ed0d185b3714da5edc5deb4e172",
+      "before": {
+        "battle": {
+          "actors": 18,
+          "bar": [
+            7,
+            33,
+            41,
+            36,
+            21,
+            39,
+            5
+          ],
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 7,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 1,
+          "selected": 0,
+          "site": -1,
+          "stage": 2,
+          "turn": 1,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "chinese": {
+        "battle": {
+          "actors": 18,
+          "bar": [
+            7,
+            33,
+            41,
+            36,
+            21,
+            39,
+            5
+          ],
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 7,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 1,
+          "selected": 0,
+          "site": -1,
+          "stage": 2,
+          "turn": 1,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "after": {
+        "battle": {
+          "actors": 18,
+          "bar": [
+            7,
+            33,
+            41,
+            36,
+            21,
+            39,
+            5
+          ],
+          "cursor": 0,
+          "cursor_cell": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ground": null,
+          "monster": "TROLL",
+          "order": 7,
+          "prompt": 0,
+          "quest_done": 0,
+          "quest_holders": null,
+          "roster": [
+            "0 aBcD party 20,31 head=38 chest=38",
+            "1 ZyX watch 16,25 head=17 chest=17",
+            "2 Kenneth watch 16,35 head=17 chest=17",
+            "6 TROLL foe 22,31 head=24 chest=24"
+          ],
+          "round": 1,
+          "selected": 0,
+          "site": -1,
+          "stage": 2,
+          "turn": 1,
+          "verdict": 0,
+          "walls": [
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            ".............######################################.........",
+            ".............#.####################.#########.###.#.........",
+            ".............#.####################################.........",
+            ".............#.#.######.##############.########.#.#.........",
+            ".............######################################.........",
+            ".............#####............................#.###.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#.###.........",
+            ".............#.###............................#####.........",
+            ".............#####............................#####.........",
+            ".............#.###............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#####............................#.#.#.........",
+            ".............#.###............................#.#.#.........",
+            ".............#####............................#####.........",
+            ".............###.#............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#.#.#............................#####.........",
+            ".............#####............................#.###.........",
+            ".............#####............................###.#.........",
+            ".............#####............................#####.........",
+            ".............#.#.#............................###.#.........",
+            ".............###.#............................#####.........",
+            ".............#.###............................#.###.........",
+            ".............#####............................#.###.........",
+            ".............#.###............................###.#.........",
+            ".............###.##################################.........",
+            ".............#.#.#########.#######.#####.####.#.###.........",
+            ".............######################################.........",
+            ".............#.#.####.#####################.####..#.........",
+            ".............######################################.........",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................",
+            "............................................................"
+          ]
+        },
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": true,
+          "mode": 0,
+          "party": [
+            "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1",
+            "ZyX gold=50 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=1",
+            "Kenneth gold=60 wounds=0 reported=0 quests=0,0,0,0,0,0 carried=12"
+          ],
+          "town": 7,
+          "x": 57,
+          "y": 8
+        },
+        "world": {
+          "day": 1,
+          "mode": 2,
+          "month": 4,
+          "sub_x": 4,
+          "sub_y": 4,
+          "ticks": 3960,
+          "time_index": 0,
+          "x": 55,
+          "y": 13
+        }
+      },
+      "values": {
+        "earned": [
+          1,
+          1,
+          1
+        ],
+        "gold": [
+          1499,
+          50,
+          60
+        ],
+        "ranks": [
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "F10",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "start": "none-solo",
+      "command": [
+        "/work/kol-arena",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/work/menus-final/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/work/inputs/none-solo.json"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "screenshot": "none-solo-en.png",
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "screenshot": "menu-1-12.png",
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "screenshot": "none-solo-zh.png",
+      "log": "none-solo.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "none-solo.log"
+    },
+    {
+      "screenshot": "menu-1-19.png",
+      "log": "none-solo.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "screenshot": "none-solo-en-restored.png",
+      "log": "none-solo.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-solo.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "start": "none-many",
+      "command": [
+        "/work/kol-arena",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/work/menus-final/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/work/inputs/none-many.json"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "screenshot": "none-many-en.png",
+      "log": "none-many.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "screenshot": "menu-1-39.png",
+      "log": "none-many.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "screenshot": "none-many-zh.png",
+      "log": "none-many.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "none-many.log"
+    },
+    {
+      "screenshot": "menu-1-46.png",
+      "log": "none-many.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "screenshot": "none-many-en-restored.png",
+      "log": "none-many.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "none-many.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "start": "single-refuse",
+      "command": [
+        "/work/kol-arena",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/work/menus-final/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/work/inputs/solo.json"
+      ]
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-confirm-en.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "menu-1-64.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-confirm-zh.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "menu-1-71.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-confirm-en-restored.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-refused-en.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "menu-1-82.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-refused-zh.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "menu-1-89.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "screenshot": "single-refused-en-restored.png",
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "single-refuse.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "start": "three-person-bets",
+      "command": [
+        "/work/kol-arena",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/work/menus-final/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/work/inputs/ready.json"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "fighter-list-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-109.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "fighter-list-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-116.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "fighter-list-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "ineligible-selection-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-127.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "ineligible-selection-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-134.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "ineligible-selection-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "multiple-confirm-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-145.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "multiple-confirm-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-152.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "multiple-confirm-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-booth-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-162.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-booth-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-169.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-booth-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-179.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-186.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-self-refused-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-197.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-self-refused-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-204.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-self-refused-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-empty-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-217.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-empty-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-224.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-empty-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "9",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "9",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-99-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-235.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-99-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-242.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-99-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-insufficient-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-252.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-insufficient-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-259.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-insufficient-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "0",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-zero-cancelled-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-274.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-zero-cancelled-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-281.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-zero-cancelled-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "2",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "5",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-draft-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-295.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-draft-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-302.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-amount-draft-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "BackSpace",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-backspace-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-312.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-backspace-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-319.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-backspace-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "5",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-side-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-330.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-side-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-337.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-side-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-recorded-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-347.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-recorded-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-354.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-win-recorded-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-repeat-refused-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-366.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-repeat-refused-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-373.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-repeat-refused-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "1",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "0",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-side-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-390.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-side-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-397.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-side-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-recorded-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-408.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-recorded-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-415.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-loss-recorded-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-426.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-size-150.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-432.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-size-80.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-438.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "bet-question-size-100.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-451.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-458.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-en-restored.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-466.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-size-150.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-472.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-size-80.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-3-478.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-encounter-size-100.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-field-en.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-490.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-field-zh.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "menu-1-497.png",
+      "log": "three-person-bets.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "three-person-bets.log"
+    },
+    {
+      "screenshot": "arena-field-en-restored.png",
+      "log": "three-person-bets.log"
+    }
+  ],
+  "outcome": {
+    "status": "menus-and-encounter-only"
+  },
+  "screenshots": {
+    "menu-1-109.png": "1c659af68a15cf64ebfc8db0e687780b86c73291b62b57fe0ae828f762c9702a",
+    "menu-1-397.png": "dcace6d19b60e026c8cf3d1c8c37b65d3d680418fdbb217584c7dab94e44ef19",
+    "menu-1-169.png": "c1d95a4871302c7aa869e9d8304450bcd5dcc08ad314e0f7be3cf5fae51b5573",
+    "arena-encounter-en-restored.png": "f7d9a19e5df0f4c82699b8ea79abb1e5c4be985fcd1dbf8a5637eea3688c718a",
+    "menu-3-438.png": "f303c54baf5888133a26b308cf9bf0dd7069ec063b73a2c5e5148ded564c5394",
+    "arena-encounter-size-100.png": "d3c0677db081c5823e22853862a25a422c01cde1240726129030046a0ade798b",
+    "menu-1-347.png": "f06ea826bbf9d7bdd754c43be97ea63ae61da5ea03fde0005cb500a3b453c455",
+    "ineligible-selection-zh.png": "8fc70dda810362aac4819ff377b8c53bb36c99f8ec38a3931209ab779a6d1983",
+    "bet-backspace-en-restored.png": "1891a1b283ac68022b90ae4e6c9b6d68fc4ae4f5da9139f49ca0a54b34108070",
+    "bet-win-recorded-en-restored.png": "a56eaf6420ea5b9743da7788b88d44d33f48308ae552b88a27b486fe76023d32",
+    "menu-3-472.png": "67608623540045b0140aa9da72cbead4c0dc650388874d2336e887eb9043f129",
+    "multiple-confirm-zh.png": "54ddb5b15b0f828b575a0681359db70973596c774ddfd5c78b33c144570dcf12",
+    "menu-1-46.png": "daaad738bc134a8740e94d047221f28c2c8939bb246e701e9c028d17af01230d",
+    "bet-question-zh.png": "22a6279010210d888fbeb53f4a37a007f5335e600e045df2b0c540fe66a6adaa",
+    "bet-amount-empty-en.png": "fd83513632081d795170dec790b40be2b561038a0915696df1286147d9ab0a43",
+    "arena-encounter-en.png": "a5312e2f6465a22cdfc841a4a28ed26ec558428ba0909e88d2c24ab47b176fef",
+    "bet-loss-recorded-zh.png": "7f5e34c1d5f1dd2c824e1c365f3ccc98e61963976af5729c58bd5ddf56e94529",
+    "bet-loss-side-zh.png": "81cd2e7546c2a3aece08037b2e492c49b370ca4ed7dbee7dcb9824a954e8581b",
+    "menu-1-415.png": "687f7366277c5772181c03b3430971055ac6bc4364cb57f99a1e09c5e2ef192d",
+    "menu-1-302.png": "d0fa70e6d6ebe9151d58ed96e44f28534d1ad46f1d39b9d86e052aa27aa38c0c",
+    "bet-win-side-en.png": "3b1e8377f3d8a8bbd695df399319249b11e96f051009759b30957485d90c98c6",
+    "ineligible-selection-en-restored.png": "702d9736f64b88dbdf57a6c36cecc804cec879e50499494e5089101728cefc38",
+    "bet-zero-cancelled-zh.png": "e7941cf181ee8f5745d31eeced4a3558816b453d3c7f938f548d2af0006a947d",
+    "menu-1-252.png": "ed6e5228f95b518e6fe08395371f75ab965f00843646a1510ad221a3b2f97b4d",
+    "menu-1-89.png": "f7aff1b591272585ff75fe89866d81607c0591af670e30eceed9ff376d0e4151",
+    "bet-loss-side-en-restored.png": "febf350ceb24087ee7d3b5465bbf4fd67ba9f07cdb1dbcb057a7f36b09e52d29",
+    "arena-encounter-size-80.png": "471a2f726aae4aca4706e612646f66ea59474fd94587842f4c8e34bd95bae063",
+    "bet-amount-99-zh.png": "3b882b269a7bdf1679d4fee6996b2d53ec5eb7040e8a456d184fb80b521fb686",
+    "menu-1-134.png": "f4df1812fb0343c6d90d7d966e03951ec20453a2ad7d1436049f6ca32168858d",
+    "bet-repeat-refused-en-restored.png": "e452c778d44d60a0d3e6b3ab6eaf6b728a9629da1f48c9d4dfe41c9d15693c8e",
+    "menu-1-186.png": "ee8885721a7d7964cca64f783281f321ea185bb9117800945024e510657f97d7",
+    "bet-question-en-restored.png": "89d246d617136fb1e27dbb37786374d167f98f1159f7986b23a41f98e153fcbe",
+    "menu-1-354.png": "2321d4b973548db9351e68626bede727e03ad85db5f9cc19c28336d3d9723bd7",
+    "menu-1-319.png": "edd3264118e123ae0b69f9e956e9ce0531a8651a0ab0110ca3b53df4a98f18fe",
+    "menu-1-490.png": "3a215d8d7e8c9cdc9e60ba1216267e4a102db34b1a3713ffebd9020478d5b8a4",
+    "fighter-list-zh.png": "9b8a1bfc10be1c7dac2e801b085043047eb0a8d47c765ff0b4cbf7ee8501515c",
+    "menu-1-373.png": "ad9d22f3519d9dcd0a9a71ed4c32caafa70b93f39b0e36458379759ae420121b",
+    "single-confirm-en-restored.png": "bff10ac80f21da68b6ff4521a5ccffcff0911d496845bba81e4d65c57e94d245",
+    "menu-1-458.png": "201d61619a85c81442446a14932321d16bac03cf7d55ca05496377a06c716420",
+    "single-refused-en.png": "da09fa848c32ee9b90999bbc41e1137b8c3723b6599b60fb3c737e84b21c6911",
+    "menu-1-281.png": "01f1c28a4d9a4d9152410486b65145095cd8ae90fef0591cb18cb807e9bc002b",
+    "menu-1-390.png": "c95697492430e966b6a156a10c24988449fecf2a82106ea0028bfade21b56a30",
+    "bet-win-side-en-restored.png": "b18154aaceaab2c02b7cbdef13fd41393417f70b802034f16dfc03a15f346769",
+    "menu-1-242.png": "672d06f4a6b70edc2e9379c868572868d15480385f05e32d3b9d2c8ab370f95e",
+    "bet-amount-empty-en-restored.png": "ca1b78d2fd10e33bbf325a043ae79d6de8023e8ba21b2fdd6e7facdf28e34b38",
+    "bet-amount-99-en-restored.png": "3fae0ef4007b1effd5e99ff68ea1e83b55761277a0785040fbbb654d97309ce3",
+    "bet-question-size-80.png": "c2ebb291d6684ab2efb4fe5a13ca83dd275dc43803bb579ce16e280fd46118f8",
+    "bet-backspace-zh.png": "8122dfcac3f758ead0a99973c003e62ac74c8545c39ebf843d3ed08cb321c090",
+    "menu-1-71.png": "5b206425ae844c69a178f94a737d04ff72f3d96da8f1129ca7c3a16d155d120b",
+    "menu-1-295.png": "b8df175652a34adae789c50de0980e2a14f3ca407f10fe2514772a91c4452e5b",
+    "single-confirm-en.png": "2a2d37d819f83e30a53bcd613f2eb50bbc857ae824269b1d5e00bc94708a3893",
+    "bet-self-refused-en-restored.png": "b01d0636e982e9d928522c3b912abf27e5923bd60277a942563ff73e9d482b17",
+    "bet-amount-empty-zh.png": "e965db1aa1f434f45c68857d0aee35b0222775325306b359336e80e7ac03219c",
+    "fighter-list-en-restored.png": "134a768c91305ec48a406a72d714e3d167d7fc650e063d48d5d30357596f736a",
+    "menu-3-466.png": "8a4840804359ed0c82b708e330c2f50406c708c155d98675cf188311f4f5e643",
+    "menu-1-259.png": "4227f01ab406107207e9b05656c1267f9f559c6ba2f5d93282638f0962bed4ac",
+    "single-refused-en-restored.png": "48354504abf382a944f7527ad1146541ec0d59c19b00aeb15c29bdc399bb8b20",
+    "menu-3-426.png": "af0a9ea5c0a1f653f9c0ffc1d70bdf69b26de48fbcea63fd55a8c1cd5ecb88d7",
+    "menu-3-432.png": "a43a24c40bb15733dfe4ec2386b0e2e61a82ee30bb8a0fe4dfca8a4ac0209867",
+    "none-many-en.png": "fc6cadfa294e049485069775387b0f199211a4ec0259582cca77dd370266ef2f",
+    "menu-1-127.png": "d5008b135b26e845516e6f1351af87c18bf2d6ac7bc55dac2f7abc430f4af5ba",
+    "none-many-zh.png": "6f0376889b3192e2e8c552aadd07740c384e42600085d287d92135e5ed6a71b6",
+    "menu-3-478.png": "83c1ca98b12c652ffdd7e29198847ce13e86efbec4a3e7719791d4ac7af624e8",
+    "bet-question-en.png": "d3420b20425c02554a9a8fb1036059421ea5576e15d94f1fc13aaa11b3367a2c",
+    "menu-1-224.png": "f003ce8f5663b6d329429d5ef06240dfda499d22515987d754058c853753b775",
+    "single-refused-zh.png": "fea64cfc3d94e570133b1b66499b40672183764ad26dfe807ae96a3599695faa",
+    "menu-1-330.png": "dbf63e1dcd936b67606d2c3281d4a185b702c37f8e0a80b3b48d7ccb3e1766dc",
+    "menu-1-82.png": "fa64e34125c0c1a785c5ba6e9c545958b30f557cbf786ea54fbe6d0bd2717dd6",
+    "menu-1-145.png": "e7d6488c349cb9dacc19bea3ef3418291e49397a8406637eac3407894db499b7",
+    "arena-field-en.png": "66e3deb2f9cd59453084c13fc28fbc17a33e8f584e333b10944e3932d05efe79",
+    "menu-1-497.png": "3535298576e87ff6e4a03c728b77a161de58421111d5aa5b73b300e6fe28baaf",
+    "arena-field-en-restored.png": "24833ecd31ddf757134cd85d1c13fdd3b760e4d2071e49a5076b3f9d9a9c648c",
+    "bet-loss-side-en.png": "2c8db84fe7f474f1a51f8f53c17240af7072b6b82397429a3135ccd712c623cd",
+    "bet-zero-cancelled-en-restored.png": "b7cbaf0980f04cc5da88393d6f21b93257095375a23496fec6cf6208309703e6",
+    "bet-zero-cancelled-en.png": "427621fedb4b20f26028f3f8431ecdb36530215f9f799c300c19f4bac773e974",
+    "menu-1-39.png": "3d4335f41ec08f243caaf2e1815974b0a9d44747973b7570dd5e862f7bf9c8e9",
+    "bet-insufficient-en-restored.png": "025a9b78c1ddd491f68e74f026af9397e1d48ad42fee83038d8638c54780988f",
+    "menu-1-274.png": "5bdfda83b75a28d6103c62556e79e749079e3f4e71c9106b03156f4528d89c42",
+    "menu-1-19.png": "0cb410cca0c49c5290077626ad13e9a0260abe0ea8107c5c732c67011a2946c9",
+    "bet-question-size-150.png": "4793fdcf719110cabc33b8b665d9980c7d70796e985f0e4d957d6faa65d3ebb1",
+    "bet-booth-en.png": "b758fdadb528b3e336935d953720721233453fa5f4882695f6160db1c29d7c07",
+    "bet-insufficient-en.png": "52588b8327af50d4aead0df8f756a0288eee1cfbb5114849fb21e5aa1c357cdc",
+    "arena-encounter-size-150.png": "d966f599d5ba384bd67eb8376b75ebb4c3ddf1b2d01ebdaa495db8954e1095f3",
+    "multiple-confirm-en-restored.png": "bc53b0ec860b7a74c8758e21935f1656f59921b339b7332497656b16208dbddc",
+    "bet-self-refused-en.png": "46b55d004231785aefe06886c954a8690146901758f23f2010a32f4e0c7468cb",
+    "menu-1-408.png": "c867fc71e3870c0de4636417cf51362b97808f954b9c70f6fedcd8db2cf7a405",
+    "arena-field-zh.png": "2906e2027dbeb3b6dde3ac296ebb9e0497c78359437ea549b2e9fd6fc5fcb695",
+    "bet-repeat-refused-en.png": "9174bee040361a64f8d7287c4eac7ba25853729a3565e233586e99bd5eb8592c",
+    "bet-question-size-100.png": "0cd5cfe93074a14fa5be75fd8c016fe660b805c903c6d92e0373d1ab206a44c0",
+    "fighter-list-en.png": "4bf6c84d4c1ca99409dead1dff4c82a5a76770ae6ad7e4301b8a6982173699af",
+    "menu-1-179.png": "7ffc6d2d9267d1de71a6f607efb247622f21d226aa559d5327a0c908241c8ca4",
+    "none-solo-en.png": "a4e70cafa02b2d8ad39479c5443882523fac58abf6eea221bae59b2bfb5d0945",
+    "multiple-confirm-en.png": "7b114a17c547e77a7cbb90eed46a905ef7189e41fdcac28c42e5fd84406ce0f3",
+    "menu-1-116.png": "5a651c935e409ae85caf2f16de039037d44dee87008ca5e6ec044c170bebfa87",
+    "single-confirm-zh.png": "5975e2cf52cf40e3ce235e80fd32cddcf448df7d4ab65799bc4689f3149cebcc",
+    "bet-booth-en-restored.png": "4ccd2e6479db1734db20fe6d347c6bac7d200f0ae1504ed66a829af97d6d9048",
+    "bet-amount-draft-zh.png": "5ede213c60ce5e73d978ecd696ec517060483d98b37b9dd98c5707fbd77e7c99",
+    "bet-amount-draft-en-restored.png": "d5768dbbc5c3bb9ff0e4923116248b6a11e331127165c26bb078ca9a344155c3",
+    "bet-loss-recorded-en.png": "470fcf328296074a28500b9ccb9f5b9912128a25453157255425ea94da9dfb82",
+    "bet-backspace-en.png": "05764841aa564289441fe5d3ba092ab70506c7f92d6becfe1cc5bbb4d80c5e95",
+    "menu-1-337.png": "1d7f4501102968bede38dd2dbc970b727161f1013b6b24234edf0b06984c8785",
+    "bet-insufficient-zh.png": "43a1b379ab62d134934b253b3118057c14932ae97787f1686ff954f63aad1b38",
+    "bet-win-recorded-en.png": "8d1fd600a298471816efede30af3827ecffa6ad3ccef39810bd57ec09eb9e81c",
+    "menu-1-12.png": "ea9badde65c4da2e17aa6bffee87c42401aaf287579a2c0ee351c6dc38762bc9",
+    "menu-1-366.png": "3704816020c74b3db24d871c4a0b562b31a5dd0b429180735406febda88316fa",
+    "bet-loss-recorded-en-restored.png": "70b68d570bb799816ec0115af18ea6ff8796bbb14424bc8ccdd4cdcea0ef0382",
+    "none-solo-zh.png": "b1d3912dbb06a699450e0ce0dc2619ab16f81b37d905328db77d6d6ec0f15c05",
+    "bet-amount-99-en.png": "416dd6149430c8b27e839da17a7372c1367e0867b9a90d51a01b12c9b66ec04e",
+    "bet-repeat-refused-zh.png": "d657825d302ca921080e15403d86ea1130292ba7e345e9821e9d5a67daa02da5",
+    "menu-1-217.png": "04635090af421fa59e846e713cfadb28c6229ff926f99db5a4664497cb890070",
+    "menu-1-312.png": "6ff936912ddf3bc336c8f1ceae6c6397e4829f9b56ccaecc9f2bc114eb5a76c4",
+    "menu-1-204.png": "9559a6b0d8c5cdf969f9ce42e0169463a2d1530e3c27bd3bb3ea7fce858adde5",
+    "menu-1-197.png": "da92f651ada86fb6423f0602fd4cf287b7ede30fa2c2f6e9b5aa4c2fc0e972e5",
+    "bet-booth-zh.png": "45768e3f462e9ff7c65b88b5ed19e7f528d2200edd4842ba00b13f868602c4c9",
+    "menu-1-162.png": "3798ab9035de4afe7735b396e4371af5f8c1b30be05f41f9ba6f5260f40387dc",
+    "ineligible-selection-en.png": "63f54c49264af99dceaf5396a0341c1a37f79f27a0fb8832c94010ae005cd531",
+    "none-solo-en-restored.png": "1da9adb677109acc196baab3ce9c5ba4d154e4c6fb77e9d76aafbd826f50eac8",
+    "menu-1-451.png": "d41efe882a321fbfcf9d6a21168410715331bbc48f400fcde26363dc0ae334f0",
+    "bet-self-refused-zh.png": "789dd3199977e5556c014a8c1abd686560d6cdd56fbaf76dc92ce4bcdd99934c",
+    "arena-encounter-zh.png": "a05678c92a71206ccd6124be310c51479a758cb4e6725142c1dc470d26384721",
+    "menu-1-152.png": "18167713233ad8885f7d15135aad8436ba7a635f4ebe3d2444947edef39f73d3",
+    "menu-1-235.png": "3b9b41b23f5d81713196854395dbff2684abbd32ab7d497d90f87dd7572a7972",
+    "none-many-en-restored.png": "d7a44e8c68be609c96c79ff3e52193c60037b7e06ae39b6e94c0874f17a42dd4",
+    "bet-win-side-zh.png": "54f261cce54552d4367b01e41b1066564173f3b72b67dd285c77be597a761274",
+    "bet-amount-draft-en.png": "ae75522a11a4f9cf40e2b9cc9ea579ca84f5de514e530ca09afccd210cc0a9fb",
+    "bet-win-recorded-zh.png": "8347f95e427ce28db15b6a66b2a297101a24f4c546bb30ee369b756e6b9456bc",
+    "menu-1-64.png": "f2fcda6aecf585d2562c108f2d057f415f7e441c2ea1d929608e14b04d04036f"
+  },
+  "original_parity_claimed": false,
+  "limitations": [
+    "受控三人隊伍與固定seed1，非自然全旅程或原版對拍",
+    "未驗全部怪物、下注分支與平台真機",
+    "僅--save-after包含登記客棧住宿與冷重開"
+  ]
+}

@@ -143,12 +143,22 @@ func (h *HD) drawTownResidenceSign(dst *ebiten.Image) error {
 		if 2*sign.LineHeight > full.Dy() {
 			return fmt.Errorf("HD住宅告示文字過高")
 		}
-		for lineNumber, line := range []string{"請勿", "踐踏草坪"} {
-			if h.style.measure(line, float64(sign.FontSize)) > float64(full.Dx()) {
+		lines := []string{"請勿", "踐踏草坪"}
+		if englishText(h.style.t) {
+			lines = []string{h.style.word("remake.sign.first"), h.style.word("remake.sign.second")}
+		}
+		for lineNumber, line := range lines {
+			size := float64(sign.FontSize)
+			if englishText(h.style.t) {
+				for size > 1 && h.style.measure(line, size) > float64(full.Dx()) {
+					size--
+				}
+			}
+			if h.style.measure(line, size) > float64(full.Dx()) {
 				return fmt.Errorf("HD住宅告示文字過寬")
 			}
 			r := image.Rect(full.Min.X, y+lineNumber*sign.LineHeight, full.Max.X, y+(lineNumber+1)*sign.LineHeight)
-			h.style.label(panel, line, r, float64(sign.FontSize), color.RGBA{85, 85, 85, 255}, true)
+			h.style.label(panel, line, r, size, color.RGBA{85, 85, 85, 255}, true)
 		}
 	}
 	return nil

@@ -16,6 +16,9 @@ var walkKeys = map[string][2]int{
 //
 // 清單開著的時候上下鍵移動反白而不是走路——原版的招募、商店與訓練清單都吃上下鍵。
 func (s *Session) Key(token string) bool {
+	if s.Servicing() && !s.ShowingSheet() {
+		return s.serviceKey(token)
+	}
 	if s.leaving {
 		if token == "SPACE" || token == "RET" {
 			s.Continue()
@@ -131,7 +134,7 @@ func (s *Session) Key(token string) bool {
 			}
 			return true
 		}
-	case s.InArena():
+	case s.InArena() && !s.ShowingSheet():
 		switch token {
 		case "U":
 			s.MoveArenaList(-1)

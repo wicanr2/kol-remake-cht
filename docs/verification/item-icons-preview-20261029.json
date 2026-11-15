@@ -1,0 +1,20 @@
+{
+  "status": "PREVIEW_ONLY",
+  "tool": "built-in image_gen",
+  "prompt": "Use case: stylized-concept\nAsset type: one review contact sheet for a classic fantasy RPG remake's inventory item icon redesign. This is a comparison board, not production sprites and not a screenshot of a finished game.\nCreate a clean landscape comparison board, approximately 1536 by 1024, with two equally wide panels. Left panel title exactly ORIGINAL / EGA. Right panel title exactly HD. Both panels contain the SAME six item subjects arranged in the SAME 3-column, 2-row grid. Give every icon ample space and a small readable caption outside the artwork. The six captions, left to right then next row, are Copper Ingot, Magic Ingot, Black Ingot, Magic Sword, Black Mail, Ruby Choker. Repeat this order in both panels.\nLeft style: newly designed crisp low-resolution pixel art, visually conceived as 32 by 32 native pixels per icon and enlarged with hard nearest-neighbor edges. Use the classic EGA 16-color aesthetic, solid pixel clusters, no blur, no soft gradients, no antialiasing inside the icon art. Make silhouettes readable at small sizes. This is NEW art for the remake's Original/EGA theme, not a reproduction of original game sprites.\nRight style: detailed hand-painted medieval fantasy item art with silver highlights, muted warm copper, leather and metal textures, restrained magical accents, and clear outlines. It should fit a traditional illustrated fantasy RPG equipment page, not a shiny mobile loot-box UI. No photorealistic renders, no neon rainbow, no giant glow or particle effects.\nSubjects: Copper Ingot is a warm copper cast bar with one simple binding notch. Magic Ingot is a cool silver-blue cast bar with a clear inset geometric rune. Black Ingot is a dark angular cast bar with a distinct stepped end and small gold seal, readable against the dark backdrop. Magic Sword is a complete one-handed longsword shown diagonally, with a practical crossguard, leather grip, silver blade and restrained blue rune accent. Black Mail is a standalone folded dark chainmail shirt, with a complete readable collar, sleeves and hem, a small gold clasp, and no person wearing it. Ruby Choker is a complete necklace/choker with one red ruby and a simple gold chain. Different tiers must differ in silhouette or ornament as well as color. Keep the same design identity and orientation between the two themes.\nLayout: dark muted brown-slate backdrop, subtle warm gold panel rules, generous margins, all icon subjects fully within their cells. No character, no paper doll, no hands, no scene backgrounds inside cells, no other items, no logos, no watermarks, no invented stats, prices or game UI controls. Only the two panel titles and the six item captions per panel. All names spelled exactly as supplied. Make this an attractive, clearly organized art-direction comparison.",
+  "image": "local/item-icons-source-20261029/item-icons-preview-20261029.png",
+  "sha256": "cfd8e9a17b1c4964f6703a0970a3104712880a9cff54a7db56c3b01aa5ae757e",
+  "size": [
+    1536,
+    1024
+  ],
+  "original": "exec-deb2d0e3-555c-4874-bfa8-bf918ff64f1c.png",
+  "transparent_background": false,
+  "production_asset": false,
+  "limits": [
+    "畫風比較稿，不是正式圖集",
+    "原貌側尚未驗證原生尺寸或嚴格16色色盤",
+    "正式小圖尚未接入遊戲；人物裝備不在此批範圍"
+  ],
+  "storage": "依AGENTS.md，生成原稿只留本機；正式原生小圖在assets/item-icons。"
+}

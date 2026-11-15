@@ -1,0 +1,14 @@
+=== RUN   TestPartyWardSurvivesAllBattleEntries
+=== RUN   TestPartyWardSurvivesAllBattleEntries/quest
+    arena_test.go:26: quest隊員0的法術分類遺失：角色16，參戰者0
+=== RUN   TestPartyWardSurvivesAllBattleEntries/ambush
+    arena_test.go:26: ambush隊員0的法術分類遺失：角色16，參戰者0
+=== RUN   TestPartyWardSurvivesAllBattleEntries/arena
+    arena_test.go:26: arena隊員0的法術分類遺失：角色16，參戰者0
+--- FAIL: TestPartyWardSurvivesAllBattleEntries (0.00s)
+    --- FAIL: TestPartyWardSurvivesAllBattleEntries/quest (0.00s)
+    --- FAIL: TestPartyWardSurvivesAllBattleEntries/ambush (0.00s)
+    --- FAIL: TestPartyWardSurvivesAllBattleEntries/arena (0.00s)
+FAIL
+FAIL	github.com/wicanr2/kol-remake-cht/internal/battle	0.003s
+FAIL

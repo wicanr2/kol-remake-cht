@@ -6,6 +6,13 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/roster"
 )
 
+func englishText(t Translator) bool {
+	if language, ok := t.(interface{ IsEnglish() bool }); ok {
+		return language.IsEnglish()
+	}
+	return false
+}
+
 // displayName 只在中文繪製端使用。測試用的簡易 Translator 可以只實作 T；
 // 正式字串表另提供 DisplayName，避免改動遊戲狀態裡的原始名稱。
 func displayName(t Translator, en string) string {

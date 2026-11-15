@@ -1,5 +1,110 @@
 # 完成比較後的證據保存與清理
 
+新增[正式材料／打造／物品小圖抽驗](arena-smith-runtime-20261029.json)與
+[本機清冊](local/arena-smith-runtime-20261029/retention.json)。保存正式及sceneverify候選、舊／新v3、
+所有鍵鼠與受控腳本、失敗、堆疊、畫面、相關測試及來源副本。依本頁retain_workspace.py還原arena-smith-runtime-20261029。
+正式打造保存與受控勝利領料分開，不宣稱自然完整旅程或原版parity；完成此階段後本週收尾。
+本批967項，原155211426 bytes、封存100671408 bytes，SHA-256為888e0071eddfa8106a0c365e28a8582d364964e1cdf886e249d0b8bcf63632ff。獨立唯讀逐檔核對後，再比對來源只清理本輪，workplace為空。
+
+
+新增[物品小圖規格](../spec/046-item-icons.md)、[197款雙主題總覽](item-icons-review-20261029.html)、
+[本輪驗證](forge-icons-readme-20261029.json)及[本機清冊](local/forge-icons-readme-20261029/retention.json)。
+本輪保存配方與待領規則、四套件測試、621份目前來源副本、移動原稿前的副本、完整提示、失敗、修稿與工具。
+沿本頁的retain_workspace.py還原forge-icons-readme-20261029；工作區內容與目前程式的差異以本輪驗證為準。
+生成原稿28張另留本機`local/item-icons-source-20261029/`，不入Git；正式小圖位於`assets/item-icons/`。
+原稿位置、PNG雜湊與完整生成提示由[來源清單](../../assets/item-icons/source.json)索引。
+圖集與總覽通過不代表物品頁、競技場領料或打造玩家鏈完成。本批1416項，原133739257 bytes、封存53780144 bytes，SHA-256為
+d6c188934f5c4d1f491cb0525803aa08afb4654f400778353a0a746a7c66fcda；獨立唯讀核對後，再比對來源清理本輪，workplace為空。
+
+新增[競技場與鐵匠數值提案](../spec/045-arena-smith.md)、[候選核對](arena-smith-proposal-20261029.json)及
+[本機清冊](local/arena-smith-proposal-20261029/retention.json)。保存六個未接入正式遊戲的候選、
+檢查工具、首輪失敗、16份相關來源與文件修改前後副本；當時為DRAFT，後續已依使用者核准升READY。
+沿本頁的retain_workspace.py還原arena-smith-proposal-20261029。
+本批72項，原4957694 bytes、封存1426604 bytes，SHA-256為
+bfd61d3c66516bc9abd5796e17248cb4228552935f3570bb9143d12c1ebf7ff8；獨立唯讀容器逐檔核對後，再比對來源只清理本批，workplace為空。
+
+新增[開發版英文抽驗收尾](english-support-20261027.md#開發版英文抽驗收尾)、
+[升階賽領料／打造草稿](arena-smith-preview-20261028.html)與
+[本機清冊](local/english-closeout-20261028/retention.json)。保存七套件整合回歸、重抽七城金屬錠資料、
+文件修改前後副本、537份程式／資源及2份草稿／CDP來源、瀏覽器失敗及兩次成功輸出。
+沿本頁的retain_workspace.py還原english-closeout-20261028。
+本批665項，原24171367 bytes、封存11474320 bytes，SHA-256為
+9299271688b8ebb6d7f640f337f72e599afdde4e33a146b0cfdb80baef2f1970；獨立唯讀容器逐檔核對後，再比對來源只清理本批，workplace為空。
+
+新增[成功贈與與待確認控制](english-support-20261027.md#成功贈與與待確認控制)及
+[本機清冊](local/english-gift-20261028/retention.json)。保存上一批實際保存、新保存、
+84張成功真窗圖、首輪失敗、兩版驗證工具、全部測試與537份來源／資源副本。
+沿本頁的retain_workspace.py還原english-gift-20261028。
+本批757項，原83714396 bytes、封存64246208 bytes，SHA-256為
+5d07f0d386727a3b0a1441c1d69420f173eb0617a8553c9edbfcf23387818380；獨立唯讀容器逐檔核對後，再比對來源，只清理本批，workplace為空。
+
+新增[多人任務交付與滿背包](english-support-20261027.md#多人任務交付與滿背包)及
+[本機清冊](local/english-party-delivery-20261028/retention.json)。保存實際來源／新保存、受控雙人滿背包、
+71張真窗圖、全部前置失敗與驗證工具，並保留source-tree的537份來源／資源副本。
+沿本頁的`retain_workspace.py`還原`english-party-delivery-20261028`。
+本批715項，原62798458 bytes、封存41794844 bytes，SHA-256為
+`4fe57762c8ce95733efa8d169ddf02ddb9b3dc6f45e32a9ac19d19d48089fbb5`；獨立唯讀容器逐檔核對後再次比對來源，只清理本批，workplace為空。
+
+新增[法術部位與失敗訊息](english-support-20261027.md#法術部位與失敗訊息)及
+[本機清冊](local/english-spell-outcomes-20261028/retention.json)。保存536份來源／資源副本、
+修補前後一般程式、受控保存與測試法術、傷害／治療／失敗訊息、全部失敗與批次逾時輸出。
+沿本頁的`retain_workspace.py`還原`english-spell-outcomes-20261028`；完整來源副本在其`source-tree/`。
+本批843項，原170802717 bytes、封存101390036 bytes，SHA-256為
+`c9592e7ea8a2a8ee7cbc9db5eb3a79a7ad46f3249b9e4eaaeee3b079c4a37f24`；已由獨立唯讀容器逐檔核對，再次比對來源後只清理本批，workplace為空。
+
+新增[法術選單與失效排版](english-support-20261027.md#法術選單與失效排版)及
+[本機清冊](local/english-spell-menus-20261028/retention.json)。保存修補前後來源、一般程式、
+實際v3保存、受控施放輸入、154張本輪真窗圖、25張預設圖、52張前批比較圖及全部暫存。
+沿本頁的`retain_workspace.py`還原`english-spell-menus-20261028`，含圖形差分與來源清單腳本。
+本批344項，原221883039 bytes、封存198127240 bytes，SHA-256為
+`1264c5a4fd7d3f5b8d29b3db686d470117f793344e0a97e4ee5df99036affb4a`；獨立唯讀容器逐檔核對後再次比對來源，只清理本批，workplace為空。
+
+新增[法術編輯、保存與施放驗收](english-support-20261027.md#法術編輯保存與施放驗收)及
+[本機清冊](local/english-spells-20261028/retention.json)。保存實際購買與修改後的v3保存、
+受控施放場景、修補前後來源、全部失敗、版本化工具及145張最終圖，還原名稱為`english-spells-20261028`。
+沿本頁的`retain_workspace.py`還原；戰鬥準備、編輯保存與原版對拍的證明範圍分開。
+本批437項，原224438841 bytes、封存198646228 bytes，SHA-256為
+`4cc76fb5afdb8fded4c574b66095cc1349f9938f3ad900b6f7073521a92de17d`；已由獨立唯讀容器逐檔核對。
+
+新增[競技場勝利與英文戰報驗收](english-support-20261027.md#競技場勝利與英文戰報)及
+[本機清冊](local/english-arena-victory-20261028/retention.json)。保存修補前後程式、雙語逐步圖、
+固定場景、按鍵、來源、測試及全部原始輸出，還原名稱為`english-arena-victory-20261028`。
+沿本頁的`retain_workspace.py`還原；受控勝利禁止保存，不外推正式強度或勝利後存讀檔。
+本批500項，原376483876 bytes、封存159688636 bytes，SHA-256為
+`48b98443b0a769eac8f37d4b61e5a56ef750725d01c2381f7642f5d64315f45e`；已由獨立唯讀容器逐檔核對。
+
+新增[競技場對話、落敗與保存驗收](english-support-20261027.md#競技場對話落敗結算與保存驗收)及
+[本機清冊](local/english-arena-20261028/retention.json)。保存全部失敗、準備資料、各版程式及最終188張GUI，
+還原名稱為`english-arena-20261028`，沿本頁的`retain_workspace.py`還原。
+本批809項，原357332107 bytes、封存211465356 bytes，SHA-256為
+`496dd18f339d70e72dc3c7779fd222d6803eea4b90327b973baa40adfa372307`；已由獨立唯讀容器逐檔核對。
+
+新增[系統語言、字型與服務驗收](english-support-20261027.md#系統語言依語言字型與服務驗收)及
+[本機清冊](local/english-fonts-20261028/retention.json)。保存字型原型、固定來源與OFL、所有失敗、
+三平台四種組合程式及正式GUI，還原名稱為`english-font-preview-20261028`；沿本頁的`retain_workspace.py`還原。
+本批1136項，原389612611 bytes、封存261835932 bytes，SHA-256為
+`3aa69647e274591ee23da56dc31694db63747e431ed1c88a7dbe82969fb34eba`；已由獨立唯讀容器逐檔核對。
+
+新增[勝利、交付與保存失敗驗收](english-support-20261027.md#勝利交付與保存失敗驗收)及
+[本機清冊](local/english-victory-20261028/retention.json)。保存受控輸入、來源、85張最終GUI畫格、
+所有失敗與執行檔；還原名稱為`english-victory-20261028`。不作自然完整任務或原版parity聲明。
+本批474項，原231160362 bytes、封存195292272 bytes，SHA-256為
+`798daf1e2f1c0268a70511eaa50a0ab30921efa0d58356a68336fa687daa6151`；已獨立唯讀逐檔核對並清理對應暫存。
+
+新增[動態任務、戰報與通知驗收](english-support-20261027.md#動態任務戰報與通知驗收)及
+[本機清冊](local/english-dynamic-20261027/retention.json)。保存準備場景、固定來源、原始失敗、全部畫格與執行檔，
+還原名稱為`english-dynamic-20261027`。戰鬥實際為敗北，不包含勝利獎勵驗收。
+本批650項，原340387016 bytes、封存216069212 bytes，SHA-256為
+`fc3b7cd3ec6cd04587565d42892e29b39b62de7fb790b4a3f384d1f55ff2b903`；已獨立唯讀逐檔核對。
+
+新增[即時語言、字型、字級與美術控制驗收](english-support-20261027.md#即時控制接入與驗收)及
+[本機清冊](local/live-controls-20261027/retention.json)。保留正式GUI、批次比較、來源、所有失敗與執行檔；
+還原名稱為`live-controls-20261027`。整體英文支援仍有未驗範圍。
+
+新增[英文HD首批與工具列原型](english-support-20261027.md)及
+[本機清冊](local/english-support-20261027/retention.json)。保存批次畫面、正常GUI、失敗、來源及執行檔；
+本份保存首批原型；後續核准及正式接入見同頁。還原名稱為`english-20261027`。
+
 新增[遊戲字型驗收](rounded-font-20261024.md)及[本機完整清冊](local/rounded-font-20261024/retention.json)，
 保存定版原型、三輪GUI原始結果、測試與兩平台執行檔；原型及正式證據分開。
 

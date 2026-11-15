@@ -172,6 +172,12 @@ func (s *Session) spellEditPage() *SpellEditPage {
 	page.Adventure, page.Gold = SpellCost(s.Magic, e.draft)
 	page.Costs = spellCostLines(page)
 	page.Menu = e.menuView()
+	if page.Menu != nil && e.field == SpellFieldTargetFlag {
+		// 選單開啟後仍可能切換語言；依原選項索引取文字，保留草稿與游標。
+		for i := range page.Menu.Rows {
+			page.Menu.Rows[i] = s.uiRecord(SpellRangeRecord + e.top + i)
+		}
+	}
 	page.Typing = e.typing
 	return page
 }

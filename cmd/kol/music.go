@@ -255,10 +255,7 @@ func (g *game) advanceMusic() error {
 }
 
 func (g *game) musicUnavailableNotice() {
-	g.notice = []string{"配樂無法使用，已保留目前畫面。"}
-	if g.strings == nil {
-		g.notice = []string{"Background music is unavailable."}
-	}
+	g.notice = g.saveNotice("music")
 }
 func (g *game) musicDiagnostics() {
 	if g.logInput && g.music != nil {

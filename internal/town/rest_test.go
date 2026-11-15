@@ -3,6 +3,8 @@ package town
 import (
 	"errors"
 	"testing"
+
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 )
 
 // restText 是 REST 流程用得到的那幾筆 KOLDATA 記錄，內容與原版逐字相同。
@@ -219,6 +221,11 @@ func TestFaithfulInnStayQuitNoOpensRoster(t *testing.T) {
 // 存檔失敗就整筆退回：不扣錢、不改所在地、不離隊。
 func TestInnStaySaveFailureRollsBack(t *testing.T) {
 	s := innSession(t, 56, Member{Name: "Theodoric", Gold: 1009, Speaker: true})
+	table := &i18n.Table{Language: "en"}
+	if err := table.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	s.InterfaceText = table.T
 	s.FaithfulInnStay = true
 	boom := errors.New("磁碟滿了")
 	s.SaveGame = func() error { return boom }
@@ -232,7 +239,7 @@ func TestInnStaySaveFailureRollsBack(t *testing.T) {
 	if !errors.Is(s.SaveError, boom) {
 		t.Fatalf("沒有記下存檔失敗的原因：%v", s.SaveError)
 	}
-	if s.Inside.Dialog[0] != SaveFailedZh {
+	if s.Inside.Dialog[0] != table.T(SaveFailedKey) {
 		t.Fatalf("存檔失敗的訊息是 %q", s.Inside.Dialog[0])
 	}
 }

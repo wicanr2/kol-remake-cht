@@ -10,6 +10,7 @@ import (
 
 	"github.com/wicanr2/kol-remake-cht/internal/battle"
 	"github.com/wicanr2/kol-remake-cht/internal/font"
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 	"github.com/wicanr2/kol-remake-cht/internal/roster"
 	"github.com/wicanr2/kol-remake-cht/internal/save"
 	"github.com/wicanr2/kol-remake-cht/internal/screen"
@@ -139,9 +140,16 @@ func TestAssistanceFullSaveAndBattleWriteGuard(t *testing.T) {
 	r.Slots[0] = roster.Slot{Slot: 0, ID: m.ID, Name: m.Name, Occupied: true}
 	w := &world.Screen{Travel: &world.Travel{}, Clock: world.NewClock()}
 	g := &game{play: s, quest: &questBattle{state: &battle.State{}}}
+	g.strings = i18n.English()
+	if err := g.strings.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
 	g.strengthenFromToolbar("gold", "9000")
-	if s.Party[0].Gold != 100 || g.toolbar.message != "戰鬥結束後才能永久修改角色" {
-		t.Fatal("戰鬥中改寫角色")
+	for language, want := range map[string]string{"en": "Finish the battle first.", "zh-Hant": "戰鬥結束後才能修改角色"} {
+		g.strings.Language = language
+		if s.Party[0].Gold != 100 || g.interfaceText(g.toolbar.message) != want {
+			t.Fatal("戰鬥中改寫角色或錯誤訊息未隨語言更新", language)
+		}
 	}
 	g.quest = nil
 	for _, x := range []struct {

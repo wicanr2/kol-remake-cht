@@ -83,8 +83,9 @@ func newRand(seed int) *lcg { return rng.New(seed) }
 
 // questBattle 把那一場戰鬥包起來，讓建構好的 game 與後面才設定的回呼共用同一份。
 type questBattle struct {
-	state *battle.State
-	lines []string
+	state           *battle.State
+	lines           []string
+	encounterSource func(*game) []string
 	// worldAmbush只標記sub_2A4E5開啟的隨機戰鬥；共同出口須回世界次格4,4。
 	// 任務／競技場共用畫面，不能靠畫面模式判斷返回來源（SPEC-011 RE-185）。
 	worldAmbush *battle.State
@@ -401,8 +402,11 @@ func runCharacterWrite(outPath, templatePath string, slot int, contractPath,
 }
 
 type spriteCache struct {
-	lib *assets.Library
-	m   map[string]*ebiten.Image
+	itemIcons    *assets.ItemIcons
+	itemImages   map[string]*ebiten.Image
+	missingItems map[string]bool
+	lib          *assets.Library
+	m            map[string]*ebiten.Image
 }
 
 func (c *spriteCache) Get(archive string, index int) (*ebiten.Image, error) {
@@ -662,9 +666,12 @@ func (g *game) startArenaFight() {
 	// 遭遇那一張的文字：原版在這裡把 `word_34968` 設成 1，走的是任務地點那一條，
 	// 所以用同一句（記錄 0xE9）。**這一句本身沒有從程式碼讀出來**（RE-108 沒有
 	// 讀到競技場的遭遇訊息），是照那個旗標推的。
+	g.quest.encounterSource = nil
 	g.quest.lines = nonEmptyLines(g.arena.bank.Lines(town.BankUI,
 		battle.QuestCreaturesRecord))
 	g.arenaFighter = f.Member
+	g.arenaFightLevel = f.Level
+	g.arenaMaterial = nil
 	g.arenaBets = f.Bets
 	g.play.LeaveArena()
 }
@@ -1057,6 +1064,11 @@ type shotJob struct {
 }
 
 type game struct {
+	arenaFightLevel     int
+	arenaMaterial       *town.ArenaMaterialReward
+	noticeKind          string
+	battleLocale        *battleLocaleText
+	bookTextIndex       int
 	toolbar             toolbarState
 	monsterReloadMemory *battle.MonsterReloadMemory
 	notice              []string
@@ -1075,18 +1087,23 @@ type game struct {
 	large     *font.Font
 	cjk       *font.Font
 	// titleSubs 是中文模式的開場字幕與封面副標；英文模式為 nil。
-	titleSubs    *titleSubtitles
-	strings      *i18n.Table
-	roster       *roster.Roster
-	remove       *roster.DeleteFlow
-	inn          *town.Inn
-	outdoor      *town.Outdoor
-	play         *town.Session
-	flow         *flow.Flow
-	walkTick     int
-	movementGate input.MovementGate
-	markerStep   int
-	canvas       *screen.Canvas
+	titleSubs          *titleSubtitles
+	strings            *i18n.Table
+	interfaceStrings   *i18n.Table
+	localeApply        func(string)
+	languageArgument   string
+	localeTranslations *town.Translations
+	localeSubtitles    *titleSubtitles
+	roster             *roster.Roster
+	remove             *roster.DeleteFlow
+	inn                *town.Inn
+	outdoor            *town.Outdoor
+	play               *town.Session
+	flow               *flow.Flow
+	walkTick           int
+	movementGate       input.MovementGate
+	markerStep         int
+	canvas             *screen.Canvas
 	// hd只控制最後呈現；規則、文字及保存沿既有畫布。
 	hd                     *ui.HD
 	hdCache                *ui.HD
@@ -1216,6 +1233,24 @@ func (g *game) snapshot() map[string]any {
 		x, y := g.play.Outdoor.PartyPosition()
 		town := map[string]any{"mode": int(g.play.Mode), "x": x, "y": y,
 			"town": g.play.Outdoor.Town, "left_town": g.play.LeftTown}
+		if in := g.play.Inside; in != nil {
+			town["icons"], town["selected"] = in.Icons, in.Selected
+			if in.List != nil {
+				town["list"] = in.List
+			}
+			if in.Sheet != nil {
+				town["sheet"] = true
+			}
+			if p := in.ItemPage; p != nil {
+				town["item_selected"], town["item_acting"], town["item_note"] = p.Selected, p.Acting, p.Note
+			}
+		}
+		if g.play.Inside != nil && g.play.Inside.Service != nil {
+			town["service"] = g.play.ServiceModel()
+			town["service_view"] = g.play.Inside.Service
+			town["service_rows"] = g.play.Inside.List
+			town["service_selected"] = g.play.Inside.Selected
+		}
 		if g.play.Outdoor.AtDoorCell {
 			town["at_door"] = true
 		}
@@ -1721,6 +1756,12 @@ func (g *game) ensureBookPlayer() error {
 		return err
 	}
 	g.book = player
+	for g.book.Index() < g.bookTextIndex {
+		if !g.book.Step() {
+			break
+		}
+	}
+	g.bookTextIndex = 0
 	return nil
 }
 
@@ -2160,9 +2201,11 @@ func (g *game) battleTakeSpoil() {
 	s := g.quest.state
 	_, _, done := s.SpoilAccept()
 	if s.Spoil.Say != 0 {
-		ctx := battle.MessageContext{Lookup: g.battleRecord}
-		s.Exec.Text = battle.WrapMessage(
-			ctx.Substitute(g.battleRecords([]int{s.Spoil.Say})))
+		record := s.Spoil.Say
+		g.presentBattleText(func(view *game, state *battle.State) {
+			ctx := battle.MessageContext{Lookup: view.battleRecord}
+			state.Exec.Text = battle.WrapMessage(ctx.Substitute(view.battleRecords([]int{record})))
+		})
 	}
 	if done {
 		s.Stage = battle.StageDone
@@ -2225,7 +2268,9 @@ func (g *game) battleSpellResultLine(s *battle.State, res battle.CastResult, cas
 
 // battleAreaLine 在部位回答後直接換成結果頁；問句本身已經顯示。
 func (g *game) battleAreaLine(s *battle.State, res battle.CastResult, caster int) {
-	s.Exec.Text = g.battleSpellResultLine(s, res, caster)
+	g.presentBattleText(func(view *game, state *battle.State) {
+		state.Exec.Text = view.battleSpellResultLine(state, res, caster)
+	})
 }
 
 // battleStep 做出執行段的下一手，並把那一句訊息展開、斷行放進畫面
@@ -2251,7 +2296,7 @@ func (g *game) battleStep() {
 		// 訊息先清空，所以第一次進來先印「You flee for your life!」，按一次鍵才
 		// 真的離開戰場；戰場邊上的逃走不印，直接離開。
 		if s.FleeLine() && len(s.Exec.Text) == 0 {
-			s.Exec.Text = g.battleVerdictLines()
+			g.presentBattleText(func(view *game, state *battle.State) { state.Exec.Text = view.battleVerdictLines() })
 			return
 		}
 		// 打贏的話還有一張戰利品清單（RE-096）。地上什麼都沒有就跳過。
@@ -2266,14 +2311,48 @@ func (g *game) battleStep() {
 		// 接著結算賭金——輸掉那一場時整排先取負。
 		if g.arenaFighter >= 0 {
 			won := s.Verdict == battle.VerdictWon
+			if g.play.ForgeCatalog != nil {
+				var err error
+				g.arenaMaterial, err = g.play.ForgeCatalog.NewArenaMaterialReward(g.arenaFightLevel, won)
+				if err != nil {
+					g.drawErr = err
+					return
+				}
+			}
 			var lines []string
 			if won {
 				lines = g.play.ArenaWin(g.arenaFighter)
 			}
+			promoted := len(lines) > 0
+			bets := append([]int(nil), g.arenaBets...)
+			var names []string
+			for _, m := range g.play.Party {
+				names = append(names, m.Name)
+			}
 			lines = append(lines, g.play.SettleBets(g.arenaBets, won)...)
 			g.arenaFighter, g.arenaBets = -1, nil
 			if len(lines) > 0 {
-				s.Exec.Text = lines
+				// 結算已經完成；保存來源資料，不再呼叫會升階或加錢的方法。
+				g.presentBattleText(func(view *game, state *battle.State) {
+					var out []string
+					if promoted {
+						out = nonEmptyLines(strings.Split(view.battleRecord(town.ArenaLevelRecord), "@"))
+					}
+					for i, bet := range bets {
+						if bet == 0 || i >= len(names) {
+							continue
+						}
+						if !won {
+							bet = -bet
+						}
+						record := town.ArenaBetWinRecord
+						if bet < 0 {
+							record = town.ArenaBetLoseRecord
+						}
+						out = append(out, names[i]+" "+strings.TrimSpace(view.battleRecord(record)))
+					}
+					state.Exec.Text = out
+				})
 				return
 			}
 		}
@@ -2300,6 +2379,10 @@ func (g *game) battleStep() {
 		// 玩家才能繼續走。傷勢與既有裝備修改已依 SPEC-027 回寫；
 		// SPEC-027搜刮與傷勢已接共同出口；完整原版保存鏈另驗。
 		g.quest.state = nil
+		if g.arenaMaterial != nil {
+			g.play.BeginArenaMaterial(g.arenaMaterial)
+			g.arenaMaterial = nil
+		}
 		if returnToWorld && g.worldSession != nil {
 			// 原版等整場結束後才擲天候；沿這一場的亂數接續，不重新播種。
 			g.worldSession.Rand = s.Rand
@@ -2325,11 +2408,12 @@ func (g *game) battleStep() {
 		if !ok {
 			// 還沒分勝負但站到了戰場邊上：問「要逃嗎」（記錄 0x109，RE-103）。
 			if s.Plan.Prompt == battle.PromptFlee {
-				s.Exec.Text = battle.WrapMessage(
-					g.battleRecord(battle.FleeAskRecord))
+				g.presentBattleText(func(view *game, state *battle.State) {
+					state.Exec.Text = battle.WrapMessage(view.battleRecord(battle.FleeAskRecord))
+				})
 				return
 			}
-			s.Exec.Text = g.battleVerdictLines()
+			g.presentBattleText(func(view *game, state *battle.State) { state.Exec.Text = view.battleVerdictLines() })
 			return
 		}
 		if r.Message != 0 || r.Outcome != nil || len(r.Records) > 0 ||
@@ -2337,6 +2421,10 @@ func (g *game) battleStep() {
 			break
 		}
 	}
+	g.presentBattleText(func(view *game, state *battle.State) { view.formatBattleResult(state, r) })
+}
+
+func (g *game) formatBattleResult(s *battle.State, r battle.ActResult) {
 	ctx := battle.MessageContext{
 		Actor:  g.battleSpeaker(r.Actor),
 		Target: g.battleSpeaker(r.Target),
@@ -2397,7 +2485,7 @@ func (g *game) battleStep() {
 		}
 		if r.Bang {
 			line = strings.TrimRight(line, " ") + "!"
-			if g.strings != nil {
+			if g.strings != nil && !g.strings.IsEnglish() {
 				line = strings.TrimSuffix(line, "!") + "！"
 			}
 		}
@@ -2468,7 +2556,9 @@ func (g *game) chooseNextRound(s *battle.State) bool {
 	case battle.NextRoundExecute:
 		return true
 	case battle.NextRoundAskFlee:
-		s.Exec.Text = battle.WrapMessage(g.battleRecord(battle.FleeAskRecord))
+		g.presentBattleText(func(view *game, state *battle.State) {
+			state.Exec.Text = battle.WrapMessage(view.battleRecord(battle.FleeAskRecord))
+		})
 	}
 	return false
 }
@@ -2670,7 +2760,7 @@ func (g *game) drawGame(dst *ebiten.Image) {
 				g.drawErr = nil
 				g.drawn = false
 				g.displaySettings.Problem = true
-				g.notice = []string{"手繪圖片讀取失敗，已回到經典畫面。"}
+				g.notice = g.saveNotice("art")
 			}
 		}()
 	}
@@ -2953,8 +3043,8 @@ func main() {
 		"職業起始契約（IDA 安全摘要）")
 	dumpLayout := flag.String("dump-cjk-layout", "",
 		"把中文模式的版面座標寫成 JSON 後結束，供文字安全矩形檢查使用")
-	lang := flag.String("lang", "en", "介面語言：en 走原版英文字模的嚴格對拍模式，"+
-		"zh-Hant 走中文模式（畫布放大三倍、16×18 中文字格，不對拍）")
+	lang := flag.String("lang", "en", "介面語言：en英文、zh-Hant繁中。互動與HD採現代版面；"+
+		"英文EGA批次保留320×200原字模，不因語言選擇宣稱原版對拍通過")
 	uiFontRoot := flag.String("ui-fonts", "assets/ui-font", "中文 UI 字模表目錄")
 	savePath := flag.String("save", "", "存檔路徑；客棧住宿時寫進這個檔（SPEC-006）")
 	creationPath := flag.String("creation-start", "assets/original-derived-data/creation-start.json", "建角起始 typed 資料")
@@ -2975,6 +3065,7 @@ func main() {
 		"只在這幾步截圖（逗號分隔的步號）；長路徑用它留檢查點，其餘只記軌跡")
 	stringsPath := flag.String("strings", "docs/i18n/newchar-zh-Hant.json",
 		"中文 UI 字串表")
+	interfaceTextPath := flag.String("interface-text", "docs/i18n/interface.tsv", "重製版雙語介面文字")
 	logInput := flag.Bool("log-input", false,
 		"互動遊玩時把每個輸入 token 與當時的畫面印到 stderr，供輸入驗收判讀")
 	flag.Parse()
@@ -3017,16 +3108,32 @@ func main() {
 	if interactive {
 		*sceneName = string(sceneFlow)
 		startRuntimeLog(true, *logInput, time.Now())
-		// 這是繁體中文重製版，玩的時候預設就走中文模式；`-lang en` 切回原版
-		// 字模的英文版面。對拍腳本一律明寫 `-scene`，不會走到這裡。
+		// 互動依系統語言；手動偏好與明確-lang優先。
+		// 原英文字模的批次對拍入口一律明寫-scene，不會走到這裡。
 		langSet := false
 		flag.Visit(func(f *flag.Flag) {
 			if f.Name == "lang" {
 				langSet = true
 			}
 		})
-		if !langSet {
-			*lang = "zh-Hant"
+		savedLanguage := ""
+		if prefPath, e := toolbarPreferencesPath(); e == nil {
+			if prefs, e := loadToolbarPreferences(prefPath); e == nil {
+				savedLanguage = prefs.Language
+				graphicsSet := false
+				flag.Visit(func(f *flag.Flag) {
+					if f.Name == "graphics" {
+						graphicsSet = true
+					}
+				})
+				if !graphicsSet {
+					*graphics = prefs.Graphics
+				}
+			}
+		}
+		*lang = startupLanguage(*lang, langSet, savedLanguage, systemLanguage())
+		if *logInput {
+			fmt.Printf("interface-language language=%s explicit=%t saved=%q\n", *lang, langSet, savedLanguage)
 		}
 		// 中文模式的畫布是 960×600（`book.CJKScale` 取 3 才放得下 18 px 的字模格），
 		// 預設三倍就是 2880×1800——放不進一般螢幕。沒指定倍率時挑一個放得下的：
@@ -3037,7 +3144,7 @@ func main() {
 				scaleSet = true
 			}
 		})
-		if !scaleSet && *lang != "en" {
+		if !scaleSet {
 			*scaleFlag = 1
 		}
 		// 存檔要寫在使用者自己的資料目錄。互動模式沒有這一段的話住宿存檔會靜默
@@ -3057,6 +3164,16 @@ func main() {
 		*savePath, *loadPath = writePath, readPath
 	}
 
+	if *lang != "en" && *lang != "zh-Hant" {
+		fmt.Fprintln(os.Stderr, "lang須為en或zh-Hant")
+		os.Exit(2)
+	}
+	// 英文HD沿現代文字版面；既有英文EGA批次重播保留320×200。
+	modernUI := *lang != "en" || *graphics == "hd" || interactive
+	canvasLanguage := *lang
+	if modernUI {
+		canvasLanguage = "zh-Hant"
+	}
 	// 旗標預設維持 `en`：沒寫 `-lang` 的對拍計畫要照舊產出 320×200 英文畫格。
 	// 互動遊玩在上面已切成繁中，所以這裡才檢查譯表，雙擊啟動也涵蓋得到。
 	if *lang != "en" {
@@ -3171,42 +3288,57 @@ func main() {
 	}
 	var cjk *font.Font
 	var table *i18n.Table
-	if *lang != "en" {
+	if modernUI {
 		cjk, err = font.Load(*uiFontRoot, "zh-hant-16")
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
-		table, err = i18n.Load(*stringsPath)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
+		{
+			table, err = i18n.Load(*stringsPath)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			// 書本畫面的標籤走 BOOKDATA 那一份譯文：那份文字庫逐筆翻過
+			// 也驗過，`-strings` 只留 remake 自己加的字串。
+			if _, err := table.LoadBank(*uiI18nPath, town.BankBook); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			if err := table.LoadDisplayNames(*displayNamesPath); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			if err := table.LoadParagraphs(*worldPromptsPath); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			dict, err := magicdata.Load(*magicPath)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			if err := table.LoadSpellWords(*spellWordsPath, dict.SubclassName); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
 		}
-		// 書本畫面的標籤走 BOOKDATA 那一份譯文：那份文字庫逐筆翻過
-		// 也驗過，`-strings` 只留 remake 自己加的字串。
-		if _, err := table.LoadBank(*uiI18nPath, town.BankBook); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		if err := table.LoadDisplayNames(*displayNamesPath); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		if err := table.LoadParagraphs(*worldPromptsPath); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		dict, err := magicdata.Load(*magicPath)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		if err := table.LoadSpellWords(*spellWordsPath, dict.SubclassName); err != nil {
+		table.Language = *lang
+		if err := table.LoadInterface(*interfaceTextPath); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
 	}
 
+	interfaceStrings := table
+	if interfaceStrings == nil {
+		interfaceStrings = i18n.English()
+		if err := interfaceStrings.LoadInterface(*interfaceTextPath); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+	}
 	var slots *roster.Roster
 	if scene(*sceneName) == sceneRoster || scene(*sceneName) == sceneDelete ||
 		scene(*sceneName) == sceneFlow || *deleteScript != "" ||
@@ -3433,6 +3565,7 @@ func main() {
 		}
 	}
 
+	var localeApply func(string)
 	var playSession *town.Session
 	importedLegacy := false
 	var arenaDep *arenaDeps
@@ -3516,10 +3649,40 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
+		completeTranslations := trans
 		if *lang == "en" {
 			trans = nil
 		}
+		localeApply = func(language string) {
+			*lang = language
+			trans = completeTranslations
+			if language == "en" {
+				trans = nil
+			}
+			var name, gloss func(string) string
+			if table != nil {
+				name = table.DisplayName
+				gloss = table.SpellGloss
+			}
+			if playSession != nil {
+				playSession.SetLocale(trans, name, gloss)
+			}
+			if worldScreenState != nil {
+				if names, ok := worldScreenState.Names.(world.BankNamer); ok {
+					names.Zh = nil
+					if trans != nil {
+						names.Zh = trans.UIRecord
+					}
+					worldScreenState.Names = names
+				}
+			}
+		}
 		playSession = town.NewSession(state, info, texts, trans, state.Party)
+		playSession.ForgeCatalog, err = town.NewForgeCatalog(buildings)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 		if trans != nil && table != nil {
 			playSession.DisplayName = table.DisplayName
 			playSession.SpellGloss = table.SpellGloss
@@ -3530,7 +3693,7 @@ func main() {
 			os.Exit(1)
 		}
 		playSession.Topics = topics
-		playSession.CJK = *lang != "en"
+		playSession.CJK = modernUI
 		if rosterState, err := roster.Load(*rosterPath); err == nil {
 			if slots == nil {
 				slots = rosterState
@@ -3863,6 +4026,10 @@ func main() {
 					name = table.DisplayName(name)
 				}
 				quest.lines = ambushLines(bank, trans, a, name, *lang == "en")
+				ambush := *a
+				quest.encounterSource = func(view *game) []string {
+					return ambushLines(bank, view.quest.trans, &ambush, view.strings.DisplayName(mon.Name), view.quest.english)
+				}
 			}
 			// notice 是只等一個鍵那一頁（`sub_144C3`）：騎走成功或失敗的那一句。
 			notice := func(record int) {
@@ -3981,6 +4148,7 @@ func main() {
 				quest.bank = bank
 				quest.trans = trans
 				quest.english = *lang == "en"
+				quest.encounterSource = nil
 				quest.lines = nonEmptyLines(bank.Lines(town.BankUI,
 					battle.QuestCreaturesRecord))
 			}
@@ -4171,7 +4339,8 @@ func main() {
 		cjk:                 cjk,
 		titleSubs:           titleSubs,
 		strings:             table,
-		canvas:              canvasFor(*lang),
+		interfaceStrings:    interfaceStrings,
+		canvas:              canvasFor(canvasLanguage),
 		state:               charcreate.New(data, newRand(*seed)),
 		scene:               scene(*sceneName),
 		portrait:            *portrait,
@@ -4194,6 +4363,27 @@ func main() {
 	}
 	if slots != nil {
 		g.remove = roster.NewDeleteFlow(slots)
+	}
+	g.localeApply = localeApply
+	if interactive {
+		flag.Visit(func(f *flag.Flag) {
+			if f.Name == "lang" {
+				g.languageArgument = *lang
+			}
+		})
+	}
+	if g.play != nil {
+		g.play.InterfaceText = g.interfaceText
+	}
+	if err := g.sprites.loadItemIcons(*assetRoot); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
+	g.localeTranslations = endTrans
+	g.localeSubtitles = titleSubs
+	if *lang == "en" {
+		g.endTrans = nil
+		g.titleSubs = nil
 	}
 	g.hdPortraitPath = *portraitPath
 	if err := g.enableHD(*graphics, *hdAssets, *lang); err != nil {
@@ -4583,7 +4773,7 @@ func main() {
 			os.Exit(2)
 		}
 		g.scene = sceneScript
-		if *lang != "en" {
+		if modernUI {
 			g.scene = sceneScriptCJK
 		}
 		if *shotDir == "" {

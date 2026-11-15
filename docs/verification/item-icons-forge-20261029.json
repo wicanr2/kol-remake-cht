@@ -1,0 +1,38 @@
+{
+  "status": "GENERATED_MASTERS_NOT_RUNTIME_VALIDATED",
+  "tool": "built-in image_gen",
+  "mode": "transparent generation from approved style reference",
+  "reference": "docs/verification/local/item-icons-source-20261029/item-icons-preview-20261029.png",
+  "entries": [
+    {
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-forge-original-20261029.png",
+      "sha256": "5d610a4a8636aeb6b7ac6d46e4a5c46d211ce737440b079735f5a886fd155170",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 1052816,
+      "opaque_pixels": 2284,
+      "partial_alpha_pixels": 517416,
+      "prompt": "Use case: stylized-concept. Asset: Knights of Legend remake inventory icon atlas. Reference image is an approved ART DIRECTION board only. Create a NEW single square PNG with genuinely transparent background, a precise uniform 3 by 3 grid of nine isolated objects, centered in equal cells, broad transparent gutters. NO captions, letters, cell borders, backdrop, cast shadow, hands, bodies, or paper-doll. Complete objects must fit entirely in their cells. Row 1 left to right: Copper Ingot (copper bar with notch), Magic Ingot (silver-blue bar inset geometric rune), Black Ingot (dark stepped-end bar gold seal). Row 2: Copper Sword, Magic Sword, Black Sword: practical one-handed longswords, diagonal rising right, each full blade/crossguard/grip/pommel visible, matching tier fittings and ornaments. Row 3: Copper Mail, Magic Mail, Black Mail: complete standalone short-sleeved chainmail shirts, respectively copper trim, blue-silver rune clasp, dark metal gold clasp. Match approved reference's shapes and visual motifs. Tier differences must be visible in shape and ornament, not color alone. Every object isolated on transparent alpha, no effects implying new elemental rules. ORIGINAL THEME ONLY. Follow reference LEFT crisp chunky pixel art. Build silhouettes in solid square pixel clusters, hard edges, limited classic EGA-like palette, no antialiasing or blur, no painterly texture. Intended for native 32x32 icons. All nine images have consistent pixel-cluster size and scale.",
+      "source_basename": "exec-a5a4a514-2243-4038-ad18-d4865e8788db.png"
+    },
+    {
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-forge-hd-20261029.png",
+      "sha256": "c4a3941339efae8c89067af1edda9e48a0569401d7314b74dca7982c75e92326",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "transparent_pixels": 996345,
+      "opaque_pixels": 1875,
+      "partial_alpha_pixels": 574296,
+      "prompt": "Use case: stylized-concept. Asset: Knights of Legend remake inventory icon atlas. Reference image is an approved ART DIRECTION board only. Create a NEW single square PNG with genuinely transparent background, a precise uniform 3 by 3 grid of nine isolated objects, centered in equal cells, broad transparent gutters. NO captions, letters, cell borders, backdrop, cast shadow, hands, bodies, or paper-doll. Complete objects must fit entirely in their cells. Row 1 left to right: Copper Ingot (copper bar with notch), Magic Ingot (silver-blue bar inset geometric rune), Black Ingot (dark stepped-end bar gold seal). Row 2: Copper Sword, Magic Sword, Black Sword: practical one-handed longswords, diagonal rising right, each full blade/crossguard/grip/pommel visible, matching tier fittings and ornaments. Row 3: Copper Mail, Magic Mail, Black Mail: complete standalone short-sleeved chainmail shirts, respectively copper trim, blue-silver rune clasp, dark metal gold clasp. Match approved reference's shapes and visual motifs. Tier differences must be visible in shape and ornament, not color alone. Every object isolated on transparent alpha, no effects implying new elemental rules. HD THEME ONLY. Follow reference RIGHT hand-painted fantasy inventory art, restrained metal highlights and textured chainmail, copper patina, blue-silver engraving and black iron with gold details. Readable full silhouettes at small size. Consistent size, lighting and angle across nine icons. No pixel art.",
+      "source_basename": "exec-b866d5ed-bbf3-41a8-a242-c7ee04e7ab71.png"
+    }
+  ]
+}

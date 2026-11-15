@@ -24,12 +24,17 @@ func (s *Session) StartSell() {
 		}
 	}
 	if len(sh.goods) == 0 {
-		s.say(nonEmpty(s.uiLines(EmptyPackRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(EmptyPackRecord))
+		}, nil)
 		return
 	}
 	s.shop = sh
-	s.Inside.Dialog, s.Inside.DialogZh, s.Inside.Detail = nil, nil, nil
-	s.Inside.List = s.shopView()
+	s.setDialog(func(*Session) []string { return nil })
+	s.Inside.DialogZh = nil
+	s.setDetail(func(*Session) []Segment { return nil })
+	s.setList(func(v *Session) *InnList { return v.shopView() })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -41,10 +46,12 @@ func (s *Session) sellAnswer(id int) {
 			return
 		}
 		sh.stage = shopSellConfirm
-		s.Inside.List = nil
-		s.Inside.Dialog = nonEmpty(s.uiLines(SellOfferRecord))
+		s.setList(func(v *Session) *InnList { return nil })
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(SellOfferRecord)) })
+
 		s.Inside.DialogZh = nil
-		s.Inside.Detail = s.goodDetail(sh.goods[sh.cursor])
+		s.setGoodDetail(sh.goods[sh.cursor])
+
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
 	}
@@ -55,8 +62,11 @@ func (s *Session) sellAnswer(id int) {
 	g := sh.goods[sh.cursor]
 	// 固定原版八城的收購上限高位均為零，抽取器另作不變量檢查。
 	if g.Price > s.door.Price {
-		s.Inside.Detail = nil
-		s.shopSay(nonEmpty(s.uiLines(ShopPoorRecord)), s.endShop)
+		s.setDetail(func(v *Session) []Segment { return nil })
+
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ShopPoorRecord))
+		}, s.endShop)
 		return
 	}
 	m := &s.Party[sh.member]
@@ -64,6 +74,9 @@ func (s *Session) sellAnswer(id int) {
 	m.clearPack(sh.sellSlots[sh.cursor])
 	m.SyncCarried()
 	s.syncParty()
-	s.Inside.Detail = nil
-	s.shopSay(nonEmpty(s.uiLines(SoldRecord)), s.endShop)
+	s.setDetail(func(v *Session) []Segment { return nil })
+
+	s.shopSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(SoldRecord))
+	}, s.endShop)
 }

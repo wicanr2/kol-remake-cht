@@ -164,7 +164,8 @@ func (s *Session) startGreeting() {
 // expel 是全隊都被討厭：一句話之後不說告別就離開。
 func (s *Session) expel() {
 	s.greetWait = greetLeave
-	s.Inside.Dialog = nonEmpty(s.uiLines(ExpelRecord))
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ExpelRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconSpacebar})
 }
@@ -172,11 +173,14 @@ func (s *Session) expel() {
 // askWho 問誰要開口。這一刻沒有任何人是發言者（`word_39A52` 是 0xFFFF），
 // 隊伍列的白框全部收掉，圖示列只剩 DOOR。
 func (s *Session) askWho() {
-	lines := append([]string(nil), s.message(GreetPartyMessage)...)
-	if ask := s.uiRecord(WhoRecord); ask != "" {
-		lines = append(lines, ask)
-	}
-	s.Inside.Dialog = lines
+	s.setDialog(func(v *Session) []string {
+		out := append([]string(nil), v.message(GreetPartyMessage)...)
+		if ask := v.uiRecord(WhoRecord); ask != "" {
+			out = append(out, ask)
+		}
+		return out
+	})
+
 	s.Inside.DialogZh = nil
 	s.Inside.Party = append([]Member(nil), s.Party...)
 	for i := range s.Inside.Party {
@@ -197,7 +201,8 @@ func (s *Session) speakerGreeting() {
 		s.refuse()
 		return
 	}
-	s.Inside.Dialog = s.greeting()
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }
@@ -208,7 +213,8 @@ func (s *Session) refuse() {
 	if len(s.Party) <= 1 {
 		s.greetWait = greetLeave
 	}
-	s.Inside.Dialog = nonEmpty(s.message(HostileMessage))
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.message(HostileMessage)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconSpacebar})
 }
@@ -264,7 +270,7 @@ func (s *Session) AskingWho() bool { return s.askingWho }
 func (s *Session) interiorIdle() bool {
 	if s.Mode != ModeInside || s.Inside == nil || s.door == nil || !s.greeted || s.leaving ||
 		s.greetWait != greetNone || s.pending != nil ||
-		s.recruit != nil || s.rest != nil || s.shop != nil || s.train != nil || s.scroll != nil ||
+		s.recruit != nil || s.rest != nil || s.shop != nil || s.train != nil || s.scroll != nil || s.Servicing() ||
 		s.quest != nil || s.mouth != nil || s.questList != nil || s.arena != nil || s.asking ||
 		s.ShowingSheet() || s.ShowingItemPage() || s.ShowingPartyPage() || s.sheetHost != nil {
 		return false

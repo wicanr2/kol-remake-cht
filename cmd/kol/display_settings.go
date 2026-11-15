@@ -22,6 +22,8 @@ func (g *game) displayEvent(action string) {
 		data, _ := json.Marshal(g.snapshot())
 		g.lastParty, g.lastStage, g.wallsFor, g.traceDetail = party, stage, walls, detail
 		fmt.Printf("display action=%s hd=%t state=%x\n", action, g.hd != nil, sha256.Sum256(data))
+		fmt.Printf("display-snapshot %s\n", data)
+		g.logDisplayModel()
 		g.musicDiagnostics()
 		g.displayAwaitFrame = true
 		g.toolbar.awaitFrame = true
@@ -70,7 +72,7 @@ func (g *game) drawDisplaySettings(dst *ebiten.Image) error {
 		g.hd.DrawMusicControl(g.displayCanvas.Image(), g.musicEnabled)
 	} else if err := ui.DrawDisplaySettings(g.displayCanvas.Image(), g.cjk, g.strings, state); err != nil {
 		return err
-	} else if err := ui.DrawMusicControl(g.displayCanvas.Image(), g.cjk, g.musicEnabled); err != nil {
+	} else if err := ui.DrawMusicControlLocalized(g.displayCanvas.Image(), g.cjk, g.strings, g.musicEnabled); err != nil {
 		return err
 	}
 	var op ebiten.DrawImageOptions

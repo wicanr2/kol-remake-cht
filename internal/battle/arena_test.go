@@ -2,6 +2,34 @@ package battle
 
 import "testing"
 
+func TestPartyWardSurvivesAllBattleEntries(t *testing.T) {
+	party := arenaParty()[:2]
+	party[0].Ward, party[1].Ward = 0x10, 0x20
+	mon := Monster{Name: "FOE", Size: 100, Health: 100}
+	for _, entry := range []struct {
+		name  string
+		start func() *State
+	}{
+		{"quest", func() *State {
+			return NewQuest(&Site{Index: -1, PartyX: []int{5, 6}, PartyY: []int{5, 6}}, party, mon, NewField())
+		}},
+		{"ambush", func() *State { return NewAmbush(&Ambush{Level: 1}, mon, party, NewField()) }},
+		{"arena", func() *State { return NewArena(0, 0, 1, mon, party, NewField()) }},
+	} {
+		t.Run(entry.name, func(t *testing.T) {
+			s := entry.start()
+			if s == nil {
+				t.Fatal("沒有建立戰場")
+			}
+			for i, m := range party {
+				if s.Actors[i].Ward != m.Ward || s.Party[i].Ward != m.Ward {
+					t.Fatalf("%s隊員%d的法術分類遺失：角色%d，參戰者%d", entry.name, i, m.Ward, s.Actors[i].Ward)
+				}
+			}
+		})
+	}
+}
+
 func arenaParty() []Member {
 	// 體型與健康要給，不然昏迷門檻是 0、六個部位全是 0，一開場就算倒下。
 	out := make([]Member, 0, 6)

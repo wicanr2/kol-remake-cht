@@ -6,6 +6,7 @@ import json
 import os
 import math
 import re
+import csv
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,6 +23,12 @@ out = a.root/'cmd/kol/toolbarfont'
 assert out.parent.stat().st_uid == os.getuid()
 out.mkdir(exist_ok=True)
 chars = set(chr(i) for i in range(32,127))
+old = out/'manifest.json'
+if old.exists():
+    chars.update(chr(g['codepoint']) for f in json.loads(old.read_text())['fonts'] for g in f['glyphs'])
+with (a.root/'docs/i18n/interface.tsv').open() as source:
+    for row in csv.DictReader(source, delimiter='\t'):
+        chars.update(row['en'] + row['zh-Hant'])
 for name in ('cmd/kol/toolbar.go','cmd/kol/game_font.go','internal/town/assistance.go'):
     for literal in re.findall(r'"(?:[^"\\]|\\.)*"',(a.root/name).read_text()):
         chars.update(c for c in json.loads(literal) if ord(c) >= 0x3000)

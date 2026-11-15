@@ -20,6 +20,9 @@ SPEC-002 分為抽取契約與 EGA 集合；各規格與狀態見下表。
 
 | ID | 規格 | 狀態 | 是否授權實作 |
 |---|---|---|---|
+| SPEC-046 | [原貌與HD物品小圖重設計](046-item-icons.md) | 限定CONFORMED | 394小圖與370原名映射、正式物品／商店／戰利品／服務頁抽驗；人物身上裝備留後續 |
+| SPEC-045 | [競技場金屬錠與鐵匠打造](045-arena-smith.md) | 限定CONFORMED | 六配方實際打造、裝備、住宿重載；SPEC-040受控勝利、滿背包整理及一次領料；未宣稱自然全旅程或平衡 |
+| SPEC-044 | [HD 英文支援](044-english-support.md) | 限定CONFORMED | 開發版英文、即時四項控制及代表性流程抽驗收尾；[限制與校對](../verification/english-support-20261027.md#開發版英文抽驗收尾)保持，後續玩法待確認 |
 | SPEC-043 | [可切換的粉圓遊戲字型](043-rounded-game-font.md) | 限定CONFORMED | F10字型分頁、雙尺寸PNG、偏好與住宿重載及EGA／HD呈現已[驗收](../verification/rounded-font-20261024.md)；既有六包未重建 |
 | SPEC-042 | [工具列與可選輔助](042-assist-toolbar.md) | 限定CONFORMED | 工具列、預設關閉的戰鬥輔助、永久角色強化及住宿重載已[驗收](../verification/assist-toolbar-20261024.md)並納入v.1.0.7六包；無新增原版parity |
 | SPEC-041 | [試玩回報修正](041-player-feedback-fixes.md) | READY | 自動續玩、輸入、人物切換、販賣與攻擊部位已接線；[限定驗證](../verification/player-feedback-20261024.md)通過，未宣稱原版動態對拍 |

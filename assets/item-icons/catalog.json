@@ -1,0 +1,1525 @@
+{
+  "schema": "kol-item-icons-catalog/1",
+  "status": "READY_PRESENTATION",
+  "scope": "呈現用原名映射；不寫入Good或存檔，不改規則。一般品可共用基本輪廓。",
+  "limits": "此表是新美術詮釋，不證明原版外觀、用途或可取得性。食物配方與不明專名共用類別小圖；怪物內建記錄另待可取得性審查。",
+  "mappings": [
+    {
+      "name": "Aged Ale",
+      "icon": "ale"
+    },
+    {
+      "name": "Air",
+      "icon": "air_marker"
+    },
+    {
+      "name": "Ale",
+      "icon": "ale"
+    },
+    {
+      "name": "Apples",
+      "icon": "apple"
+    },
+    {
+      "name": "Aquamarine",
+      "icon": "aquamarine"
+    },
+    {
+      "name": "Ash Wood",
+      "icon": "ash_wood"
+    },
+    {
+      "name": "Awl",
+      "icon": "awl"
+    },
+    {
+      "name": "Bag Of Coins",
+      "icon": "coin_bag"
+    },
+    {
+      "name": "Barbut Helm",
+      "icon": "conical_helm"
+    },
+    {
+      "name": "Basinet",
+      "icon": "basinet"
+    },
+    {
+      "name": "Bastard Swrd",
+      "icon": "longsword"
+    },
+    {
+      "name": "Battle Axe",
+      "icon": "battle_axe"
+    },
+    {
+      "name": "Beans",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Beef Jerkey",
+      "icon": "jerky"
+    },
+    {
+      "name": "Beefsteak",
+      "icon": "steak"
+    },
+    {
+      "name": "Belt",
+      "icon": "belt"
+    },
+    {
+      "name": "Better Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Birch Beer",
+      "icon": "beer_jug"
+    },
+    {
+      "name": "Biscuits",
+      "icon": "bread"
+    },
+    {
+      "name": "Bitter",
+      "icon": "ale"
+    },
+    {
+      "name": "Black Bread",
+      "icon": "bread"
+    },
+    {
+      "name": "Black Choker",
+      "icon": "black_choker"
+    },
+    {
+      "name": "Black Hat",
+      "icon": "black_hat"
+    },
+    {
+      "name": "Black Ingot",
+      "icon": "black_ingot"
+    },
+    {
+      "name": "Black Lotus",
+      "icon": "black_lotus"
+    },
+    {
+      "name": "Black Mail",
+      "icon": "black_mail"
+    },
+    {
+      "name": "Black Puddin",
+      "icon": "sausage"
+    },
+    {
+      "name": "Black Sword",
+      "icon": "black_sword"
+    },
+    {
+      "name": "Blom Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Blue Chain",
+      "icon": "blue_chain"
+    },
+    {
+      "name": "Blue Paint",
+      "icon": "blue_vial"
+    },
+    {
+      "name": "Blue Vial",
+      "icon": "blue_vial"
+    },
+    {
+      "name": "Bone Club",
+      "icon": "bone_club"
+    },
+    {
+      "name": "Boulder",
+      "icon": "boulder"
+    },
+    {
+      "name": "Bracelet",
+      "icon": "bracelet"
+    },
+    {
+      "name": "Bran Muffins",
+      "icon": "bread"
+    },
+    {
+      "name": "Brandy",
+      "icon": "brandy"
+    },
+    {
+      "name": "Brass Bowl",
+      "icon": "brass_bowl"
+    },
+    {
+      "name": "Brass Buckle",
+      "icon": "brass_buckle"
+    },
+    {
+      "name": "Brass Goblet",
+      "icon": "gold_goblet"
+    },
+    {
+      "name": "Brass Medal",
+      "icon": "brass_medal"
+    },
+    {
+      "name": "Breaded Fish",
+      "icon": "fish"
+    },
+    {
+      "name": "Breastplate",
+      "icon": "breastplate"
+    },
+    {
+      "name": "Breatsplate",
+      "icon": "breastplate"
+    },
+    {
+      "name": "Briar Pipe",
+      "icon": "pipe"
+    },
+    {
+      "name": "Brigandine",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Brigandine L",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Brigandine T",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Broach",
+      "icon": "brooch"
+    },
+    {
+      "name": "Broadaxe",
+      "icon": "battle_axe"
+    },
+    {
+      "name": "Broadsword",
+      "icon": "longsword"
+    },
+    {
+      "name": "Bronk Eggs",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Bronze Idol",
+      "icon": "bronze_idol"
+    },
+    {
+      "name": "Bronze Tin",
+      "icon": "ivory_box"
+    },
+    {
+      "name": "Bronze Vial",
+      "icon": "bronze_vial"
+    },
+    {
+      "name": "Buckler",
+      "icon": "buckler"
+    },
+    {
+      "name": "Butter",
+      "icon": "cheese"
+    },
+    {
+      "name": "Canteen",
+      "icon": "canteen"
+    },
+    {
+      "name": "Canvas Sack",
+      "icon": "canvas_sack"
+    },
+    {
+      "name": "Cape",
+      "icon": "wool_cape"
+    },
+    {
+      "name": "Carnelian",
+      "icon": "diamond"
+    },
+    {
+      "name": "Carved Pipe",
+      "icon": "pipe"
+    },
+    {
+      "name": "Cask Of Ale",
+      "icon": "ale_cask"
+    },
+    {
+      "name": "Chain Coif",
+      "icon": "chain_coif"
+    },
+    {
+      "name": "Chain Pants",
+      "icon": "chain_pants"
+    },
+    {
+      "name": "Chain Shirt",
+      "icon": "chain_shirt"
+    },
+    {
+      "name": "Charcoal",
+      "icon": "charcoal"
+    },
+    {
+      "name": "Choker",
+      "icon": "gold_chain"
+    },
+    {
+      "name": "Cigars",
+      "icon": "cigars"
+    },
+    {
+      "name": "Cloth Aketon",
+      "icon": "cloth_aketon"
+    },
+    {
+      "name": "Cloth Hood",
+      "icon": "leather_hood"
+    },
+    {
+      "name": "Cloth Pants",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Club",
+      "icon": "club"
+    },
+    {
+      "name": "Coat Of Arms",
+      "icon": "coat_of_arms"
+    },
+    {
+      "name": "Cognac",
+      "icon": "brandy"
+    },
+    {
+      "name": "Comb",
+      "icon": "comb"
+    },
+    {
+      "name": "Conical Helm",
+      "icon": "conical_helm"
+    },
+    {
+      "name": "Copper Box",
+      "icon": "ivory_box"
+    },
+    {
+      "name": "Copper Ingot",
+      "icon": "copper_ingot"
+    },
+    {
+      "name": "Copper Mail",
+      "icon": "copper_mail"
+    },
+    {
+      "name": "Copper Ring",
+      "icon": "copper_ring"
+    },
+    {
+      "name": "Copper Sword",
+      "icon": "copper_sword"
+    },
+    {
+      "name": "Corn Bread",
+      "icon": "bread"
+    },
+    {
+      "name": "Courage Coat",
+      "icon": "courage_coat"
+    },
+    {
+      "name": "Crown",
+      "icon": "crown"
+    },
+    {
+      "name": "Crystal Cup",
+      "icon": "silver_cup"
+    },
+    {
+      "name": "Cuirbolli Ch",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Cuirbolli H",
+      "icon": "leather_hood"
+    },
+    {
+      "name": "Cuirbolli L",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Cuirbolli Pt",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Cuirbolli T",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Dagger",
+      "icon": "dagger"
+    },
+    {
+      "name": "Darkbeer",
+      "icon": "ale"
+    },
+    {
+      "name": "Death Blade",
+      "icon": "death_blade"
+    },
+    {
+      "name": "Diamond",
+      "icon": "diamond"
+    },
+    {
+      "name": "Dress Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Dried Fish",
+      "icon": "fish"
+    },
+    {
+      "name": "Dwarf Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Earring",
+      "icon": "gold_earring"
+    },
+    {
+      "name": "Earth",
+      "icon": "earth_marker"
+    },
+    {
+      "name": "Eel",
+      "icon": "fish"
+    },
+    {
+      "name": "Elf Bow",
+      "icon": "long_bow"
+    },
+    {
+      "name": "Emerald",
+      "icon": "emerald"
+    },
+    {
+      "name": "Eyren Clams",
+      "icon": "clams"
+    },
+    {
+      "name": "Fancy Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Fine Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Fine Cheese",
+      "icon": "cheese"
+    },
+    {
+      "name": "Fire",
+      "icon": "fire_marker"
+    },
+    {
+      "name": "Fire Staff",
+      "icon": "fire_staff"
+    },
+    {
+      "name": "Flail",
+      "icon": "flail"
+    },
+    {
+      "name": "Flash Paper",
+      "icon": "flash_paper"
+    },
+    {
+      "name": "Flask Of Oil",
+      "icon": "oil_flask"
+    },
+    {
+      "name": "Flying Cloak",
+      "icon": "flying_cloak"
+    },
+    {
+      "name": "Fresh Bread",
+      "icon": "bread"
+    },
+    {
+      "name": "Fresh Crab",
+      "icon": "lobster"
+    },
+    {
+      "name": "Fresh Veal",
+      "icon": "steak"
+    },
+    {
+      "name": "Frogs Legs",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Fur Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Fur Cap",
+      "icon": "fur_cap"
+    },
+    {
+      "name": "Fur Cape",
+      "icon": "fur_cape"
+    },
+    {
+      "name": "Fur Pants",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Fur Shirt",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Fur Vest",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Furs",
+      "icon": "fur_pelt"
+    },
+    {
+      "name": "Gauntlets",
+      "icon": "gauntlets"
+    },
+    {
+      "name": "Gavel Of Oak",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Gin",
+      "icon": "brandy"
+    },
+    {
+      "name": "Girak Helbak",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Gloves",
+      "icon": "gloves"
+    },
+    {
+      "name": "Gold Bracer",
+      "icon": "gold_bracer"
+    },
+    {
+      "name": "Gold Chain",
+      "icon": "gold_chain"
+    },
+    {
+      "name": "Gold Chalice",
+      "icon": "gold_goblet"
+    },
+    {
+      "name": "Gold Clasp",
+      "icon": "gold_clasp"
+    },
+    {
+      "name": "Gold Earring",
+      "icon": "gold_earring"
+    },
+    {
+      "name": "Gold Thread",
+      "icon": "string"
+    },
+    {
+      "name": "Gold Yummies",
+      "icon": "meat_pie"
+    },
+    {
+      "name": "Good Beer",
+      "icon": "ale"
+    },
+    {
+      "name": "Goose",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Grain Cakes",
+      "icon": "bread"
+    },
+    {
+      "name": "Great Axe",
+      "icon": "battle_axe"
+    },
+    {
+      "name": "Great Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Great Shield",
+      "icon": "kite_shield"
+    },
+    {
+      "name": "Greatsword",
+      "icon": "longsword"
+    },
+    {
+      "name": "Griffin Duck",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Grog",
+      "icon": "ale"
+    },
+    {
+      "name": "Ground Meal",
+      "icon": "bread"
+    },
+    {
+      "name": "Grub Axe",
+      "icon": "hand_axe"
+    },
+    {
+      "name": "Grub Club",
+      "icon": "club"
+    },
+    {
+      "name": "Grub Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Grub Mace",
+      "icon": "mace"
+    },
+    {
+      "name": "Haggis",
+      "icon": "sausage"
+    },
+    {
+      "name": "Halberd",
+      "icon": "halberd"
+    },
+    {
+      "name": "Ham Steak",
+      "icon": "steak"
+    },
+    {
+      "name": "Hand Axe",
+      "icon": "hand_axe"
+    },
+    {
+      "name": "Head Cheese",
+      "icon": "cheese"
+    },
+    {
+      "name": "Headband",
+      "icon": "headband"
+    },
+    {
+      "name": "Heavy Maul",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Hidden Staff",
+      "icon": "hidden_staff"
+    },
+    {
+      "name": "Hide",
+      "icon": "hide_patch"
+    },
+    {
+      "name": "Honey",
+      "icon": "honey"
+    },
+    {
+      "name": "Hourglass",
+      "icon": "hourglass"
+    },
+    {
+      "name": "Hvy Crossbow",
+      "icon": "crossbow"
+    },
+    {
+      "name": "Inlaid Sword",
+      "icon": "inlaid_sword"
+    },
+    {
+      "name": "Iron Chain",
+      "icon": "iron_chain"
+    },
+    {
+      "name": "Iron Club",
+      "icon": "iron_club"
+    },
+    {
+      "name": "Iron Pot",
+      "icon": "iron_pot"
+    },
+    {
+      "name": "Iron Spikes",
+      "icon": "iron_spikes"
+    },
+    {
+      "name": "Ivory Box",
+      "icon": "ivory_box"
+    },
+    {
+      "name": "Jade Frog",
+      "icon": "jade_frog"
+    },
+    {
+      "name": "Jerkin",
+      "icon": "jerkin"
+    },
+    {
+      "name": "Jerky",
+      "icon": "jerky"
+    },
+    {
+      "name": "Kackel Bakel",
+      "icon": "meat_pie"
+    },
+    {
+      "name": "Kelder Crown",
+      "icon": "kelder_crown"
+    },
+    {
+      "name": "Kipper",
+      "icon": "fish"
+    },
+    {
+      "name": "Kite Shield",
+      "icon": "kite_shield"
+    },
+    {
+      "name": "Klakkra",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Klvar Brandy",
+      "icon": "brandy"
+    },
+    {
+      "name": "Lamp",
+      "icon": "oil_lamp"
+    },
+    {
+      "name": "Large Tongs",
+      "icon": "tongs"
+    },
+    {
+      "name": "Leather Bag",
+      "icon": "canvas_sack"
+    },
+    {
+      "name": "Leather Belt",
+      "icon": "belt"
+    },
+    {
+      "name": "Leather Cape",
+      "icon": "wool_cape"
+    },
+    {
+      "name": "Leather Helm",
+      "icon": "leather_hood"
+    },
+    {
+      "name": "Leather Hood",
+      "icon": "leather_hood"
+    },
+    {
+      "name": "Leather Pant",
+      "icon": "leather_pants"
+    },
+    {
+      "name": "Leather Seat",
+      "icon": "leather_seat"
+    },
+    {
+      "name": "Leg Of Ogre",
+      "icon": "steak"
+    },
+    {
+      "name": "Lentil Soup",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Linen Sheet",
+      "icon": "linen"
+    },
+    {
+      "name": "Lobster",
+      "icon": "lobster"
+    },
+    {
+      "name": "Locket",
+      "icon": "medallion"
+    },
+    {
+      "name": "Long Bow",
+      "icon": "long_bow"
+    },
+    {
+      "name": "Long Spear",
+      "icon": "spear"
+    },
+    {
+      "name": "Longsword",
+      "icon": "longsword"
+    },
+    {
+      "name": "Lt Crossbow",
+      "icon": "crossbow"
+    },
+    {
+      "name": "Mace",
+      "icon": "mace"
+    },
+    {
+      "name": "Magic Ingot",
+      "icon": "magic_ingot"
+    },
+    {
+      "name": "Magic Mail",
+      "icon": "magic_mail"
+    },
+    {
+      "name": "Magic Sword",
+      "icon": "magic_sword"
+    },
+    {
+      "name": "Matches",
+      "icon": "matches"
+    },
+    {
+      "name": "Maul",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Mavaldak",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Meat Pie",
+      "icon": "meat_pie"
+    },
+    {
+      "name": "Medal",
+      "icon": "brass_medal"
+    },
+    {
+      "name": "Medallion",
+      "icon": "medallion"
+    },
+    {
+      "name": "Metal Mirror",
+      "icon": "metal_mirror"
+    },
+    {
+      "name": "Minced Beef",
+      "icon": "steak"
+    },
+    {
+      "name": "Mixed Nuts",
+      "icon": "nuts"
+    },
+    {
+      "name": "Morningstar",
+      "icon": "morningstar"
+    },
+    {
+      "name": "Muck",
+      "icon": "muck"
+    },
+    {
+      "name": "Muck Branch",
+      "icon": "quarterstaff"
+    },
+    {
+      "name": "Musk",
+      "icon": "oil_flask"
+    },
+    {
+      "name": "Mutton",
+      "icon": "steak"
+    },
+    {
+      "name": "Narcissus",
+      "icon": "narcissus"
+    },
+    {
+      "name": "Necklace",
+      "icon": "gold_chain"
+    },
+    {
+      "name": "Nut Cake",
+      "icon": "bread"
+    },
+    {
+      "name": "Octopus",
+      "icon": "fish_soup"
+    },
+    {
+      "name": "Oil Lamp",
+      "icon": "oil_lamp"
+    },
+    {
+      "name": "Oil Lantern",
+      "icon": "lantern"
+    },
+    {
+      "name": "Onyx Clasp",
+      "icon": "onyx_clasp"
+    },
+    {
+      "name": "Onyx Statue",
+      "icon": "bronze_idol"
+    },
+    {
+      "name": "Opal",
+      "icon": "diamond"
+    },
+    {
+      "name": "Opal Ring",
+      "icon": "opal_ring"
+    },
+    {
+      "name": "Orb",
+      "icon": "orb"
+    },
+    {
+      "name": "Orc Nose",
+      "icon": "orc_nose"
+    },
+    {
+      "name": "Orcs Nose",
+      "icon": "orc_nose"
+    },
+    {
+      "name": "Oyster Stew",
+      "icon": "fish_soup"
+    },
+    {
+      "name": "Paddle",
+      "icon": "paddle"
+    },
+    {
+      "name": "Parade Helm",
+      "icon": "conical_helm"
+    },
+    {
+      "name": "Parth Flask",
+      "icon": "canteen"
+    },
+    {
+      "name": "Pearl Amulet",
+      "icon": "pearl_amulet"
+    },
+    {
+      "name": "Pendant",
+      "icon": "medallion"
+    },
+    {
+      "name": "Pewter Cup",
+      "icon": "silver_cup"
+    },
+    {
+      "name": "Pewter Mug",
+      "icon": "silver_cup"
+    },
+    {
+      "name": "Pheasant",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Pigs Feet",
+      "icon": "steak"
+    },
+    {
+      "name": "Pin",
+      "icon": "topaz_pin"
+    },
+    {
+      "name": "Pint Wine",
+      "icon": "wine"
+    },
+    {
+      "name": "Pipe Knife",
+      "icon": "dagger"
+    },
+    {
+      "name": "Pipe Tamper",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Pirate Chest",
+      "icon": "pirate_chest"
+    },
+    {
+      "name": "Pirate Hat",
+      "icon": "pirate_hat"
+    },
+    {
+      "name": "Pitch Oil",
+      "icon": "oil_flask"
+    },
+    {
+      "name": "Plain Soap",
+      "icon": "soap"
+    },
+    {
+      "name": "Platemail",
+      "icon": "breastplate"
+    },
+    {
+      "name": "Platemail L",
+      "icon": "plate_greaves"
+    },
+    {
+      "name": "Platemail T",
+      "icon": "breastplate"
+    },
+    {
+      "name": "Poitle Beer",
+      "icon": "ale"
+    },
+    {
+      "name": "Poitle Wine",
+      "icon": "wine"
+    },
+    {
+      "name": "Pork Roast",
+      "icon": "steak"
+    },
+    {
+      "name": "Pot Helm",
+      "icon": "conical_helm"
+    },
+    {
+      "name": "Potato Soup",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Pottery Vial",
+      "icon": "pottery_vial"
+    },
+    {
+      "name": "Pretzels",
+      "icon": "bread"
+    },
+    {
+      "name": "Quarterstaff",
+      "icon": "quarterstaff"
+    },
+    {
+      "name": "Rat Haunch",
+      "icon": "steak"
+    },
+    {
+      "name": "Raw Fish",
+      "icon": "fish"
+    },
+    {
+      "name": "Raw Jade",
+      "icon": "raw_jade"
+    },
+    {
+      "name": "Red Canary",
+      "icon": "red_canary"
+    },
+    {
+      "name": "Red Candle",
+      "icon": "red_candle"
+    },
+    {
+      "name": "Red Neclace",
+      "icon": "ruby_choker"
+    },
+    {
+      "name": "Red Ring",
+      "icon": "ruby_ring"
+    },
+    {
+      "name": "Red Woolens",
+      "icon": "red_wool"
+    },
+    {
+      "name": "Riding Boots",
+      "icon": "boots"
+    },
+    {
+      "name": "Ring Byrnie",
+      "icon": "chain_shirt"
+    },
+    {
+      "name": "Ring Pants",
+      "icon": "chain_pants"
+    },
+    {
+      "name": "Roast Boar",
+      "icon": "steak"
+    },
+    {
+      "name": "Roast Hen",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Ruby Choker",
+      "icon": "ruby_choker"
+    },
+    {
+      "name": "Ruby Earring",
+      "icon": "ruby_earring"
+    },
+    {
+      "name": "Ruby Ring",
+      "icon": "ruby_ring"
+    },
+    {
+      "name": "Rum",
+      "icon": "brandy"
+    },
+    {
+      "name": "Rushlight",
+      "icon": "red_candle"
+    },
+    {
+      "name": "Salmon Stew",
+      "icon": "fish_soup"
+    },
+    {
+      "name": "Salt Cellar",
+      "icon": "salt_cellar"
+    },
+    {
+      "name": "Salt Chicken",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Saltpeter",
+      "icon": "saltpeter"
+    },
+    {
+      "name": "Sandals",
+      "icon": "sandals"
+    },
+    {
+      "name": "Sapphire",
+      "icon": "sapphire"
+    },
+    {
+      "name": "Sapphire Pin",
+      "icon": "sapphire_pin"
+    },
+    {
+      "name": "Sausage",
+      "icon": "sausage"
+    },
+    {
+      "name": "Sausage Roll",
+      "icon": "sausage"
+    },
+    {
+      "name": "Scale",
+      "icon": "scale_shield"
+    },
+    {
+      "name": "Scale Amine",
+      "icon": "chain_shirt"
+    },
+    {
+      "name": "Scale Helm",
+      "icon": "chain_coif"
+    },
+    {
+      "name": "Scale Pants",
+      "icon": "chain_pants"
+    },
+    {
+      "name": "Scales",
+      "icon": "scales_patch"
+    },
+    {
+      "name": "Schnapps",
+      "icon": "brandy"
+    },
+    {
+      "name": "Scimitar",
+      "icon": "scimitar"
+    },
+    {
+      "name": "Sea Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Seaweed Stew",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Self Bow",
+      "icon": "long_bow"
+    },
+    {
+      "name": "Serpent Soup",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Serpent Wand",
+      "icon": "serpent_wand"
+    },
+    {
+      "name": "Shackles",
+      "icon": "shackles"
+    },
+    {
+      "name": "Shade Ring",
+      "icon": "shade_ring"
+    },
+    {
+      "name": "Shark Fin",
+      "icon": "fish"
+    },
+    {
+      "name": "Sheller Ward",
+      "icon": "sheller_ward"
+    },
+    {
+      "name": "Ship Wheel",
+      "icon": "ship_wheel"
+    },
+    {
+      "name": "Shoes",
+      "icon": "boots"
+    },
+    {
+      "name": "Short Spear",
+      "icon": "spear"
+    },
+    {
+      "name": "Shortsword",
+      "icon": "shortsword"
+    },
+    {
+      "name": "Shrimp",
+      "icon": "shrimp"
+    },
+    {
+      "name": "Silk Cloak",
+      "icon": "wool_cape"
+    },
+    {
+      "name": "Silver Bowl",
+      "icon": "silver_cup"
+    },
+    {
+      "name": "Silver Chain",
+      "icon": "silver_chain"
+    },
+    {
+      "name": "Silver Cup",
+      "icon": "silver_cup"
+    },
+    {
+      "name": "Silver Fork",
+      "icon": "silver_fork"
+    },
+    {
+      "name": "Silver Knife",
+      "icon": "silver_knife"
+    },
+    {
+      "name": "Silver Seal",
+      "icon": "silver_seal"
+    },
+    {
+      "name": "Silver Spoon",
+      "icon": "silver_spoon"
+    },
+    {
+      "name": "Skin",
+      "icon": "skin_patch"
+    },
+    {
+      "name": "Skull",
+      "icon": "skull"
+    },
+    {
+      "name": "Slippers",
+      "icon": "slippers"
+    },
+    {
+      "name": "Small Scale",
+      "icon": "small_scale_shield"
+    },
+    {
+      "name": "Smoked Fish",
+      "icon": "fish"
+    },
+    {
+      "name": "Smoked Meat",
+      "icon": "jerky"
+    },
+    {
+      "name": "Speed Boots",
+      "icon": "speed_boots"
+    },
+    {
+      "name": "Spice Bread",
+      "icon": "bread"
+    },
+    {
+      "name": "Spines",
+      "icon": "spines"
+    },
+    {
+      "name": "Spiney Mace",
+      "icon": "mace"
+    },
+    {
+      "name": "Squid Soup",
+      "icon": "fish_soup"
+    },
+    {
+      "name": "Stale Bread",
+      "icon": "bread"
+    },
+    {
+      "name": "Statuette",
+      "icon": "bronze_idol"
+    },
+    {
+      "name": "Steamed Duck",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Steel Mirror",
+      "icon": "metal_mirror"
+    },
+    {
+      "name": "Stone Amulet",
+      "icon": "medallion"
+    },
+    {
+      "name": "Stone Club",
+      "icon": "stone_club"
+    },
+    {
+      "name": "Stone Mallet",
+      "icon": "stone_club"
+    },
+    {
+      "name": "Stout Ale",
+      "icon": "ale"
+    },
+    {
+      "name": "String",
+      "icon": "string"
+    },
+    {
+      "name": "Sweetwine",
+      "icon": "wine"
+    },
+    {
+      "name": "Sword Belt",
+      "icon": "belt"
+    },
+    {
+      "name": "Target Shld",
+      "icon": "buckler"
+    },
+    {
+      "name": "Teddy Bear",
+      "icon": "teddy_bear"
+    },
+    {
+      "name": "Tin Box",
+      "icon": "ivory_box"
+    },
+    {
+      "name": "Tin Vial",
+      "icon": "bronze_vial"
+    },
+    {
+      "name": "Tinderbox",
+      "icon": "tinderbox"
+    },
+    {
+      "name": "Tobacco",
+      "icon": "tobacco"
+    },
+    {
+      "name": "Topaz Pin",
+      "icon": "topaz_pin"
+    },
+    {
+      "name": "Treasure Map",
+      "icon": "treasure_map"
+    },
+    {
+      "name": "Tree Gum",
+      "icon": "tree_gum"
+    },
+    {
+      "name": "Troll Filets",
+      "icon": "steak"
+    },
+    {
+      "name": "Troll Maul",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Truth Sword",
+      "icon": "truth_sword"
+    },
+    {
+      "name": "Tuna",
+      "icon": "fish"
+    },
+    {
+      "name": "Turtle Eggs",
+      "icon": "roast_fowl"
+    },
+    {
+      "name": "Turtle Soup",
+      "icon": "lentil_soup"
+    },
+    {
+      "name": "Venison",
+      "icon": "steak"
+    },
+    {
+      "name": "Village Flag",
+      "icon": "village_flag"
+    },
+    {
+      "name": "War Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "War Maul",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Water",
+      "icon": "water_marker"
+    },
+    {
+      "name": "Waterskin",
+      "icon": "waterskin"
+    },
+    {
+      "name": "Waybread",
+      "icon": "bread"
+    },
+    {
+      "name": "Whiskey",
+      "icon": "brandy"
+    },
+    {
+      "name": "White Quill",
+      "icon": "quill"
+    },
+    {
+      "name": "Whoopie Cush",
+      "icon": "air_cushion"
+    },
+    {
+      "name": "Wind Axe",
+      "icon": "wind_axe"
+    },
+    {
+      "name": "Wind Hammer",
+      "icon": "wind_hammer"
+    },
+    {
+      "name": "Wind Mace",
+      "icon": "wind_mace"
+    },
+    {
+      "name": "Wind Sword",
+      "icon": "wind_sword"
+    },
+    {
+      "name": "Wine",
+      "icon": "wine"
+    },
+    {
+      "name": "Wine Skin",
+      "icon": "waterskin"
+    },
+    {
+      "name": "Wood Club",
+      "icon": "club"
+    },
+    {
+      "name": "Wood Hammer",
+      "icon": "war_hammer"
+    },
+    {
+      "name": "Wooden Clogs",
+      "icon": "wooden_clogs"
+    },
+    {
+      "name": "Wooden Club",
+      "icon": "club"
+    },
+    {
+      "name": "Woolen Cape",
+      "icon": "wool_cape"
+    },
+    {
+      "name": "Work Boots",
+      "icon": "boots"
+    }
+  ],
+  "unmapped": [],
+  "intrinsic_label_records": [
+    "Air",
+    "Earth",
+    "Fire",
+    "Water",
+    "Hide",
+    "Skin",
+    "Spines",
+    "Scales"
+  ],
+  "intrinsic_limits": "以上名稱用新畫的材質／元素標記表示，未證明可拿取，也不因此新增拾取、裝備或其他規則。Scale與Small Scale依現行Good.Position=6的盾牌部位設計，不採用暫譯鱗片猜成天平。",
+  "shared_silhouette_examples": [
+    [
+      "Breastplate",
+      "Breatsplate"
+    ],
+    [
+      "Orc Nose",
+      "Orcs Nose"
+    ],
+    [
+      "Cuirbolli Ch",
+      "Cuirbolli T"
+    ],
+    [
+      "Cuirbolli L",
+      "Cuirbolli Pt"
+    ]
+  ],
+  "excluded_non_item_records": [
+    {
+      "name": "Vartwelyrmi",
+      "source": "assets/original-derived-data/character-roster.json/slots/8/spells/0",
+      "reason": "角色法術欄，雖共用記錄形狀，不能列為實體物品"
+    }
+  ]
+}

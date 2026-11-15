@@ -134,13 +134,14 @@ func (s *Session) intellect(i int) int {
 // askJoin 問要不要入會：三筆記錄夾住教派名，再接價錢那一套句型。
 func (s *Session) askJoin() {
 	s.scroll.stage = scrollJoinAsk
-	lines := nonEmpty(s.uiLines(JoinOfferRecord))
-	lines = append(lines, joinLine(s.uiRaw(JoinTheRecord), s.shownName(s.door.Order.Name),
-		s.uiRaw(JoinOrderRecord)))
-	lines = append(lines, s.priceLines(0, s.door.Price)[1:]...)
-	s.Inside.List = nil
-	s.Inside.Detail = nil
-	s.Inside.Dialog = lines
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setDialog(func(v *Session) []string {
+		out := nonEmpty(v.uiLines(JoinOfferRecord))
+		out = append(out, joinLine(v.uiRaw(JoinTheRecord), v.shownName(v.door.Order.Name), v.uiRaw(JoinOrderRecord)))
+		return append(out, v.priceLines(0, v.door.Price)[1:]...)
+	})
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -167,7 +168,7 @@ func (s *Session) spellNotes(rows []string) []string {
 
 // shownExclaim 是名稱接驚嘆號的那一行；中文句用全形「！」。
 func (s *Session) shownExclaim(en string) string {
-	if s.DisplayName == nil {
+	if s.localeEnglish || s.DisplayName == nil {
 		return en + "!"
 	}
 	return s.DisplayName(en) + "！"
@@ -188,14 +189,18 @@ func (s *Session) showScrollMenu() {
 		s.scroll.rows = 2
 	}
 	s.scroll.cursor, s.scroll.top = 0, 0
-	rows := []string{s.uiRecord(LearnSpellRecord)}
-	if s.scroll.rows == 2 {
-		rows = append(rows, s.uiRecord(ModifySpellRecord))
-	}
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.Detail = nil
-	s.Inside.List = &InnList{Rows: rows, Selected: 0, Total: len(rows)}
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setList(func(v *Session) *InnList {
+		localized := []string{v.uiRecord(LearnSpellRecord)}
+		if v.scroll.rows == 2 {
+			localized = append(localized, v.uiRecord(ModifySpellRecord))
+		}
+		return &InnList{Rows: localized, Selected: 0, Total: len(localized)}
+	})
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -203,10 +208,12 @@ func (s *Session) showScrollMenu() {
 func (s *Session) showSpellList() {
 	s.scroll.stage = scrollList
 	s.scroll.cursor, s.scroll.top = 0, 0
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.Detail = nil
-	s.Inside.List = s.spellView()
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setList(func(v *Session) *InnList { return v.spellView() })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -263,10 +270,12 @@ func (s *Session) MoveScroll(delta int) {
 	}
 	switch sc.stage {
 	case scrollList:
-		s.Inside.List = s.spellView()
+		s.setList(func(v *Session) *InnList { return v.spellView() })
+
 		return
 	case scrollEditPick:
-		s.Inside.List = s.ownSpellView()
+		s.setList(func(v *Session) *InnList { return v.ownSpellView() })
+
 		return
 	}
 	s.Inside.List.Selected = sc.cursor
@@ -359,13 +368,17 @@ func (s *Session) join() {
 		return
 	}
 	if s.Party[i].Gold < s.door.Price {
-		s.scrollSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.endScroll)
 		return
 	}
 	slot := s.Party[i].emptyPackSlot()
 	neckOccupied := s.Party[i].Worn[7] != nil && s.Party[i].Worn[7].Name != ""
 	if neckOccupied && slot < 0 {
-		s.scrollSay(nonEmpty(s.uiLines(BackpackFullRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(BackpackFullRecord))
+		}, s.endScroll)
 		return
 	}
 	order := *s.door.Order
@@ -391,9 +404,9 @@ func (s *Session) join() {
 		s.Party[i].Sheet = &copied
 	}
 	s.syncParty()
-	lines := nonEmpty(s.uiLines(MemberRecord))
-	lines = append(lines, s.shownExclaim(order.Name))
-	s.scrollSay(lines, s.showScrollMenu)
+	s.scrollSaySource(func(v *Session) []string {
+		return append(nonEmpty(v.uiLines(MemberRecord)), v.shownExclaim(order.Name))
+	}, s.showScrollMenu)
 }
 
 // orderTokenGood 讀取既有 JSON 信物記錄的已證實欄位（RE-075／200）。
@@ -428,15 +441,22 @@ func (s *Session) offerSpell() {
 		return
 	}
 	if len(s.Party[i].Spells) >= SpellSlots {
-		s.scrollSay(nonEmpty(s.uiLines(SpellbookFullRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(SpellbookFullRecord))
+		}, s.endScroll)
 		return
 	}
 	s.scroll.stage = scrollConfirm
 	offer := s.door.Spells[s.scroll.cursor]
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.Detail = nil
-	s.Inside.Dialog = s.priceLines(SpellOfferRecord, offer.Price)
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setDialog(func(v *Session) []string {
+		return v.priceLines(SpellOfferRecord,
+			offer.Price)
+	})
+
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
 
@@ -450,7 +470,9 @@ func (s *Session) buySpell() {
 	}
 	offer := s.door.Spells[s.scroll.cursor]
 	if s.Party[i].Gold < offer.Price {
-		s.scrollSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.endScroll)
 		return
 	}
 	s.Party[i].Gold -= offer.Price
@@ -467,7 +489,8 @@ func (s *Session) buySpell() {
 
 // scrollSay 顯示一段話，讀完之後接著做 next。
 func (s *Session) scrollSay(lines []string, next func()) {
-	s.Inside.Detail = nil
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	s.say(lines, nil)
 	if s.scroll != nil {
 		s.scroll.next = next
@@ -481,9 +504,10 @@ func (s *Session) endScroll() {
 		return
 	}
 	s.Inside.SpellEdit = nil
-	s.Inside.List = nil
-	s.Inside.Detail = nil
-	s.Inside.Dialog = s.greeting()
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }

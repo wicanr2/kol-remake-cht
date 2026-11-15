@@ -9,10 +9,38 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/save"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 	"github.com/wicanr2/kol-remake-cht/internal/world"
+	"image"
 	"path/filepath"
 	"reflect"
 	"testing"
 )
+
+func TestReloadWorldDoesNotReplayTownExitFromArena(t *testing.T) {
+	data, err := world.LoadData("../../assets/original-derived-data/world-map.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	grid, err := world.LoadGrid(image.NewGray(image.Rect(0, 0, world.GridSide, world.GridSide)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := &world.Screen{Travel: &world.Travel{Data: data, Grid: grid}, Clock: world.NewClock()}
+	s := &town.Session{Outdoor: &town.Outdoor{}, UIText: &town.UIText{}, World: w}
+	loaded := &save.Save{Location: save.Location{Kind: save.LocationWorld}, World: save.World{X: 55, Y: 13, SubX: 4, SubY: 4}}
+	restoreWorld(loaded, w, s)
+	called := 0
+	s.OnLeaveTown = func(town.Point) { called++; w.Travel.X, w.Travel.Y = 0, 0 }
+	s.EnterArena(&town.Inn{})
+	s.Key("SPACE")
+	if called != 0 || w.Travel.X != 55 || w.Travel.Y != 13 || w.Travel.SubX != 4 || w.Travel.SubY != 4 {
+		t.Fatal("讀檔後重跑出城或覆寫位置", called, w.Travel)
+	}
+	loaded.Location.Kind = save.LocationTown
+	restoreWorld(loaded, w, s)
+	if s.LeftTown || s.WorldEntered {
+		t.Fatal("城鎮存檔保留野外旗標")
+	}
+}
 
 func TestNormalCreationCommitFullSaveReloadAndRetry(t *testing.T) {
 	data, err := chardata.Load("../../assets/original-derived-data/character-creation.json")

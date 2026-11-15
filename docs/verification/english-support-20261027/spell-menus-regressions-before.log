@@ -1,0 +1,16 @@
+--- FAIL: TestSpellRangeMenuFollowsLocaleWithoutChangingDraftOrSelection (0.04s)
+    --- FAIL: TestSpellRangeMenuFollowsLocaleWithoutChangingDraftOrSelection/opened-english (0.04s)
+        presentation_locale_test.go:253: 射程選單未依語言更新或選取位置改變 &{[Short Long] [] 1 2} [短程 長程]
+    --- FAIL: TestSpellRangeMenuFollowsLocaleWithoutChangingDraftOrSelection/opened-chinese (0.00s)
+        presentation_locale_test.go:253: 射程選單未依語言更新或選取位置改變 &{[短程 長程] [] 1 2} [Short Long]
+FAIL
+FAIL	github.com/wicanr2/kol-remake-cht/internal/town	0.048s
+XGB: conn.go:47: Could not get authority info: open /home/hr/.Xauthority: no such file or directory
+XGB: conn.go:48: Trying connection without authority info...
+XGB: conn.go:47: Could not get authority info: open /home/hr/.Xauthority: no such file or directory
+XGB: conn.go:48: Trying connection without authority info...
+--- FAIL: TestEnglishSpellExpiryPossessiveInModernLayout (0.02s)
+    battle_message_cjk_test.go:32: 法術失效所有格未接回："ZyX 's spell wears off!"，預期"ZyX's spell wears off!"
+FAIL
+FAIL	github.com/wicanr2/kol-remake-cht/internal/ui	0.050s
+FAIL

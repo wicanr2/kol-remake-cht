@@ -1,6 +1,6 @@
 package town
 
-import "fmt"
+import "errors"
 
 // Strengthen 永久補足指定欄位。先驗證全部目標，避免只修改半隊。
 func (s *Session) Strengthen(all bool, kind string, floor int) (int, error) {
@@ -13,13 +13,13 @@ func (s *Session) Strengthen(all bool, kind string, floor int) (int, error) {
 	case "gold":
 		max = 16777215
 	default:
-		return 0, fmt.Errorf("未知強化項目")
+		return 0, errors.New("remake.error.assist.unknown")
 	}
 	if floor < 0 || floor > max || kind != "gold" && floor == 0 {
-		return 0, fmt.Errorf("數值超出範圍")
+		return 0, errors.New("remake.error.assist.range")
 	}
 	if len(s.Party) == 0 {
-		return 0, fmt.Errorf("目前沒有隊伍")
+		return 0, errors.New("remake.error.party")
 	}
 	target := 0
 	for i, m := range s.Party {
@@ -30,7 +30,7 @@ func (s *Session) Strengthen(all bool, kind string, floor int) (int, error) {
 	}
 	for i, m := range s.Party {
 		if (all || i == target) && kind != "gold" && m.Sheet == nil {
-			return 0, fmt.Errorf("角色缺少資料頁")
+			return 0, errors.New("remake.error.assist.sheet")
 		}
 	}
 	n := 0

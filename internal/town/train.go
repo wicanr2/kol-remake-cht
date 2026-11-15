@@ -94,11 +94,17 @@ func (s *Session) StartAward() {
 	}
 	sh := s.Party[i].Sheet
 	if sh.Rank != sh.EarnedRank() {
-		s.say(nonEmpty(s.uiLines(ArenaRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ArenaRecord))
+		}, nil)
 		return
 	}
 	s.train = &trainState{stage: trainPrice, member: i}
-	s.Inside.Dialog = s.priceLines(TrainOfferRecord, s.door.Price)
+	s.setDialog(func(v *Session) []string {
+		return v.priceLines(
+			TrainOfferRecord, v.door.Price)
+	})
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -139,12 +145,16 @@ func (s *Session) trainAnswer(id int) {
 func (s *Session) payTuition() {
 	t := s.train
 	if s.Party[t.member].Gold < s.door.Price {
-		s.trainSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.endTrain)
+		s.trainSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.endTrain)
 		return
 	}
 	s.Party[t.member].Gold -= s.door.Price
 	s.syncParty()
-	s.trainSay(nonEmpty(s.uiLines(WhichSkillRecord)), s.showSkillList)
+	s.trainSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(WhichSkillRecord))
+	}, s.showSkillList)
 }
 
 // showSkillList 把對話框換成四門技能的清單。
@@ -155,9 +165,11 @@ func (s *Session) showSkillList() {
 	for _, sk := range s.door.Skills {
 		rows = append(rows, sk.Name)
 	}
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.List = &InnList{Rows: rows, Selected: 0}
+	s.setList(func(v *Session) *InnList { return &InnList{Rows: rows, Selected: 0} })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -197,8 +209,11 @@ func (s *Session) pickSkill() {
 		t.row = s.emptyWeaponRow(sh)
 	}
 	if t.row < 0 {
-		s.Inside.List = nil
-		s.trainSay(nonEmpty(s.uiLines(LearnedEnoughRecord)), s.endTrain)
+		s.setList(func(v *Session) *InnList { return nil })
+
+		s.trainSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(LearnedEnoughRecord))
+		}, s.endTrain)
 		return
 	}
 	// 武器識別的高三位元決定要不要問攻擊還是防禦。
@@ -208,8 +223,10 @@ func (s *Session) pickSkill() {
 		return
 	}
 	t.stage, t.cursor = trainSide, 0
-	s.Inside.List = &InnList{Rows: []string{
-		s.uiRecord(SideRecord), s.uiRecord(SideRecord + 1)}}
+	s.setList(func(v *Session) *InnList {
+		return &InnList{Rows: []string{v.uiRecord(SideRecord), v.uiRecord(SideRecord + 1)}}
+	})
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -234,16 +251,23 @@ func (s *Session) askCount() {
 	level := s.skillLevel(sh, t.row, t.side)
 	switch {
 	case t.skill.Min > level:
-		s.Inside.List = nil
-		s.trainSay(nonEmpty(s.uiLines(TooWeakRecord)), s.endTrain)
+		s.setList(func(v *Session) *InnList { return nil })
+
+		s.trainSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(TooWeakRecord))
+		}, s.endTrain)
 		return
 	case t.skill.Max < level:
-		s.Inside.List = nil
-		s.trainSay(nonEmpty(s.uiLines(TooGoodRecord)), s.endTrain)
+		s.setList(func(v *Session) *InnList { return nil })
+
+		s.trainSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(TooGoodRecord))
+		}, s.endTrain)
 		return
 	}
 	t.stage, t.count = trainCount, 0
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	// 記錄 0x3F 是 `"How many]"`，結尾的 `]` 就是那個空白；
 	// 0x40 是 `" Skill@"`，前面的空白要留、結尾的換行不要。
 	lines := []string{strings.TrimRight(s.uiRaw(HowManyRecord)+
@@ -255,22 +279,25 @@ func (s *Session) askCount() {
 
 // trainPrompt 畫「要幾點技能」那一問，末尾補上原版文字欄的游標。
 func (s *Session) trainPrompt(lines []string) {
-	t := s.train
-	tail := nonEmpty(s.uiLines(PointsRecord))
-	last := ""
-	if len(tail) > 0 {
-		last = tail[len(tail)-1]
-	}
-	if t.count > 0 {
-		last += strconv.Itoa(t.count)
-	}
-	last += TextCaret
-	if len(tail) > 0 {
-		tail[len(tail)-1] = last
-	} else {
-		tail = []string{last}
-	}
-	s.Inside.Dialog = append(lines, tail...)
+	s.setDialog(func(v *Session) []string {
+		prompt := strings.TrimRight(v.uiRaw(HowManyRecord)+v.uiRecord(SideRecord+v.train.side)+v.uiRaw(SkillWordRecord), " ")
+		tail := nonEmpty(v.uiLines(PointsRecord))
+		value := ""
+		if len(tail) > 0 {
+			value = tail[len(tail)-1]
+		}
+		if v.train.count > 0 {
+			value += strconv.Itoa(v.train.count)
+		}
+		value += TextCaret
+		if len(tail) > 0 {
+			tail[len(tail)-1] = value
+		} else {
+			tail = []string{value}
+		}
+		return append([]string{prompt}, tail...)
+	})
+
 	s.Inside.DialogZh = nil
 }
 
@@ -314,13 +341,17 @@ func (s *Session) confirmCount() {
 	sh := s.Party[t.member].Sheet
 	cost := n * TrainPointsPerLevel
 	if sh.AdventurePoints < cost {
-		s.trainSay(nonEmpty(s.uiLines(NoPointsRecord)), s.endTrain)
+		s.trainSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NoPointsRecord))
+		}, s.endTrain)
 		return
 	}
 	sh.AdventurePoints -= cost
 	s.learn(sh, t.row, t.side, n*TrainSkillPerLevel)
 	s.syncParty()
-	s.trainSay(nonEmpty(s.uiLines(TrainDoneRecord)), s.endTrain)
+	s.trainSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(TrainDoneRecord))
+	}, s.endTrain)
 }
 
 // skillLevel 是某一列某一側目前的技能值（畫面值，也就是原始值除以 10）。
@@ -376,8 +407,9 @@ func (s *Session) endTrain() {
 	if s.Inside == nil || s.door == nil {
 		return
 	}
-	s.Inside.List = nil
-	s.Inside.Dialog = s.greeting()
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }

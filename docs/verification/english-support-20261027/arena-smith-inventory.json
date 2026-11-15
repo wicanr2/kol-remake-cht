@@ -1,0 +1,53 @@
+{
+  "status": "FACTS_VERIFIED",
+  "evidence_level": "已證實：鎖定ZIP重新抽取與現有typed資料相同",
+  "source_zip": {
+    "name": "Knights-of-legend.zip",
+    "sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46"
+  },
+  "input_sha256": {
+    "assets/original-derived-data/town-buildings.json": "d6d86b36008224435e31de93404269232a01416211c6e29e1295880c4c92008f",
+    "tools/extract_town_buildings.py": "4ed63fd3d81b32319b779ad140b9e705b8a6fa6ef92f7cbb85174cb610a85ca1"
+  },
+  "image": "kol-package:1.26.7-ebiten2.9.9-20261011-r1",
+  "python": "3.11.2",
+  "command": "python3 /src/tools/extract_town_buildings.py --zip /src/Knights-of-legend.zip --out assets/original-derived-data/town-buildings.json",
+  "working_directory": "workplace/english-closeout-20261028",
+  "address_space": "解壓後建築payload的16-byte物品記錄；+0x0F為記錄內位移，非IDA位址",
+  "quest_reward_offset": "建築payload+0x2F0",
+  "rows": [
+    {
+      "town": 5,
+      "door": 9,
+      "kind": "shop",
+      "name": "Copper Ingot",
+      "record": "c1be102c80971df400fa19ff00010000",
+      "price": 250,
+      "record_byte_0f": 0
+    },
+    {
+      "town": 6,
+      "door": 5,
+      "kind": "quest_reward",
+      "name": "Magic Ingot",
+      "record": "b684e91812e3be8031181eff347e9320",
+      "price": 280,
+      "quest_site": 17,
+      "quest_final": false,
+      "record_byte_0f": 32
+    },
+    {
+      "town": 7,
+      "door": 14,
+      "kind": "quest_reward",
+      "name": "Black Ingot",
+      "record": "b130235812e3be8403e828ff54769420",
+      "price": 1000,
+      "quest_site": 4,
+      "quest_final": true,
+      "record_byte_0f": 32
+    }
+  ],
+  "original_player_path": "未知：本輪未執行原版任務取得或鍛造；不由旗標推論完整可達性",
+  "current_runtime": "StartTrain只有護甲合身分支，武器鍛造未接；未修改規則或正式資料"
+}

@@ -1,0 +1,5504 @@
+{
+  "status": "PASS",
+  "spec": "docs/spec/044-english-support.md",
+  "binary_sha256": "6e0ac6f4076c63b09704fc7ee09326e9674eccfd83ba42bc93f5bf6a7dafefa6",
+  "verifier_sha256": "7dd3f5f1054d7c4c2a9c0dbf89e0b6323dafd52204009c0c35e2c35d52ca5196",
+  "input_sha256": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03",
+  "result": {
+    "fields": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "range_opened_in_both_languages": true,
+    "confirmed_long_then_discarded": true,
+    "no_save": true,
+    "cold_reload": true,
+    "source_schema": "kol-save-v3",
+    "values": {
+      "earned": [
+        40
+      ],
+      "gold": [
+        309
+      ],
+      "ranks": [
+        1
+      ]
+    }
+  },
+  "run_options": {
+    "battle_only": false,
+    "menus_only": true
+  },
+  "checks": [
+    {
+      "name": "field-menu-1",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 1,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 1,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 1,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-2",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 2,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 2,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 2,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-3",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 3,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 3,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 3,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-4",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 4,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 4,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 4,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-5",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 5,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 5,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 5,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-6",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 6,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 6,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 6,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-7",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 7,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 7,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 7,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-8",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 8,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 8,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 8,
+            "gold": 230,
+            "menu": 16,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-9",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 9,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 9,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 9,
+            "gold": 230,
+            "menu": 9,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-10",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-11",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 11,
+            "gold": 230,
+            "menu": 24,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 11,
+            "gold": 230,
+            "menu": 24,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 11,
+            "gold": 230,
+            "menu": 24,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "field-menu-12",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 12,
+            "gold": 230,
+            "menu": 48,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 12,
+            "gold": 230,
+            "menu": 48,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 12,
+            "gold": 230,
+            "menu": 48,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "range-opened-zh-to-en",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "menu": 2,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "range-long-draft",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 330,
+            "cursor": 10,
+            "gold": 330,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 330,
+            "cursor": 10,
+            "gold": 330,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 330,
+            "cursor": 10,
+            "gold": 330,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "range-cold-reload",
+      "model": "16c5412852f88a8693cffb5aec3dabb4ad98a93026a66fb8e9eef13ce47376fb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 12,
+            "name": "Wizard's Tower"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=2"
+          ],
+          "spell_edit": {
+            "adventure": 230,
+            "cursor": 10,
+            "gold": 230,
+            "name": "Pearl Might",
+            "stat": "Strength"
+          },
+          "town": 1,
+          "x": 14,
+          "y": 9
+        }
+      },
+      "values": {
+        "earned": [
+          40
+        ],
+        "gold": [
+          309
+        ],
+        "ranks": [
+          1
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "F10",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "start": "spell-menus",
+      "command": [
+        "/src/workplace/english-spell-menus-20261028/kol-menus",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/src/workplace/english-spell-menus-20261028/menus-gui-r1/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/src/workplace/english-spell-menus-20261028/inputs/spell-edited-save.json"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "route": [
+        "/src/workplace/english-spell-menus-20261028/kol-menus",
+        "-scene",
+        "play",
+        "-lang",
+        "en",
+        "-load",
+        "/src/workplace/english-spell-menus-20261028/menus-gui-r1/wizard-menus-routing-only.json",
+        "-route-to",
+        "14,9"
+      ],
+      "routing_sha256": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03",
+      "tokens": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L"
+      ]
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-1-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-102.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-1-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-109.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-1-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-2-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-131.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-2-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-138.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-2-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-3-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-160.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-3-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-167.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-3-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-4-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-189.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-4-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-196.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-4-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-5-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-218.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-5-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-225.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-5-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-6-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-247.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-6-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-254.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-6-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-7-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-276.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-7-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-283.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-7-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-8-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-305.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-8-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-312.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-8-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-334.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-341.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-349.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-150.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-355.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-80.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-361.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-9-100.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-383.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-390.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-398.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-150.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-404.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-80.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-410.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-10-100.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-432.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-439.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-447.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-150.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-453.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-80.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-459.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-11-100.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-481.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-488.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-496.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-150.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-502.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-80.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-3-508.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "field-menu-12-100.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-524.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-opened-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-535.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-opened-zh-to-en-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-541.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-opened-zh-to-en-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-548.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-opened-zh-to-en-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-long-draft-en.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-562.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-long-draft-zh.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "menu-1-569.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "screenshot": "range-long-draft-en-restored.png",
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "start": "spell-menus-cold-reload",
+      "command": [
+        "/src/workplace/english-spell-menus-20261028/kol-menus",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/src/workplace/english-spell-menus-20261028/menus-gui-r1/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/src/workplace/english-spell-menus-20261028/inputs/spell-edited-save.json"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "route": [
+        "/src/workplace/english-spell-menus-20261028/kol-menus",
+        "-scene",
+        "play",
+        "-lang",
+        "en",
+        "-load",
+        "/src/workplace/english-spell-menus-20261028/menus-gui-r1/wizard-menus-reload-routing-only.json",
+        "-route-to",
+        "14,9"
+      ],
+      "routing_sha256": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03",
+      "tokens": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L"
+      ]
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "screenshot": "range-cold-reload-en.png",
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "screenshot": "menu-1-691.png",
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "screenshot": "range-cold-reload-zh.png",
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "screenshot": "menu-1-698.png",
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "spell-menus-cold-reload.log"
+    },
+    {
+      "screenshot": "range-cold-reload-en-restored.png",
+      "log": "spell-menus-cold-reload.log"
+    }
+  ],
+  "screenshots": {
+    "menu-1-109.png": "5e7ff89abafbed4dd84ee9e97881f5ce7be6cff472ea4c3329317a02471730b3",
+    "field-menu-2-zh.png": "6188e966924dfddace00f6ee1c5404faf9138686c34871a34fbc23a47cb7fcee",
+    "field-menu-11-80.png": "0328c6af12f6d9c8b4113a9caeff44ce49116f07306433fb38dd22f6dc27c4b2",
+    "range-cold-reload-en-restored.png": "acb654700e77c4e2d11e2f7f07fce430e4365d007239f4d87ccc9f33bb47ede7",
+    "menu-1-167.png": "e8b358d719afb4d43276e28a647e62c287fe81703a29d36857b657d481bc739e",
+    "field-menu-9-en-restored.png": "b37abd23a3e0df36b49fd06046a808fb957676403d9605ca456db18c7456e2a9",
+    "range-cold-reload-zh.png": "369a4f9da2a581b2425cdc5ea1becc1bf438cbe58ed85c370e14be1f5fddf3ae",
+    "field-menu-11-100.png": "363be2888b70703d7980c9d80752d559bdabd2bc4e978b52edf5e156b5d7895d",
+    "field-menu-9-150.png": "76c761e90b8c799887da9c6f5e2088aad85b861da462a09583ba5c6e97ea463d",
+    "menu-3-410.png": "a5caf0fe8701fc31468862ca73c25f4bbaa6a8e7880f54f249b9a12145dc9d2f",
+    "field-menu-11-150.png": "9c9c1d582bd11be9fd3deedaf95a528b427c17853050eb7d939e88d0cc33329c",
+    "field-menu-5-zh.png": "4bb9dd64db3b2a97366086303fbf8c77a810cf8a1e7ae8a361b945aa630366a6",
+    "menu-3-349.png": "ca35288c6c30b61bbb58803c239c9e47f6fa2bf41d005e8ae10af259a535e8f1",
+    "menu-1-131.png": "db354dbbacd67a52fdfb6d5399ef380385513d843e56fcc7e3240b911b435172",
+    "range-opened-zh.png": "0e966273bf191826447e44e931447e9f9cb3e705d852575c0c1878f39725a3c1",
+    "field-menu-8-zh.png": "3a973af0fb6a62d78a2a705e3db82d050441e8f55f52e8b76fe6beb06e4db735",
+    "field-menu-1-en-restored.png": "05ed929e8d324e6caa36567463fd2dfdbe43f6f9c2bfed20d3944eaad46f7cd8",
+    "menu-1-562.png": "538506515025af73b69779e26081f97b075ca989134f6417f90841d2e5fe7847",
+    "menu-3-361.png": "1315711ada48fbc67833a00f8b2c4782c8b27c8b96eb072493e204b627085499",
+    "menu-1-341.png": "fdf4d9d83d88f6b1ac504f7d30e74bff1809decad1fea2b98de1a293531a4873",
+    "menu-1-218.png": "b397a13a53c0bd5ef86db36bbaf1c8677445ef46e745e08b586dd585c1f6dad8",
+    "field-menu-6-en-restored.png": "79bba2054e0cdb23fc78633508955356fe49ec09451a082b1162f25978efc685",
+    "field-menu-10-100.png": "a36d66da96239452c2e0ab65eae8f70b63e163c17f0d208774231b2800ea1ac8",
+    "field-menu-2-en-restored.png": "f4a5689e25784f81f61e1df085f7b16c246722beade32ffc9bffb1293d7c67df",
+    "field-menu-8-en-restored.png": "b08d528698ee1dd289954875e29e1e24cd807eb2357dd4fd86f70e038f6adae3",
+    "menu-1-138.png": "c223299ca5edc7e31a36f97523f8fec2050b93fa9b63f8d980e8925e9d2ef9c4",
+    "range-long-draft-en-restored.png": "43d90c587ff8dd8945d2a018f29bb8cc1686317d1f27aa7bc91ef0c843cf1b83",
+    "menu-1-276.png": "1954e505161017afde8fbbf099e19c950cfbd736c4aa5d88315663a7543725aa",
+    "field-menu-12-100.png": "8d5091960832c8c3f48fe75e6c58e9d7f63b7700d9ab250c425c8930deed3fce",
+    "menu-1-189.png": "fdddf503269b7c1a2ad424fdb5abd1018d9a87cab9ea459123a8ec572fe39cf2",
+    "menu-1-225.png": "0db6289192727241e4579cdf26e1834c677d628848bba7cd119e861081018f7c",
+    "menu-1-102.png": "db6a1790fb6e5e7a91e5b25f955fc64c5017143967a68f985d3bbe8b2ebab369",
+    "field-menu-10-en-restored.png": "c177cd4ba1b086e48a82926b929982edc5e3def91b53cb8905e80977d1366b4b",
+    "field-menu-10-en.png": "635cc9401cd3bbdf6c99853678dd79e4633a505dd7c4a43b7305d27c47889a4f",
+    "field-menu-3-en-restored.png": "545e8e2169781f97458e89761af7a0ad6e72bffebc0dbfcc9af4ff391afa3227",
+    "field-menu-9-80.png": "1f7865e7f41d990f606ffa0ae33ace7d8b005e1c409a2c3011ac01654406e8a2",
+    "range-opened-zh-to-en-en.png": "26fb4b7f3b5f1504d09d2579ce9f9924e02de97d8e7f7e0a7242454a4b4f9f75",
+    "field-menu-1-en.png": "e63bba42aa4cf5483389bce6d8be6ccc8fd618fbcafc5d4d598ec995563d7b3e",
+    "field-menu-5-en.png": "57aa7b2aafd755fd4f3e36dbab628f28f1487a3e1c199753280e89c30a20a90e",
+    "menu-1-390.png": "fec58a5aa0064c1cfdc278149f8e36fcac2d835170599cba8eb4359389cb69de",
+    "menu-1-698.png": "10f0eee60cc96cfdf0f56e5c68d31e014f2387abd40fa42c8fafb966cc669ac5",
+    "menu-1-305.png": "6868a7e0a45998ecef7dcc5ce9270e76ad5ab8aaf9a4ba3bf1f160245cc24049",
+    "field-menu-10-zh.png": "d8032b816232faef6da4fac70d0602b56ed89091e003874ee80071d110081bb8",
+    "menu-3-453.png": "4a0e63cc0768eca9fda055d6db7932b082b7f3c152af9d529177f8cf27a7b5cc",
+    "menu-1-488.png": "780f0f9870a3d50870d0f0dc7b18dc732729c7ffe06b47c9f8dd853af1ab1907",
+    "menu-3-508.png": "a77d6948dcd1c6952f8199b1c3370bcb87c18fd85d8e4d9715cf3b21b0552f52",
+    "menu-1-254.png": "d1bf2d869381ac26f62ac796189979bba27fcc49be1b2fbc41e189fb095caf4c",
+    "menu-1-569.png": "6b2f50abf80e083e4745f5711b783459601475b78827a0f9d807edb42f0c032d",
+    "field-menu-3-zh.png": "33e55d1f29979f0fabb99ee161d763ce4451e4064522cd29aaaee315fda97d59",
+    "field-menu-1-zh.png": "0c4e83b5015a4c6a71d92cb394d3a8b9a8272a419f40add013fec304aaccfc27",
+    "menu-3-447.png": "e78c79b498630919c23f4fed8b6ddb3104c88d9551f40a9ec4cd4763bb2958f5",
+    "field-menu-10-80.png": "2a0f9baa65ebe91992d7fe9e5187863d199540352dfe05768b16676c9dc73ff2",
+    "field-menu-11-zh.png": "16493ceafe7c8c50c95224c794610265e2c4f972a31c20617afab5aa97c8087b",
+    "menu-1-481.png": "77aafd5f49a5637061d9a71f3f65dcdc14bc3e01211989ff56776ba629e19cf3",
+    "range-opened-zh-to-en-zh.png": "693cb82778400b9024ac9529022311174e9f986c5dadaf79c6461f16b77ca365",
+    "field-menu-12-zh.png": "7f2c15c77e9e77886decf703982dafc52670d586ff7d96ba99a849c8f42c8ede",
+    "menu-1-541.png": "77f979e8f6b2aa6a062830863d66af960562a8162079dbf92b55119a20ecc21f",
+    "menu-3-459.png": "4c5e0818e8f33872732b2833991cc0694bacce03585f49c223d5f478d909d528",
+    "menu-1-334.png": "bf79c0664387881d6fd28594af048c7739d2733a82cc585b807515a5560c9ee0",
+    "field-menu-12-150.png": "4b06f7db5f6041e50f87247ed8499092ff0845b0b3d4f5b3cfc5b50fa8f9bd32",
+    "field-menu-4-en.png": "711ea38ecb2190a879d1a43d3be8956ce3b2746ef5f81b1f0e7038f0f5a878e9",
+    "field-menu-3-en.png": "4b42fbed5938188513484a05478b03685e2e1f75786d6abc6c4e5d55d832836e",
+    "menu-3-496.png": "57a5809d566d1a613493ed74b25e3f4590bb38522a242aeeeefa5853c2c7dfcb",
+    "menu-1-535.png": "fcc096ac3cbcaf5e5fb4f1fe66def914c30ff7ab715109f59246aa8d4169f143",
+    "menu-1-160.png": "4b5140f4acd99713da6b2cb23a61cb8d9def4e38993ad5435434135485261d1d",
+    "field-menu-12-80.png": "140cd9f78a599542b42e2991e08ed1805ff35310412ff933aee2aaa44f21c68d",
+    "menu-1-283.png": "cda4846c20871d38d9c3662dbe62dd8d5705737497abe023164c26db71697dfb",
+    "range-opened-zh-to-en-en-restored.png": "3c8a1cbb93af83486c0afda5ce8027883a0b57f2e55a2f99b9ffa43715b6f48e",
+    "menu-3-502.png": "8a7ccdbbeaf4adeafab77088b8d63a00447bb8863ff6f2e9004d2d7f4b3183f7",
+    "field-menu-12-en.png": "23dd2a8db243ed39afa22b18a9aae13634ef34e9810f6fc4f082bbab86616b20",
+    "field-menu-2-en.png": "2b318cd9409eb208cf777e4038ab063c02b196feacf8f0a5cc680afc61da1f8d",
+    "menu-1-196.png": "d532619428e4b5b6a85a49e0398c5d2c7075ce091cd25e926a61e328496cb0a5",
+    "field-menu-8-en.png": "f470c5e502806f9a1cb59ba69709af1a04f7ca93501dffdb4b2d3e681b45c333",
+    "range-cold-reload-en.png": "b8702f683bbbb4339172d1f1c8ff97baca61d800fe87405d74b39b641cd88f4a",
+    "menu-1-383.png": "7a4e5595ddc97fca720a5a053e824f018c17aa0d2946aab938d5823c58830b94",
+    "field-menu-7-zh.png": "883cc16afb9f2654daf285423926eaf0d428e65ed0e90189ac2c8f96b0093b8a",
+    "field-menu-9-100.png": "522934e5aac2dd4473fff607c95e18fd7b11024e221816dd340cf044b1341191",
+    "range-long-draft-zh.png": "fb19f6741206d2d10fa40b487b5fb80ede066947309e591f2cef08c6eb829372",
+    "menu-1-524.png": "6123814083c7d9b1c8d2cb5602773692a7f8c360243e1ea8cfaf2c7298a9d932",
+    "field-menu-10-150.png": "5a3c6e5d3612a473b82bade6cd3240fba950478e8dd01943b245cb1d965575ba",
+    "field-menu-9-en.png": "8f3f00f9552cb4044d5c0871a54ab60beb936a170254ad354bc1aa17b87fd4b7",
+    "menu-3-355.png": "7ebf7c6b44d0b15f0b27f785b71d0c6a52076932414e8002c6217d5cbbffff45",
+    "menu-1-439.png": "e69b203d00c2b5268685329a63c83ca5a2ad4d688b2a2325fb50d15f30378707",
+    "menu-3-404.png": "41c21ee970645ace1db6ae92f238c69c7568b6b927330d6a27bfcab0111fbb1f",
+    "field-menu-11-en.png": "4e0651e13d7c3ed9ca44285c02cc2dfada42d3c1906b28e1287e739b6150dede",
+    "field-menu-7-en-restored.png": "1c26e41b196733fa117d8e7650c62faea44cb6d65c5fdbe512b58513a14a0124",
+    "range-long-draft-en.png": "b838a45267e07646d1935b7ecc8f9f1f9cbe2192d1d2b5627b041f7c03ca7a58",
+    "menu-1-432.png": "939d6b65f7858b0e62af38681453afcbb95fe78f5c5682e305dcf610e19d9e83",
+    "field-menu-4-en-restored.png": "c6eda4768edbcc55226e56c295fbf1653540080839dfb8b218ed16b2d74d2268",
+    "field-menu-12-en-restored.png": "12f4495ec4fd15021e53c2557a511273822949423351cbe6fb39728e0b1eb34f",
+    "field-menu-7-en.png": "a7349168cb1ecda8d00c00c86985df3f927cd19e9017b646357a63d99168be9a",
+    "menu-3-398.png": "12d39d644732a55095d8a3efb2645884596cb4d3c8812e9f4b3a8f56a429f3ad",
+    "field-menu-6-en.png": "2e03d881aecd94f82193bf19f8e13a9f2e6173b7f0a19b6eec463844217e6a3a",
+    "field-menu-4-zh.png": "4cd3ebd53b681840a5d9fda863ea57a7277d6aa2544173049f9196b88d3c32fd",
+    "field-menu-6-zh.png": "e1137f84a0de16ac0d6a719cc333fb982555ad917f168033f219712dda722991",
+    "menu-1-312.png": "e0d55516f347c1c061649424663ebfb3efd006bda4182b178a604c929b939961",
+    "field-menu-5-en-restored.png": "436bcb0ace538c0f72821d423f2d98d51dc74737be1bfa7f213ee878a0e2afb9",
+    "menu-1-548.png": "d2a02f7371701922b3c7748055c3efa182ccdf254c0724b2a39206018ffa294e",
+    "field-menu-11-en-restored.png": "b3bd4e474f1326ee19655be51d6a831f007a9d52e679b42122f1e376c6a22107",
+    "field-menu-9-zh.png": "7a78366053fb8e0ba10b0cd279fd0b20a0d5b8e12e52fbbf8850f2c1380a0df5",
+    "menu-1-247.png": "e53b9a585dfc677932e2a551567553470cb0c5ec5684a6582aac1c01bd62357a",
+    "menu-1-691.png": "e748ef45d08c751acec56f493936e714b3b7d09fa95499a2000db03a2184ae28"
+  },
+  "original_parity_claimed": false,
+  "limits": [
+    "沿前批實際保存，不是重新從建角完成的全旅程",
+    "僅一名角色、一個教派與所列欄位",
+    "未驗全部法術、名稱空白邊界或平台真機",
+    "十二個欄位選單僅查看、選取及取消；射程確認後捨棄，未另扣款或住宿"
+  ]
+}

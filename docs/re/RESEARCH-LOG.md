@@ -9616,6 +9616,8 @@ byte **一個都沒有差別**——這一支只算傷害與護甲。
 
 ## RE-134：鍛造與耐久——說明書與原版資料的交叉驗證
 
+2026-10-28補充：[金屬錠來源範圍勘誤](#re-134金屬錠來源範圍勘誤)否定下方全域無錠推論；原歷史與位址保持。
+
 輸入：`docs/manual/chapters/*.md`（已校對的繁中說明書）與
 `assets/original-derived-data/` 的三份物品母體。證據等級 `已證實`
 （三個母體逐筆掃過，說明書逐句對照）。
@@ -12261,3 +12263,18 @@ Linux991046ab與只含移動修正的候選逐byte相同；十九套件及正式
 
 - RE-292收尾補充：worklist render 首次只開放 WORKLIST.md 寫入，CONTEXT.md 統計區塊因唯讀掛載退出1；保留 worklist-render-failed.log。確認 render 會同步兩檔後，明確開放這兩個既有檔案，沿同映像／同命令乾淨重跑退出0。verify 維持18未完成／89完成／14人工，scan 1949行全部認領；不當作產品缺陷。
 - 已目視原版384／846／882三頁；只記錄原版讀取與有界結果，不宣稱 remake 整頁對拍。正式342來源、Linux SHA、原750鍵與seed1保持。新案未讓怪物空手，不延長同場；下一閘門回到已待確認的共用任務亂數與既有決策，HD解析度／介面沿原問題。
+
+
+## RE-134金屬錠來源範圍勘誤
+
+2026-10-28。舊紀錄的「唯一Ingot是Copper」及「任務物品沒有bit5」不能沿用為全域結論。
+已從Knights-of-legend.zip重新抽取七城102門，ZIP SHA-256為2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46。
+現有town-buildings.json SHA-256為d6d86b36008224435e31de93404269232a01416211c6e29e1295880c4c92008f，重抽的towns內容完全相同。
+工具為tools/extract_town_buildings.py，SHA-256為4ed63fd3d81b32319b779ad140b9e705b8a6fa6ef92f7cbb85174cb610a85ca1；Python 3.11.2、kol-package:1.26.7-ebiten2.9.9-20261011-r1，UID/GID1000、無網路。
+
+已證實：城5門9商品Copper Ingot的16-byte記錄+0x0F為0；城6門5的Magic Ingot與城7門14的Black Ingot任務獎勵均為0x20。後兩件位於解壓建築payload+0x2F0，這是資料內位移，非IDA位址。
+新證據足以否定舊「三母體沒有任何可符合bit5的錠」資料盤點；耐久子常式的局部實驗保持，不把它外推為所有物品來源已窮盡。
+
+原版正常取得這兩件、通過鍛造入口及完整成品流程仍為未知。本輪沒有原版執行、IDA新交叉參照或同狀態oracle；不據此改原版規則。保留RE-134原始sub_11A93與IDA linear 0x133CA的定位，未重新證實該控制流。
+現行StartTrain未接武器鍛造為程式事實，只修過度推論的註解。後續擴充由[工作計畫](../../WORKLIST.md#競技場材料與鐵匠的第一步選擇)先確認。
+完整記錄、來源雜湊、重抽命令與限制見[資料核對](../verification/english-support-20261027/arena-smith-inventory.json)，本機重抽資料沿[保存入口](../verification/retained-evidence.md)還原english-closeout-20261028。

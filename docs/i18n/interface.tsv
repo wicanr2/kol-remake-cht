@@ -1,0 +1,137 @@
+key	en	zh-Hant	status	source
+remake.error.stay.save	Could not save. You have not been charged for this stay.	存檔失敗，這一晚不算錢。	暫譯	繁中沿既有SaveFailedZh；英文為新增重製介面暫稿
+remake.locale.chinese	繁體中文	繁體中文	核准	語言自稱
+remake.locale.english	English	English	核准	語言自稱
+remake.locale.system	Follow system	跟隨系統	暫譯	使用者要求系統自動偵測
+remake.display.original	Original bitmap	原版點陣	暫譯	使用者核准英文選項
+remake.display.sourceserif4	Source Serif 4	Source Serif 4	核准	官方字型名稱
+remake.display.atkinsonhyperlegiblenext	Atkinson Next	Atkinson Next	暫譯	Atkinson Hyperlegible Next工具列簡稱
+remake.display.atkinsonhyperlegiblenext.full	Atkinson Hyperlegible Next	Atkinson Hyperlegible Next	核准	官方字型名稱
+remake.display.ibmplexmono	IBM Plex Mono	IBM Plex Mono	核准	官方字型名稱
+remake.live.font	Font F3	字型 F3	暫譯	核准工具列
+remake.live.assist	Assist F8	輔助 F8	暫譯	核准工具列
+remake.live.music	Music F9	配樂 F9	暫譯	核准工具列
+remake.live.settings	View F10	設定 F10	暫譯	核准工具列
+remake.live.pause	Pause F7	暫停 F7	暫譯	核准工具列
+remake.live.hide	Hide F12	收合 F12	暫譯	核准工具列
+remake.toolbar.original	Original	原貌	暫譯	SPEC-042
+remake.toolbar.hd	HD	HD畫面	暫譯	SPEC-042
+remake.toolbar.assist	Assist F8	輔助 F8	暫譯	SPEC-042
+remake.toolbar.music	Music F9	配樂 F9	暫譯	SPEC-042
+remake.toolbar.display	View F10	畫面 F10	暫譯	SPEC-042
+remake.toolbar.pause	Pause	暫停	暫譯	SPEC-042
+remake.toolbar.help	Help	快捷鍵	暫譯	SPEC-042
+remake.toolbar.hide	Hide F12	收起 F12	暫譯	SPEC-042
+remake.assist.fatigue	No fatigue: %s	玩家不疲勞：%s	暫譯	SPEC-042
+remake.assist.enemy	Enemy fatigue: %dx	敵疲勞：%d倍	暫譯	SPEC-042
+remake.assist.fear	No flinch: %s	免怯戰：%s	暫譯	SPEC-042
+remake.assist.permanent	Boost characters	角色強化（永久）	暫譯	SPEC-042
+remake.assist.reset	Reset assists	戰鬥輔助歸零	暫譯	SPEC-042
+remake.assist.target	Apply to	套用目標	暫譯	SPEC-042
+remake.assist.speaker	Speaker	目前發言者	暫譯	SPEC-042
+remake.assist.party	Whole party	全隊	暫譯	SPEC-042
+remake.assist.apply	Apply	套用	暫譯	SPEC-042
+remake.assist.topup	Top up	補足	暫譯	SPEC-042
+remake.assist.stats	Stats 1~170	屬性下限 1~170	暫譯	SPEC-042
+remake.assist.skills	Skills 1~200	已學技能 1~200	暫譯	SPEC-042
+remake.assist.gold	Gold floor	金幣下限	暫譯	SPEC-042
+remake.assist.warning	Boosts are permanent. Stay at an inn to save.	關閉輔助不還原角色變更；住宿時保存。	暫譯	SPEC-042
+remake.assist.done	Applied to %d characters; stay at an inn to save.	已套用%d名角色；住宿時保存	暫譯	SPEC-042
+remake.state.on	On	開	暫譯	SPEC-042
+remake.state.off	Off	關	暫譯	SPEC-042
+remake.back	Back Esc	返回 Esc	暫譯	SPEC-042
+remake.help.title	Shortcuts and toolbar	快捷鍵與工具列	暫譯	SPEC-042
+remake.help.paused	Game paused	遊戲已暫停	暫譯	SPEC-042
+remake.help.live	F1 Help  F2 Language  F3 Font  F4 Size	F1 說明　F2 語言　F3 字型　F4 字級	暫譯	SPEC-044
+remake.help.controls	F8 Assist  F9 Music  F10 View  F11 Art	F8 輔助　F9 配樂　F10 設定　F11 美術	暫譯	SPEC-044
+remake.help.pause	F7 Pause  F12 Hide toolbar	F7 暫停　F12 收合工具列	暫譯	SPEC-042
+remake.help.navigate	Arrows/Tab: focus. Enter: apply. Esc: back.	方向鍵或Tab移焦，Enter執行，Esc返回	暫譯	SPEC-042
+remake.help.numbers	Character fields: digits. Ctrl+A: clear.	角色欄位：數字輸入，Ctrl+A清空	暫譯	SPEC-042
+remake.help.assists	Assists start off. Character boosts stay saved.	輔助每次啟動關閉，角色強化永久保存	暫譯	SPEC-042
+remake.help.release	Settings pause play. Release keys to resume.	設定期間遊戲暫停，返回後先放開按鍵	暫譯	SPEC-042
+remake.error.preferences.save	Could not save preferences: 	偏好保存失敗：	暫譯	SPEC-042
+remake.error.preferences.load	Preferences unreadable; defaults restored.	偏好無法讀取，已回預設	暫譯	SPEC-042
+remake.error.hd.missing	HD artwork is unavailable in this edition.	此版本沒有可用的HD素材	暫譯	SPEC-039
+remake.error.hd.load	Could not load HD; current display retained.	HD無法載入，保留目前畫面。	暫譯	SPEC-039
+remake.error.display	Display switch failed.	畫面切換失敗	暫譯	SPEC-039
+remake.error.party	No party is available.	目前沒有隊伍	暫譯	SPEC-042
+remake.error.number	Enter a whole number within the range.	請輸入範圍內的整數	暫譯	SPEC-042
+remake.error.assist.unknown	Unknown character boost.	未知強化項目	暫譯	SPEC-044
+remake.error.assist.range	Value is outside the range.	數值超出範圍	暫譯	SPEC-044
+remake.error.assist.sheet	Character data is unavailable.	角色缺少資料頁	暫譯	SPEC-044
+remake.error.assist.battle	Finish the battle first.	戰鬥結束後才能修改角色	暫譯	SPEC-044
+remake.notice.import.1	V1 SAVE IMPORTED. ORIGINAL KEPT.	讀取舊版存檔完成，原始檔案保留。	暫譯	SPEC-023原有通知
+remake.notice.import.2	MISSING CHANGES CANNOT BE RECOVERED.	舊格式未保存的能力、裝備變更	暫譯	SPEC-023原有通知
+remake.notice.import.3	MISSING DATA USES ORIGINAL CHARACTERS	與世界時間無法還原。	暫譯	SPEC-023原有通知分行，整段中英對應
+remake.notice.import.4	AND THE STARTING WORLD DATE.	缺項使用原始角色資料與起始時間。	暫譯	SPEC-023原有通知分行，整段中英對應
+remake.notice.continue	PRESS ANY KEY TO CONTINUE.	按任意鍵繼續。	暫譯	原有通知
+remake.notice.create	CHARACTER SAVE FAILED. DRAFT KEPT.	角色保存失敗，資料尚未改變。	暫譯	原有通知
+remake.notice.path	CHECK SAVE PATH AND FREE SPACE.	請確認存檔路徑與空間。	暫譯	原有通知
+remake.notice.retry	PRESS ANY KEY, THEN ENTER TO RETRY.	按任意鍵繼續，再按 Enter 重試。	暫譯	原有通知
+remake.notice.delete	DELETE SAVE FAILED. CHARACTER KEPT.	刪除保存失敗，角色已保留。	暫譯	原有通知
+remake.notice.party	PARTY MEMBERS CANNOT BE DELETED.	角色在隊伍中時不能刪除。	暫譯	原有通知
+remake.notice.full	ROSTER FULL: MAXIMUM 16 CHARACTERS.	角色已滿，最多十六人。	暫譯	原有通知
+remake.notice.music	Background music is unavailable.	配樂無法使用，已保留目前畫面。	暫譯	原有通知
+remake.notice.art	HD artwork failed; classic display restored.	手繪圖片讀取失敗，已回到經典畫面。	暫譯	原有中文通知
+remake.error.font	Could not load glyphs; current font retained.	字模無法載入，保留目前字型。	暫譯	SPEC-043
+remake.display.title	Display settings	畫面設定	暫譯	SPEC-043
+remake.display.art	Artwork	美術	暫譯	SPEC-043
+remake.display.font	Font	字型	暫譯	SPEC-043
+remake.display.gamefont	Game font	遊戲字型	暫譯	SPEC-044
+remake.display.gameart	Game artwork	遊戲美術	暫譯	SPEC-043
+remake.display.current	Current font	現有字型	暫譯	SPEC-043
+remake.display.rounded	Rounded font	粉圓柔邊	暫譯	SPEC-043
+remake.display.ega	EGA Classic	EGA 經典	暫譯	SPEC-043
+remake.display.hd	HD Painted	HD 手繪	暫譯	SPEC-043
+remake.display.active	  In use	　使用中	暫譯	SPEC-043
+remake.display.preview.save	Preview changes and remember your choice.	切換後立即預覽，並記住選擇。	暫譯	SPEC-043
+remake.display.toolbarfont	The toolbar already uses the rounded font.	工具列目前已使用粉圓。	暫譯	SPEC-043
+remake.display.spacing	Keep character spacing and controls.	保留原有字距與操作位置。	暫譯	SPEC-043
+remake.display.preview	Preview changes immediately.	切換後立即預覽。	暫譯	SPEC-043
+remake.display.party	Keep your party and current position.	保留隊伍與操作位置。	暫譯	SPEC-043
+remake.display.keys	Left/right: tabs. Up/down: choices.	左右鍵切分頁，上下鍵選擇。	暫譯	SPEC-043
+remake.display.englishfont	Both font choices support English.	英文也支援兩種字型。	暫譯	SPEC-044
+remake.display.back	Back to game Esc	返回遊戲 Esc	暫譯	SPEC-043
+remake.command.confirm	Confirm	確認	暫譯	HD動作標籤
+remake.command.weapon	Attack	武器攻擊	暫譯	HD動作標籤
+remake.command.unarmed	Unarmed	徒手	暫譯	HD動作標籤
+remake.command.swap	Switch	切換武器	暫譯	HD動作標籤
+remake.command.drop	Drop	丟棄	暫譯	HD動作標籤
+remake.command.move	Move	移動	暫譯	HD動作標籤
+remake.command.rest	Rest	休息	暫譯	HD動作標籤
+remake.command.back	Back	返回	暫譯	HD動作標籤
+remake.command.enter	Enter	進門	暫譯	HD動作標籤
+remake.command.continue	Continue	繼續	暫譯	HD動作標籤
+remake.command.space	SPACE	空白	暫譯	KOLMPICS第4圖的重製版圖內標籤
+remake.editor.reload	Reload	重載	暫譯	SPEC-036
+remake.editor.done	Done	完成	暫譯	SPEC-036
+remake.editor.fill	Fill	填滿	暫譯	SPEC-036
+remake.editor.right	Right	右移	暫譯	SPEC-036
+remake.editor.up	Up	上移	暫譯	SPEC-036
+remake.editor.flipx	Flip H	左右翻轉	暫譯	SPEC-036
+remake.editor.flipy	Flip V	上下翻轉	暫譯	SPEC-036
+remake.hd.detail	Interface, characters and inn	介面、人物與旅店	暫譯	SPEC-039
+remake.hd.position	Same scene, party and position	同一場景，保留隊伍與操作位置	暫譯	SPEC-039
+remake.music.on	Music On F9	配樂 開F9	暫譯	SPEC-039
+remake.music.off	Music Off F9	配樂 關F9	暫譯	SPEC-039
+remake.music.small.on	Music On	配樂 開F9	暫譯	960畫布底部窄按鈕；快捷鍵另見工具列
+remake.music.small.off	Music Off	配樂 關F9	暫譯	960畫布底部窄按鈕；快捷鍵另見工具列
+remake.sign.first	KEEP OFF	請勿	暫譯	TWN5PICS第19圖原版告示
+remake.sign.second	THE GRASS	踐踏草坪	暫譯	TWN5PICS第19圖原版告示
+remake.forge.title	Smithing	鐵匠打造	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.choose_crafter	Choose a crafter.	選擇打造者。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.crafter	Crafter: %s	打造者：%s	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.gold	Gold: %d	金冠：%d	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.material	Ingot: %s	材料：%s	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.fee	Fee: %d GC	工錢：%d 金冠	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.done	Item crafted.	打造完成。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.reward_title	Arena reward	競技場獎品	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.reward	Reward: %s	獎品：%s	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.choose_recipient	Choose a recipient.	選擇收件人。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.forfeit_question	Forfeit this ingot?	確定放棄這枚錠？	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.claimed	Ingot received.	已收下金屬錠。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.forfeited	Ingot forfeited.	已放棄金屬錠。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.insufficient_gold	Not enough gold.	金冠不足。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.missing_material	Matching ingot missing.	缺少對應金屬錠。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.backpack_full	Pack full. Manage items.	背包已滿，請整理物品。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.invalid_data	Cannot use this item.	無法使用這件物品。	暫譯	SPEC-045已核准規則；新增介面文字

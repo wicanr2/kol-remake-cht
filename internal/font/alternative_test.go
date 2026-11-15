@@ -1,6 +1,50 @@
 package font
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
+
+func TestLatinTypefaceMetricsFallbackAndRestore(t *testing.T) {
+	f, err := Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	originalWidth, _ := f.Measure("Wi武士")
+	chinese, _ := f.Measure("武士")
+	for _, name := range []string{"sourceserif4", "atkinsonhyperlegiblenext", "ibmplexmono"} {
+		face, err := Load("../../cmd/kol/englishfont", name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := f.SetLatinTypeface(face, 64, 76, 10); err != nil {
+			t.Fatal(err)
+		}
+		w, _ := f.LatinAdvance('W', 32)
+		i, _ := f.LatinAdvance('i', 32)
+		if name == "ibmplexmono" && w != i || name != "ibmplexmono" && w <= i {
+			t.Fatal(name, w, i)
+		}
+		if measured, _ := f.Measure("Wi"); measured != int(math.Ceil(w/2)+math.Ceil(i/2)) {
+			t.Fatal("量測未沿用字距")
+		}
+		if measured, _ := f.Measure("武士"); measured != chinese {
+			t.Fatal("中文量測改變")
+		}
+		if _, ok := f.LatinAdvance('\u2603', 32); ok || !f.HasRune('武') {
+			t.Fatal("缺字未沿原字模")
+		}
+		if err := face.SetLatinTypeface(f, 16, 7, 0); err == nil {
+			t.Fatal("循環引用未拒絕")
+		}
+	}
+	if err := f.SetLatinTypeface(nil, 0, 0, 0); err != nil {
+		t.Fatal(err)
+	}
+	if w, _ := f.Measure("Wi武士"); w != originalWidth {
+		t.Fatal("未恢復預設字距")
+	}
+}
 
 func TestAlternativesPreserveMetricsASCIIAndFallback(t *testing.T) {
 	f, err := Load("../../assets/ui-font", "zh-hant-16")

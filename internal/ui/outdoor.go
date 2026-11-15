@@ -189,7 +189,7 @@ func OutdoorCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 	fill(dst, l.DateX, l.DateY, l.DateW, l.DateH, town.ColourBoxEdge)
 	fill(dst, l.DateX+1, l.DateY+1, l.DateW-2, l.DateH-2, town.ColourBoxFill)
 	lines := out.DateZh
-	if len(lines) == 0 {
+	if englishText(t) || len(lines) == 0 {
 		lines = out.Date
 	}
 	for i, line := range lines {
@@ -219,7 +219,7 @@ func OutdoorCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 			return err
 		}
 		drawScaled(dst, pic, l.ViewX, l.ViewY, l.Scale)
-		if out.CrestArchive() == "TWN5PICS" && door.Picture == 19 {
+		if !englishText(t) && out.CrestArchive() == "TWN5PICS" && door.Picture == 19 {
 			drawResidenceSignCJK(dst, f)
 		}
 		return drawOutdoorIconsCJK(dst, sprites, out)

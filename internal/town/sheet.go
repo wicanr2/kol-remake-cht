@@ -289,7 +289,8 @@ func (s *Session) closeSheet() {
 	s.Inside.QuestList = nil
 	s.Inside.ItemPage = nil
 	s.Inside.PartyPage = nil
-	s.Inside.Dialog = s.greeting()
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }
@@ -315,7 +316,8 @@ func (s *Session) SwitchSheet(n int) bool {
 		return false
 	}
 	s.setSpeaker(n)
-	s.Inside.Sheet, s.Inside.ItemPage, s.Inside.Detail = page, nil, nil
+	s.Inside.Sheet, s.Inside.ItemPage = page, nil
+	s.setDetail(func(*Session) []Segment { return nil })
 	s.restoreSpeaker()
 	s.setInsideIcons(sheetIcons(s.Party[n]))
 	if items {

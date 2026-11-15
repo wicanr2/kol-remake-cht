@@ -224,9 +224,7 @@ var SheetLayout = struct {
 	Bars:       Rect{38, 130, 288, 158},
 	// 兩條長條的青色底：原版先填滿再把紅色蓋上去。
 	DamageBar:    Rect{39, 138, 287, 144},
-	NutritionBar: Rect{39, 152, 287, 158},
-
-	NameRow: 7, GenderRow: 16, RaceRow: 22, RankRow: 28,
+	NutritionBar: Rect{39, 152, 287, 158}, NameRow: 7, GenderRow: 16, RaceRow: 22, RankRow: 28,
 	HeightRow: 34, WeightRow: 40,
 	// 抬頭的名字與性別在第 9 欄起的 22 格內置中，右側欄位靠齊第 31 欄。
 	LeftCol: 9, RightCol: 31, CentreCells: 22,

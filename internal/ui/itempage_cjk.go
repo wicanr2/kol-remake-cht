@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"image"
 
 	"github.com/hajimehoshi/ebiten/v2"
 
@@ -136,6 +137,9 @@ func drawItemPageCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Transla
 	// 明細那幾段自帶座標，但那是商店那一頁的框算出來的；這一頁的框在別的位置，
 	// 所以照英文版同一個平移換算過來（見 `drawItemPage` 的說明）。
 	if p.Detail != nil {
+		if p.Preview != nil {
+			drawItemIcon(dst, sprites, p.Preview.Name, image.Rect(218*s, 95*s, 250*s, 127*s))
+		}
 		sc, sr := town.DialogBox.TextX, town.DialogBox.TextY
 		for _, seg := range p.Detail {
 			x := dx + (seg.Col*town.CellWidth-sc)*s

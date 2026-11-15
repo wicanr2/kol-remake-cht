@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 	"image"
 	"io/fs"
 	"os"
@@ -32,6 +33,62 @@ func TestGameFontPreferenceMigrationAndReopen(t *testing.T) {
 	}
 	if _, err := loadToolbarPreferences(path); err == nil {
 		t.Fatal("未知字型未拒絕")
+	}
+}
+
+func TestLanguageSpecificFontSelection(t *testing.T) {
+	f, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	large, err := font.Load("../../assets/original-derived-png/fonts", "book-large")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := &game{cjk: f, large: large, strings: i18n.English(), localeApply: func(string) {}}
+	g.toolbar.prefs = defaultToolbarPreferences()
+	wChinese, _ := f.Measure("武士傳說")
+	wDefault, _ := f.Measure("WWWiii")
+	for _, mode := range englishFontModes {
+		if err := g.setGameFont(mode); err != nil {
+			t.Fatal(mode, err)
+		}
+		if g.toolbar.prefs.EnglishFont != mode || g.toolbar.prefs.GameFont != "current" {
+			t.Fatal(g.toolbar.prefs)
+		}
+		if w, _ := f.Measure("武士傳說"); w != wChinese {
+			t.Fatal("英文選項改變中文字距")
+		}
+		if err := g.setLanguage("zh-Hant"); err != nil {
+			t.Fatal(err)
+		}
+		if len(g.fontModes()) != 2 || f.HasLatinTypeface() {
+			t.Fatal("中文選單或字型未還原")
+		}
+		if err := g.setLanguage("en"); err != nil {
+			t.Fatal(err)
+		}
+		if g.activeGameFont() != mode {
+			t.Fatal("英文選擇遺失")
+		}
+	}
+	if err := g.setGameFont("current"); err != nil {
+		t.Fatal(err)
+	}
+	if w, _ := f.Measure("WWWiii"); w != wDefault || f.HasLatinTypeface() {
+		t.Fatal("無法還原原有字距")
+	}
+	if err := g.setLanguage("zh-Hant"); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.setGameFont("rounded"); err != nil {
+		t.Fatal(err)
+	}
+	if g.toolbar.prefs.EnglishFont != "current" {
+		t.Fatal("修改中文覆蓋英文偏好")
+	}
+	if err := g.setGameFont("ibmplexmono"); err == nil {
+		t.Fatal("中文接受英文限定字型")
 	}
 }
 

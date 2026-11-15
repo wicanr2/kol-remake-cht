@@ -1,0 +1,4197 @@
+{
+  "status": "PASS",
+  "spec": "docs/spec/044-english-support.md",
+  "binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+  "verifier_sha256": "12bd1499f663868975d099b6aac8dcc0cb7a7292937334ab785c02c90cc652b4",
+  "result": {
+    "plan": {
+      "seed": 1,
+      "source_save_sha256": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03",
+      "prepared_save_sha256": "d3afb5befe997d674024b11ecdfd5dfed32578c21104adf8c536aefa3ef557e5",
+      "source_buildings_sha256": "d6d86b36008224435e31de93404269232a01416211c6e29e1295880c4c92008f",
+      "source_sites_sha256": "ed6a1238a1eb1e51008db7b84fa4234735c41283a28ce9c48a7eaf679151dd2a",
+      "town": 1,
+      "door_index": 0,
+      "door_xy": [
+        31,
+        10
+      ],
+      "site": 3,
+      "party": [
+        14,
+        15
+      ],
+      "holder": 15,
+      "pack_slot": 5,
+      "wants": "ba4ab4402777c88001902dff6c579600",
+      "gives": "ba4ab4402777c88001902dfe6f579600",
+      "give_item": {
+        "index": 0,
+        "name": "Truth Sword",
+        "price": 400,
+        "kind": 3,
+        "damage": true,
+        "hands": 1,
+        "class": 87,
+        "position": 9,
+        "encumbrance": 45,
+        "size_class": 6,
+        "condition": 254,
+        "dice": {
+          "count": 4,
+          "sides": 8,
+          "bonus": 0,
+          "low": 4,
+          "high": 32
+        },
+        "record": "ba4ab4402777c88001902dfe6f579600"
+      },
+      "initial_progress": {
+        "14": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "15": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "controlled_changes": [
+        "從同一實際v3保存加入既有ZyX為第二名，保留角色ID與原有數值",
+        "兩人六格背包填入同角色原手持Greatsword的副本，第二名最後一格置入任務3原Truth Sword",
+        "只把兩人任務3準備為已完成，保留原任務0與回報數；仍走正常門口、交付、住宿及重載"
+      ],
+      "original_parity_claimed": false,
+      "limits": [
+        "準備物品、任務旗標與第二名隊員，非自然全旅程或平衡測試",
+        "背包滿只驗既有原格交換，不代表全部商店及戰利品滿背包分支"
+      ],
+      "fixture_metadata": "原任務資料轉為save.Item後由正式序列化器補出全部零值欄位，經save.DecodeCharacters的角色核心與save.Read完整保存讀取通過，再啟動GUI；16-byte記錄及玩法值保持。"
+    },
+    "initial_progress": [
+      1,
+      0
+    ],
+    "final_progress": [
+      2,
+      1
+    ],
+    "gold_before": [
+      309,
+      1440
+    ],
+    "gold_saved": [
+      249,
+      1440
+    ],
+    "saved_sha256": "2b06e4abbf993ff8dd4615912eed347486d1c9297f8c71523f4e40b22f8d9a92",
+    "saved_party": [
+      14,
+      15
+    ],
+    "input_hashes": {
+      "delivery-plan.json": "8f520e3e9ce36d91f2accea707887ddf3b064320710c75182dba84830c88b3ad",
+      "party-delivery.json": "d3afb5befe997d674024b11ecdfd5dfed32578c21104adf8c536aefa3ef557e5",
+      "source-save.json": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03"
+    },
+    "full_pack_reward_replaced_in_place": true,
+    "full_pack_gift_cancelled": true,
+    "cold_reload": true,
+    "repeated_delivery": false
+  },
+  "checks": [
+    {
+      "name": "before-delivery-items",
+      "model": "12c6888b7a1626eb8323c0d278b24676daa2144c32f8fe2342c42a0b78ab3cc8",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "delivery-entry",
+      "model": "12c6888b7a1626eb8323c0d278b24676daa2144c32f8fe2342c42a0b78ab3cc8",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "delivery-awaiting-report",
+      "model": "5af51395f8a87a37e30a88da436b2bb32546c842e43b59b226d4e662eebdd1cb",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=1 quests=131,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=0 quests=128,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "delivery-reported-who",
+      "model": "3f07264e73b0305e5696093a8469c51cff7a4f63989160b5ad4b3941ecb2cd78",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "delivery-speaker-selected",
+      "model": "0adcefe1296e9d504498120675f29fdbc46c663803b94da7ef304ce867ba8711",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "after-delivery-items",
+      "model": "3f07264e73b0305e5696093a8469c51cff7a4f63989160b5ad4b3941ecb2cd78",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reward-detail",
+      "model": "3f07264e73b0305e5696093a8469c51cff7a4f63989160b5ad4b3941ecb2cd78",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "gift-recipient",
+      "model": "3f07264e73b0305e5696093a8469c51cff7a4f63989160b5ad4b3941ecb2cd78",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "gift-full-pack",
+      "model": "3f07264e73b0305e5696093a8469c51cff7a4f63989160b5ad4b3941ecb2cd78",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "turned_in": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "stay-whole-party",
+      "model": "0adcefe1296e9d504498120675f29fdbc46c663803b94da7ef304ce867ba8711",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "stay-first-price",
+      "model": "0adcefe1296e9d504498120675f29fdbc46c663803b94da7ef304ce867ba8711",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 1,
+            "name": "Trollsbane Inn"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=309 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          309,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "reloaded-items",
+      "model": "111300ba75136966fb9dcad3e251234367b1446c2eb999c785819c058a8ca7e6",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "left_town": false,
+          "mode": 2,
+          "outside_sheet": {
+            "member": "ZyX",
+            "page": "items",
+            "wild": false
+          },
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 50,
+          "y": 42
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          249,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "revisited-no-second-delivery",
+      "model": "111300ba75136966fb9dcad3e251234367b1446c2eb999c785819c058a8ca7e6",
+      "before": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "chinese": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "after": {
+        "ending": {
+          "armed": false,
+          "panel": 0
+        },
+        "scene": "flow:town",
+        "town": {
+          "at_door": true,
+          "door": {
+            "index": 0,
+            "name": "The Mayors house",
+            "quest_final": false,
+            "quest_site": 3,
+            "quest_wants": "Truth Sword"
+          },
+          "left_town": false,
+          "mode": 2,
+          "party": [
+            "aBcD gold=249 wounds=0 reported=2 quests=195,0,0,0,0,0 carried=8",
+            "ZyX gold=1440 wounds=0 reported=1 quests=192,0,0,0,0,0 carried=7"
+          ],
+          "town": 1,
+          "x": 31,
+          "y": 10
+        }
+      },
+      "values": {
+        "earned": [
+          40,
+          1
+        ],
+        "gold": [
+          249,
+          1440
+        ],
+        "ranks": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "F10",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "start": "party-delivery",
+      "command": [
+        "/src/workplace/english-party-delivery-20261028/kol-delivery",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-lang",
+        "en",
+        "-save",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/src/workplace/english-party-delivery-20261028/inputs/party-delivery.json"
+      ]
+    },
+    {
+      "key": "2",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "before-delivery-items-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-17.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "before-delivery-items-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-24.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "before-delivery-items-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "route": [
+        "/src/workplace/english-party-delivery-20261028/kol-delivery",
+        "-scene",
+        "play",
+        "-lang",
+        "en",
+        "-load",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/mayor-routing-only.json",
+        "-route-to",
+        "31,10"
+      ],
+      "routing_sha256": "d3afb5befe997d674024b11ecdfd5dfed32578c21104adf8c536aefa3ef557e5",
+      "tokens": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U"
+      ]
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-entry-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-97.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-entry-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-104.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-entry-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-awaiting-report-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-118.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-awaiting-report-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-125.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-awaiting-report-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-3-133.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-dialogue-150.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-3-139.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-dialogue-80.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-3-145.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-dialogue-100.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-reported-who-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-157.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-reported-who-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-164.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-reported-who-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "1",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-speaker-selected-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-176.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-speaker-selected-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-183.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "delivery-speaker-selected-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "2",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "after-delivery-items-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-206.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "after-delivery-items-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-213.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "after-delivery-items-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "reward-detail-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-223.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "reward-detail-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-230.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "reward-detail-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-recipient-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-242.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-recipient-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-249.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-recipient-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "1",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-full-pack-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-263.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-full-pack-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-270.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "gift-full-pack-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "route": [
+        "/src/workplace/english-party-delivery-20261028/kol-delivery",
+        "-scene",
+        "play",
+        "-lang",
+        "en",
+        "-load",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/inn-routing-only.json",
+        "-route-to",
+        "50,42"
+      ],
+      "routing_sha256": "a80f4c2dfc6bebc3cb8e186200a00c1716f202da1a9663c5fbb5687e5ee64581",
+      "tokens": [
+        "R",
+        "R",
+        "D",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "R",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "R",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "R",
+        "D",
+        "D",
+        "D",
+        "D",
+        "R",
+        "D",
+        "R",
+        "D"
+      ]
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Right",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "1",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-whole-party-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-351.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-whole-party-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-358.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-whole-party-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-first-price-en.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-369.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-first-price-zh.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "menu-1-376.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery.log"
+    },
+    {
+      "screenshot": "stay-first-price-en-restored.png",
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "start": "party-delivery-reloaded",
+      "command": [
+        "/src/workplace/english-party-delivery-20261028/kol-delivery",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-save",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/config/kol-remake-cht/save.dat",
+        "-ambush-rolls",
+        "100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100",
+        "-graphics",
+        "hd",
+        "-load",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/config/kol-remake-cht/save.dat"
+      ]
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "2",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "reloaded-items-en.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "menu-1-401.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "reloaded-items-zh.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "menu-1-408.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "reloaded-items-en-restored.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "route": [
+        "/src/workplace/english-party-delivery-20261028/kol-delivery",
+        "-scene",
+        "play",
+        "-lang",
+        "en",
+        "-load",
+        "/src/workplace/english-party-delivery-20261028/gui-r3/mayor-revisit-routing-only.json",
+        "-route-to",
+        "31,10"
+      ],
+      "routing_sha256": "2b06e4abbf993ff8dd4615912eed347486d1c9297f8c71523f4e40b22f8d9a92",
+      "tokens": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "L",
+        "U",
+        "U",
+        "L",
+        "U",
+        "L",
+        "L",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U",
+        "U"
+      ]
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Left",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "revisited-no-second-delivery-en.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "menu-1-484.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "revisited-no-second-delivery-zh.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "menu-1-491.png",
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "party-delivery-reloaded.log"
+    },
+    {
+      "screenshot": "revisited-no-second-delivery-en-restored.png",
+      "log": "party-delivery-reloaded.log"
+    }
+  ],
+  "screenshots": {
+    "delivery-reported-who-zh.png": "84a08bd7c395502337f7732df6efd01310b756f2eff714c12a6cdac92a332560",
+    "menu-1-369.png": "cba6a2bdea85ff58e91ee10e30ad659c4f63028319dbebe267bd651aa07ff74d",
+    "menu-1-351.png": "5fc97d5d5180028c3afac0a291d7227019533703e9e5cf05180960ad7cde9d95",
+    "stay-first-price-zh.png": "c498bf45ecc6bb7ac368ac324cd2cb5d9bee29c079cc3cd79fc31420f6da908f",
+    "delivery-entry-en.png": "0a987ffa46e8e324fc38938e2d77e5fa2e2f08a2fad9f3b51966c950764c84ec",
+    "before-delivery-items-en-restored.png": "43e857f22c3d8315ee322d87d39aeeac603fb0e2786b162f2fd038960043b209",
+    "menu-3-133.png": "4cdccc28ac514e9912882ad2852bcf4538da018ad440cb84d57ab0c404828055",
+    "stay-first-price-en-restored.png": "46c83e71b00b108bf55a65b0faa97b999fd4e8952f7c88547d8b94fff5c73c43",
+    "menu-1-176.png": "0fc6fcebfb7d71beda960c97c1dfa6d55e28f70fdcdf37f6e8db5bb51c9da802",
+    "reward-detail-zh.png": "9f06004dbebc0b015fa85a837ba8f9799a8026f45659cc601d489fc964c00261",
+    "delivery-dialogue-150.png": "3a2485c881340cf5f542aeb036c18149bde4d2e36e7d29a8a621264b2b97845a",
+    "menu-1-17.png": "c017a53acad7ed6992184bc75e8e40647337205cafe2f8f0354bb54a3613b73f",
+    "menu-1-118.png": "e583696e3423a6e89209ce9ec58d4fc41daa64f69694259beaefc958c69de6d5",
+    "revisited-no-second-delivery-en.png": "c0fddd57c744809de23d86573b82c3c5a42eece9ef14ca279ea5b5e793ecc931",
+    "menu-1-230.png": "67b5c77556836cf6c3d55a97da613a068f023bb461e476cc07ef762c3fb1ba87",
+    "menu-1-491.png": "e68827ba392f7b6d54ce1ac2c90afd66257f80a6e1f81b65f894afe656ab80c8",
+    "stay-first-price-en.png": "07a559aecff2ba121415babdd68606082eca9d3bd24a9a75c6077e9c6b2bd8a3",
+    "gift-full-pack-en-restored.png": "0f784af41de3e08efac8f9c029fee6122f25171f1f5244afeeb7bf37d0696c22",
+    "delivery-speaker-selected-zh.png": "723f1d2cf66c74013638b6bf72b8db904e24b844bee8c40b9efbdb45b371dbb4",
+    "after-delivery-items-en-restored.png": "383b37eb756cdb45a95021fa8c4eaab845db2222109abc8ce05c088803d91348",
+    "menu-1-249.png": "1369905499dc40ee341db63918b7185a3176219feef09f13af2bbdf7cb4d8619",
+    "reloaded-items-en.png": "4b0d1d7b40fb7e200ab52793fda4c8e97ee8ca5d51b31c63645beb9741448fb3",
+    "reloaded-items-en-restored.png": "43e857f22c3d8315ee322d87d39aeeac603fb0e2786b162f2fd038960043b209",
+    "menu-1-104.png": "55dafeed304754bcec08a276347f6ce453532b954e54416f10b33f6c3c9a67a6",
+    "after-delivery-items-zh.png": "ffb4563355f7799a34195e88891390d0da6ea4c47f92988aafd8780378baf027",
+    "after-delivery-items-en.png": "22c1f21fb4466469e3b946482dc10755c41ba9bbddf8f3a63fb8e083c2244e96",
+    "menu-1-164.png": "d8dabba764022e7362d7f52159a55f399d73daca85a3dcae9d054cbd17a8b0b0",
+    "delivery-awaiting-report-en-restored.png": "31619d88035ef4becb9fb29c0e8f93d57c7135c3ea435fe9270e18c3f20f0f86",
+    "menu-1-242.png": "86a9f0484e2848c1ba861581e871d053fbae17bb926fec9313570896cf5b9de6",
+    "gift-recipient-zh.png": "125e79612497f3d303156daa56f8de5854a91b7fd866acc7a7f433f2c7f54d64",
+    "before-delivery-items-en.png": "692b5440ee7fe5359a43b1eb3140b95c1fef1b1d8d67246c77391e365b36f68c",
+    "menu-1-125.png": "90bf48071f6fbfc76d1746174475aa21e7c5cf92559b37776b9d4408ccf57371",
+    "delivery-awaiting-report-en.png": "221978aebc6c0c7cc2ceae7f6460cd5809e2eaceac71cec639dccf35a7751238",
+    "reloaded-items-zh.png": "6bd5b1a4116e4a0e74952f4a36076dfc3e1a62de3eb845e5119f71e23919191b",
+    "gift-recipient-en-restored.png": "2d6c8348652a58747bb12e9857e40da2d7a3b40faaaba66bc43493582c75c810",
+    "gift-recipient-en.png": "f46e7c7ef4d1cac01f6ad4974719029070c769d15fbc4cfbde033d2900818c29",
+    "menu-3-145.png": "f956ba19bd9c3f7ccafe61643db3108dd9281dfea5851686ecaff9f6adb4e60a",
+    "revisited-no-second-delivery-zh.png": "f34cf5c93d222cb1239fc721a0f19f2160bae232f093d20eafac950626e09872",
+    "menu-3-139.png": "56cbfc2fcedd7c11ecb944640c0b5dce986974ec00f3de4b8985dc98f18f3acf",
+    "menu-1-157.png": "9f8241b74c2a8dc29f37e702f6d9565745821aea26dbed00a244b04f58f01892",
+    "delivery-reported-who-en-restored.png": "ca7ba1370f6e3f4c42e13590d10f11ec9d0ae307cd6d853d7297e6b42071b4ec",
+    "menu-1-183.png": "1840d81d664aa9204fe2668f6ab85cb29dd288f546e8281f0649d4b9ba0a4266",
+    "menu-1-376.png": "a2b8b3642014feea2292e6bdee1a3ac9b07764ef6e7edb983cc9a1f2994ed520",
+    "menu-1-270.png": "5c0b0987b5833a9eb2c23ca931d3fbafef36c990c8664a881af292a8bf71f565",
+    "stay-whole-party-en-restored.png": "92c88b9e3c62b1f250b4de81400dae08e93b1c9e692cfe91d0bb3e8f441a885a",
+    "menu-1-263.png": "e914e8cf920148d954b8e8962a6ab157a23650aeaf1037fc8dd6b7c377553ead",
+    "menu-1-97.png": "53f4ed8bceb848714b1e48e3f0b5d5b4e542647007b34b9e59d5a0b9fa8a738a",
+    "before-delivery-items-zh.png": "6bd5b1a4116e4a0e74952f4a36076dfc3e1a62de3eb845e5119f71e23919191b",
+    "menu-1-401.png": "7ed65e7e3ab9fdd6cfb560a43b1fe01c732096351bc24b07a4e934d4cea30e8b",
+    "menu-1-24.png": "2d35f68ecf09b30281a4300a9928c637caa46051ec516cd86f052965a2089e81",
+    "revisited-no-second-delivery-en-restored.png": "07aa79d26aa70f9f884a79becce6c5a72930988f3042b3b5e5f238e63dbce19d",
+    "menu-1-408.png": "9f5bb87594b0200b0986ca1281c0020626cd61c3b531249c1c05758a9d8b0ad1",
+    "gift-full-pack-zh.png": "123c691d9aec320bc2a7c71a81bb3a4cfbcb52029ff19102219cd1cc1832659d",
+    "delivery-entry-en-restored.png": "5dc76db2a8735f93351e846d93679f33d8cd9f08bee0119bb8316a0b77cd7f62",
+    "gift-full-pack-en.png": "bcace79caaf31b759e9863d40ccee52b0d8836cb14af247abb67f9eb830b35b4",
+    "menu-1-223.png": "8c909663694a631c74733261e2fa2f14b732e5d0fdb6c9a4457be54bfbe4a446",
+    "menu-1-206.png": "8bd781f3a0df295f359aeb837f4eb2569dbc598171e825b6d158f751569f8040",
+    "delivery-speaker-selected-en.png": "e1171bd3ca478697f7c10a60e5580e21640634a23bad7b59bbe1a3f5b2a9c7dd",
+    "delivery-reported-who-en.png": "38600fabdd5e007b8d4469400ddad76b9d0431af61c96ae9fde7a17d9fb5d425",
+    "delivery-dialogue-100.png": "63c9bc24898eb26e62e992514262f5774d2cdce2243b243cc16388d89e23c7cd",
+    "reward-detail-en.png": "c443b1a3c5df105185f88dadc7f1728819ac0f130478a3bc9c276cb546e25494",
+    "stay-whole-party-en.png": "5d50fb30a421ffdad9f431e6abca1a23f31d051a5fdf04b90680cfe62cc0a82b",
+    "menu-1-213.png": "d186542f8338cbcdc555df60abf368ee8d6cd6472e9999deda33bfdf29322e95",
+    "stay-whole-party-zh.png": "69d813c9679ee1e944e79f873eb65d81b0eb5e756f2b61d9006cdb8f08990ddb",
+    "reward-detail-en-restored.png": "ecb078d347469f11fbde24e899c1dd5d9cdcf8fee1da68b7b5a8325b04df70d8",
+    "menu-1-484.png": "8a2c0b854c9cf0b5eb32be9b8f1138b119bd9f50e8f9761b549291828a54c3bd",
+    "delivery-entry-zh.png": "10176897f614a5948d43c464fb2b4444a99e916c9ca60261416bed6600a20d0b",
+    "delivery-awaiting-report-zh.png": "892d30b9009ac887a3f847aead8578a3fdb6782a39f0137a60eae3621519fb79",
+    "delivery-speaker-selected-en-restored.png": "6f1dbec547a2a807890f21b992850e7992a934cdd86df8d97720252d61cdfd3b",
+    "menu-1-358.png": "519ffb2161a09a83923aaf5a581d354a3100203159d5e4e7802b7ef2cf6ab1fa",
+    "delivery-dialogue-80.png": "9370cf84a8964d27fc21e4f890dd5a033334ecaf442e0fb1200405dd2548b3bb"
+  },
+  "original_parity_claimed": false,
+  "limits": [
+    "只驗兩名隊員、任務3及原格交換，物品與任務旗標為受控準備",
+    "贈與只驗收件人背包滿及取消，未驗成功轉交或全部物品類型",
+    "未驗自然全旅程、原版同狀態或平台真機"
+  ]
+}

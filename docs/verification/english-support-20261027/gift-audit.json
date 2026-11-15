@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "changed_inputs": [
+    "docs/spec/044-english-support.md",
+    "internal/town/presentation_locale_test.go",
+    "tools/verify_english_delivery.py"
+  ],
+  "production_code_changed": false,
+  "old_verifier_functions_unchanged": [
+    "carrier_items",
+    "choices",
+    "click",
+    "delivery",
+    "geometry",
+    "key",
+    "leave_building",
+    "observe",
+    "reported",
+    "roundtrip",
+    "route_to",
+    "shot",
+    "sized",
+    "start",
+    "state",
+    "states",
+    "stop",
+    "values",
+    "wait",
+    "xdo"
+  ],
+  "roundtrips": 15,
+  "screenshots": 84,
+  "assets_unchanged": 20,
+  "readme_screenshots_unchanged": 2,
+  "limits": "單一獎勵武器、兩人受控保存；不代表自然全旅程、全部物品或原版對拍。"
+}

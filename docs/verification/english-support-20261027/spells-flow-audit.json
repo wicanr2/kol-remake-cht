@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "editing_checks": 17,
+  "editing_png": 93,
+  "casting_checks": 10,
+  "casting_png": 52,
+  "total_checks": 27,
+  "total_png": 145,
+  "default_png_unchanged": 25,
+  "baseline_denial_model_equal": true,
+  "editing_function_ast_unchanged": true,
+  "cast_no_save": true,
+  "source_save_sha256": "2196a08007860f6faf0672d3b54bef49c1cf886e69db753a604f59558ed14d03",
+  "current_runtime_source_changes": [
+    "docs/spec/044-english-support.md",
+    "internal/town/presentation_locale_test.go",
+    "internal/town/spelledit_flow.go"
+  ]
+}

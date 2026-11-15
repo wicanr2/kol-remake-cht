@@ -88,6 +88,9 @@ func (g *game) renderBattle() error {
 // battleEncounterLines 只在繁中繪圖時取任務遭遇記錄的譯文。
 // quest.lines 保留原始文字供軌跡核對；伏擊的動態人數與怪物名已由 ambushLines 處理。
 func (g *game) battleEncounterLines() []string {
+	if g.quest.encounterSource != nil && g.quest.state == g.quest.worldAmbush {
+		return g.quest.encounterSource(g)
+	}
 	lines := g.quest.lines
 	if g.quest.bank == nil || !sameLines(lines, nonEmptyLines(
 		g.quest.bank.Lines(town.BankUI, battle.QuestCreaturesRecord))) {

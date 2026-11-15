@@ -8,6 +8,14 @@ import (
 	"strings"
 )
 
+func (s *Session) interfaceText(key string) string {
+	if s.InterfaceText != nil {
+		return s.InterfaceText(key)
+	}
+	fmt.Fprintf(os.Stderr, "i18n missing key=%s (town interface callback)\n", key)
+	return "[missing:" + key + "]"
+}
+
 // 城鎮建築的譯文與斷行。原文的斷行是原版 24 欄的結果，中文模式一行只有 22 個
 // 16×18 字格，因此譯文自己帶斷行，不在執行期做斷字。
 
@@ -181,6 +189,32 @@ func (t *Translations) TownName(town int) string {
 // Apply 把譯文套進進門畫面：標題框換成譯名，對話框換成譯文的敘述。
 // 沒有譯文的欄位保留原文，畫面因此不會出現空白。
 func (in *Inn) Apply(tr *DoorTranslation) {
+	if in.titleSource == nil {
+		title, dialog := append([]string(nil), in.Title...), append([]string(nil), in.Dialog...)
+		in.titleSource = func(s *Session) []string {
+			out := append([]string(nil), title...)
+			if s.Outdoor == nil || s.door == nil {
+				return out
+			}
+			if d := s.Trans.Door(s.Outdoor.Town, s.door.Index); d != nil {
+				if len(out) > 0 && d.Name != "" {
+					out[0] = d.Name
+				}
+				if len(out) > 1 && d.Person != "" {
+					out[1] = d.Person
+				}
+			}
+			return out
+		}
+		in.dialogSource = func(s *Session) []string {
+			if s.Outdoor != nil && s.door != nil {
+				if d := s.Trans.Door(s.Outdoor.Town, s.door.Index); d != nil && len(d.Entry) > 0 {
+					return append([]string(nil), d.Entry...)
+				}
+			}
+			return append([]string(nil), dialog...)
+		}
+	}
 	if tr == nil {
 		return
 	}

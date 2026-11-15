@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "before_binary_sha256": "6e0ac6f4076c63b09704fc7ee09326e9674eccfd83ba42bc93f5bf6a7dafefa6",
+  "after_binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+  "seed": 1,
+  "verifier_sha256": "ee4ba587919e24580d8dd8415b46e45c3517ef42fb6cebb928b2e2ee26a1788d",
+  "prepared_save_sha256": "ead0f872cbcd900b9678da7a8afefd4373f64afc0e22432c637ed6fe209dba87",
+  "before_round_four": [
+    {
+      "round": 4,
+      "prompt": 10,
+      "exec_text": [
+        "aBcD casts Pearl Ward at ZyX."
+      ],
+      "roster": [
+        "0 aBcD party 41,37 head=38 chest=38",
+        "1 ZyX party 41,38 head=17 chest=17",
+        "6 RUFFIAN foe 13,15 head=16 chest=16"
+      ]
+    },
+    {
+      "round": 4,
+      "prompt": 10,
+      "exec_text": [
+        "The spell has a mildly",
+        "Positive effect."
+      ],
+      "roster": [
+        "0 aBcD party 41,37 head=38 chest=38",
+        "1 ZyX party 41,38 head=17 chest=17",
+        "6 RUFFIAN foe 13,15 head=16 chest=16"
+      ]
+    },
+    {
+      "round": 4,
+      "prompt": 10,
+      "exec_text": [
+        "ZyX is resting!"
+      ],
+      "roster": [
+        "0 aBcD party 41,37 head=38 chest=38",
+        "1 ZyX party 41,38 head=17 chest=17",
+        "6 RUFFIAN foe 13,16 head=16 chest=16"
+      ]
+    }
+  ],
+  "after_round_four": {
+    "case": "blocked",
+    "round": 4,
+    "chest_before": 17,
+    "chest_after": 17,
+    "text": [
+      "aBcD casts a spell, but it has",
+      "no effect!"
+    ]
+  },
+  "changed_baseline_inputs": [
+    "cmd/kol/battle_locale_test.go",
+    "docs/spec/044-english-support.md",
+    "internal/battle/arena_test.go",
+    "internal/battle/state.go",
+    "tools/verify_english_spells.py"
+  ],
+  "added_source_input": "docs/spec/012-combat-spells.md",
+  "production_fix": "共用戰鬥建構只新增Ward: m.Ward；按SPEC-012既有READY規則傳值。",
+  "monster_data_changed": false,
+  "save_format_changed": false,
+  "original_parity_claimed": false
+}

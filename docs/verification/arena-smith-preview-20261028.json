@@ -1,0 +1,82 @@
+{
+  "status": "PASS for prototype only",
+  "source_sha256": "6154722fbcd244bcf74cde874d566183efb4578c8a67407aba037e48664267e9",
+  "helper_sha256": "20abf8b52b6b3b5421f87736d0c0dcfcb1ebb38ce32462b08ea16dea9207becd",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/141.0.7390.37",
+    "revision": "@9f043f63b0e5b728c8d09f3e3ddfc1681a4bd58e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.0.0 Safari/537.36",
+    "jsVersion": "14.1.146.11"
+  },
+  "image": "mcr.microsoft.com/playwright:v1.56.1-noble",
+  "checks": [
+    {
+      "name": "full recipient cannot claim",
+      "passed": true
+    },
+    {
+      "name": "language does not change model",
+      "passed": true
+    },
+    {
+      "name": "claim material in available slot",
+      "passed": true
+    },
+    {
+      "name": "no second claim",
+      "passed": true
+    },
+    {
+      "name": "cancel craft keeps all items",
+      "passed": true
+    },
+    {
+      "name": "Chinese keeps claim and items",
+      "passed": true
+    },
+    {
+      "name": "example craft replaces material slot",
+      "passed": true
+    },
+    {
+      "name": "no craft without material",
+      "passed": true
+    },
+    {
+      "name": "unsaved example changed",
+      "passed": true
+    },
+    {
+      "name": "memory save reloads full example model",
+      "passed": true
+    },
+    {
+      "name": "both full and cancel forfeiture keep reward",
+      "passed": true
+    },
+    {
+      "name": "explicit forfeiture only",
+      "passed": true
+    },
+    {
+      "name": "forfeited material cannot reappear",
+      "passed": true
+    }
+  ],
+  "screenshots": {
+    "prototype-reward-en.png": "ebadcf3e893fbcb4938077ef9ef94f34ad637fadd310c8677ae84dac556fca6d",
+    "prototype-smith-zh.png": "bc3a4a30d51d80d95a27d05d67ae0d2c8705d0d976fbe12d8ae434c22882bc33",
+    "prototype-full-zh.png": "da5bac96b97d103cec2cae8199a77dd7ed62bbc1ba2f9e0d527114148cd55039"
+  },
+  "inputs": "CDP real mouse; language selector uses DOM change event",
+  "production_implemented": false,
+  "game_saves_accessed": false,
+  "limits": "JS示意狀態與記憶體保存，不驗正式遊戲、費用、威力、物品記錄或磁碟保存；數值未定。",
+  "image_id": "sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a",
+  "retained_screenshots": {
+    "arena-smith-preview-20261028-reward-en.png": "ebadcf3e893fbcb4938077ef9ef94f34ad637fadd310c8677ae84dac556fca6d",
+    "arena-smith-preview-20261028-smith-zh.png": "bc3a4a30d51d80d95a27d05d67ae0d2c8705d0d976fbe12d8ae434c22882bc33",
+    "arena-smith-preview-20261028-full-zh.png": "da5bac96b97d103cec2cae8199a77dd7ed62bbc1ba2f9e0d527114148cd55039"
+  }
+}

@@ -48,9 +48,29 @@ func (f *Font) glyphForDraw(ch rune) (*ebiten.Image, bool) {
 	return f.glyph(ch)
 }
 
-// DrawAlternative 讓HD沿原文字座標與安全矩形繪製較大PNG；英文或缺字回原呈現。
+// DrawAlternative 沿原文字座標與安全矩形繪製替代PNG；缺字回原字模。
 // sx、sy 是相對原字格的倍率，clip 已由呼叫端依原截斷／換行政策決定。
 func (f *Font) DrawAlternative(dst *ebiten.Image, ch rune, x, y, sx, sy float64, ink color.RGBA, clip image.Rectangle) bool {
+	if f.drawLatin(dst, ch, x, y, sx*float64(f.meta.Cell.Width), ink, clip) {
+		return true
+	}
+	if ch < 0x2e80 && f.latinAlternative != nil {
+		face := f.latinAlternative
+		glyph, ok := face.glyph(ch)
+		if !ok {
+			return false
+		}
+		var op ebiten.DrawImageOptions
+		op.GeoM.Scale(sx*float64(f.advance(ch))/float64(face.advance(ch)), sy*float64(f.Height())/float64(face.Height()))
+		op.GeoM.Translate(x, y)
+		op.ColorScale.ScaleWithColor(ink)
+		op.Filter = ebiten.FilterLinear
+		clip = clip.Intersect(dst.Bounds())
+		if !clip.Empty() {
+			dst.SubImage(clip).(*ebiten.Image).DrawImage(glyph, &op)
+		}
+		return true
+	}
 	if f.alternative == nil || ch < 0x2e80 {
 		return false
 	}
@@ -74,3 +94,5 @@ func (f *Font) DrawAlternative(dst *ebiten.Image, ch rune, x, y, sx, sy float64,
 	dst.SubImage(clip).(*ebiten.Image).DrawImage(glyph, &op)
 	return true
 }
+
+func (f *Font) SetLatinAlternative(face *Font) { f.latinAlternative = face }

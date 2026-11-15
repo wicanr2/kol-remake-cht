@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"image"
+	"image/color"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -106,6 +107,10 @@ func BattleFieldCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 		area := battle.MessageArea
 		x0 := area.Col * town.CellWidth * sc
 		width := (box.X+box.Width)*sc - x0 - town.CellWidth*sc
+		ink := battle.MessageInk
+		if drawReadingSizedInk(dst, f, t, s.Exec.Text, image.Rect(x0, area.Y*sc, x0+width, (box.Y+box.Height-3)*sc), color.RGBA{ink[0], ink[1], ink[2], 255}) {
+			return nil
+		}
 		for i, line := range rewrapCJK(f, s.Exec.Text, t, width) {
 			y := (area.Y + i*area.LineHeight) * sc
 			// 中文不轉大寫——原版轉大寫是因為它的小字模只有大寫好看，
@@ -188,6 +193,12 @@ func BattleSpoilsCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 		}
 		drawBattleListTextCJK(dst, f, textX*sc, y*sc, line, safe, ink)
 	}
+	if s.Spoil.Phase == battle.SpoilPickItem {
+		rows := s.SpoilLines()
+		if i := s.Spoil.Cursor; i >= 0 && i < len(rows) {
+			drawItemIcon(dst, sprites, rows[i], image.Rect(258*sc, 112*sc, 290*sc, 144*sc))
+		}
+	}
 	return drawSpoilIconsCJK(dst, sprites, s, sc)
 }
 
@@ -240,15 +251,22 @@ func BattleSpellListCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 // rewrapCJK 把一頁已依原版字元數斷好的訊息接回整句，再依中文字模的實際寬度
 // 重新斷行。原版斷行以 byte 計（`sub_1C1BF`），一個中文字佔三個 byte，照用會
 // 讓每行只剩十個字、卷軸右側大半空著。斷點若落在兩個英文字母之間，接回時補一
-// 個空白；中文之間不補。重新斷行只會讓行數變少，不會超出原本的卷軸列數。
+// 個空白；英文模式的軟換行也補空白，避免句尾標點黏住下一句。中文之間不補。
 func rewrapCJK(f *font.Font, lines []string, t Translator, width int) []string {
 	joined := ""
 	for _, line := range lines {
 		line = t.T(line)
-		if joined != "" && line != "" && isASCIIWord(lastRune(joined)) && isASCIIWord(firstRune(line)) {
+		if joined != "" && line != "" && (englishText(t) || isASCIIWord(lastRune(joined)) && isASCIIWord(firstRune(line))) {
 			joined += " "
 		}
 		joined += line
+	}
+	if englishText(t) {
+		// 現代排版接回所有格；原版訊息及320寬的呈現保持原樣。
+		const suffix = " 's spell wears off!"
+		if strings.HasSuffix(joined, suffix) {
+			joined = strings.TrimSuffix(joined, suffix) + strings.TrimPrefix(suffix, " ")
+		}
 	}
 	var out []string
 	rest := []rune(joined)

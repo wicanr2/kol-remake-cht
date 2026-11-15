@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "formal-rejects-verification",
+      "command": [
+        "/work/kol-normal-final",
+        "-verify-scenes"
+      ],
+      "exit_code": 2,
+      "stderr": "XGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\nXGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\nflag provided but not defined: -verify-scenes\nUsage of /work/kol-normal-final:\n  -ambush-rolls string\n    \t測試用受控亂數：以逗號分隔，依序當作野外遭遇擲點（RollAmbush）與騎走判定的骰值，用完回到種子亂數\n  -assets string\n    \t抽取資產根目錄 (default \"assets/original-derived-png/ega\")\n  -audio string\n    \t已驗收的 OGG 音訊目錄 (default \"assets/audio/manifest.json\")\n  -battle-items string\n    \t戰後掉落物品表 typed data (default \"assets/original-derived-data/items.json\")\n  -battle-maps string\n    \t戰場格子陣列 (default \"assets/original-derived-png/ega/BATTLE/battle-map-%02d.png\")\n  -battle-tiles string\n    \t戰場磚圖 (default \"assets/original-derived-png/ega/BATTLE/battle-tiles-08.png\")\n  -book-animation string\n    \t翻書動畫參數表 (default \"assets/original-derived-data/book-open-animation.json\")\n  -book-shot-dir string\n    \t把翻書動畫的每一步輸出到這個目錄\n  -book-transition string\n    \t翻書動畫的段落：open 是封面翻到目錄頁，menu 是目錄頁翻到角色選項頁 (default \"open\")\n  -building-door int\n    \t建築內部畫面的門序號 (default 5)\n  -building-town int\n    \t建築內部畫面的城鎮編號 (default 7)\n  -chardata-contract string\n    \t職業起始契約（IDA 安全摘要） (default \"docs/re/ida-fingerprints/KOLBOOK-character-writer-summary.json\")\n  -chardata-delete-slot int\n    \t以 remake 的刪除規則清掉這個槽位，把結果寫到 -chardata-out（本機比對用） (default -1)\n  -chardata-name string\n    \t要寫入的角色名字 (default \"zed\")\n  -chardata-out string\n    \t把寫入後的完整 CHARDATA 存到這個檔案（含原版樣板 bytes，只作本機比對）\n  -chardata-profession int\n    \t職業記錄索引\n  -chardata-race int\n    \t種族 enum\n  -chardata-script string\n    \t改用操作腳本跑完整個建立流程，把結果寫進槽位；與 -chardata-stats 二選一\n  -chardata-secondary int\n    \tsecondary selector\n  -chardata-slot int\n    \t要寫入的槽位編號 (default 14)\n  -chardata-stats string\n    \t七個逗號分隔的內部屬性值\n  -chardata-template string\n    \t槽位樣板檔（本機的原版 CHARDATA），與 -chardata-slot 搭配\n  -chardata-weapons string\n    \t起始武器樣板表 (default \"assets/original-derived-data/weapon-templates.json\")\n  -chardata-write string\n    \t把一筆角色記錄寫成 JSON 後結束，供 tools/verify_chardata_write.py 對拍\n  -creation-start string\n    \t建角起始 typed 資料 (default \"assets/original-derived-data/creation-start.json\")\n  -data string\n    \t角色建立 typed data (default \"assets/original-derived-data/character-creation.json\")\n  -delete-script string\n    \tdelete 場景的按鍵腳本，token 為 UP／DOWN／RET／y／n，逐步輸出截圖\n  -display-names string\n    \t資料名稱的繁體中文顯示譯名 (default \"docs/i18n/display-names-zh-Hant.tsv\")\n  -dump-cjk-layout string\n    \t把中文模式的版面座標寫成 JSON 後結束，供文字安全矩形檢查使用\n  -faithful-inn-stay\n    \t客棧住宿完全照原版：問「存到硬碟嗎」、角色離隊、隊伍空了問是否離開遊戲。與原版對拍時要打開\n  -flow-script string\n    \t整條遊玩路徑的操作腳本，空白分隔；從標題序列開始，經書本、角色選項、角色選擇清單、旅店走到戶外地圖\n  -fonts string\n    \t字型資產目錄 (default \"assets/original-derived-png/fonts\")\n  -graphics string\n    \t圖像模式：ega或hd；HD首批採1920×1200繁中版面 (default \"ega\")\n  -hd-assets string\n    \tSPEC-039首批HD素材目錄 (default \"assets/hd/first-slice\")\n  -inn string\n    \t旅店畫面的對拍樣本 (default \"docs/re/town-inn-sample.json\")\n  -inn-selected int\n    \t覆寫旅店圖示列的白框位置（-1 為沿用樣本） (default -1)\n  -interface-text string\n    \t重製版雙語介面文字 (default \"docs/i18n/interface.tsv\")\n  -lang string\n    \t介面語言：en英文、zh-Hant繁中。互動與HD採現代版面；英文EGA批次保留320×200原字模，不因語言選擇宣稱原版對拍通過 (default \"en\")\n  -list-assets\n    \t只列出 manifest 摘要後結束\n  -load string\n    \t開場先讀這份存檔：隊伍、金幣、傷勢與所在位置都從存檔來（SPEC-006）\n  -log-input\n    \t互動遊玩時把每個輸入 token 與當時的畫面印到 stderr，供輸入驗收判讀\n  -magic-dictionary string\n    \t法術參數字典 typed data (default \"assets/original-derived-data/magic.json\")\n  -menu-selected int\n    \tmenu 場景反白的項目索引\n  -monsters string\n    \t怪物 typed data (default \"assets/original-derived-data/monsters.json\")\n  -music string\n    \t背景配樂：hd或off；互動時以F9獨立切換 (default \"hd\")\n  -music-assets string\n    \t已驗收的原創室內樂OGG目錄 (default \"assets/audio/hd/manifest.json\")\n  -outdoor string\n    \t戶外畫面樣本狀態 JSON (default \"docs/re/town-outdoor-sample.json\")\n  -outdoor-at-door\n    \t強制進入門口狀態（原版是移動到門的座標時才觸發）\n  -outdoor-at-edge\n    \t戶外畫面畫成走到地圖邊界的城門提示：地圖視窗換成林地圖，圖示列 DOOR 與 U-TURN\n  -outdoor-camera string\n    \t覆寫戶外鏡頭座標，格式 X,Y\n  -outdoor-frame int\n    \t覆寫隊伍標記的動畫畫格（-1 為沿用樣本） (default -1)\n  -outdoor-icons none\n    \t覆寫戶外圖示列，逗號分隔的 KOLMPICS 圖號；none 代表整列淨空\n  -outdoor-marker string\n    \t覆寫隊伍標記在視窗內的偏移，格式 列,欄\n  -outdoor-selected int\n    \t戶外圖示列白框的位置\n  -play-script string\n    \t城鎮遊玩的操作腳本，空白分隔：L R U D 是方向鍵、A S Z X 是斜走、< > 移動圖示白框、RET 執行\n  -portrait int\n    \tnewchar 場景使用的角色圖像圖號\n  -portrait-layout string\n    \t立繪版面 typed data (default \"assets/original-derived-data/portrait-layout.json\")\n  -quest-sites string\n    \t任務地點 typed data (default \"assets/original-derived-data/quest-sites.json\")\n  -roster string\n    \t角色槽位 typed data (default \"assets/original-derived-data/character-roster.json\")\n  -route-to x,y\n    \t印出從開場位置走到某一格的方向鍵序列（x,y）就離開；產生對拍腳本用\n  -save string\n    \t存檔路徑；客棧住宿時寫進這個檔（SPEC-006）\n  -scale int\n    \t視窗放大倍率 (default 3)\n  -scene string\n    \t要繪製的場景；預設 game 是互動遊玩，其餘場景名是對拍與截圖用的單張畫面 (default \"game\")\n  -script string\n    \t以空白分隔的操作腳本；每一步後截一張圖\n  -seed int\n    \t亂數種子，供可重播的屬性擲骰與標題序列使用 (default 1)\n  -shot string\n    \t單張截圖輸出路徑\n  -shot-dir string\n    \t批次截圖輸出目錄\n  -shot-steps string\n    \t只在這幾步截圖（逗號分隔的步號）；長路徑用它留檢查點，其餘只記軌跡\n  -spell-words string\n    \t法術名精靈語音節的中文注解表（SPEC-034） (default \"docs/i18n/spell-words-zh-Hant.json\")\n  -strings string\n    \t中文 UI 字串表 (default \"docs/i18n/newchar-zh-Hant.json\")\n  -text-log string\n    \t把每個第一次畫出的（字型, 字串）以 JSON 行寫進這個檔，供找中文模式的漏譯\n  -title-choice string\n    \t標題序列兩處亂數的取法：rng 依 seed 重播，first／second 固定取第一或第二個選項 (default \"rng\")\n  -title-frame int\n    \t只輸出標題序列展開後的第 N 個畫面到 -shot，供展示圖使用 (default -1)\n  -title-i18n string\n    \t開場字幕卡與書本封面的中文字幕 (default \"docs/i18n/title-zh-Hant.json\")\n  -title-sequence string\n    \t標題序列腳本（由 RE-047 從 TITLE.EXE 的 _main 轉寫） (default \"docs/re/title-sequence.json\")\n  -title-shot-dir string\n    \t把標題序列一輪的每個畫面輸出到這個目錄\n  -title-timeline string\n    \t把一輪標題序列的時間軸寫成 JSON 後結束\n  -town-buildings string\n    \t城鎮建築 typed data (default \"assets/original-derived-data/town-buildings.json\")\n  -town-i18n string\n    \t城鎮建築的譯文表 (default \"docs/i18n/town-zh-Hant.json\")\n  -town-text string\n    \t城鎮文字 typed data (default \"assets/original-derived-data/town-text.json\")\n  -town-topics string\n    \t城鎮話題 typed data (default \"assets/original-derived-data/town-keywords.json\")\n  -trace string\n    \t把每一步的狀態軌跡寫成 JSON：場景、城鎮／世界座標、戰鬥階段與結局段號\n  -trace-detail\n    \t軌跡多記指令列、游標與逐步的戰場；產生腳本用，收據不需要\n  -ui-fonts string\n    \t中文 UI 字模表目錄 (default \"assets/ui-font\")\n  -ui-i18n string\n    \tUI 文字庫（KOLDATA／BOOKDATA／ENDTXT）的繁體中文譯文 (default \"docs/i18n/ui-zh-Hant.json\")\n  -ui-text string\n    \tUI 文字庫 typed data (default \"assets/original-derived-data/ui-text.json\")\n  -version\n    \t顯示程式版本後結束\n  -wilderness-scenes string\n    \t野外治療那一條的六段敘述 typed data (default \"assets/original-derived-data/wilderness-scenes.json\")\n  -world-map string\n    \t野外地圖 typed data (default \"assets/original-derived-data/world-map.json\")\n  -world-phase int\n    \t雲層旋轉過的像素數\n  -world-pos string\n    \t覆寫野外世界座標，格式 X,Y\n  -world-prompts string\n    \t世界提示的完整段落譯表（TSV） (default \"docs/i18n/world-prompts-zh-Hant.tsv\")\n  -world-script string\n    \t野外的操作腳本；每一步後截一張圖\n  -world-sub string\n    \t覆寫野外次格座標，格式 次格X,次格Y\n  -world-time int\n    \t時段 0…4\n  -world-weather int\n    \t天候組 0…5\n"
+    },
+    {
+      "name": "helper-needs-mode",
+      "command": [
+        "/work/kol-sceneverify-final",
+        "-verify-lock-hp"
+      ],
+      "exit_code": 2,
+      "stderr": "XGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\nXGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\n驗收輔助參數必須同時指定 -verify-scenes\n"
+    },
+    {
+      "name": "helper-rejects-save",
+      "command": [
+        "/work/kol-sceneverify-final",
+        "-verify-scenes",
+        "-scene",
+        "play",
+        "-play-script",
+        "SPACE",
+        "-trace",
+        "/work/forbidden-trace.json",
+        "-shot-dir",
+        "/work/forbidden-shots",
+        "-save",
+        "/work/forbidden-save.json"
+      ],
+      "exit_code": 2,
+      "stderr": "XGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\nXGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\n場景驗收需要 play／flow 腳本、trace 與截圖，禁止寫入存檔；傷害倍率須為 1…100\n"
+    },
+    {
+      "name": "helper-rejects-range",
+      "command": [
+        "/work/kol-sceneverify-final",
+        "-verify-scenes",
+        "-scene",
+        "play",
+        "-play-script",
+        "SPACE",
+        "-trace",
+        "/work/forbidden-trace.json",
+        "-shot-dir",
+        "/work/forbidden-shots",
+        "-verify-attack",
+        "101"
+      ],
+      "exit_code": 2,
+      "stderr": "XGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\nXGB: conn.go:47: Could not get authority info: open /tmp/.Xauthority: no such file or directory\nXGB: conn.go:48: Trying connection without authority info...\n場景驗收需要 play／flow 腳本、trace 與截圖，禁止寫入存檔；傷害倍率須為 1…100\n"
+    }
+  ]
+}

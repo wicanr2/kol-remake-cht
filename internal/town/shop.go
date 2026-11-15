@@ -153,11 +153,14 @@ func (s *Session) StartShop() {
 // 與招募同伴那一份相同（RE-072／RE-075）。
 func (s *Session) showShopList() {
 	s.shop.stage = shopList
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.Detail = nil
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	s.clearSteedPic()
-	s.Inside.List = s.shopView()
+	s.setList(func(v *Session) *InnList { return v.shopView() })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -194,7 +197,8 @@ func (s *Session) MoveShop(delta int) {
 	if sh.cursor >= sh.top+ListRows {
 		sh.top = sh.cursor - ListRows + 1
 	}
-	s.Inside.List = s.shopView()
+	s.setList(func(v *Session) *InnList { return v.shopView() })
+
 }
 
 // shopAnswer 是商店流程裡對圖示的回應。
@@ -241,18 +245,25 @@ func (s *Session) shopAnswer(id int) {
 func (s *Session) showGood() {
 	s.shop.stage = shopConfirm
 	g := s.shop.goods[s.shop.cursor]
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	s.Inside.DialogZh = nil
 	if s.door.IsStable() {
-		s.Inside.Detail = nil
+		s.setDetail(func(v *Session) []Segment { return nil })
+
 		s.Inside.Steed = &SteedPic{Picture: g.Picture, Name: g.Name}
 		s.Inside.DialogRow = StablePic.AskRow
-		s.Inside.Dialog = s.priceLines(SteedOfferRecord, s.steedPrice(g))
+		s.setDialog(func(v *Session) []string {
+			return v.priceLines(
+				SteedOfferRecord, v.steedPrice(g))
+		})
+
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
 	}
-	s.Inside.Dialog = nonEmpty(s.uiLines(AskBuyRecord))
-	s.Inside.Detail = s.goodDetail(g)
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(AskBuyRecord)) })
+	s.setGoodDetail(g)
+
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
 
@@ -287,16 +298,20 @@ func (s *Session) buy() {
 		return
 	}
 	if s.Party[i].Gold < g.Price {
-		s.Inside.Detail = nil
-		s.shopSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.showShopList)
+		s.setDetail(func(v *Session) []Segment { return nil })
+
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.showShopList)
 		return
 	}
 	s.Party[i].Gold -= g.Price
 	s.syncParty()
 	if s.door.IsTavern() {
 		s.shop.stage = shopEat
-		s.Inside.Detail = nil
-		s.Inside.Dialog = nonEmpty(s.uiLines(AskEatRecord))
+		s.setDetail(func(v *Session) []Segment { return nil })
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(AskEatRecord)) })
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
@@ -316,15 +331,15 @@ func (s *Session) buy() {
 func (s *Session) buySteed(i int, g Good) {
 	price := s.steedPrice(g)
 	if s.Party[i].Gold < price {
-		s.Inside.Detail = nil
-		s.shopSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.showShopList)
+		s.setDetail(func(v *Session) []Segment { return nil })
+
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.showShopList)
 		return
 	}
 	s.Party[i].Gold -= price
-	lines := nonEmpty(s.uiLines(TakeReinsRecord))
-	if s.Party[i].Steed != nil {
-		lines = append(nonEmpty(s.uiLines(GiveReinsRecord)), lines...)
-	}
+	hadSteed := s.Party[i].Steed != nil
 	steed := g
 	s.Party[i].Steed = &steed
 	// 資料頁那一份與招募清單共用指標，複製一份再改移動率。
@@ -334,8 +349,15 @@ func (s *Session) buySteed(i int, g Good) {
 		s.Party[i].Sheet = &copied
 	}
 	s.syncParty()
-	s.Inside.Detail = nil
-	s.shopSay(lines, s.showShopList)
+	s.setDetail(func(v *Session) []Segment { return nil })
+
+	s.shopSaySource(func(v *Session) []string {
+		lines := nonEmpty(v.uiLines(TakeReinsRecord))
+		if hadSteed {
+			lines = append(nonEmpty(v.uiLines(GiveReinsRecord)), lines...)
+		}
+		return lines
+	}, s.showShopList)
 }
 
 // finishBuy 把東西放進背包；當場吃掉就不佔格子。背包滿了要講記錄 0xA2。
@@ -352,8 +374,11 @@ func (s *Session) finishBuy(eaten bool) {
 	}
 	slot := s.Party[i].emptyPackSlot()
 	if slot < 0 {
-		s.Inside.Detail = nil
-		s.shopSay(nonEmpty(s.uiLines(BackpackFullRecord)), s.showShopList)
+		s.setDetail(func(v *Session) []Segment { return nil })
+
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(BackpackFullRecord))
+		}, s.showShopList)
 		return
 	}
 	s.Party[i].putPack(slot, g)
@@ -385,10 +410,12 @@ func (s *Session) endShop() {
 	if s.Inside == nil || s.door == nil {
 		return
 	}
-	s.Inside.List = nil
-	s.Inside.Detail = nil
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	s.clearSteedPic()
-	s.Inside.Dialog = s.greeting()
+	s.setDialog(func(v *Session) []string { return v.greeting() })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 }
@@ -525,8 +552,12 @@ func (s *Session) offerFit(member, slot int) {
 	}
 	s.shop.stage = shopFit
 	s.shop.member, s.shop.slot, s.shop.fit = member, slot, want
-	s.Inside.Detail = nil
-	s.Inside.Dialog = s.priceLines(FitOfferRecord, FitCost(g))
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setDialog(func(v *Session) []string {
+		return v.priceLines(
+			FitOfferRecord, FitCost(g))
+	})
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -542,7 +573,9 @@ func (s *Session) fitAnswer(yes bool) {
 		return
 	}
 	if s.Party[member].Gold < cost {
-		s.shopSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.packIt)
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.packIt)
 		return
 	}
 	s.Party[member].Gold -= cost
@@ -554,8 +587,11 @@ func (s *Session) fitAnswer(yes bool) {
 
 // packIt 是不改也不穿：東西留在背包裡（記錄 0x5D）。
 func (s *Session) packIt() {
-	s.Inside.Detail = nil
-	s.shopSay(nonEmpty(s.uiLines(PackedRecord)), s.showShopList)
+	s.setDetail(func(v *Session) []Segment { return nil })
+
+	s.shopSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(PackedRecord))
+	}, s.showShopList)
 }
 
 // equip 把背包那一格與對應的穿戴槽對調，與原版 `sub_19A87` 相同。
@@ -574,8 +610,11 @@ func (s *Session) equip(member, slot int) {
 	item := g
 	m.Worn[g.Position] = &item
 	s.syncParty()
-	s.Inside.Detail = nil
-	s.shopSay(nonEmpty(s.uiLines(EquipRecord)), s.showShopList)
+	s.setDetail(func(v *Session) []Segment { return nil })
+
+	s.shopSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(EquipRecord))
+	}, s.showShopList)
 }
 
 // memberSize 是角色的體型（角色記錄 0x1F）。沒有資料頁就當 0，合身一定不成立。
@@ -607,11 +646,12 @@ func (s *Session) priceLines(intro, price int) []string {
 // 甲冑調整（RE-075）。TRAIN 圖示由旗標 byte 1 的 bit1 與 bit3 給：
 // bit1 是把身上的甲冑改到合身，bit3 是鍛造。
 //
-// **鍛造刻意不做**（RE-134）：入口判準是物品記錄 +0x0F 的 bit5，而三個母體逐筆
-// 掃過之後，唯一叫 Ingot 的東西（城 5 的 Copper Ingot）那一位是零，有那一位的
-// 全是 Cloth Pants 與 Leather Hood——**原版玩家走不到這一條**。說明書寫的是設計
-// 意圖，資料沒跟上。照抄流程容易，但做出來是一條走不到的路，而入口條件錯了會讓
-// 錯的東西變成武器。
+// 武器入口接SPEC-045已核准的重製打造，不代表原版鍛造已解出。
+// RE-134曾推論沒有可鍛造的錠；2026-10-28重新抽取鎖定ZIP，
+// 確認Copper Ingot的記錄+0x0F為0，但任務獎勵Magic Ingot與Black Ingot均為0x20。
+// 舊盤點不能證明全域不可達。原版取得與完整鍛造流程仍未知，不在此猜補規則。
+// 資料與勘誤入口：docs/verification/english-support-20261027/arena-smith-inventory.json
+// 及docs/re/RESEARCH-LOG.md的「RE-134金屬錠來源範圍勘誤」。
 
 // 甲冑調整用得到的記錄。
 const (
@@ -640,8 +680,7 @@ func (s *Session) StartTrain() {
 		s.startAdjust()
 		return
 	}
-	// 鍛造那一條原版走不到（見上面），只記一筆。
-	s.note(iconName(IconTrain))
+	s.startForge()
 }
 
 // startAdjust 掃過頭、軀幹、腿三個部位，把不合身的挑出來。
@@ -666,7 +705,9 @@ func (s *Session) startAdjust() {
 		pending = append(pending, adjustEntry{Position: pos, Size: want})
 	}
 	if total == 0 {
-		s.say(nonEmpty(s.uiLines(ArmourFitsRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ArmourFitsRecord))
+		}, nil)
 		return
 	}
 	s.shop = &shopState{stage: shopAdjust, member: i, adjust: pending, fit: total}
@@ -678,17 +719,22 @@ func (s *Session) startAdjust() {
 func (s *Session) adjustNotice(n int) {
 	sh := s.shop
 	if n >= len(sh.adjust) {
-		s.Inside.Dialog = s.priceLines(FitOfferRecord, sh.fit)
+		s.setDialog(func(v *Session) []string {
+			return v.priceLines(
+				FitOfferRecord, sh.fit)
+		})
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
 	}
 	// 記錄 0x3A 結尾的 `]` 是部位名前面那個空白。
-	part := s.uiRecord(BodyPartRecord + sh.adjust[n].Position)
-	lines := []string{strings.TrimRight(s.uiRaw(ArmourPrefixRecord)+part, " ")}
-	lines = append(lines, nonEmpty(s.uiLines(ArmourSuffixRecord))...)
+	partRecord := BodyPartRecord + sh.adjust[n].Position
 	next := n + 1
-	s.shopSay(lines, func() { s.adjustNotice(next) })
+	s.shopSaySource(func(v *Session) []string {
+		lines := []string{strings.TrimRight(v.uiRaw(ArmourPrefixRecord)+v.uiRecord(partRecord), " ")}
+		return append(lines, nonEmpty(v.uiLines(ArmourSuffixRecord))...)
+	}, func() { s.adjustNotice(next) })
 }
 
 // adjustAnswer 是總價那一問的回答。
@@ -700,7 +746,9 @@ func (s *Session) adjustAnswer(yes bool) {
 	}
 	i := sh.member
 	if s.Party[i].Gold < sh.fit {
-		s.shopSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.endShop)
+		s.shopSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.endShop)
 		return
 	}
 	s.Party[i].Gold -= sh.fit

@@ -1,0 +1,1026 @@
+{
+  "status": "PROTOTYPE_ONLY",
+  "production_changed": false,
+  "formal_game_source_unchanged": true,
+  "generator_sha256": "ed20e8cc9c93eb05c091d8c379cd47f6d51099985141df0cc25e69d05d397520",
+  "capture_generator_sha256": "2315d811480416aa1eb01c32215e474938aeaef5b4322a274bbf70c07a395907",
+  "capture_html_sha256": "d02815be18fc20ebebc95e1b57084a8da2874a344dc6dc4a0da008632e113c17",
+  "cases": [
+    "current",
+    "rounded",
+    "original",
+    "sourceserif4",
+    "atkinsonhyperlegiblenext",
+    "ibmplexmono"
+  ],
+  "labels": {
+    "current": "現有 HD 字型：Noto Serif",
+    "rounded": "現有選項：粉圓柔邊",
+    "original": "原版點陣",
+    "sourceserif4": "Source Serif 4",
+    "atkinsonhyperlegiblenext": "Atkinson Hyperlegible Next",
+    "ibmplexmono": "IBM Plex Mono"
+  },
+  "notes": {
+    "current": "現行HD原樣，作比較基準。",
+    "rounded": "正式程式已有的選項，英數也會替換。",
+    "original": "沿原版BOOKDATA／KOLDATA字模，未有的標點沿現有字模。",
+    "sourceserif4": "書頁感的襯線字，適合敘述。",
+    "atkinsonhyperlegiblenext": "偏重字形辨識的無襯線字，適合小字與數字。",
+    "ibmplexmono": "現代等寬字，適合表格與裝備數字。"
+  },
+  "states": {
+    "current": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    },
+    "rounded": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    },
+    "original": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    },
+    "sourceserif4": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    },
+    "atkinsonhyperlegiblenext": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    },
+    "ibmplexmono": {
+      "dialogue": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      },
+      "sheet": {
+        "snapshot": {
+          "ending": {
+            "armed": false,
+            "panel": 0
+          },
+          "scene": "flow:town",
+          "town": {
+            "at_door": true,
+            "door": {
+              "index": 1,
+              "name": "Trollsbane Inn"
+            },
+            "left_town": false,
+            "mode": 2,
+            "party": [
+              "aBcD gold=1499 wounds=0 reported=1 quests=3,0,0,0,0,0 carried=1"
+            ],
+            "town": 1,
+            "x": 50,
+            "y": 42
+          }
+        },
+        "model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+      }
+    }
+  },
+  "builds": {
+    "original": {
+      "changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "fallback": [
+        125,
+        126,
+        183,
+        215,
+        8211,
+        8212,
+        8230
+      ],
+      "axes": [],
+      "cjk_sha256": "8f729d66efbb586cc395b86af0221d12e7d80428a6aa6a188d77280bbc23f5ec",
+      "files": {
+        "font-atlas.json": "e9437b96703dec2b1b7fdd01cedde3a1cc9c2ff5f7f4f9af1874a7fc00df3747",
+        "manifest.json": "49a131a46b178e8f68603d89158373b6fef8e81ae054a288261f5af5d3ee863d",
+        "font-LICENSE.txt": "5bb218343ded506b258d86186d460fc47d9b6b28f0e642cf32676c396b7df763",
+        "font-atlas.png": "0e59ee6321d02c04043726c385e653eb62e8883602f4313a59b84a85a3ba4be0"
+      }
+    },
+    "sourceserif4": {
+      "changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        183,
+        215,
+        8211,
+        8212,
+        8230
+      ],
+      "fallback": [],
+      "axes": [
+        {
+          "name": "Weight",
+          "value": 400
+        },
+        {
+          "name": "Optical Size",
+          "value": 18
+        }
+      ],
+      "cjk_sha256": "8f729d66efbb586cc395b86af0221d12e7d80428a6aa6a188d77280bbc23f5ec",
+      "files": {
+        "font-atlas.json": "37f4508f946fddff123c061e60ef5821ec4d04614030780509082c6cf7efeffc",
+        "manifest.json": "3d0a75af97963614bee4cb8d7c57cbfdca0c8f19012772b44f0b108bb47a178c",
+        "font-LICENSE.txt": "08cdc9c4258b4edbb833ca208cc13c868dff5905f620b057cdd2f83642751428",
+        "font-atlas.png": "13cf68733a368097cb9a183375097d2b8b78a28945fa855448ee89f90d075ef3"
+      }
+    },
+    "atkinsonhyperlegiblenext": {
+      "changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        183,
+        215,
+        8211,
+        8212,
+        8230
+      ],
+      "fallback": [],
+      "axes": [
+        {
+          "name": "Weight",
+          "value": 400
+        }
+      ],
+      "cjk_sha256": "8f729d66efbb586cc395b86af0221d12e7d80428a6aa6a188d77280bbc23f5ec",
+      "files": {
+        "font-atlas.json": "cd71021957b9e76393cea87b77a0895e858d13d812ac52132ca72be223fe69a1",
+        "manifest.json": "ccb9bec03649b126bf473e7902bd073ab3cafaffa04595d8466e5476f9c2e7fa",
+        "font-LICENSE.txt": "31af17df18c4a2548020dd2b2a6c378c72e3fb1c3093b71dcadd0ef7967b3d8f",
+        "font-atlas.png": "82e2386fd3715af8a05d19b462e751725fc2a418e855618852db591a0c6a9874"
+      }
+    },
+    "ibmplexmono": {
+      "changed": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        183,
+        215,
+        8211,
+        8212,
+        8230
+      ],
+      "fallback": [],
+      "axes": [],
+      "cjk_sha256": "8f729d66efbb586cc395b86af0221d12e7d80428a6aa6a188d77280bbc23f5ec",
+      "files": {
+        "font-atlas.json": "6a191939284061c158108f9d6036fef58002bb4d9d339c58aed15b0d067fea16",
+        "manifest.json": "98a3dbc411a15d4fc9e21e9f70b6da6652abbbcb85217d0c1c0e08894ad11a8c",
+        "font-LICENSE.txt": "6330ad05a53c9a6b42e565fef03a9a1c03b4128f19909522151dec8d086d5621",
+        "font-atlas.png": "b92847c619a29ca0f6e157b718d22500306df4d773d387001febfb809bc14c00"
+      }
+    }
+  },
+  "source_fonts": {
+    "sourceserif4": {
+      "family": "sourceserif4",
+      "commit": "08dc85da6bca7ae308a6f1d38d0b137465646071",
+      "ttf": "SourceSerif4[opsz,wght].ttf",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/08dc85da6bca7ae308a6f1d38d0b137465646071/ofl/sourceserif4",
+      "files": {
+        "SourceSerif4[opsz,wght].ttf": {
+          "url": "https://raw.githubusercontent.com/google/fonts/08dc85da6bca7ae308a6f1d38d0b137465646071/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf",
+          "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+          "git_blob": "40bbb58cb58e893ad0470f0bb291e096c73d3554"
+        },
+        "DESCRIPTION.en_us.html": {
+          "url": "https://raw.githubusercontent.com/google/fonts/08dc85da6bca7ae308a6f1d38d0b137465646071/ofl/sourceserif4/DESCRIPTION.en_us.html",
+          "sha256": "5c8231a66e006c73ed280c8066bc4fea4601e9c40bf84e6171de945ed3cfc291",
+          "git_blob": "44eed2eefb388a6aa3aeefa23dc84a3305d0c1bc"
+        },
+        "METADATA.pb": {
+          "url": "https://raw.githubusercontent.com/google/fonts/08dc85da6bca7ae308a6f1d38d0b137465646071/ofl/sourceserif4/METADATA.pb",
+          "sha256": "f7b88902c1d2f41839a3f7bf6723d1e64044c7c183b82871ce770a95f24b84e3",
+          "git_blob": "d11fa635f826bd90df219bf574e0fe83fff531a6"
+        },
+        "OFL.txt": {
+          "url": "https://raw.githubusercontent.com/google/fonts/08dc85da6bca7ae308a6f1d38d0b137465646071/ofl/sourceserif4/OFL.txt",
+          "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+          "git_blob": "318074ec9d43c936a56ee1dae92999f4df073ce8"
+        }
+      }
+    },
+    "atkinsonhyperlegiblenext": {
+      "family": "atkinsonhyperlegiblenext",
+      "commit": "95f4904fc8bcf26d3420fe315560c96417c6dec7",
+      "ttf": "AtkinsonHyperlegibleNext[wght].ttf",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/atkinsonhyperlegiblenext",
+      "files": {
+        "AtkinsonHyperlegibleNext[wght].ttf": {
+          "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf",
+          "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
+          "git_blob": "92a357554bdcca62a7e80d5e3724bf4eb8932e5e"
+        },
+        "METADATA.pb": {
+          "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/atkinsonhyperlegiblenext/METADATA.pb",
+          "sha256": "9d0050e8a74b976099f69ba23a25063b60deeb91eae89388bb20dffb5b4a5669",
+          "git_blob": "46bf17848ee7f9a3f7aabe51cd10e8f47089c853"
+        },
+        "OFL.txt": {
+          "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/atkinsonhyperlegiblenext/OFL.txt",
+          "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+          "git_blob": "88955733b80000358ef3e5521f3369b276e066a9"
+        }
+      }
+    },
+    "ibmplexmono": {
+      "family": "ibmplexmono",
+      "commit": "01d5d9f05246fb7090a8403b81257535cb1a088b",
+      "ttf": "IBMPlexMono-Regular.ttf",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/01d5d9f05246fb7090a8403b81257535cb1a088b/ofl/ibmplexmono",
+      "files": {
+        "IBMPlexMono-Regular.ttf": {
+          "url": "https://raw.githubusercontent.com/google/fonts/01d5d9f05246fb7090a8403b81257535cb1a088b/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+          "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+          "git_blob": "0c9770d5183ba60dc4350d3e011b782a320761ae"
+        },
+        "DESCRIPTION.en_us.html": {
+          "url": "https://raw.githubusercontent.com/google/fonts/01d5d9f05246fb7090a8403b81257535cb1a088b/ofl/ibmplexmono/DESCRIPTION.en_us.html",
+          "sha256": "4469fa92d361b52fb781cf68b36252e4df6d9c19a4eb3db052c5f760d4cac540",
+          "git_blob": "25d900f722925b64d6d7daa656961854f13f0e6b"
+        },
+        "METADATA.pb": {
+          "url": "https://raw.githubusercontent.com/google/fonts/01d5d9f05246fb7090a8403b81257535cb1a088b/ofl/ibmplexmono/METADATA.pb",
+          "sha256": "006b605a8a45174a3f8ad9456006233ff8f13cf3cae7fe7602904334dc323c7c",
+          "git_blob": "29a9cb468609fda640a0c866f66827ac940ba3b6"
+        },
+        "OFL.txt": {
+          "url": "https://raw.githubusercontent.com/google/fonts/01d5d9f05246fb7090a8403b81257535cb1a088b/ofl/ibmplexmono/OFL.txt",
+          "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+          "git_blob": "c35c4c618fab33da8695177b3a6cefe0810b7b28"
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "current-dialogue.png": {
+      "sha256": "5c0a3fd8f4872a173f16eeffd6233242c356ff3c4b3f743ef2acfae51e3ddfea",
+      "source": "review/current-dialogue.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "current-dialogue-150.png": {
+      "sha256": "f2868717ac3712cd718c8475ce4ea656ffde2700da2703df38decb4dc5b1942f",
+      "source": "review/current-dialogue-150.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "current-sheet.png": {
+      "sha256": "cdd4661808715d7d73f61a577378262b57be0aa5e7f3f60352fa8521900e8805",
+      "source": "review/current-sheet.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "rounded-dialogue.png": {
+      "sha256": "c30791985f3be4424dac3d1a15eb5d522d57635899b27f2cd9499229484dc1b3",
+      "source": "review/rounded-dialogue.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "rounded-dialogue-150.png": {
+      "sha256": "bb60f71c924556c710dca41b754964a7a663915b4a7b7849162875ff1f6116ce",
+      "source": "review/rounded-dialogue-150.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "rounded-sheet.png": {
+      "sha256": "2eb6b30d300fe326d08cc844caa5e241b4dddf86a8301556b3b746f6f588902a",
+      "source": "review/rounded-sheet.png",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8"
+    },
+    "original-dialogue.png": {
+      "sha256": "a9f4e335a1bf2b0b877a24d1c3d23af3c424938bba381fec519d4bcdb444830a",
+      "source": "review-fit/original-dialogue.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "original-dialogue-150.png": {
+      "sha256": "c8ed1d495865b87c3e4730c51d83d183181875fc7067916dbc3b0e299ab73b61",
+      "source": "review-fit/original-dialogue-150.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "original-sheet.png": {
+      "sha256": "831118bd025ec0e7153139bd8091c65714a0ec92295b55c5702b38c764d19183",
+      "source": "review-fit/original-sheet.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "sourceserif4-dialogue.png": {
+      "sha256": "0c801854337d1c01980b62a02af01c9aad1d0f19a359384436541852c444c25b",
+      "source": "review-fit/sourceserif4-dialogue.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "sourceserif4-dialogue-150.png": {
+      "sha256": "a656bbf7bbb9f00654ccd0ebd881b7f5199d36195514514bf873d66787158d6c",
+      "source": "review-fit/sourceserif4-dialogue-150.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "sourceserif4-sheet.png": {
+      "sha256": "a067a12b191063996e6079e5099e684d53ecfbc4167c672ab07c7d376b5dbdc7",
+      "source": "review-fit/sourceserif4-sheet.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "atkinsonhyperlegiblenext-dialogue.png": {
+      "sha256": "86615c86b5ba1b40b113b2ae74bdd52a5d6f44b65fb75a5717f1f9e4490dc7dc",
+      "source": "review-fit/atkinsonhyperlegiblenext-dialogue.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "atkinsonhyperlegiblenext-dialogue-150.png": {
+      "sha256": "dcf16df2e3298cdfbc8e67658f620d5c7aaece0f55481698ad08752d2cfee1cd",
+      "source": "review-fit/atkinsonhyperlegiblenext-dialogue-150.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "atkinsonhyperlegiblenext-sheet.png": {
+      "sha256": "7e8f3b8ed86f550b0ea8196c3ebd9b63cff74c2fd913599042c8806014eb47da",
+      "source": "review-fit/atkinsonhyperlegiblenext-sheet.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "ibmplexmono-dialogue.png": {
+      "sha256": "023373e64480863a1b7540b7cafa5af7267ea82739c7ab48d5585ad65e26c2ed",
+      "source": "review-fit/ibmplexmono-dialogue.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "ibmplexmono-dialogue-150.png": {
+      "sha256": "351a40182e55456aa7d76a49f8ace53371021cee412fc744c02a879903e91bd2",
+      "source": "review-fit/ibmplexmono-dialogue-150.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    },
+    "ibmplexmono-sheet.png": {
+      "sha256": "a783b02282e84fdde27e10028dd3efe9016c0705d0a5eb402e65ad966ebf523e",
+      "source": "review-fit/ibmplexmono-sheet.png",
+      "binary_sha256": "2b348a522d282bc2ccb4175ce641180504b12fb12b54a5072922b7f49708fcb9"
+    }
+  },
+  "html_changes": [
+    "現有／粉圓使用正式程式畫格，其他四種使用標籤縮字原型",
+    "修正hidden樣式，補來源連結"
+  ],
+  "output_files": {
+    "atkinsonhyperlegiblenext-dialogue-150.png": "dcf16df2e3298cdfbc8e67658f620d5c7aaece0f55481698ad08752d2cfee1cd",
+    "index.html": "e14b964027c0c5156bc1d990dbb331134159e65d63cc2e6e80f96846ffd87da6",
+    "rounded-sheet.png": "2eb6b30d300fe326d08cc844caa5e241b4dddf86a8301556b3b746f6f588902a",
+    "atkinsonhyperlegiblenext-sheet.png": "7e8f3b8ed86f550b0ea8196c3ebd9b63cff74c2fd913599042c8806014eb47da",
+    "comparison.png": "e44e6a636434552de50a3e8398173a0ca75448e0217fc30405e85d97ae663e6e",
+    "ibmplexmono-dialogue.png": "023373e64480863a1b7540b7cafa5af7267ea82739c7ab48d5585ad65e26c2ed",
+    "rounded-dialogue-150.png": "bb60f71c924556c710dca41b754964a7a663915b4a7b7849162875ff1f6116ce",
+    "current-dialogue-150.png": "f2868717ac3712cd718c8475ce4ea656ffde2700da2703df38decb4dc5b1942f",
+    "sourceserif4-dialogue-150.png": "a656bbf7bbb9f00654ccd0ebd881b7f5199d36195514514bf873d66787158d6c",
+    "sourceserif4-sheet.png": "a067a12b191063996e6079e5099e684d53ecfbc4167c672ab07c7d376b5dbdc7",
+    "current-sheet.png": "cdd4661808715d7d73f61a577378262b57be0aa5e7f3f60352fa8521900e8805",
+    "ibmplexmono-sheet.png": "a783b02282e84fdde27e10028dd3efe9016c0705d0a5eb402e65ad966ebf523e",
+    "original-sheet.png": "831118bd025ec0e7153139bd8091c65714a0ec92295b55c5702b38c764d19183",
+    "ibmplexmono-dialogue-150.png": "351a40182e55456aa7d76a49f8ace53371021cee412fc744c02a879903e91bd2",
+    "original-dialogue-150.png": "c8ed1d495865b87c3e4730c51d83d183181875fc7067916dbc3b0e299ab73b61",
+    "original-dialogue.png": "a9f4e335a1bf2b0b877a24d1c3d23af3c424938bba381fec519d4bcdb444830a",
+    "current-dialogue.png": "5c0a3fd8f4872a173f16eeffd6233242c356ff3c4b3f743ef2acfae51e3ddfea",
+    "sourceserif4-dialogue.png": "0c801854337d1c01980b62a02af01c9aad1d0f19a359384436541852c444c25b",
+    "rounded-dialogue.png": "c30791985f3be4424dac3d1a15eb5d522d57635899b27f2cd9499229484dc1b3",
+    "atkinsonhyperlegiblenext-dialogue.png": "86615c86b5ba1b40b113b2ae74bdd52a5d6f44b65fb75a5717f1f9e4490dc7dc"
+  },
+  "preview_overlay_sha256": "3cd15a3318b8cce72d2a85317692397267b54b32cd42fedb4ed813111b63c46b",
+  "preview_replacement_sha256": "0786d98b148c9f9dd867646dcd6034ba992756f6b54bdbce0c4ed93681986c12",
+  "proposal": "保留現有／粉圓，新增原版點陣與三款現代英文；英文與中文分開記住，沿F3與F10；待使用者選擇",
+  "limits": [
+    "外觀比較，尚未接F3新選項或保存新偏好",
+    "只驗隔離HD字模、對話與人物頁",
+    "原版點陣不存在的標點沿現有字模",
+    "正式接入前仍需英文／繁中、EGA／HD及存讀檔回歸"
+  ]
+}

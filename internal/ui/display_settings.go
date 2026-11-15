@@ -38,11 +38,36 @@ func MusicControlLabel(enabled bool) string {
 	return "配樂 關F9"
 }
 
+func musicControlText(t Translator, enabled bool) string {
+	if englishText(t) {
+		if enabled {
+			return t.T("remake.music.on")
+		}
+		return t.T("remake.music.off")
+	}
+	return MusicControlLabel(enabled)
+}
+
 func DrawMusicControl(dst *ebiten.Image, f *font.Font, enabled bool) error {
+	return drawMusicControlLabel(dst, f, MusicControlLabel(enabled))
+}
+
+func DrawMusicControlLocalized(dst *ebiten.Image, f *font.Font, t Translator, enabled bool) error {
+	label := MusicControlLabel(enabled)
+	if englishText(t) {
+		key := "remake.music.small.off"
+		if enabled {
+			key = "remake.music.small.on"
+		}
+		label = t.T(key)
+	}
+	return drawMusicControlLabel(dst, f, label)
+}
+
+func drawMusicControlLabel(dst *ebiten.Image, f *font.Font, text string) error {
 	r := MusicControl
 	dst.SubImage(r).(*ebiten.Image).Fill(color.RGBA{214, 183, 112, 255})
 	dst.SubImage(r.Inset(1)).(*ebiten.Image).Fill(color.RGBA{18, 26, 34, 255})
-	text := MusicControlLabel(enabled)
 	w, h := f.Measure(text)
 	if w > r.Dx()-4 || h > r.Dy()-4 {
 		return fmt.Errorf("配樂控制文字超界")
@@ -149,5 +174,9 @@ func DrawDisplaySettings(dst *ebiten.Image, f *font.Font, t Translator, s Displa
 		}
 	}
 	box(DisplayControls.Button, gold, color.RGBA{18, 26, 34, 255})
-	return label(DisplayControls.Button.Inset(2), t.T("Display F10"), ink, true)
+	buttonText := t.T("Display F10")
+	if englishText(t) {
+		buttonText = t.T("remake.toolbar.display")
+	}
+	return label(DisplayControls.Button.Inset(2), buttonText, ink, true)
 }

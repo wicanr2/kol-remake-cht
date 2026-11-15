@@ -253,7 +253,7 @@ func NewQuest(site *Site, party []Member, monster Monster, field *Field) *State 
 		strength := Nourished(m.Strength, m.Nutrition)
 		s.Actors[i] = Actor{Kind: PartyKind, Side: SideParty,
 			X: site.PartyX[i], Y: site.PartyY[i],
-			Name: m.Name, Member: i,
+			Name: m.Name, Member: i, Ward: m.Ward,
 			Level: level, Foresight: m.Foresight, Size: m.Size,
 			Strength: strength, Quickness: m.Quickness, Intellect: m.Intellect,
 			Attack: m.Attack, Parry: m.Parry, Weapon: m.Weapon,

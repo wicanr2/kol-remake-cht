@@ -1,0 +1,6376 @@
+{
+  "status": "INVENTORY_ONLY",
+  "original_named_items": 364,
+  "approved_new_named_items": [
+    "Copper Sword",
+    "Magic Sword",
+    "Black Sword",
+    "Copper Mail",
+    "Magic Mail",
+    "Black Mail"
+  ],
+  "total_named_items": 370,
+  "semantic_record_variants": 687,
+  "inputs": {
+    "assets/original-derived-data/character-roster.json": "d2b3666b606f7281845f9032673d80333132a65f938f7a5e1298a66ee2eb5413",
+    "assets/original-derived-data/creation-start.json": "4d32f3a56bca422f85317ab88959ace98687e459ed9f9d8d2f475b1810667c1a",
+    "assets/original-derived-data/items.json": "aa8c1377be9428fe49b15fefa12bf42802786aecc6a39950d28d66867d7bf0c2",
+    "assets/original-derived-data/monsters.json": "8d6f595c7809083cac60db523bee2edfd691207cee280b3e10aac397e3c70f6e",
+    "assets/original-derived-data/quest-sites.json": "ed6a1238a1eb1e51008db7b84fa4234735c41283a28ce9c48a7eaf679151dd2a",
+    "assets/original-derived-data/town-buildings.json": "d6d86b36008224435e31de93404269232a01416211c6e29e1295880c4c92008f"
+  },
+  "items": [
+    {
+      "name": "Aged Ale",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Air",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/25/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/25/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/25/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/25/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Ale",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/7",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/2",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Apples",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/8",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Aquamarine",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ash Wood",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Awl",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/21"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bag Of Coins",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/23"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Barbut Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/0/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/1/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/5/equipment/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 7
+    },
+    {
+      "name": "Basinet",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/49",
+        "assets/original-derived-data/monsters.json/monsters/1/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/1/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Bastard Swrd",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/6",
+        "assets/original-derived-data/monsters.json/monsters/10/equipment_variants/2/items/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/5",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/11/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Battle Axe",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/backpack/0",
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/0",
+        "assets/original-derived-data/character-roster.json/slots/5/in_hand",
+        "assets/original-derived-data/character-roster.json/slots/6/equipment/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Beans",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/5",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/0",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Beef Jerkey",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/5/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Beefsteak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Belt",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Better Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Birch Beer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Biscuits",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/7",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bitter",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Black Bread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Black Choker",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/8/equipment/7",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/6/order/token_record",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/11/order/token_record"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Black Hat",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Black Ingot",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/14/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Black Lotus",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Black Puddin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Blom Hammer",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/18/weapon",
+        "assets/original-derived-data/monsters.json/monsters/18/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/18/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/18/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Blue Chain",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/17/order/token_record"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Blue Paint",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/19"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Blue Vial",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/11/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/7/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bone Club",
+      "kinds": [
+        1,
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/2/weapon",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/5/weapon",
+        "assets/original-derived-data/monsters.json/monsters/5/equipment_variants/0/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Boulder",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        10,
+        14,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/0/items/5",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/1/items/5",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/2/items/5",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/3/items/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 12
+    },
+    {
+      "name": "Bracelet",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/9",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Bran Muffins",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brandy",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brass Bowl",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/17"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brass Buckle",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/27"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brass Goblet",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brass Medal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/16"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Breaded Fish",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Breastplate",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/17/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/17/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/17/equipment_variants/1/items/2",
+        "assets/original-derived-data/monsters.json/monsters/17/equipment_variants/3/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Breatsplate",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/17/equipment_variants/2/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Briar Pipe",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Brigandine",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/50",
+        "assets/original-derived-data/items.json/items/51",
+        "assets/original-derived-data/monsters.json/monsters/1/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/0/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Brigandine L",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/8/equipment/2",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/20",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/2/goods/23"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Brigandine T",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/8/equipment/1",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/19",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/2/goods/22",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/22"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Broach",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Broadaxe",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/9",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/29/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/30/equipment_variants/1/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Broadsword",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/backpack/2",
+        "assets/original-derived-data/character-roster.json/slots/3/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/1/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/3/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Bronk Eggs",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bronze Idol",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/26"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bronze Tin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Bronze Vial",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Buckler",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/58",
+        "assets/original-derived-data/monsters.json/monsters/1/shield",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/0/items/4",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/1/items/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Butter",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Canteen",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/23"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Canvas Sack",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cape",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/equipment/3",
+        "assets/original-derived-data/character-roster.json/slots/2/equipment/3",
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/3",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Carnelian",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Carved Pipe",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cask Of Ale",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Chain Coif",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/8/equipment/0",
+        "assets/original-derived-data/character-roster.json/slots/9/equipment/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Chain Pants",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/5/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/9/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/11/equipment/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "Chain Shirt",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/5/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/9/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/11/equipment/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 7
+    },
+    {
+      "name": "Charcoal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Choker",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cigars",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cloth Aketon",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/35",
+        "assets/original-derived-data/monsters.json/monsters/22/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/1/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Cloth Hood",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/34",
+        "assets/original-derived-data/monsters.json/monsters/22/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/1/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Cloth Pants",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/36",
+        "assets/original-derived-data/monsters.json/monsters/22/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/0/items/3",
+        "assets/original-derived-data/monsters.json/monsters/22/equipment_variants/1/items/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Club",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/backpack/1",
+        "assets/original-derived-data/character-roster.json/slots/9/backpack/0",
+        "assets/original-derived-data/items.json/items/15",
+        "assets/original-derived-data/monsters.json/monsters/3/weapon"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Coat Of Arms",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/7/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/11/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cognac",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Comb",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Conical Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/44",
+        "assets/original-derived-data/monsters.json/monsters/4/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/1/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Copper Box",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Copper Ingot",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Copper Ring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Corn Bread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Courage Coat",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/11/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Crown",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/16"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Crystal Cup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cuirbolli Ch",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/42",
+        "assets/original-derived-data/monsters.json/monsters/7/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/1/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 11
+    },
+    {
+      "name": "Cuirbolli H",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Cuirbolli L",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/11",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/14",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Cuirbolli Pt",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/43",
+        "assets/original-derived-data/monsters.json/monsters/7/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/0/items/3",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/1/items/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 7
+    },
+    {
+      "name": "Cuirbolli T",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/10",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/13",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Dagger",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/1",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/11/goods/0",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/2/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Darkbeer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Death Blade",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/21/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Diamond",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/12",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Dress Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Dried Fish",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/4/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Dwarf Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Earring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/2",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Earth",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/14/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/14/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/14/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/14/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Eel",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Elf Bow",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        14,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/in_hand",
+        "assets/original-derived-data/character-roster.json/slots/8/in_hand",
+        "assets/original-derived-data/character-roster.json/slots/9/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/19/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Emerald",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Eyren Clams",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fancy Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fine Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/27"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fine Cheese",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fire",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/20/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/20/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/20/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/20/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Fire Staff",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/20/weapon",
+        "assets/original-derived-data/monsters.json/monsters/20/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/20/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/20/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Flail",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/21",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/20",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/11/goods/19",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/2/goods/16"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Flash Paper",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Flask Of Oil",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/8/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/3/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Flying Cloak",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/2/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fresh Bread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/12",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Fresh Crab",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fresh Veal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Frogs Legs",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/5",
+        "assets/original-derived-data/character-roster.json/slots/5/equipment/5",
+        "assets/original-derived-data/items.json/items/32",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Cap",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/29",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/0",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Cape",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/33",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Pants",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/31",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/2",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Shirt",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/30",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/1",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Fur Vest",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/6/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/1/items/2",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/2/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Furs",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/2/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/1/items/2",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/2/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Gauntlets",
+      "kinds": [
+        0,
+        2
+      ],
+      "positions": [
+        4
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/equipment/4",
+        "assets/original-derived-data/character-roster.json/slots/2/equipment/4",
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/4",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Gavel Of Oak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/0/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/15/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Girak Helbak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gloves",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        4
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Bracer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        4
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/20/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/9/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Chain",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Chalice",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/13/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/17",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/15/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Gold Clasp",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Earring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Thread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Gold Yummies",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Good Beer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Goose",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grain Cakes",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Great Axe",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/backpack/3",
+        "assets/original-derived-data/items.json/items/12",
+        "assets/original-derived-data/monsters.json/monsters/3/equipment_variants/3/items/0",
+        "assets/original-derived-data/monsters.json/monsters/9/equipment_variants/1/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 7
+    },
+    {
+      "name": "Great Hammer",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/22",
+        "assets/original-derived-data/monsters.json/monsters/11/equipment_variants/1/items/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/21",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/11/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Great Shield",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/3/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Greatsword",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/0/equipment/9",
+        "assets/original-derived-data/character-roster.json/slots/1/backpack/1",
+        "assets/original-derived-data/character-roster.json/slots/7/backpack/4",
+        "assets/original-derived-data/character-roster.json/slots/7/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Griffin Duck",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grog",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/6",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ground Meal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/10/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grub Axe",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/31/equipment_variants/1/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grub Club",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/31/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grub Hammer",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/31/equipment_variants/3/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Grub Mace",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/31/weapon",
+        "assets/original-derived-data/monsters.json/monsters/31/equipment_variants/0/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Haggis",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Halberd",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/7/backpack/1",
+        "assets/original-derived-data/character-roster.json/slots/7/backpack/3",
+        "assets/original-derived-data/creation-start.json/profiles/12/in_hand",
+        "assets/original-derived-data/items.json/items/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Ham Steak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/1",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/3",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/1",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Hand Axe",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/3",
+        "assets/original-derived-data/character-roster.json/slots/5/backpack/2",
+        "assets/original-derived-data/items.json/items/8",
+        "assets/original-derived-data/monsters.json/monsters/13/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Head Cheese",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Headband",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Heavy Maul",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/backpack/0",
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/1",
+        "assets/original-derived-data/character-roster.json/slots/5/backpack/1",
+        "assets/original-derived-data/items.json/items/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Hidden Staff",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/15/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/2/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Hide",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/0/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/0/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/0/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 48
+    },
+    {
+      "name": "Honey",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Hourglass",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Hvy Crossbow",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        14,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/28",
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/0/items/5",
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/1/items/5",
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/2/items/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Inlaid Sword",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Iron Chain",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Iron Club",
+      "kinds": [
+        1,
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/5/equipment_variants/3/items/0",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/3/items/0",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/3/items/0",
+        "assets/original-derived-data/monsters.json/monsters/26/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Iron Pot",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Iron Spikes",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/16"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ivory Box",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/25"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Jade Frog",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Jerkin",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/38",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/1/items/2",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/3/items/2",
+        "assets/original-derived-data/monsters.json/monsters/13/worn/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 14
+    },
+    {
+      "name": "Jerky",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Kackel Bakel",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/16",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Kelder Crown",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/5/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/2/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Kipper",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Kite Shield",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/5/equipment/6",
+        "assets/original-derived-data/character-roster.json/slots/10/equipment/6",
+        "assets/original-derived-data/items.json/items/60",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/29"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Klakkra",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Klvar Brandy",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Lamp",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Large Tongs",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Leather Bag",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/7",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/19"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Leather Belt",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/3",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Leather Cape",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/40",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/11",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Leather Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/41",
+        "assets/original-derived-data/monsters.json/monsters/7/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/7/equipment_variants/1/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 6
+    },
+    {
+      "name": "Leather Hood",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/37",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/1/items/1",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/3/items/1",
+        "assets/original-derived-data/monsters.json/monsters/13/worn/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 6
+    },
+    {
+      "name": "Leather Pant",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/39",
+        "assets/original-derived-data/monsters.json/monsters/4/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/0/items/3",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/1/items/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 22
+    },
+    {
+      "name": "Leather Seat",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/22"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Leg Of Ogre",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Lentil Soup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Linen Sheet",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Lobster",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Locket",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Long Bow",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        14,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/creation-start.json/profiles/6/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/14/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/15/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/22/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Long Spear",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/in_hand",
+        "assets/original-derived-data/character-roster.json/slots/13/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/8/in_hand",
+        "assets/original-derived-data/items.json/items/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 6
+    },
+    {
+      "name": "Longsword",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/10/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/11/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/16/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/17/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Lt Crossbow",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        14,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/27",
+        "assets/original-derived-data/monsters.json/monsters/11/equipment_variants/0/items/5",
+        "assets/original-derived-data/monsters.json/monsters/11/equipment_variants/1/items/5",
+        "assets/original-derived-data/monsters.json/monsters/11/equipment_variants/2/items/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Mace",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/backpack/0",
+        "assets/original-derived-data/character-roster.json/slots/2/backpack/3",
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/5",
+        "assets/original-derived-data/character-roster.json/slots/5/backpack/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Magic Ingot",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/5/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Matches",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Maul",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/backpack/4",
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/3/items/0",
+        "assets/original-derived-data/monsters.json/monsters/3/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Mavaldak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Meat Pie",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Medal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/22"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Medallion",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/21"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Metal Mirror",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Minced Beef",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/7",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Mixed Nuts",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/10/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Morningstar",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/20",
+        "assets/original-derived-data/monsters.json/monsters/23/equipment_variants/3/items/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/19",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/11/goods/18"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Muck",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/16/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/16/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/16/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/16/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Muck Branch",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/16/weapon",
+        "assets/original-derived-data/monsters.json/monsters/16/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/16/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/16/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Musk",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Mutton",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Narcissus",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Necklace",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Nut Cake",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/16"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Octopus",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Oil Lamp",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Oil Lantern",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Onyx Clasp",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Onyx Statue",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/17"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Opal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Opal Ring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        8
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Orb",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Orc Nose",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Orcs Nose",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Oyster Stew",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Paddle",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/25"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Parade Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Parth Flask",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/16/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/9/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pearl Amulet",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/12/order/token_record"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pendant",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pewter Cup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/28"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pewter Mug",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pheasant",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pigs Feet",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/9",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/11",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/12",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pint Wine",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/22"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pipe Knife",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pipe Tamper",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pirate Chest",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/18/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/11/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pirate Hat",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/14/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/8/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pitch Oil",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Plain Soap",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Platemail",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/56",
+        "assets/original-derived-data/items.json/items/57",
+        "assets/original-derived-data/monsters.json/monsters/8/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/0/items/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "Platemail L",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/0/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/6/equipment/2",
+        "assets/original-derived-data/character-roster.json/slots/7/equipment/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 8
+    },
+    {
+      "name": "Platemail T",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/0/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/1",
+        "assets/original-derived-data/character-roster.json/slots/6/equipment/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 8
+    },
+    {
+      "name": "Poitle Beer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Poitle Wine",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pork Roast",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/9",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pot Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Potato Soup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/14",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pottery Vial",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Pretzels",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Quarterstaff",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/16",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Rat Haunch",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Raw Fish",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/4/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Raw Jade",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Red Canary",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/21"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Red Candle",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Red Neclace",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/11/order/token_record"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Red Ring",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        8
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/11/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Red Woolens",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Riding Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ring Byrnie",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/45",
+        "assets/original-derived-data/monsters.json/monsters/4/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/0/items/2",
+        "assets/original-derived-data/monsters.json/monsters/4/equipment_variants/1/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 10
+    },
+    {
+      "name": "Ring Pants",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/items.json/items/46",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/14",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/17",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Roast Boar",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Roast Hen",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ruby Choker",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/17/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/5/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ruby Earring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/23"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ruby Ring",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Rum",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Rushlight",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Salmon Stew",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/5/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Salt Cellar",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Salt Chicken",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/3",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Saltpeter",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sandals",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sapphire",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sapphire Pin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sausage",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sausage Roll",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/8",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/0/goods/3",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/10/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Scale",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/20/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Scale Amine",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        1
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/equipment/1",
+        "assets/original-derived-data/items.json/items/47",
+        "assets/original-derived-data/monsters.json/monsters/10/equipment_variants/2/items/2",
+        "assets/original-derived-data/monsters.json/monsters/10/equipment_variants/3/items/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 9
+    },
+    {
+      "name": "Scale Helm",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/13/goods/18",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/26"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Scale Pants",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/1/equipment/2",
+        "assets/original-derived-data/items.json/items/48",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/9/goods/17",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/2/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 3
+    },
+    {
+      "name": "Scales",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/31/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/31/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/31/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/31/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Schnapps",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Scimitar",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/backpack/4",
+        "assets/original-derived-data/creation-start.json/profiles/10/in_hand",
+        "assets/original-derived-data/items.json/items/3",
+        "assets/original-derived-data/monsters.json/monsters/7/weapon"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Sea Hammer",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/24/weapon",
+        "assets/original-derived-data/monsters.json/monsters/24/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/24/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/24/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Seaweed Stew",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Self Bow",
+      "kinds": [
+        1
+      ],
+      "positions": [
+        10,
+        15
+      ],
+      "source_examples": [
+        "assets/original-derived-data/creation-start.json/profiles/7/in_hand",
+        "assets/original-derived-data/items.json/items/24",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/0/items/5",
+        "assets/original-derived-data/monsters.json/monsters/1/equipment_variants/1/items/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Serpent Soup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/12"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Serpent Wand",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/12/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/9/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Shackles",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/4/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/14/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Shade Ring",
+      "kinds": [
+        0,
+        2
+      ],
+      "positions": [
+        8
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/22/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/0/quest_gives_item",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/2/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Shark Fin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sheller Ward",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/23/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/0/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Ship Wheel",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/6/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/7/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Shoes",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/28"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Short Spear",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/2/backpack/1",
+        "assets/original-derived-data/character-roster.json/slots/3/backpack/2",
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/4",
+        "assets/original-derived-data/creation-start.json/profiles/28/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "Shortsword",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/8/backpack/0",
+        "assets/original-derived-data/items.json/items/2",
+        "assets/original-derived-data/monsters.json/monsters/13/equipment_variants/1/items/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Shrimp",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silk Cloak",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/9/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/2/doors/8/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Bowl",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Chain",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Cup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Fork",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/6",
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Knife",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Seal",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/19"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Silver Spoon",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/9"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Skin",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/2/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/1/items/1",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/2/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "Skull",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/27/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/27/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/27/equipment_variants/1/items/1",
+        "assets/original-derived-data/monsters.json/monsters/27/equipment_variants/2/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Slippers",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Small Scale",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/20/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Smoked Fish",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/5/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Smoked Meat",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/5/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Speed Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/2/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Spice Bread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Spines",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/19/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/0/items/1",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/1/items/1",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/2/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Spiney Mace",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/19/weapon",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/0/items/0",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/19/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Squid Soup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Stale Bread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Statuette",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/19/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/3/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Steamed Duck",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Steel Mirror",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/11"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Stone Amulet",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        7
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/7/order/token_record"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Stone Club",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/0/equipment_variants/2/items/0",
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/2/items/0",
+        "assets/original-derived-data/monsters.json/monsters/5/equipment_variants/2/items/0",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 10
+    },
+    {
+      "name": "Stone Mallet",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/10/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/21/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Stout Ale",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "String",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sweetwine",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/3/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Sword Belt",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/19"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Target Shld",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        6
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/3/equipment/6",
+        "assets/original-derived-data/character-roster.json/slots/4/equipment/6",
+        "assets/original-derived-data/character-roster.json/slots/11/equipment/6",
+        "assets/original-derived-data/items.json/items/59"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Teddy Bear",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/21/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/10/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Tin Box",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Tin Vial",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/3/goods/24"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Tinderbox",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Tobacco",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/2",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/3",
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/13/goods/4"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Topaz Pin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/1/goods/2"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Treasure Map",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/7/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Tree Gum",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/3/doors/10/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Troll Filets",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/6/doors/13/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Troll Maul",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/9/equipment_variants/2/items/0",
+        "assets/original-derived-data/monsters.json/monsters/9/equipment_variants/3/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Truth Sword",
+      "kinds": [
+        0,
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/3/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/0/quest_wants_bytes",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/0/quest_gives_item"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 2
+    },
+    {
+      "name": "Tuna",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/6"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Turtle Eggs",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/0/goods/10"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Turtle Soup",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/3/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Venison",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/5"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Village Flag",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/1/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/13/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "War Hammer",
+      "kinds": [
+        1,
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/4/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/9/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/30/in_hand",
+        "assets/original-derived-data/creation-start.json/profiles/34/in_hand"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/creation-start.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "War Maul",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/character-roster.json/slots/4/backpack/2",
+        "assets/original-derived-data/items.json/items/23",
+        "assets/original-derived-data/monsters.json/monsters/12/equipment_variants/1/items/0",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/7/goods/22"
+      ],
+      "source_files": [
+        "assets/original-derived-data/character-roster.json",
+        "assets/original-derived-data/items.json",
+        "assets/original-derived-data/monsters.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Water",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/24/worn/0",
+        "assets/original-derived-data/monsters.json/monsters/24/worn/1",
+        "assets/original-derived-data/monsters.json/monsters/24/worn/2",
+        "assets/original-derived-data/monsters.json/monsters/24/equipment_variants/0/items/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 5
+    },
+    {
+      "name": "Waterskin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/9/goods/14"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Waybread",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/8"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Whiskey",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/10/goods/1"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "White Quill",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/quest-sites.json/sites/2/quest_item",
+        "assets/original-derived-data/town-buildings.json/towns/0/doors/14/quest_wants_bytes"
+      ],
+      "source_files": [
+        "assets/original-derived-data/quest-sites.json",
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Whoopie Cush",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/4/doors/7/goods/15"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wind Axe",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/25/equipment_variants/3/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wind Hammer",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/25/equipment_variants/1/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wind Mace",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/25/weapon",
+        "assets/original-derived-data/monsters.json/monsters/25/equipment_variants/0/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wind Sword",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/25/equipment_variants/2/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wine",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        10
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/11/goods/7"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wine Skin",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        0
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/24"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wood Club",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/26/weapon",
+        "assets/original-derived-data/monsters.json/monsters/26/equipment_variants/0/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wood Hammer",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/1/goods/20"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wooden Clogs",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Wooden Club",
+      "kinds": [
+        3
+      ],
+      "positions": [
+        9
+      ],
+      "source_examples": [
+        "assets/original-derived-data/monsters.json/monsters/2/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/5/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/6/equipment_variants/1/items/0",
+        "assets/original-derived-data/monsters.json/monsters/8/equipment_variants/1/items/0"
+      ],
+      "source_files": [
+        "assets/original-derived-data/monsters.json"
+      ],
+      "variant_count": 4
+    },
+    {
+      "name": "Woolen Cape",
+      "kinds": [
+        0
+      ],
+      "positions": [
+        3
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/1/doors/7/goods/13"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    },
+    {
+      "name": "Work Boots",
+      "kinds": [
+        2
+      ],
+      "positions": [
+        5
+      ],
+      "source_examples": [
+        "assets/original-derived-data/town-buildings.json/towns/5/doors/8/goods/3"
+      ],
+      "source_files": [
+        "assets/original-derived-data/town-buildings.json"
+      ],
+      "variant_count": 1
+    }
+  ],
+  "excluded_non_item_records": [
+    {
+      "name": "Vartwelyrmi",
+      "source": "assets/original-derived-data/character-roster.json/slots/8/spells/0",
+      "reason": "角色法術欄，雖共用記錄形狀，不能列為實體物品"
+    }
+  ],
+  "scope": "所有一般／特殊物品小圖；兩種主題；人物裝備／立繪與坐騎另列後續",
+  "limits": "這是來源候選名稱清冊，不是所有記錄都能取得的證明。法術欄記錄另列排除，不從kind單值猜是否物品。含拼字變體、別名與怪物內建記錄，例如Air、Fire、Skin、Spines。source_files保留全部來源檔，source_examples只列最多四處。名稱數不是最終美術張數；價格、狀況與名稱填充位已排除。同名不同能力／形狀變種仍需人工合併或拆圖；不證明全量圖已製作或可從正常玩家路徑取得。"
+}

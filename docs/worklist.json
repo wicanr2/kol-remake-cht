@@ -1,6 +1,6 @@
 {
   "schema": "kol-worklist/1",
-  "updated": "2026-10-24",
+  "updated": "2026-10-29",
   "note": "未完成項的權威在這裡；WORKLIST.md 的那一節由 tools/worklist.py render 產生。每一條的 verify 跑起來為真＝仍然未完成。",
   "layers": {
     "gap": "玩家會撞到的功能缺口",
@@ -2007,6 +2007,120 @@
       "blocking_for_current_closeout": true,
       "status": "done",
       "resolved": "2026-10-17：SPEC-039記憶體子切片限定CONFORMED，最終cmd／UI／分層及新讀圖／快取回歸通過，素材補驗796秒通過；舊失敗保留。"
+    },
+    {
+      "id": "hd-english-live-language",
+      "layer": "gap",
+      "title": "開發版HD英文與即時顯示控制",
+      "body": "開發版英文、系統語言、依語言字型、四項即時控制與主要玩家流程已有代表性抽驗。使用者2026-10-28決定抽驗足夠，本階段收尾；未驗組合與平台限制留待後續或試玩回報。本輪七套件整合回歸與18份歷史收據核對通過，沒有新GUI或重跑歷史場景。README英文圖與Logan操作／校對內容保持，候選未打包或分享。",
+      "acceptance": "依使用者2026-10-28決定，以開發版主要畫面與玩家流程代表性抽驗為準：即時語言／字型／字級／美術與偏好保存、角色／任務／物品／亂數隔離、住宿重載及失敗回復；已知問題、未驗範圍與校對回報方式可回查。全部組合、平台真機與原版parity不作本階段完成條件。",
+      "verify": {
+        "kind": "required_in_all",
+        "paths": [
+          "docs/spec/044-english-support.md",
+          "docs/verification/english-support-20261027/closeout-receipt.json"
+        ],
+        "pattern": "限定CONFORMED|\"acceptance\": \"CONFORMED\"",
+        "note": "確認規格與收尾收據均登記有限範圍完成；實際測試與歷史證據見收據，不以文字標記取代測試。"
+      },
+      "status": "done",
+      "blocking_for_current_closeout": false,
+      "resolved": "2026-10-28：使用者明確收斂抽驗範圍；七套件整合回歸與既有18份收據核對通過，開發版英文及即時控制有限驗收收尾。限制見驗證頁；沒有新版封包、分享或原版parity聲明。"
+    },
+    {
+      "id": "arena-ingot-smith",
+      "layer": "gap",
+      "title": "競技場材料與鐵匠打造完整流程",
+      "body": "已接入開發版並通過本階段代表性抽驗；完成與限制依SPEC-045、SPEC-046及收據。人物身上裝備與後續玩法保持另案。",
+      "acceptance": "依已核准SPEC-045完成難度→材料獎勵→打造武器／防具→裝備與戰鬥→住宿重載的最小流程，測敗北、退出、重複領獎、滿背包、扣料與存檔一致性；原有規則、語言與存檔格式保持。",
+      "verify": {
+        "kind": "required_in_all",
+        "paths": [
+          "internal/town/forge_flow.go",
+          "cmd/kol/main.go",
+          "docs/spec/045-arena-smith.md",
+          "docs/verification/arena-smith-runtime-20261029.json"
+        ],
+        "pattern": "BeginArenaMaterial|startForge|drawItemIcon|LoadItemIcons|kol-item-icons/1|限定CONFORMED|kol-arena-smith-runtime",
+        "note": "正式接線、規格與實際收據均須存在；不以測試檔識別字代替產品訊號。"
+      },
+      "status": "done",
+      "blocking_for_current_closeout": false,
+      "resolved": "2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。"
+    },
+    {
+      "id": "trainer-cap-improvement",
+      "layer": "gap",
+      "title": "放寬訓練師的低課程上限",
+      "body": "已採納放寬方向，尚未決定具體邊界；先區分train.go的課程Min／Max、位階、四列技能與單次1至5點限制。不能把玩家認為容易當作實測結果。",
+      "acceptance": "費用、原始技能值、戰鬥公式、整數界線與舊新存檔均驗證；保留安全範圍，不默默刪除所有限制。",
+      "verify": {
+        "kind": "manual",
+        "note": "本輪使用者新增方向。依WORKLIST.md現況與驗收逐段更新，不以計畫或prototype視為完成。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "battle-enemy-hint",
+      "layer": "gap",
+      "title": "道具或法術提供敵人位置線索",
+      "body": "已採納道具／法術線索方向，精度、範圍、持續時間、成本、限制尚未決。現有視野由Field.Visible與SpriteAt接線，不永久揭露全部敵人。",
+      "acceptance": "先確認可丟棄原型，再驗提示與實際敵位置、迷霧、過期、成本、使用限制及保存政策。",
+      "verify": {
+        "kind": "manual",
+        "note": "本輪使用者新增方向。依WORKLIST.md現況與驗收逐段更新，不以計畫或prototype視為完成。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "content-editing-tools",
+      "layer": "gap",
+      "title": "怪物與任務離線編輯、匯入與驗證工具",
+      "body": "長期方向，不與英文綁成大版本。盤點怪物v2、quest-sites、town-text及事件的typed JSON來源與載入流程。AI只能生成候選，不新增付費服務。",
+      "acceptance": "先完成獨立候選目錄與人工審查流程，驗型別、範圍、重複ID、缺引用、任務條件／獎勵與不可完成流程；不直接覆蓋正式資料。",
+      "verify": {
+        "kind": "manual",
+        "note": "本輪使用者新增方向。依WORKLIST.md現況與驗收逐段更新，不以計畫或prototype視為完成。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "monster-spell-ward",
+      "layer": "gap",
+      "title": "怪物法術分類資料與戰鬥接線",
+      "body": "2026-10-28法術英文實機抽查發現分類資料鏈缺口。隊員Member.Ward至Actor.Ward已按SPEC-012補回；怪物對應原記錄+0x1D尚未接入現有結構化資料，Actor.Ward仍預設0。來源為internal/battle/monster.go、state.go、spell.go、assets/original-derived-data/monsters.json及docs/verification/english-support-20261027.md的法術部位與失敗訊息。先提資料欄位、抽取與相容方案，不在英文修補中猜值或重構資料包。",
+      "acceptance": "經資料方案確認後，固定原始輸入與抽取器將怪物分類帶到結構化資料、任務／伏擊／競技場及法術阻擋；驗相符、不符、低位階界線、舊資料包與保存相容。規則已見SPEC-012，完成聲明限於實際測試，不宣稱原版parity。",
+      "verify": {
+        "kind": "manual",
+        "note": "維持open。現有怪物結構化資料缺分類，角色分類修補及孤立SpellBlocked測試不能取代怪物玩家路徑。資料格式與相容方案待提案確認；本輪沒有更改怪物資料包。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "item-icons-two-themes",
+      "layer": "asset",
+      "title": "原貌與HD所有物品小圖重設計",
+      "body": "已接入開發版並通過本階段代表性抽驗；完成與限制依SPEC-045、SPEC-046及收據。人物身上裝備與後續玩法保持另案。",
+      "acceptance": "所有候選映射可追蹤並避免依翻譯選圖；原貌與HD在物品明細、商店、戰利品及打造頁可見、無遮字或截斷，缺圖有可追蹤處理；抽樣中英切換不改物品與存檔。人物紙娃娃留後續。",
+      "verify": {
+        "kind": "required_in_all",
+        "paths": [
+          "internal/assets/item_icons.go",
+          "internal/ui/item_icons.go",
+          "assets/item-icons/manifest.json",
+          "docs/spec/046-item-icons.md",
+          "docs/verification/arena-smith-runtime-20261029.json"
+        ],
+        "pattern": "BeginArenaMaterial|startForge|drawItemIcon|LoadItemIcons|kol-item-icons/1|限定CONFORMED|kol-arena-smith-runtime",
+        "note": "正式接線、規格與實際收據均須存在；不以測試檔識別字代替產品訊號。"
+      },
+      "status": "done",
+      "blocking_for_current_closeout": false,
+      "resolved": "2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。"
     }
   ],
   "acknowledged_note": "這裡列的是產品碼裡「看起來像待辦、其實不是」的句子。`scan` 會掃出每一個自承還沒做的說法，不是被某個條目的 verify 綁著，就要在這裡寫明為什麼它不是待辦——沒有第三種。這樣「所有未解工作都在 items 裡」才有機械保證，不必靠人記得。",
@@ -2503,6 +2617,96 @@
       "file": "docs/RELEASE-RIGHTS-REVIEW.md",
       "match": "全部已在Git.*沒有補入生成原稿或未驗證素材",
       "why": "公開化範圍的明示排除條款；838份正式HD／配樂已全量核對，未驗證素材未加入，本句不是待辦。"
+    },
+    {
+      "file": "tools/prototype_assist_toolbar.py",
+      "match": "操作原型，尚未連接正式遊戲",
+      "why": "歷史操作原型的範圍文字；正式工具列已驗，不由原型重新開待辦。"
+    },
+    {
+      "file": "tools/prototype_rounded_font.py",
+      "match": "背景遊戲文字尚未替換",
+      "why": "歷史字型原型的範圍文字；正式字型由SPEC-043與驗證收據追蹤。"
+    },
+    {
+      "file": "tools/prototype_english_fonts.py",
+      "match": "尚未接F3新選項|這是待確認方案",
+      "why": "歷史候選原型保留當時狀態；三款已由使用者核准，正式結果見SPEC-044及英文驗證頁。"
+    },
+    {
+      "file": "docs/spec/044-english-support.md",
+      "match": "未完成|尚未|未驗|未確認|未打包|待確認時切語言|正常住宿與冷重載須保持唯一獎勵",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_gui.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_rewards.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_services.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_support.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_live_controls.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_live_dialogue_battle.py",
+      "match": "limitations=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_arena.py",
+      "match": "limitations=|未驗全部怪物|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "tools/verify_english_spells.py",
+      "match": "limits=|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "docs/spec/012-combat-spells.md",
+      "match": "怪物.*0x1D.*仍未接入",
+      "why": "怪物分類資料缺口由monster-spell-ward獨立保持open；隊員傳值修補不代表怪物端完成，資料格式與相容方案仍待提案。"
+    },
+    {
+      "file": "tools/verify_english_delivery.py",
+      "match": "limits=|未驗成功轉交|未驗自然全旅程|未驗全部收件人|不接受前一事件尚未完成的回條",
+      "why": "英文已依使用者2026-10-28決定完成代表性抽驗，工具與規格保留各批限制，不外推全組合。平台真機沿windows-macos-real-machine、完整文字版面沿text-layout-remaining-screens、怪物分類沿monster-spell-ward；其餘未驗組合由後續抽驗或試玩回報處理，非本階段新增阻塞。"
+    },
+    {
+      "file": "internal/town/shop.go",
+      "match": "武器鍛造尚未接線|武器鍛造保持未接|完整鍛造流程仍未知",
+      "why": "SPEC-045為使用者核准的重製擴充，已按受控場景收尾；原版鍛造未知、戰鬥中途保存、整段平衡與平台限制保留，不反向重新開啟已完成項目。"
+    },
+    {
+      "file": "docs/spec/045-arena-smith.md",
+      "match": "DRAFT|尚未|未實裝|未驗證|待領|仍須|不保證|中途保存|沒有新競技場|確認本稿後才",
+      "why": "SPEC-045為使用者核准的重製擴充，已按受控場景收尾；原版鍛造未知、戰鬥中途保存、整段平衡與平台限制保留，不反向重新開啟已完成項目。"
+    },
+    {
+      "file": "docs/spec/046-item-icons.md",
+      "match": "比較稿的背景.*原貌側尚未證明",
+      "why": "歷史比較稿自身未證明16色；正式原貌32像素圖集另有全批色盤驗證。這句保留兩者證據界線，並非新增待辦。"
+    },
+    {
+      "file": "docs/spec/046-item-icons.md",
+      "match": "^\\| 項目 \\| 已驗範圍 \\| 尚未完成 \\|$",
+      "why": "本批驗證表的欄位標題；實際接線缺口由item-icons-two-themes追蹤。"
     }
   ],
   "current_acceptance": "SPEC-040：受控場景，中文與畫面正確即可；完整原版對拍不阻擋HD。"

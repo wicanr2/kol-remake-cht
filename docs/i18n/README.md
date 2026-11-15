@@ -7,6 +7,7 @@
 
 | 譯表 | 範圍 | 覆蓋檢查 |
 |---|---|---|
+| [重製版雙語介面](interface.tsv) | 工具列、設定與HD新增標籤；英文暫稿可供校對 | `go test ./internal/i18n`，依[英文支援規格](../spec/044-english-support.md)在Docker執行；畫面抽樣用 `tools/verify_english_support.py` |
 | [建角](newchar-zh-Hant.json) | 欄位、種族、職業與介面 | `tools/verify_runtime_translation.py` |
 | [城鎮](town-zh-Hant.json) | 建築名稱、進門與後續對話 | `tools/verify_runtime_translation.py` |
 | [共用文字庫](ui-zh-Hant.json) | KOLDATA、BOOKDATA、ENDTXT | `tools/verify_ui_translation.py` |

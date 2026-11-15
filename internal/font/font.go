@@ -56,6 +56,9 @@ var DrawObserver func(font, text string)
 
 // Font 是一套已載入的原版點陣字型。
 type Font struct {
+	latinTypeface                 *LatinTypeface
+	latinAlternative              *Font
+	textPercent                   int
 	meta                          entry
 	sheet                         *ebiten.Image
 	glyphs                        map[rune]*ebiten.Image
@@ -137,6 +140,11 @@ func (f *Font) Measure(text string) (int, int) {
 
 // advance 是單一字元的前進寬度。沒有逐字字寬時退回 manifest 的固定字距。
 func (f *Font) advance(r rune) int {
+	if f.latinTypeface != nil {
+		if width, ok := f.latinWidth(r); ok {
+			return width
+		}
+	}
 	if g, ok := f.mapped[r]; ok && g.Advance > 0 {
 		return g.Advance
 	}
@@ -215,15 +223,26 @@ func (f *Font) Draw(dst *ebiten.Image, x, y int, text string, r, g, b uint8) int
 		}
 	}
 	drawn, pen := 0, x
+	scale := float64(f.TextPercent()) / 100
+	if scale > 1 {
+		scale = 1
+	} // 固定格保留行距；長段落由呈現層重新排版。
 	for _, ch := range []rune(text) {
 		width := f.advance(ch)
+		dx, dy := float64(pen)+float64(width)*(1-scale)/2, float64(y)+float64(f.Height())*(1-scale)/2
+		if ch < 0x2e80 && (f.latinAlternative != nil || f.latinTypeface != nil) && f.DrawAlternative(dst, ch, dx, dy, scale, scale, color.RGBA{r, g, b, 255}, image.Rect(pen, y, pen+width, y+f.Height())) {
+			drawn++
+			pen += width
+			continue
+		}
 		img, ok := f.glyphForDraw(ch)
 		if !ok {
 			pen += width
 			continue
 		}
 		op := &ebiten.DrawImageOptions{}
-		op.GeoM.Translate(float64(pen), float64(y))
+		op.GeoM.Scale(scale, scale)
+		op.GeoM.Translate(dx, dy)
 		op.Filter = ebiten.FilterNearest
 		op.ColorScale.Scale(float32(r)/255, float32(g)/255, float32(b)/255, 1)
 		dst.DrawImage(img, op)

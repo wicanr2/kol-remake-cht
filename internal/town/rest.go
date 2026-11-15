@@ -28,9 +28,9 @@ const (
 	SaveDiskRecord = 0x189
 )
 
-// SaveFailedZh 是 remake 自己多的一句：存檔失敗時的說明。原版沒有對應訊息，
+// SaveFailedKey 是 remake 自己多的一句：存檔失敗時的說明。原版沒有對應訊息，
 // 因為原版失敗就是沒有存檔。這一句只在非對拍路徑出現（SPEC-006）。
-const SaveFailedZh = "存檔失敗，這一晚不算錢。"
+const SaveFailedKey = "remake.error.stay.save"
 
 // restStage 是 REST 流程停在哪一問。
 type restStage int
@@ -101,7 +101,9 @@ func (s *Session) startHeal() {
 		return
 	}
 	if s.Party[i].Wounds == 0 {
-		s.say(nonEmpty(s.uiLines(LookFineRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(LookFineRecord))
+		}, nil)
 		return
 	}
 	s.rest = &restState{stage: restPrice, abbey: true,
@@ -133,7 +135,8 @@ func (s *Session) startStay() {
 	s.rest = &restState{target: s.Party[i].Name, price: s.door.Price}
 	if len(s.Party) > 1 {
 		s.rest.stage = restWhole
-		s.Inside.Dialog = nonEmpty(s.uiLines(WholePartyRecord))
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(WholePartyRecord)) })
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
@@ -157,9 +160,9 @@ func (s *Session) stayNext() {
 		}
 		if s.rest.price == 0 {
 			// 免費客棧只講一句，不問價錢（`sub_14DB1:0x14F2E`）。
-			lines := append(nonEmpty(s.uiLines(StayRecord)),
-				nonEmpty(s.uiLines(FreeRoomRecord))...)
-			s.restSay(lines, s.afterPrice)
+			s.restSaySource(func(v *Session) []string {
+				return append(nonEmpty(v.uiLines(StayRecord)), nonEmpty(v.uiLines(FreeRoomRecord))...)
+			}, s.afterPrice)
 			return
 		}
 		s.rest.stage = restPrice
@@ -175,7 +178,8 @@ func (s *Session) stayNext() {
 // 6 行 × 22 個字格，數字與量詞放得下同一行，拆開反而讀不順——所以有譯文時
 // 併成一行，沒有譯文（嚴格對拍的英文模式）就照原版拆。
 func (s *Session) askPrice(intro int) {
-	s.Inside.Dialog = s.priceLines(intro, s.rest.price)
+	s.setDialog(func(v *Session) []string { return v.priceLines(intro, v.rest.price) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -203,7 +207,9 @@ func (s *Session) restAnswer(yes bool) {
 		}
 		i := s.memberIndex(s.rest.target)
 		if i < 0 || s.Party[i].Gold < s.rest.price {
-			s.restSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.skipTarget)
+			s.restSaySource(func(v *Session) []string {
+				return nonEmpty(v.uiLines(NotEnoughRecord))
+			}, s.skipTarget)
 			return
 		}
 		s.afterPrice()
@@ -230,7 +236,8 @@ func (s *Session) afterPrice() {
 	}
 	if s.FaithfulInnStay {
 		s.rest.stage = restDisk
-		s.Inside.Dialog = nonEmpty(s.uiLines(SaveDiskRecord))
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(SaveDiskRecord)) })
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return
@@ -247,7 +254,9 @@ func (s *Session) commitHeal() {
 	}
 	s.Party[i].ApplyHeal(s.rest.price)
 	s.syncParty()
-	s.restSay(nonEmpty(s.uiLines(HealedRecord)), s.endRest)
+	s.restSaySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(HealedRecord))
+	}, s.endRest)
 }
 
 // commitStay 是客棧成交：扣錢、記下留宿的建築、寫存檔。存檔失敗就整筆退回。
@@ -296,7 +305,9 @@ func (s *Session) commitStay() {
 			s.Party, s.Roster = beforeParty, beforeRoster
 			s.syncParty()
 			s.SaveError = err
-			s.restSay([]string{SaveFailedZh}, s.endRest)
+			s.restSaySource(func(v *Session) []string {
+				return []string{v.interfaceText(SaveFailedKey)}
+			}, s.endRest)
 			return
 		}
 	}
@@ -316,7 +327,8 @@ func (s *Session) finishRest() {
 	}
 	if s.FaithfulInnStay && len(s.Party) == 0 {
 		s.rest.stage = restQuit
-		s.Inside.Dialog = nonEmpty(s.uiLines(QuitRecord))
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(QuitRecord)) })
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconYes, IconNo})
 		return

@@ -59,6 +59,32 @@ func TestArenaRefuse(t *testing.T) {
 	}
 }
 
+func TestArenaFinishedMessageReturnsToWorld(t *testing.T) {
+	for _, ready := range []bool{false, true} {
+		m := arenaMember("PLAYER", 3, 300)
+		if ready {
+			m.Sheet.Rank = 0
+		}
+		s := &Session{Party: []Member{m}, UIText: &UIText{}, Outdoor: &Outdoor{}, LeftTown: true, WorldEntered: true}
+		s.EnterArena(&Inn{})
+		if ready {
+			s.Key(">")
+			s.Key("RET")
+		}
+		if s.arena == nil || s.arena.stage != arenaDone {
+			t.Fatal("沒有停在結束訊息")
+		}
+		gold, rank := s.Party[0].Gold, s.Party[0].Sheet.Rank
+		s.Key("SPACE")
+		if s.InArena() || s.Inside != nil || s.Mode != ModeMap || !s.LeftTown || s.PendingFight() != nil {
+			t.Fatal("結束訊息沒有返回既有野外")
+		}
+		if s.Party[0].Gold != gold || s.Party[0].Sheet.Rank != rank {
+			t.Fatal("取消出場改變角色")
+		}
+	}
+}
+
 // 多人要先選誰上場，選到不夠格的要重選。
 func TestArenaChoose(t *testing.T) {
 	s := &Session{Party: []Member{

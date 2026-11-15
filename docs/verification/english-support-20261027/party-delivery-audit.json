@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "production_code_changed": false,
+  "changed_existing_inputs": [
+    "docs/spec/044-english-support.md",
+    "internal/town/presentation_locale_test.go"
+  ],
+  "new_verifier": "tools/verify_english_delivery.py",
+  "shared_gui_helpers_identical": [
+    "xdo",
+    "wait",
+    "start",
+    "key",
+    "geometry",
+    "click",
+    "shot",
+    "stop",
+    "states",
+    "state",
+    "choices",
+    "observe",
+    "values",
+    "roundtrip",
+    "sized",
+    "route_to"
+  ],
+  "binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+  "fixture_added_zero_fields": [
+    "index",
+    "movement",
+    "percent",
+    "picture"
+  ],
+  "fixture_dice_added_zero_fields": [],
+  "raw_item_record_unchanged": true,
+  "original_parity_claimed": false
+}

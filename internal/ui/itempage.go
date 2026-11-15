@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"image"
 
 	"github.com/hajimehoshi/ebiten/v2"
 
@@ -141,6 +142,9 @@ func drawItemPage(dst *ebiten.Image, sprites Sprites, small, large *font.Font,
 		return nil
 	}
 	if p.Detail != nil {
+		if p.Preview != nil {
+			drawItemIcon(dst, sprites, p.Preview.Name, image.Rect(218, 95, 250, 127))
+		}
 		for _, seg := range p.Detail {
 			cell(dst, f, seg.Col-sc+dc, seg.Row-sr+dr, seg.Text)
 		}

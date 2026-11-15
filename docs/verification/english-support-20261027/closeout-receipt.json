@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "acceptance": "CONFORMED",
+  "date": "2026-10-28",
+  "scope": "開發版HD英文、即時語言／依語言字型／字級／美術控制及代表性玩家流程抽驗",
+  "user_decision": "ok go 繼續囉 抽驗差不多即可；不再要求逐一覆蓋所有操作組合",
+  "source_head": "5b9a280a30d34d5cc6870716d7f596598885d4e7",
+  "dirty_worktree": true,
+  "baseline_binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+  "runtime_behavior_changed": false,
+  "go_tests": {
+    "command": "GOWORK=off GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local go test -count=1 ./cmd/kol ./internal/battle ./internal/town ./internal/ui ./internal/i18n ./internal/save ./internal/font",
+    "image": {
+      "image": "kol-package:1.26.7-ebiten2.9.9-20261011-r1",
+      "image_id": "0b933af1238ab5839ad7a64b6ae05f069f57cb85da5917dfbe59730f6d7ba53f",
+      "go": "1.26.7",
+      "ebitengine": "v2.9.9",
+      "uid": 1000,
+      "gid": 1000,
+      "network": "none"
+    },
+    "log": "closeout-go-tests.log",
+    "sha256": "a0f063e7a83a4e44d413a8f60b3942444b84360e123a42bbe6623c808a410834",
+    "packages": 7,
+    "display": "bounded Xvfb :96, 1920x1200x24; ALSA null"
+  },
+  "historical_receipts": {
+    "arena-loss-save-receipt.json": {
+      "sha256": "d7302099ee86078f20b3dcca599c398200f161970128485fa9a260a35aac32bd",
+      "status": "PASS",
+      "binary_sha256": "60063130ca3b08aa6c2ba9322bb15a53013967a70693b52ec9229f38705f0b4e",
+      "roundtrips": 11
+    },
+    "arena-menus-receipt.json": {
+      "sha256": "a5c3c7fc38bff739be884b34aaf1d5d09eaf797bbdf26a728adc8ef82cf84d99",
+      "status": "PASS",
+      "binary_sha256": "60063130ca3b08aa6c2ba9322bb15a53013967a70693b52ec9229f38705f0b4e",
+      "roundtrips": 23
+    },
+    "arena-victory-live-receipt.json": {
+      "sha256": "4041fa543473eacbbfc9dd78333ff318c4a788399383b3abb7d65194f06d73cf",
+      "status": "PASS",
+      "binary_sha256": "e3215731c7b1700108bcc3f217e8fd33a8a16996323a1bb6d18266d27036bd3e",
+      "roundtrips": 6
+    },
+    "arena-victory-receipt.json": {
+      "sha256": "e69a9d283430962f95a85e73e99be07ab2316e7ff842cb0a211f7dc1a815a181",
+      "status": "PASS",
+      "binary_sha256": "192f02ebb828bb3f4ef76072329007631498f55884d58182f89caa8c627d0cfa",
+      "roundtrips": 0
+    },
+    "dynamic-receipt.json": {
+      "sha256": "114562041eece41466c4f6610e532bf98976a6d4f5fb364bcf96c73f3baf78fc",
+      "status": "PASS",
+      "binary_sha256": "0ff87a661fbd1f14be8c62b0304bac6548dbfa191f1bbfc71830d130b9a58ae0",
+      "roundtrips": 0
+    },
+    "fonts-details-receipt.json": {
+      "sha256": "e47e2099e16b3fd98671e322d99173efef782343841efa45c972ff281300c50f",
+      "status": "PASS",
+      "binary_sha256": "e685520422b6938652dca7d56cada1d95d0ad2b59c4c2d9ac94df4568265caaf",
+      "roundtrips": 12
+    },
+    "fonts-receipt.json": {
+      "sha256": "692de269a39b44819c4ad361fc684d28ad6bff89032fb57f232f3560654ae377",
+      "status": "PASS",
+      "binary_sha256": "e685520422b6938652dca7d56cada1d95d0ad2b59c4c2d9ac94df4568265caaf",
+      "roundtrips": 13
+    },
+    "gift-receipt.json": {
+      "sha256": "c3bd3b46fc567351293d8ab480698e17379c980ea084de0332e93539361bf94c",
+      "status": "PASS",
+      "binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+      "roundtrips": 15
+    },
+    "live-receipt.json": {
+      "sha256": "47de2169e89d63bab9908b78c24d1681f36f174de401a0c9f9a95d547669f6a9",
+      "status": "PASS",
+      "binary_sha256": "041c535e7bbf2126a1c653fdf68729a84b1fb2b098f4c207de826ec9105bcf5b",
+      "roundtrips": 0
+    },
+    "party-delivery-receipt.json": {
+      "sha256": "f919e73b0310ad78b1fc2b8bee50f46d865d5dd1ebe88bac483dd9af9d13f258",
+      "status": "PASS",
+      "binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+      "roundtrips": 13
+    },
+    "receipt.json": {
+      "sha256": "514787b6c9150b474fe4cfff8529728d9732a3c80ba6c4948bbd2a335668048e",
+      "status": "PASS for first slice only",
+      "binary_sha256": "b5cdcfd1c288c82d0a8e7c7aa363977446d8548a50451268470bd4f93712cbb8",
+      "roundtrips": 0
+    },
+    "rewards-receipt.json": {
+      "sha256": "fa9622c49db76a425f37fb736bf5dac5ca698d8744c817405c96bbafbdc5cddd",
+      "status": "PASS",
+      "binary_sha256": "a30f4dfa6b66c5417b9952237d27b9c02a4e3545899482d6ad70fea81974d9a8",
+      "roundtrips": 0
+    },
+    "services-receipt.json": {
+      "sha256": "92dfbe67ff33add0298f1b54a9c6bcb87f5b7ad7c677caf1371be72ab9e1b611",
+      "status": "PASS",
+      "binary_sha256": "e685520422b6938652dca7d56cada1d95d0ad2b59c4c2d9ac94df4568265caaf",
+      "roundtrips": 19
+    },
+    "spell-menus-cast-receipt.json": {
+      "sha256": "0c042a0892f0203f219b622cb2dda3e7e1899bc9669dda8b782c8dab0c050911",
+      "status": "PASS",
+      "binary_sha256": "6e0ac6f4076c63b09704fc7ee09326e9674eccfd83ba42bc93f5bf6a7dafefa6",
+      "roundtrips": 10
+    },
+    "spell-menus-receipt.json": {
+      "sha256": "11b37bf108d1ac56aaaf032d2146693cdf4294513a95edaf2e6819672e9454db",
+      "status": "PASS",
+      "binary_sha256": "6e0ac6f4076c63b09704fc7ee09326e9674eccfd83ba42bc93f5bf6a7dafefa6",
+      "roundtrips": 15
+    },
+    "spell-outcomes-receipt.json": {
+      "sha256": "a37f9f3e0deb7d619a954d59646a7b2c5bb070832772c2b8713a628797fe5404",
+      "status": "PASS",
+      "binary_sha256": "1104fbacfffea98ce8acbb740428899bbdcef4547d714bd14e663223274049bc",
+      "roundtrips": 7
+    },
+    "spells-cast-receipt.json": {
+      "sha256": "41fd594a60c553400674fdfa33071edc2dd1efae7903d375f95dc1a3c6db630e",
+      "status": "PASS",
+      "binary_sha256": "fdeb39cabd54eed3e23915597c68d32ed035f48ecdbcb78055a06e4cc1346225",
+      "roundtrips": 10
+    },
+    "spells-editor-receipt.json": {
+      "sha256": "355efe91d494ecd90f3fce424cb8837bda6f92e157eb00de2fc8a0645d674052",
+      "status": "PASS",
+      "binary_sha256": "fdeb39cabd54eed3e23915597c68d32ed035f48ecdbcb78055a06e4cc1346225",
+      "roundtrips": 17
+    }
+  },
+  "historical_receipts_replayed": false,
+  "new_gui_runs": 0,
+  "readme_screenshots": {
+    "docs/verification/english-support-20261027/fonts-source-serif-dialogue.png": "c736b4bbc3c53921b7c6d83437af3fdce365a8904e9e1fde6b298de6f84f4591",
+    "docs/verification/english-support-20261027/arena-bet-draft-en.png": "ae75522a11a4f9cf40e2b9cc9ea579ca84f5de514e530ca09afccd210cc0a9fb"
+  },
+  "trial_scope": [
+    "系統語言與F2、依語言選擇六款英文字型、F4字級與F11美術",
+    "建角、人物、商店與鐵匠既有頁面、訓練與法師服務",
+    "代表性對話、任務、戰鬥／法術／戰報、戰利品與隊伍交付",
+    "正常住宿、冷重載及保存失敗回復；文字校對與功能回報分開"
+  ],
+  "known_limits": [
+    "密集格線字級上限100%，150%為偏好上限；原貌部分對話保留原版分行",
+    "原英文hilt first與You之間的標點空白屬來源校對，尚未改原文",
+    "舊版保存圖形匯入、所有最長字串與全部操作組合未逐一覆蓋",
+    "正式強度競技場勝利後即時切換及保存未補驗；受控勝利與落敗鏈已有證據",
+    "怪物法術分類資料缺口另由monster-spell-ward追蹤",
+    "Windows／macOS本輪未真機驗收；沒有自然全任務或原版parity聲明"
+  ],
+  "candidate": {
+    "packaged": false,
+    "shared": false,
+    "invitation_sent": false,
+    "suggested_launch": "<執行檔> -lang en -graphics hd；不附驗收作弊或受控骰參數",
+    "report_fields": [
+      "候選雜湊及平台",
+      "語言／字型／字級／美術",
+      "進入步驟",
+      "實際與預期",
+      "截圖、原文／文字key與建議；保存是否提供由玩家自行決定"
+    ]
+  },
+  "original_parity_claimed": false,
+  "rights": "沿既有權利分類；本輪無打包、分享或公開操作"
+}

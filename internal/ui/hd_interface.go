@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image"
 	"image/color"
+	"math"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -65,6 +66,10 @@ func (s *hdInterface) panel(dst *ebiten.Image, r image.Rectangle, active bool) {
 func (s *hdInterface) measure(text string, size float64) float64 {
 	w := 0.0
 	for _, ch := range text {
+		if width, ok := s.textFont.LatinAdvance(ch, size); ok {
+			w += width
+			continue
+		}
 		g, ok := s.glyphs[string(ch)]
 		if !ok {
 			g = s.glyphs["?"]
@@ -79,6 +84,28 @@ func (s *hdInterface) label(dst *ebiten.Image, text string, r image.Rectangle, s
 	if text == "" {
 		return
 	}
+	if s.textFont != nil && (s.textFont.TextPercent() != 100 || s.textFont.HasLatinTypeface()) {
+		size *= float64(s.textFont.TextPercent()) / 100
+		size = s.fittedLabelSize(text, r, size)
+	}
+	s.labelExact(dst, text, r, size, c, center)
+}
+
+func (s *hdInterface) fittedLabelSize(text string, r image.Rectangle, size float64) float64 {
+	if size > float64(r.Dy()) {
+		size = float64(r.Dy())
+	}
+	if width := s.measure(text, size); width > float64(r.Dx()) {
+		size *= float64(r.Dx()) / width
+		// 相同比例相乘再逐字加總可能多出一個浮點單位，避免誤判溢出而省略整個字。
+		for size > 0 && s.measure(text, size) > float64(r.Dx()) {
+			size = math.Nextafter(size, 0)
+		}
+	}
+	return size
+}
+
+func (s *hdInterface) labelExact(dst *ebiten.Image, text string, r image.Rectangle, size float64, c color.RGBA, center bool) {
 	rs := []rune(text)
 	truncated := false
 	for len(rs) > 0 && s.measure(string(rs), size) > float64(r.Dx()) {
@@ -103,9 +130,13 @@ func (s *hdInterface) label(dst *ebiten.Image, text string, r image.Rectangle, s
 		if !ok {
 			g = s.glyphs["?"]
 		}
+		advance := g.Advance * scale
+		if width, ok := s.textFont.LatinAdvance(ch, size); ok {
+			advance = width
+		}
 		if s.textFont != nil && s.textFont.DrawAlternative(dst, ch, x,
 			float64(r.Min.Y)+(float64(r.Dy())-size)/2, size/16, size/18, c, r) {
-			x += g.Advance * scale
+			x += advance
 			continue
 		}
 		var op ebiten.DrawImageOptions
@@ -114,7 +145,7 @@ func (s *hdInterface) label(dst *ebiten.Image, text string, r image.Rectangle, s
 		op.ColorScale.ScaleWithColor(c)
 		op.Filter = ebiten.FilterLinear
 		target.DrawImage(s.image("font-atlas.png").SubImage(hdRect(g.X, g.Y, 96, 96)).(*ebiten.Image), &op)
-		x += g.Advance * scale
+		x += advance
 	}
 }
 func (s *hdInterface) begin(dst *ebiten.Image) {
@@ -155,35 +186,35 @@ func hdCommandFor(code int, battling bool) hdCommand {
 	if battling {
 		switch code {
 		case battle.CmdYes:
-			return hdCommand{"yes", "確認"}
+			return hdCommand{"yes", "remake.command.confirm"}
 		case battle.CmdWeapon:
-			return hdCommand{"sword", "武器攻擊"}
+			return hdCommand{"sword", "remake.command.weapon"}
 		case battle.CmdUnarmed:
-			return hdCommand{"fist", "徒手"}
+			return hdCommand{"fist", "remake.command.unarmed"}
 		case battle.CmdSwitch, battle.CmdSwitchAlt1, battle.CmdSwitchAlt2:
-			return hdCommand{"swap", "切換武器"}
+			return hdCommand{"swap", "remake.command.swap"}
 		case battle.CmdDrop:
-			return hdCommand{"drop", "丟棄"}
+			return hdCommand{"drop", "remake.command.drop"}
 		case battle.CmdMove:
-			return hdCommand{"move", "移動"}
+			return hdCommand{"move", "remake.command.move"}
 		case battle.CmdRest:
-			return hdCommand{"rest", "休息"}
+			return hdCommand{"rest", "remake.command.rest"}
 		case battle.CmdCancel:
-			return hdCommand{"back", "返回"}
+			return hdCommand{"back", "remake.command.back"}
 		}
 	}
 	if !battling {
 		switch code {
 		case town.IconDoor:
-			return hdCommand{"door", "進門"}
+			return hdCommand{"door", "remake.command.enter"}
 		case town.IconUTurn:
-			return hdCommand{"back", "返回"}
+			return hdCommand{"back", "remake.command.back"}
 		case town.IconRest:
-			return hdCommand{"rest", "休息"}
+			return hdCommand{"rest", "remake.command.rest"}
 		case town.IconSpacebar:
-			return hdCommand{"", "繼續"}
+			return hdCommand{"", "remake.command.continue"}
 		case 7:
-			return hdCommand{"yes", "確認"}
+			return hdCommand{"yes", "remake.command.confirm"}
 		}
 	}
 	return hdCommand{}
@@ -195,7 +226,7 @@ func (h *HD) toolbarHD(dst *ebiten.Image, sprites Sprites, indices []int, select
 		s.panel(dst, r, i == selected)
 		command := hdCommandFor(index-3, battling)
 		if inside && index-3 == town.IconDoor {
-			command.title = "返回"
+			command.title = "remake.command.back"
 		}
 		if command.key != "" {
 			h.drawHD(dst, s.image("icon-"+command.key+".png"), hdRect(r.Min.X+35, r.Min.Y+12, 74, 74))
@@ -209,16 +240,22 @@ func (h *HD) toolbarHD(dst *ebiten.Image, sprites Sprites, indices []int, select
 					pic = icon
 				}
 			}
-			h.drawHD(dst, pic, hdRect(r.Min.X+24, r.Min.Y+8, 96, 80))
+			iconRect := hdRect(r.Min.X+24, r.Min.Y+8, 96, 80)
+			h.drawHD(dst, pic, iconRect)
+			original, err := sprites.Get("KOLMPICS", index)
+			if err != nil {
+				return err
+			}
+			h.drawEnglishSpacebarLabel(dst, h.fingerprint(original), iconRect)
 		}
-		s.label(dst, command.title, hdRect(r.Min.X+10, r.Min.Y+96, 124, 30), 26, hdInk, true)
+		s.label(dst, s.word(command.title), hdRect(r.Min.X+10, r.Min.Y+96, 124, 30), 26, hdInk, true)
 	}
 	return nil
 }
 func (h *HD) innHD(dst *ebiten.Image, sprites Sprites, in *town.Inn) error {
 	s := h.style
 	lines := in.DialogZh
-	if len(lines) == 0 {
+	if englishText(s.t) || len(lines) == 0 {
 		lines = in.Dialog
 	}
 
@@ -277,6 +314,9 @@ func (h *HD) innHD(dst *ebiten.Image, sprites Sprites, in *town.Inn) error {
 
 	}
 	s.panel(dst, hdRect(612, 504, 1166, 406), false)
+	if s.readingSized(dst, lines, hdRect(650, 526, 1090, 374)) {
+		return h.toolbarHD(dst, sprites, in.Icons, in.Selected, false, true)
+	}
 	size, step := 34.0, 50
 	if len(lines) > 7 {
 		size, step = 30, 42
@@ -305,7 +345,7 @@ func (h *HD) outdoorHD(dst *ebiten.Image, sprites Sprites, out *town.Outdoor) er
 	}
 	s.panel(dst, hdRect(84, 342, 400, 132), false)
 	lines := out.DateZh
-	if len(lines) == 0 {
+	if englishText(s.t) || len(lines) == 0 {
 		lines = out.Date
 	}
 	for i, line := range lines {
@@ -386,7 +426,7 @@ func (h *HD) battleHD(dst *ebiten.Image, sprites Sprites, state *battle.State) e
 func (h *HD) DrawMusicControl(dst *ebiten.Image, enabled bool) {
 	s := h.style
 	s.panel(dst, hdRect(1488, 1152, 192, 48), false)
-	s.label(dst, MusicControlLabel(enabled), hdRect(1500, 1158, 168, 36), 26, color.RGBA{255, 255, 255, 255}, true)
+	s.label(dst, musicControlText(s.t, enabled), hdRect(1500, 1158, 168, 36), 26, color.RGBA{255, 255, 255, 255}, true)
 }
 
 func (h *HD) DrawDisplaySettings(dst *ebiten.Image, state DisplaySettings) {
@@ -405,7 +445,7 @@ func (h *HD) DrawDisplaySettings(dst *ebiten.Image, state DisplaySettings) {
 		s.panel(dst, r, i == 1 || state.Cursor == i)
 		title, detail := s.word("EGA Classic"), s.word("Original pixel artwork")
 		if i == 1 {
-			title, detail = s.word("HD Painted"), "介面、人物與旅店"
+			title, detail = s.word("HD Painted"), s.word("remake.hd.detail")
 		}
 		s.label(dst, title, hdRect(r.Min.X+28, r.Min.Y+18, 420, 42), 34, hdInk, false)
 		s.label(dst, detail, hdRect(r.Min.X+28, r.Min.Y+82, 596, 42), 30, hdMuted, false)
@@ -413,7 +453,7 @@ func (h *HD) DrawDisplaySettings(dst *ebiten.Image, state DisplaySettings) {
 			s.label(dst, s.word("In use"), hdRect(r.Min.X+510, r.Min.Y+20, 126, 40), 28, hdGold, true)
 		}
 	}
-	message := "同一場景，保留隊伍與操作位置"
+	message := s.word("remake.hd.position")
 	if state.Problem {
 		message = s.word("HD images are unavailable.")
 	}

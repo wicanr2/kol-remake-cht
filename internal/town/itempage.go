@@ -48,6 +48,8 @@ func ItemSlotOffsets() []int {
 
 // ItemPage 是角色資料頁上的物品那一頁。
 type ItemPage struct {
+	Preview                            *Good `json:"preview,omitempty"`
+	noteRecord, dropRecord, giftRecord int
 	// Rows 是十七列的部位名稱，順序同 ItemSlotOffsets。
 	Rows []string `json:"rows"`
 	// Selected 是反白的那一列。
@@ -147,7 +149,8 @@ func (s *Session) closeItemPage() {
 		return
 	}
 	s.Inside.ItemPage = nil
-	s.Inside.Detail = nil
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	i := s.speakerIndex()
 	if i < 0 {
 		s.closeSheet()
@@ -175,7 +178,8 @@ func (s *Session) MoveItemSelection(delta int) {
 	// （原版是 `sub_196A9` 回來之後才 `sub_1BA9D`）。
 	p.Detail, p.Message, p.Note = nil, nil, nil
 	p.DropConfirm, p.DropMessage = false, nil
-	s.Inside.Detail = nil
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	s.refreshItemMark()
 }
 
@@ -286,15 +290,19 @@ func (s *Session) AcceptItemSlot() {
 		// 空的那一格只印那幾句，沒有動作可做。
 		p.Detail, p.Note = nil, nil
 		p.Message = s.emptySlotLines(p.Selected)
-		s.Inside.Detail = nil
+		s.setDetail(func(v *Session) []Segment { return nil })
+
 		s.setInsideIcons([]int{IconSpacebar})
 		return
 	}
 	// 資料頁那一整頁走大寫旗標（`word_2DF54`，RE-074），明細跟著轉大寫——
 	// 原版畫面收據的 frame-079 印的是 `TYP:WEAR  POS:TRSO`。
 	p.Detail = upperSegments(s.goodDetail(*g))
+	copy := *g
+	p.Preview = &copy
 	p.Message, p.Note = nil, nil
-	s.Inside.Detail = p.Detail
+	s.setDetail(func(v *Session) []Segment { return p.Detail })
+
 	p.Acting = true
 	s.setInsideIcons(itemIcons(*g, p.Selected, len(s.Party)))
 }
@@ -313,7 +321,8 @@ func (s *Session) closeItemAction() {
 	p.GiftMessage = nil
 	p.Detail, p.Message, p.Note = nil, nil, nil
 	p.DropConfirm, p.DropMessage = false, nil
-	s.Inside.Detail = nil
+	s.setDetail(func(v *Session) []Segment { return nil })
+
 	s.refreshItemMark()
 	p.restoreMarkEdge(p.Mark)
 	s.setInsideIcons([]int{IconItemUse, IconUTurn})
@@ -350,12 +359,14 @@ func (s *Session) ItemAction(id int) {
 		// RE-174：先等待確認，不能在選到丟棄圖示時就清除物品。
 		p.DropConfirm = true
 		p.DropMessage = s.itemDropMessage(DropSureRecord)
+		p.dropRecord = DropSureRecord
 		s.setInsideIcons([]int{IconYes, IconNo})
 	case IconItemEat:
 		s.eatItem(m, p.Selected, *g)
 	case IconItemGive:
 		p.Giving = true
 		p.Note = nonEmpty(s.uiLines(GiveToWhomRecord))
+		p.noteRecord = GiveToWhomRecord
 		s.setInsideIcons([]int{IconUTurn})
 	}
 }
@@ -387,6 +398,7 @@ func (s *Session) answerItemDrop(id int) {
 	s.Party[i].SyncCarried()
 	p.DropConfirm = false
 	p.DropMessage = s.itemDropMessage(DroppedRecord)
+	p.dropRecord = DroppedRecord
 	s.setInsideIcons([]int{IconSpacebar})
 	s.syncParty()
 }
@@ -427,10 +439,12 @@ func (s *Session) wearItem(m *Member, from int, g Good) {
 	p := s.Inside.ItemPage
 	if FitSize(g, s.memberSize(s.speakerIndex())) > g.Encumbrance {
 		p.Note = nonEmpty(s.uiLines(TooSmallRecord))
+		p.noteRecord = TooSmallRecord
 		return
 	}
 	if g.Position < 0 || g.Position >= WornSlots {
 		p.Note = nonEmpty(s.uiLines(TooSmallRecord))
+		p.noteRecord = TooSmallRecord
 		return
 	}
 	s.moveItem(m, from, g.Position)
@@ -442,6 +456,7 @@ func (s *Session) stowItem(m *Member, from int) {
 	slot := m.emptyPackSlot()
 	if slot < 0 {
 		p.Note = nonEmpty(s.uiLines(YourPackFullRecord))
+		p.noteRecord = YourPackFullRecord
 		return
 	}
 	g := m.removeItem(from)
@@ -482,6 +497,7 @@ func (s *Session) GiveItem(n int) {
 	slot := s.Party[n].emptyPackSlot()
 	if slot < 0 {
 		p.Note = nonEmpty(s.uiLines(TheirPackFullRecord))
+		p.noteRecord = TheirPackFullRecord
 		return
 	}
 	if s.Party[i].itemAt(p.Selected) == nil {
@@ -493,6 +509,7 @@ func (s *Session) GiveItem(n int) {
 	p.GiftTarget = n
 	p.Note = nil
 	p.GiftMessage = s.itemDropMessage(TradedRecord)
+	p.giftRecord = TradedRecord
 	s.setInsideIcons([]int{IconSpacebar})
 }
 

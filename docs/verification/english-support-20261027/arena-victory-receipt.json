@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "scope": "controlled bilingual arena victory screenshots; not live-switch or save acceptance",
+  "binary_sha256": "192f02ebb828bb3f4ef76072329007631498f55884d58182f89caa8c627d0cfa",
+  "production_binary_sha256": "e3215731c7b1700108bcc3f217e8fd33a8a16996323a1bb6d18266d27036bd3e",
+  "input_sha256": "0b3c816df025550f59851473028049b0cb66d6735f1909affa878d270011ae9d",
+  "script_sha256": "038a63e6defdeba2475a068dde38c699d1d7bf17ee1307e8982c18456051af8c",
+  "steps_per_language": 72,
+  "screenshots": 144,
+  "seed": 1,
+  "lock_hp": true,
+  "damage_multiplier": 20,
+  "victory_round": 2,
+  "final_gold": [
+    1499,
+    75,
+    50
+  ],
+  "displayed_rank": "SERF",
+  "reentry_refused": true,
+  "final_sheet_repeat_sha256_equal": true,
+  "default_pngs_unchanged": 25,
+  "chinese_pngs_unchanged": 72,
+  "differences": [
+    {
+      "language": "en",
+      "step": 65,
+      "changed_pixels": 9137,
+      "bbox": [
+        630,
+        1008,
+        1414,
+        1044
+      ]
+    }
+  ],
+  "original_parity_claimed": false,
+  "limits": [
+    "受控鎖血與20倍傷害，非自然強度或原版對拍",
+    "禁止存檔，不代表勝利後保存／重載通過",
+    "雙語分開重播，不代表新驗收即時切換"
+  ]
+}

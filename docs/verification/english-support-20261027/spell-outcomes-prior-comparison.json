@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "scope": "修補前已通過的傷害與治療圖，在修補後的相同種子與輸入下每色階差至多1；新增無效果與空目標結果另驗，不宣稱整場相同。",
+  "checks": [
+    {
+      "name": "heal-area-question-en-restored.png",
+      "maximum_channel_delta": 1,
+      "sha256": "8c95155a55a17628cbb6142cbff892d7339f733dd4fb9f795fae31816a135dd1",
+      "baseline_sha256": "47e3b7b60d13dbce7f05cca60ea9de9548b7a80dbd4ef99ebed88da9391cfe95"
+    },
+    {
+      "name": "heal-area-question-en.png",
+      "maximum_channel_delta": 1,
+      "sha256": "a358fdeb11f146f78bd39b328bc6c61b5baa4f7989ba05374c6ea854d405eb8b",
+      "baseline_sha256": "5f82e3dc02f481ad7ea7d8ec2671ccc32a0994d3718b5059f7fa4b476dea7825"
+    },
+    {
+      "name": "heal-area-question-zh.png",
+      "maximum_channel_delta": 1,
+      "sha256": "ef8f4d61ae91a2530abb34ed853940a1324b8f9a3fe4812a831d8b0d0445e14e",
+      "baseline_sha256": "2628c227365587e1fd37c352f054423a89193eba074eacc374e72ed68799cce0"
+    },
+    {
+      "name": "heal-area-result-en-restored.png",
+      "maximum_channel_delta": 1,
+      "sha256": "7f5ddad933cec914c8e8998bc89c6c86c3bb10cd9ac28f0994e6ada165e245e5",
+      "baseline_sha256": "a3cab713762a6f7dd17aaa928e0b6149d54774f4826da942210e1fe10dd6c18b"
+    },
+    {
+      "name": "heal-area-result-en.png",
+      "maximum_channel_delta": 1,
+      "sha256": "1817553f91a4881c764c2e4afcaa80bd53a6d06605b50df39bd714e31d661fd6",
+      "baseline_sha256": "5f5c499edad4b7a877962c3cc5440d96754b6be067630b2e81739e28c16e8cb1"
+    },
+    {
+      "name": "heal-area-result-zh.png",
+      "maximum_channel_delta": 1,
+      "sha256": "a8d8725ceb8e0cc34d17e91fdc01d1ddd27a100754a3e05affab759af1063130",
+      "baseline_sha256": "8d83c8320b154511080023105378caf07df4cac66f50b5702cdd634964525f46"
+    },
+    {
+      "name": "hurt-area-hd.png",
+      "maximum_channel_delta": 1,
+      "sha256": "626a49277b4412c2107a057b7c6f9db5a403bcc10297960fbe7f4dca2b2caba1",
+      "baseline_sha256": "6f6993634bd1431d54b61a663712badc10f6ef4420f22e391f1a5932454afffb"
+    },
+    {
+      "name": "hurt-area-original.png",
+      "maximum_channel_delta": 1,
+      "sha256": "5e3eee3747db110276c8e46400fabbafdf082a1b5111e1bde4ad7f52b7061347",
+      "baseline_sha256": "90e48284a6f18aba234f6b053387aa24928aa9b2f1f820392386e84f6dff571a"
+    },
+    {
+      "name": "hurt-area-question-100.png",
+      "maximum_channel_delta": 1,
+      "sha256": "da2a15d1b6ce61a9bbfbb4ca3c68cce19b619a598b62a3ba3fdcb1e72a3e7569",
+      "baseline_sha256": "8452629a62e00fe2fb8477c7076a641ccac9a0a9b36c83ec4fcd349ce32686d7"
+    },
+    {
+      "name": "hurt-area-question-150.png",
+      "maximum_channel_delta": 1,
+      "sha256": "70767213068908870a91d210713ad69859208cfddfa0a7652cff2c9a595d6ca1",
+      "baseline_sha256": "a6aa381552920fc78e66e6781874289ac48127cf4c9c80eb2887bf2236850c96"
+    },
+    {
+      "name": "hurt-area-question-80.png",
+      "maximum_channel_delta": 1,
+      "sha256": "147bca5927787edcf424da5e75a1f46c567b729aac23d9d07872acf4528eeb49",
+      "baseline_sha256": "2ce98a90b68e0de834731a9cacd86d3ae9d65b9d44a1d1e94680b619a8f3e91a"
+    },
+    {
+      "name": "hurt-area-question-en-restored.png",
+      "maximum_channel_delta": 1,
+      "sha256": "066f1259d72ac6476cdc79f4b72a41972d5b4cda9cf707a4d0cdb978675063b4",
+      "baseline_sha256": "4b1da5a6ae1071c7407a06b480b61d13af53e415f311b4af2ad25d6165103abb"
+    },
+    {
+      "name": "hurt-area-question-en.png",
+      "maximum_channel_delta": 1,
+      "sha256": "3c95886b59c72d60e9beb3a09e12211273ccd505c66396da3738640d03908992",
+      "baseline_sha256": "a2515087523041fc5c9128b693d4690dc866861cd503d943e383be64ab255f9f"
+    },
+    {
+      "name": "hurt-area-question-zh.png",
+      "maximum_channel_delta": 1,
+      "sha256": "aaba600f25c3d5517494899b110f575b066494c67325fee3c5967e863c0314a6",
+      "baseline_sha256": "712af5f07187db39288a64c7b2a08f910ed6b30c87355c9f8aa26085fabf9ee8"
+    },
+    {
+      "name": "hurt-area-result-en-restored.png",
+      "maximum_channel_delta": 0,
+      "sha256": "caeff543652dc7ca0627f7462ebc05ffaa0a6bdccbba9f2ab9a45d6db317d583",
+      "baseline_sha256": "caeff543652dc7ca0627f7462ebc05ffaa0a6bdccbba9f2ab9a45d6db317d583"
+    },
+    {
+      "name": "hurt-area-result-en.png",
+      "maximum_channel_delta": 1,
+      "sha256": "c75126db84021a9978657e220c8e9b07c31fc548e8021acea4c47ae152c38633",
+      "baseline_sha256": "6d65930161b7c28c3b012f2e1133236c5d7895dd0c4f9d53c06766aded788248"
+    },
+    {
+      "name": "hurt-area-result-zh.png",
+      "maximum_channel_delta": 1,
+      "sha256": "1ceee159823386be0fcab126885adbed2b794685ba431e4393236c3714ca8bf4",
+      "baseline_sha256": "0033b5decb735af34166dfaa014e0607d1d5c644a98961a572d9d234d0ea872c"
+    },
+    {
+      "name": "menu-1-107.png",
+      "maximum_channel_delta": 1,
+      "sha256": "82ce4ec87dc0023a52582fb279ba62cde180896cc4f0e07258d0d409517caf74",
+      "baseline_sha256": "2db9df15529ad8b52167aab2b3aff1c3cf761f20f4a767b6f1bd6dc85fc8a82b"
+    },
+    {
+      "name": "menu-1-114.png",
+      "maximum_channel_delta": 1,
+      "sha256": "bf3a4ac16f05abc5a03c60080d19262011a3bad6fdd01982d3497a686629f149",
+      "baseline_sha256": "3b3fdc70dfff19fe154f4bd628cae489fb115c0a2b9d1c1a235a3009c5f105ce"
+    },
+    {
+      "name": "menu-1-150.png",
+      "maximum_channel_delta": 1,
+      "sha256": "80fc00b899eab039f1972f2a6416d00280c3190d02fb237629d9c4d46ffaf428",
+      "baseline_sha256": "8541be53e302e64ec3cc06d1320edf28a9859d78220bbe3ab8bd298fa1d7f6b1"
+    },
+    {
+      "name": "menu-1-157.png",
+      "maximum_channel_delta": 1,
+      "sha256": "8676bf80d10d4af0ba326b2ba503c7cf365bff1e81bef4e27471fa085aa34a8f",
+      "baseline_sha256": "2637afc885583c9293a2e01afafd24d7c92698d9396856b291c882b28d462a54"
+    },
+    {
+      "name": "menu-1-208.png",
+      "maximum_channel_delta": 0,
+      "sha256": "218c110c2f710153312d927a9b024a93d78bc6829615048e2c7e9bf892bf6bf5",
+      "baseline_sha256": "218c110c2f710153312d927a9b024a93d78bc6829615048e2c7e9bf892bf6bf5"
+    },
+    {
+      "name": "menu-1-215.png",
+      "maximum_channel_delta": 0,
+      "sha256": "11b377a446c822cc1a744b34269b4acf8b407309a27b6d343f1c9d26fd0fb023",
+      "baseline_sha256": "11b377a446c822cc1a744b34269b4acf8b407309a27b6d343f1c9d26fd0fb023"
+    },
+    {
+      "name": "menu-1-287.png",
+      "maximum_channel_delta": 1,
+      "sha256": "33d4fccf00eda002374e4da9dbeafeba947745be17dfc82ea9895d8515122cdd",
+      "baseline_sha256": "c123b1219805fe3c66963c063a686c3b993fca666b9b5e5fb926e83de05ed90c"
+    },
+    {
+      "name": "menu-1-294.png",
+      "maximum_channel_delta": 1,
+      "sha256": "7895dc8899a3c08edb368080474bbfe979549949ab8134e91eac31da243bede5",
+      "baseline_sha256": "37aaa0234cafa533f0dd0f525cde87183d59a0f7bf7c10ac42d23dd090c2cae7"
+    },
+    {
+      "name": "menu-1-315.png",
+      "maximum_channel_delta": 1,
+      "sha256": "408dd1004c645f70cd189c84a621ca58855456fb73b902a7e3914659af70e317",
+      "baseline_sha256": "568905fd5b7fde05289d1ab805ad3227f27675b28e858e34cbe776488f18bb8c"
+    },
+    {
+      "name": "menu-1-322.png",
+      "maximum_channel_delta": 1,
+      "sha256": "d5245c6ef1338bd4b45639bdd9363616e4f77916a3ac43d8567f7dae41b61b0c",
+      "baseline_sha256": "65ae5deb1fd9d05549bc4764cd3bbf2345bfcdb93eb36a9cd9f4095ecd9ac971"
+    },
+    {
+      "name": "menu-3-165.png",
+      "maximum_channel_delta": 1,
+      "sha256": "f4cc24f045ebb22357d5af346fa4cd22d2b3134711e2d33a48e12664e4ca5e60",
+      "baseline_sha256": "4b33c15e386bd0123691a1f89a14667ef293b4b83bb0fb0c865556def99f98de"
+    },
+    {
+      "name": "menu-3-171.png",
+      "maximum_channel_delta": 1,
+      "sha256": "cb1de525dbb1ab01bab3c44a0893ecabf8897747b7c72cda03694cf2a667ab3e",
+      "baseline_sha256": "c0840571205c35336e5dcf863719b48f89c485c5ead3df5ee2d10839ae03ceec"
+    },
+    {
+      "name": "menu-3-177.png",
+      "maximum_channel_delta": 1,
+      "sha256": "144e390f5743e28c3d70e9707d5303c103fbe9714e67d3cb0c9b177ade3b38bc",
+      "baseline_sha256": "2b098984dc5f499f264ba050b0a4b6ceee7598bcc1e992b6355482c7f966c6f0"
+    },
+    {
+      "name": "outcomes-initial-planning.png",
+      "maximum_channel_delta": 1,
+      "sha256": "bc344343e69e7c0bb20066d1a199faa887279ce3f21776a40ed9c81aff612664",
+      "baseline_sha256": "64e727b5ff05a3d033fad1f28949a5bdc6127f855cd58cecee696ad9499b1648"
+    },
+    {
+      "name": "outcomes-spell-list-en-restored.png",
+      "maximum_channel_delta": 1,
+      "sha256": "8158cfcef7633b3469ec91fe74c7fbc443780e6e2690567f91b017779066628c",
+      "baseline_sha256": "025bf2c4dbe63785e18e51f4d110473b43fdcab98acb1ee54b1adfa1a222432c"
+    },
+    {
+      "name": "outcomes-spell-list-en.png",
+      "maximum_channel_delta": 1,
+      "sha256": "36c21ded9bdd04050cf9037d15933d0b86e7d47627ee489667760a41b99fed01",
+      "baseline_sha256": "6460f1a3ae9a3d1426158601b02b6193d905ecba300a63853ff6ef568c3d71f5"
+    },
+    {
+      "name": "outcomes-spell-list-zh.png",
+      "maximum_channel_delta": 1,
+      "sha256": "242f435ca760f62ce1281224d0ce16dc5ba2119425832d9301dca2e89281c2e2",
+      "baseline_sha256": "415a04cb380be5774525867d9cde654a18ec052197a7aec94840190d035cabdf"
+    }
+  ]
+}

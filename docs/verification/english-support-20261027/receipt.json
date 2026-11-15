@@ -1,0 +1,160 @@
+{
+  "status": "PASS for first slice only",
+  "date": "2026-10-27",
+  "binary_sha256": "b5cdcfd1c288c82d0a8e7c7aa363977446d8548a50451268470bd4f93712cbb8",
+  "source_inputs": "source-inputs.json",
+  "toolchain": "go version go1.26.7 linux/amd64",
+  "batch_checks": 25,
+  "batch_passed": true,
+  "gui_hd_passed": true,
+  "gui_ega_passed": true,
+  "chinese_picture_regression": [
+    {
+      "scene": "zh-Hant-contents.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-creation.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-inn.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-items.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-menu.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-portrait.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-roster.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-sheet.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-shop.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-smith.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-town.png",
+      "pixel_difference": 0
+    },
+    {
+      "scene": "zh-Hant-world.png",
+      "pixel_difference": 0
+    }
+  ],
+  "selected_png": {
+    "en-creation.png": {
+      "sha256": "42e3dda309ac5ec85ef8b33ff8e7c3d114a7c51dc68e88502b34ab5a7359d208",
+      "archive_entry": "english-20261027/captures-accepted/en-creation.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "en-sheet.png": {
+      "sha256": "c4c267418a8af56fad7279631b1b1d8a9529a576bcaab51b798a8ae9f9e7b685",
+      "archive_entry": "english-20261027/captures-accepted/en-sheet.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "en-smith.png": {
+      "sha256": "26fce02d7b44acc42777d4f14789b7742be9e86e17450eabe6d133cc16f95ff3",
+      "archive_entry": "english-20261027/captures-accepted/en-smith.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "english-display-settings.png": {
+      "sha256": "be29657e2f872840ab8c4cbf10dcaf5ef6c918ef1a67c94719f9f8ec21e3e2aa",
+      "archive_entry": "english-20261027/gui-accepted/english-display-settings.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "english-font-settings.png": {
+      "sha256": "b6479cf1aa7b9e77915034eb3fe794ff54158015d3bcb3a98561d738d7137945",
+      "archive_entry": "english-20261027/gui-accepted/english-font-settings.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "english-assistance.png": {
+      "sha256": "8c55d24efb149e4b18233fb8884fc00c34bc57e5dc2284ee6be9c68ed8f84fb7",
+      "archive_entry": "english-20261027/gui-accepted/english-assistance.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "english-original.png": {
+      "sha256": "f2c1df246fb25aedc8948246fadc4927c3d9c843dacf91f046f57f03ed626547",
+      "archive_entry": "english-20261027/gui-ega-accepted/switched-ega.png",
+      "evidence": "remake display sampling",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    },
+    "toolbar-preview.png": {
+      "sha256": "f3fa151f69fff86759fba9661b3a9091b76f5b6cddaf8362970afc8e02a445a0",
+      "archive_entry": "english-20261027/toolbar-preview.png",
+      "evidence": "prototype only",
+      "rights": "original-derived screenshot PNG; repository retention per 2026-10-17 decision; no new original-game license"
+    }
+  },
+  "raw_receipts": {
+    "batch": {
+      "sha256": "f926a51be34bf6e790494a1ce3644ba4c8820aa6b23a0e769a78914020b0b566",
+      "archive_entry": "english-20261027/captures-accepted/receipt.json"
+    },
+    "gui_hd": {
+      "sha256": "84645d9389ddb74a6756edeb84c47f70703c45c7b9af612379415f5c93ff9116",
+      "archive_entry": "english-20261027/gui-accepted/receipt.json"
+    },
+    "gui_ega": {
+      "sha256": "3d66e60fa512da548be49e4ee38df501f016d7d5cad170df9e61ae62c43e8a4d",
+      "archive_entry": "english-20261027/gui-ega-accepted/receipt.json"
+    }
+  },
+  "original_input": {
+    "file": "Knights-of-legend.zip",
+    "sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46"
+  },
+  "completion": {
+    "english_hd_entry": true,
+    "english_existing_controls": true,
+    "live_language_switch": false,
+    "new_font_size_controls": false,
+    "new_toolbar": false,
+    "logan_package": false
+  },
+  "local_retention": "../local/english-support-20261027/retention.json",
+  "tests": {
+    "initial": "go test ./internal/... ./cmd/kol",
+    "final": "go test ./internal/i18n ./internal/ui ./internal/town ./internal/save ./cmd/kol"
+  },
+  "known_issues": [
+    "即時語言切換、字級及新工具列待實作",
+    "未抽測訓練、戰鬥、任務長流程、最長字串及所有失敗診斷",
+    "目前字型切換主要影響中文，英文字模選項另待新呈現驗證",
+    "沒有本輪Windows／macOS真機、封包、原版parity或Logan試玩驗收"
+  ],
+  "original_parity_claimed": false,
+  "hygiene": {
+    "workplace_cleaned": true,
+    "root_owned_project_paths": [],
+    "directories_named_markdown": [],
+    "checked_uid": 1000,
+    "checked_gid": 1000,
+    "leftover_project_containers": [],
+    "existing_user_untracked_file": "preserved",
+    "git_changes": "uncommitted; not pushed",
+    "delivery_packages": "unchanged"
+  }
+}

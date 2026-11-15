@@ -28,7 +28,8 @@ const (
 // questOffer 是接任務走到哪一步。
 type questOffer struct {
 	// pages 是還沒講完的敘述，一頁八行。
-	pages [][]string
+	pages    [][]string
+	nextPage int
 	// asking 為真時停在「Will you do this?」。
 	asking bool
 	// site 是這一棟給的任務編號；member 是接的那一名。
@@ -121,9 +122,17 @@ func (s *Session) nextQuestPage() {
 		return
 	}
 	if len(s.quest.pages) > 0 {
-		page := s.quest.pages[0]
+		pageIndex := s.quest.nextPage
+		s.quest.nextPage++
 		s.quest.pages = s.quest.pages[1:]
-		s.Inside.Dialog = page
+		s.setDialog(func(v *Session) []string {
+			pages := v.questPages()
+			if pageIndex >= len(pages) {
+				return nil
+			}
+			return pages[pageIndex]
+		})
+
 		s.Inside.DialogZh = nil
 		s.setInsideIcons([]int{IconSpacebar})
 		return
@@ -133,7 +142,8 @@ func (s *Session) nextQuestPage() {
 		s.setInsideIcons(InteriorIcons(s.door.IconFlags, len(s.Party)))
 		return
 	}
-	s.Inside.Dialog = nonEmpty(s.uiLines(TakeQuestRecord))
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(TakeQuestRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -154,7 +164,9 @@ func (s *Session) questAnswer(yes bool) {
 		}
 	}
 	s.quest = nil
-	s.say(nonEmpty(s.uiLines(record)), nil)
+	s.saySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(record))
+	}, nil)
 }
 
 // TakenQuest 是這一次接下的任務；沒接就是 nil。（`QuestTaken` 這個名字被旗標的

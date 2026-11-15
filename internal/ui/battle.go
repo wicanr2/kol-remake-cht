@@ -290,6 +290,12 @@ func BattleSpoils(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 		f.Draw(dst, l.Col*8, y, strings.ToUpper(line), c[0], c[1], c[2])
 	}
 	// 背包塞不下、手上那件被換下來的那一句（記錄 0x183）由訊息區顯示，
+	if s.Spoil.Phase == battle.SpoilPickItem {
+		rows := s.SpoilLines()
+		if i := s.Spoil.Cursor; i >= 0 && i < len(rows) {
+			drawItemIcon(dst, sprites, rows[i], image.Rect(258, 112, 290, 144))
+		}
+	}
 	// 這裡不重複。
 
 	// 圖示列換成兩格：原版開清單之前先 `sub_1449C()` 把整條清掉，再放 YES 與

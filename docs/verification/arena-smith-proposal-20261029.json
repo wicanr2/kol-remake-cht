@@ -1,0 +1,287 @@
+{
+  "status": "DRAFT_DATA_CHECK_PASS",
+  "production_implemented": false,
+  "source_zip": {
+    "name": "kol.zip",
+    "sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46"
+  },
+  "inputs": {
+    "assets/original-derived-data/town-buildings.json": "d6d86b36008224435e31de93404269232a01416211c6e29e1295880c4c92008f",
+    "tools/extract_town_buildings.py": "4ed63fd3d81b32319b779ad140b9e705b8a6fa6ef92f7cbb85174cb610a85ca1",
+    "tools/extract_town_text.py": "15298f09a9ca4799c2d03619db238b665f5ec1264aab934dce55a7f66cd33bfa",
+    "internal/battle/attack.go": "38a619921c8610ba08171a96981f5b0be2014aa69208fe32d648d4c170ba73bd",
+    "internal/battle/armour.go": "00c84bae5d96783b8f0a6f5af8df18dddc9f48cfa3f3eee04c45a27e5aa70952",
+    "internal/battle/monster.go": "4a8a43f21d9639b612c47ab6f7542f4d90c04585f1fbe4855b2ffab250fcf274",
+    "internal/town/arena.go": "0e4b3dba839d6a484c5954672f59b247b2e40ebd017c0b3780ae65849fecb749",
+    "internal/town/inventory.go": "3d0947d925074e960496a8213512531c3983b591c776250b8c99e5d8e69ccbba",
+    "internal/town/sell.go": "4df769eded89cc9a9ddc8c4cb6e8f5e43d0c32b3a040208170f1a809415f205f",
+    "internal/town/sheet.go": "096beb2af9c53814efd3af581c862658c58d635203f33d48df80f342eefcc312",
+    "internal/save/characters.go": "7e3ca10531f11219f3c1fe526d0ae9a68560bf7144325c93e5a29af632441db7",
+    "internal/save/save.go": "28b9f8fabb131b4cf49cb9aced0583ff094fd9ee50e0f1ea350e1e8e138795eb",
+    "internal/save/complete.go": "3e09684270d293b4521a150b591d20b163c293064734080782989ed27f1c3b0d",
+    "cmd/kol/main.go": "d6ad51f6982e29bcc861992de85695b0af0cf22f9174424711e4a0971bbbbf80",
+    "docs/i18n/display-names-zh-Hant.tsv": "63d63473546e527d650509172a2cd6b7cfce3b1fa557018650e69b4ad5d8ec9b",
+    "internal/battle/state.go": "b7273bc495be508c1600517270656d7a8588cdaa4cb01da0fd5258ddf1d68216"
+  },
+  "toolchain": "kol-package:1.26.7-ebiten2.9.9-20261011-r1",
+  "templates": {
+    "sword": {
+      "index": 3,
+      "name": "Longsword",
+      "price": 128,
+      "kind": 3,
+      "damage": true,
+      "hands": 0,
+      "class": 92,
+      "position": 9,
+      "encumbrance": 35,
+      "size_class": 3,
+      "condition": 255,
+      "dice": {
+        "count": 1,
+        "sides": 8,
+        "bonus": 0,
+        "low": 1,
+        "high": 8
+      }
+    },
+    "mail": {
+      "index": 22,
+      "name": "Chain Shirt",
+      "price": 1400,
+      "kind": 2,
+      "damage": false,
+      "hands": 0,
+      "class": 0,
+      "position": 1,
+      "encumbrance": 135,
+      "size_class": 7,
+      "condition": 255,
+      "dice": {
+        "count": 1,
+        "sides": 6,
+        "bonus": 6,
+        "low": 7,
+        "high": 12
+      }
+    }
+  },
+  "reward_proposal": [
+    {
+      "min_level": 1,
+      "max_level": 9,
+      "material": "copper_ingot",
+      "count": 1
+    },
+    {
+      "min_level": 10,
+      "max_level": 19,
+      "material": "magic_ingot",
+      "count": 1
+    },
+    {
+      "min_level": 20,
+      "max_level": null,
+      "material": "black_ingot",
+      "count": 1
+    }
+  ],
+  "recipes": [
+    {
+      "id": "copper_sword",
+      "name": "Copper Sword",
+      "type": "sword",
+      "material": "copper_ingot",
+      "fee": 400,
+      "displayed_dice": {
+        "count": 1,
+        "sides": 8,
+        "bonus": 1,
+        "low": 2,
+        "high": 9
+      },
+      "recorded_value": 128,
+      "encumbrance": 35,
+      "name_code_units": 12,
+      "candidate_record_sha256": "7535ec0ace5296006a128909327c44daca11783e51a3200d4ee8ae8e3fda7e91",
+      "fee_less_recorded_resale": 272
+    },
+    {
+      "id": "magic_sword",
+      "name": "Magic Sword",
+      "type": "sword",
+      "material": "magic_ingot",
+      "fee": 1200,
+      "displayed_dice": {
+        "count": 2,
+        "sides": 8,
+        "bonus": 2,
+        "low": 4,
+        "high": 18
+      },
+      "recorded_value": 128,
+      "encumbrance": 35,
+      "name_code_units": 11,
+      "candidate_record_sha256": "f5e8ba8d94fc1e48df40532d7129b92f2dda0d00dc915a1623ca742eca47badf",
+      "fee_less_recorded_resale": 1072
+    },
+    {
+      "id": "black_sword",
+      "name": "Black Sword",
+      "type": "sword",
+      "material": "black_ingot",
+      "fee": 3000,
+      "displayed_dice": {
+        "count": 3,
+        "sides": 8,
+        "bonus": 3,
+        "low": 6,
+        "high": 27
+      },
+      "recorded_value": 128,
+      "encumbrance": 35,
+      "name_code_units": 11,
+      "candidate_record_sha256": "cb3c219714b1c90ac4e3fb52f392f74bd325b7e2c97cce49575d3a03b24d3446",
+      "fee_less_recorded_resale": 2872
+    },
+    {
+      "id": "copper_mail",
+      "name": "Copper Mail",
+      "type": "mail",
+      "material": "copper_ingot",
+      "fee": 1800,
+      "displayed_dice": {
+        "count": 1,
+        "sides": 6,
+        "bonus": 7,
+        "low": 8,
+        "high": 13
+      },
+      "recorded_value": 1400,
+      "encumbrance": 135,
+      "name_code_units": 11,
+      "candidate_record_sha256": "8aeb7de48112e87e9b062ebcd53411e1df0d2b4f7ad0a2c05ea860532a0a7c3b",
+      "fee_less_recorded_resale": 400
+    },
+    {
+      "id": "magic_mail",
+      "name": "Magic Mail",
+      "type": "mail",
+      "material": "magic_ingot",
+      "fee": 3600,
+      "displayed_dice": {
+        "count": 2,
+        "sides": 6,
+        "bonus": 6,
+        "low": 8,
+        "high": 18
+      },
+      "recorded_value": 1400,
+      "encumbrance": 135,
+      "name_code_units": 10,
+      "candidate_record_sha256": "2edf1fb52d7dc8f2940fe0f0c774db8b4a3c8cbfb301f03843a3a3f1759e9921",
+      "fee_less_recorded_resale": 2200
+    },
+    {
+      "id": "black_mail",
+      "name": "Black Mail",
+      "type": "mail",
+      "material": "black_ingot",
+      "fee": 7000,
+      "displayed_dice": {
+        "count": 2,
+        "sides": 6,
+        "bonus": 7,
+        "low": 9,
+        "high": 19
+      },
+      "recorded_value": 1400,
+      "encumbrance": 135,
+      "name_code_units": 10,
+      "candidate_record_sha256": "a491e386b7e0a53596d69ec55293d1075c53ff93e22fc02a1217594a22931d7b",
+      "fee_less_recorded_resale": 5600
+    }
+  ],
+  "checks": [
+    "六筆候選以既有解析器回讀",
+    "名稱最多12個5-bit代碼且不佔價格欄",
+    "基礎類別／攻擊式／手數／部位／重量／尺寸／狀況／估值及耐久旗標保持",
+    "費用與估值分離，費用高於原始估值，不會以製作再賣出產生正金流",
+    "候選不與現有任務需求完整記錄相同",
+    "候選名稱不與現有抽取JSON的name欄位相同"
+  ],
+  "limits": [
+    "只驗候選格式與表格算式，未接正式配方或獎勵",
+    "未驗遊戲內平衡、保存鏈、完整戰鬥或原版鍛造",
+    "核對通過不代表六配方已可玩、已存讀檔或平衡成立",
+    "本輪沒有重跑英文GUI或全套回歸，已依使用者決定收斂抽驗"
+  ],
+  "date": "2026-10-29",
+  "spec": "docs/spec/045-arena-smith.md",
+  "proposal_sha256": "37d1a6533cd67cf63a15306a0595fb398d82929290b90d70f4ef7addf654c4e8",
+  "source_head": "5b9a280a30d34d5cc6870716d7f596598885d4e7",
+  "dirty_worktree": true,
+  "component_check": {
+    "limits": "isolated candidate components only; no full battle, game save/load or balance validation",
+    "results": [
+      {
+        "combat_dice_component": "1d7+1",
+        "id": "copper_sword",
+        "save_item_json_roundtrip": true
+      },
+      {
+        "combat_dice_component": "2d7+2",
+        "id": "magic_sword",
+        "save_item_json_roundtrip": true
+      },
+      {
+        "combat_dice_component": "3d7+3",
+        "id": "black_sword",
+        "save_item_json_roundtrip": true
+      },
+      {
+        "controlled_absorption": 10,
+        "controlled_roll": 3,
+        "id": "copper_mail",
+        "save_item_json_roundtrip": true
+      },
+      {
+        "controlled_absorption": 12,
+        "controlled_roll": 3,
+        "id": "magic_mail",
+        "save_item_json_roundtrip": true
+      },
+      {
+        "controlled_absorption": 13,
+        "controlled_roll": 3,
+        "id": "black_mail",
+        "save_item_json_roundtrip": true
+      }
+    ],
+    "status": "DRAFT_COMPONENT_CHECK_PASS"
+  },
+  "tool_sources": {
+    "check_candidates.py": "48e76aa026c99e975a584012dc8429973aec286435761ce310ecce58c4b1eeba",
+    "check_components.go": "879ee392649653774641e958158c6e098ee7dc7008e6bd605a953cca770897ec"
+  },
+  "execution": {
+    "image": "kol-package:1.26.7-ebiten2.9.9-20261011-r1",
+    "image_id": "sha256:0b933af1238ab5839ad7a64b6ae05f069f57cb85da5917dfbe59730f6d7ba53f",
+    "go": "1.26.7",
+    "network": "none",
+    "uid": 1000,
+    "gid": 1000,
+    "command": "GOWORK=off GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local go run workplace/arena-smith-proposal-20261029/check_components.go workplace/arena-smith-proposal-20261029/candidates.local.json"
+  },
+  "reward_basis": "既有MonsterCombatLevel(level)為min(level/5+1,5)。分三組只作獎勵建議，不改怪物或資格。",
+  "game_runtime_executed": false,
+  "isolated_components_executed": true,
+  "source_audit": {
+    "baseline_program_inputs_unchanged": 517,
+    "baseline_assets_unchanged": 20,
+    "readme_images_unchanged": 2,
+    "production_changes": false,
+    "baseline": "docs/verification/english-support-20261027/closeout-source-inputs.json",
+    "baseline_sha256": "2277c3f7339970bfb252870608164829c3ddd4f00c2c07e5b8fcb7b235d899d3"
+  }
+}

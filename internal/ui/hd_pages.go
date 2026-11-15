@@ -338,6 +338,7 @@ func drawHDUI(dst, src *ebiten.Image, x, y, scale int) bool {
 			r = fitHDPortrait(painted.Bounds(), r)
 		}
 		h.drawHD(dst, painted, r)
+		h.drawEnglishSpacebarLabel(dst, key, r)
 		if h.motion != nil && h.motion.byRGB[key] == "book-cover" {
 			h.drawNativeCoverTitle(dst)
 		}
@@ -389,6 +390,9 @@ func (n *hdNativeRender) DrawFont(dst *ebiten.Image, f *font.Font, x, y int, tex
 		if width*2 > 240 {
 			textScale = 240 / float64(width*2)
 		}
+	}
+	if percent := f.TextPercent(); percent < 100 {
+		textScale *= float64(percent) / 100
 	}
 	pen, drawn := float64(x*2), 0
 	for _, ch := range text {
@@ -486,7 +490,7 @@ func (n *hdNativeRender) drawEditor(e *bitmapedit.Editor, blink bool) error {
 		}
 		vector.StrokeRect(dst, float32(x), float32(y), 144, 132, 3, ink, false)
 	}
-	labels := []string{"返回", "重載", "完成", "填滿", "右移", "上移", "左右翻轉", "上下翻轉"}
+	labels := []string{h.style.word("remake.command.back"), h.style.word("remake.editor.reload"), h.style.word("remake.editor.done"), h.style.word("remake.editor.fill"), h.style.word("remake.editor.right"), h.style.word("remake.editor.up"), h.style.word("remake.editor.flipx"), h.style.word("remake.editor.flipy")}
 	for i, label := range labels {
 		for _, ch := range label {
 			if _, ok := h.style.glyphs[string(ch)]; !ok {

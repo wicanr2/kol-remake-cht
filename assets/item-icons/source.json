@@ -1,0 +1,778 @@
+{
+  "schema": "kol-generated-item-icons-source/1",
+  "tool": "built-in image_gen",
+  "mode": "transparent generation from approved style reference",
+  "reference": "docs/verification/local/item-icons-source-20261029/item-icons-preview-20261029.png",
+  "rights": "本專案新生成的小圖；只以已核准的生成比較稿作畫風參考。沒有將原版素材圖傳入生成工具。未授予原作著作權或商標權。",
+  "limits": "圖稿與小圖轉換來源，不代表全部候選名稱都已映射或接入玩家頁面。",
+  "sheets": [
+    {
+      "id": "forge-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-forge-original-20261029.png",
+      "sha256": "5d610a4a8636aeb6b7ac6d46e4a5c46d211ce737440b079735f5a886fd155170",
+      "grid": [
+        3,
+        3
+      ],
+      "items": [
+        "copper_ingot",
+        "magic_ingot",
+        "black_ingot",
+        "copper_sword",
+        "magic_sword",
+        "black_sword",
+        "copper_mail",
+        "magic_mail",
+        "black_mail"
+      ],
+      "prompt": "Use case: stylized-concept. Asset: Knights of Legend remake inventory icon atlas. Reference image is an approved ART DIRECTION board only. Create a NEW single square PNG with genuinely transparent background, a precise uniform 3 by 3 grid of nine isolated objects, centered in equal cells, broad transparent gutters. NO captions, letters, cell borders, backdrop, cast shadow, hands, bodies, or paper-doll. Complete objects must fit entirely in their cells. Row 1 left to right: Copper Ingot (copper bar with notch), Magic Ingot (silver-blue bar inset geometric rune), Black Ingot (dark stepped-end bar gold seal). Row 2: Copper Sword, Magic Sword, Black Sword: practical one-handed longswords, diagonal rising right, each full blade/crossguard/grip/pommel visible, matching tier fittings and ornaments. Row 3: Copper Mail, Magic Mail, Black Mail: complete standalone short-sleeved chainmail shirts, respectively copper trim, blue-silver rune clasp, dark metal gold clasp. Match approved reference's shapes and visual motifs. Tier differences must be visible in shape and ornament, not color alone. Every object isolated on transparent alpha, no effects implying new elemental rules. ORIGINAL THEME ONLY. Follow reference LEFT crisp chunky pixel art. Build silhouettes in solid square pixel clusters, hard edges, limited classic EGA-like palette, no antialiasing or blur, no painterly texture. Intended for native 32x32 icons. All nine images have consistent pixel-cluster size and scale."
+    },
+    {
+      "id": "forge-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-forge-hd-20261029.png",
+      "sha256": "c4a3941339efae8c89067af1edda9e48a0569401d7314b74dca7982c75e92326",
+      "grid": [
+        3,
+        3
+      ],
+      "items": [
+        "copper_ingot",
+        "magic_ingot",
+        "black_ingot",
+        "copper_sword",
+        "magic_sword",
+        "black_sword",
+        "copper_mail",
+        "magic_mail",
+        "black_mail"
+      ],
+      "prompt": "Use case: stylized-concept. Asset: Knights of Legend remake inventory icon atlas. Reference image is an approved ART DIRECTION board only. Create a NEW single square PNG with genuinely transparent background, a precise uniform 3 by 3 grid of nine isolated objects, centered in equal cells, broad transparent gutters. NO captions, letters, cell borders, backdrop, cast shadow, hands, bodies, or paper-doll. Complete objects must fit entirely in their cells. Row 1 left to right: Copper Ingot (copper bar with notch), Magic Ingot (silver-blue bar inset geometric rune), Black Ingot (dark stepped-end bar gold seal). Row 2: Copper Sword, Magic Sword, Black Sword: practical one-handed longswords, diagonal rising right, each full blade/crossguard/grip/pommel visible, matching tier fittings and ornaments. Row 3: Copper Mail, Magic Mail, Black Mail: complete standalone short-sleeved chainmail shirts, respectively copper trim, blue-silver rune clasp, dark metal gold clasp. Match approved reference's shapes and visual motifs. Tier differences must be visible in shape and ornament, not color alone. Every object isolated on transparent alpha, no effects implying new elemental rules. HD THEME ONLY. Follow reference RIGHT hand-painted fantasy inventory art, restrained metal highlights and textured chainmail, copper patina, blue-silver engraving and black iron with gold details. Readable full silhouettes at small size. Consistent size, lighting and angle across nine icons. No pixel art."
+    },
+    {
+      "id": "weapons-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-weapons-original-20261029.png",
+      "sha256": "89c1456c72cd5169e91041cd1a3d027a59fc8cb7b96f909f6a7b459eb4a4acb4",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "dagger",
+        "shortsword",
+        "longsword",
+        "scimitar",
+        "club",
+        "mace",
+        "morningstar",
+        "war_hammer",
+        "hand_axe",
+        "battle_axe",
+        "halberd",
+        "spear",
+        "quarterstaff",
+        "long_bow",
+        "crossbow",
+        "flail"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: plain short steel dagger with leather grip; straight short sword with steel crossguard; broad double-edged steel longsword; curved steel scimitar. Row 2: wooden one-handed club; iron flanged mace; spiked iron morningstar; wooden-handled steel war hammer. Row 3: small hand axe; large double-bit battle axe; tall pole halberd with axe and spear head; long wooden spear with steel head. Row 4: wooden quarterstaff; wooden longbow with bowstring; wooden and steel light crossbow with clearly attached bow and string; iron chain flail with one spiked ball. ORIGINAL/EGA theme ONLY, match reference LEFT: crisp hard-edged chunky pixel clusters, limited EGA-like colors, no antialiasing, no smooth or painterly textures. Native use 32x32 per icon.",
+      "lineage": null
+    },
+    {
+      "id": "weapons-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-weapons-hd-20261029.png",
+      "sha256": "6a7ea4d2d626aaab5ca02ab4b3b456fdde68ef260d9c50b4daa36b68ffb09d3e",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "dagger",
+        "shortsword",
+        "longsword",
+        "scimitar",
+        "club",
+        "mace",
+        "morningstar",
+        "war_hammer",
+        "hand_axe",
+        "battle_axe",
+        "halberd",
+        "spear",
+        "quarterstaff",
+        "long_bow",
+        "crossbow",
+        "flail"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: plain short steel dagger with leather grip; straight short sword with steel crossguard; broad double-edged steel longsword; curved steel scimitar. Row 2: wooden one-handed club; iron flanged mace; spiked iron morningstar; wooden-handled steel war hammer. Row 3: small hand axe; large double-bit battle axe; tall pole halberd with axe and spear head; long wooden spear with steel head. Row 4: wooden quarterstaff; wooden longbow with bowstring; wooden and steel light crossbow with clearly attached bow and string; iron chain flail with one spiked ball. HD theme ONLY, match reference RIGHT: hand-painted fantasy illustrations with tactile steel, leather, wood and gemstones, restrained highlights, readable silhouettes at small sizes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "equipment-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-equipment-original-20261029.png",
+      "sha256": "4ba80e6dc128ebaf98c7b33f5c40a7f9fc3585588a0784a8c0a1f204dc87d1c5",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "conical_helm",
+        "basinet",
+        "chain_coif",
+        "leather_hood",
+        "jerkin",
+        "cloth_aketon",
+        "chain_shirt",
+        "breastplate",
+        "leather_pants",
+        "chain_pants",
+        "plate_greaves",
+        "gloves",
+        "boots",
+        "sandals",
+        "buckler",
+        "kite_shield"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: plain conical steel helmet with nasal guard; rounded enclosed steel basinet helmet; steel chainmail coif; soft brown leather hood. Row 2: leather jerkin with lacing; padded cream cloth aketon; unadorned steel chainmail shirt; curved steel breastplate. Row 3: brown leather trousers; steel chainmail leggings; steel plate greaves pair; brown leather gloves pair. Row 4: sturdy brown leather boots pair; simple leather sandals pair; round wooden buckler with iron boss; tall wooden and steel kite shield. ORIGINAL/EGA theme ONLY, match reference LEFT: crisp hard-edged chunky pixel clusters, limited EGA-like colors, no antialiasing, no smooth or painterly textures. Native use 32x32 per icon.",
+      "lineage": null
+    },
+    {
+      "id": "equipment-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-equipment-hd-20261029.png",
+      "sha256": "9deaa0da10301dd3ed979dc39d20ea35063231054aed728cd9c7175014477836",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "conical_helm",
+        "basinet",
+        "chain_coif",
+        "leather_hood",
+        "jerkin",
+        "cloth_aketon",
+        "chain_shirt",
+        "breastplate",
+        "leather_pants",
+        "chain_pants",
+        "plate_greaves",
+        "gloves",
+        "boots",
+        "sandals",
+        "buckler",
+        "kite_shield"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: plain conical steel helmet with nasal guard; rounded enclosed steel basinet helmet; steel chainmail coif; soft brown leather hood. Row 2: leather jerkin with lacing; padded cream cloth aketon; unadorned steel chainmail shirt; curved steel breastplate. Row 3: brown leather trousers; steel chainmail leggings; steel plate greaves pair; brown leather gloves pair. Row 4: sturdy brown leather boots pair; simple leather sandals pair; round wooden buckler with iron boss; tall wooden and steel kite shield. HD theme ONLY, match reference RIGHT: hand-painted fantasy illustrations with tactile steel, leather, wood and gemstones, restrained highlights, readable silhouettes at small sizes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "treasures-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-treasures-original-20261029.png",
+      "sha256": "dfcc1beb4d20c30d74367860c2e3a5bc2497a2c518fe49b296d800d346a719db",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ruby_choker",
+        "gold_ring",
+        "aquamarine",
+        "emerald",
+        "sapphire",
+        "diamond",
+        "pearl_amulet",
+        "onyx_clasp",
+        "ivory_box",
+        "pirate_chest",
+        "treasure_map",
+        "bronze_idol",
+        "red_candle",
+        "blue_vial",
+        "waterskin",
+        "hourglass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: ruby pendant on gold choker necklace; plain gold signet ring; aquamarine gemstone; deep green emerald gemstone. Row 2: blue sapphire gemstone; white clear diamond gemstone; single white pearl on silver amulet; black onyx clasp set in gold. Row 3: closed carved ivory casket; wooden pirate treasure chest with steel bands; parchment treasure map with abstract unlabeled lines; small bronze humanoid idol. Row 4: wax red candle with small flame; stoppered blue glass vial; aged leather waterskin; a gold-brass hourglass with sand. ORIGINAL/EGA theme ONLY, match reference LEFT: crisp hard-edged chunky pixel clusters, limited EGA-like colors, no antialiasing, no smooth or painterly textures. Native use 32x32 per icon.",
+      "lineage": null
+    },
+    {
+      "id": "treasures-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-treasures-hd-20261029.png",
+      "sha256": "233b1cb895df70ee61e2d4f76059ea45097e66913dd4f8f6903ad96f36ab0b4a",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ruby_choker",
+        "gold_ring",
+        "aquamarine",
+        "emerald",
+        "sapphire",
+        "diamond",
+        "pearl_amulet",
+        "onyx_clasp",
+        "ivory_box",
+        "pirate_chest",
+        "treasure_map",
+        "bronze_idol",
+        "red_candle",
+        "blue_vial",
+        "waterskin",
+        "hourglass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon atlas for Knights of Legend remake. Reference image is the approved style direction only, do not copy its presentation. Produce one square transparent PNG, strict 4x4 grid, 16 completely separate objects centered in equal cells. Broad transparent margins and gutters. Full object in every cell. NO text, numbers, borders, background, cast shadows, hands, people, bodies, sparkle effects. All weapons practical medieval proportions, diagonal rising right, consistent scale and lighting. Row 1 left to right: ruby pendant on gold choker necklace; plain gold signet ring; aquamarine gemstone; deep green emerald gemstone. Row 2: blue sapphire gemstone; white clear diamond gemstone; single white pearl on silver amulet; black onyx clasp set in gold. Row 3: closed carved ivory casket; wooden pirate treasure chest with steel bands; parchment treasure map with abstract unlabeled lines; small bronze humanoid idol. Row 4: wax red candle with small flame; stoppered blue glass vial; aged leather waterskin; a gold-brass hourglass with sand. HD theme ONLY, match reference RIGHT: hand-painted fantasy illustrations with tactile steel, leather, wood and gemstones, restrained highlights, readable silhouettes at small sizes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "special-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-special-original-20261029.png",
+      "sha256": "9133a036babb9715455a36653641d9551bc8358fd96f4d0be46a6e03a830d878",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "truth_sword",
+        "death_blade",
+        "inlaid_sword",
+        "wind_sword",
+        "wind_axe",
+        "wind_hammer",
+        "wind_mace",
+        "fire_staff",
+        "hidden_staff",
+        "serpent_wand",
+        "speed_boots",
+        "flying_cloak",
+        "courage_coat",
+        "shade_ring",
+        "kelder_crown",
+        "sheller_ward"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory atlas. Approved reference image is STYLE only. NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen complete standalone objects. Every object strictly inside central70% of its cell with wide transparent margins. No captions, letters, numbers, frames, background, drop shadow, hands or people. Practical readable shapes. These are newly designed symbolic illustrations, no visual effects suggesting new gameplay. Row1 left to right: Truth Sword, large silver two-handed sword with gold sunburst guard; Death Blade, dark sword with pale bone-shaped guard; Inlaid Sword, steel sword with green inlays along fuller; Wind Sword, silver sword with feather-shaped crossguard. Row2: Wind Axe, steel axe with feather engraving; Wind Hammer, steel hammer with winged-face head; Wind Mace, spiral finned steel mace; Fire Staff, wooden staff with small red gem in brass cap, no flame. Row3: Hidden Staff, plain dark wood walking stick with subtle carved handle; Serpent Wand, wooden wand ending in carved snake head; Speed Boots, leather boots with wing-shaped buckles; Flying Cloak, pale blue-gray cloak with feather clasp. Row4: Courage Coat, red padded coat with lion-shaped clasp; Shade Ring, angular silver ring set with dark oval stone; Kelder Crown, heavy dark iron crown with three pointed gold-edged prongs; Sheller Ward, small closed shield-shaped silver talisman with engraved concentric rays. ORIGINAL/EGA theme ONLY. Match approved LEFT crisp chunky pixel art, hard square clusters and limited EGA-like colors. No antialiasing, blur, smooth gradients or painterly texture. Native32x32 each.",
+      "lineage": null
+    },
+    {
+      "id": "special-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-special-hd-20261029.png",
+      "sha256": "eab339d05167f7b32249f2206a3bab935f4f2325bb1f2d0d8d2d15899d7b1d08",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "truth_sword",
+        "death_blade",
+        "inlaid_sword",
+        "wind_sword",
+        "wind_axe",
+        "wind_hammer",
+        "wind_mace",
+        "fire_staff",
+        "hidden_staff",
+        "serpent_wand",
+        "speed_boots",
+        "flying_cloak",
+        "courage_coat",
+        "shade_ring",
+        "kelder_crown",
+        "sheller_ward"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory atlas. Approved reference image is STYLE only. NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen complete standalone objects. Every object strictly inside central70% of its cell with wide transparent margins. No captions, letters, numbers, frames, background, drop shadow, hands or people. Practical readable shapes. These are newly designed symbolic illustrations, no visual effects suggesting new gameplay. Row1 left to right: Truth Sword, large silver two-handed sword with gold sunburst guard; Death Blade, dark sword with pale bone-shaped guard; Inlaid Sword, steel sword with green inlays along fuller; Wind Sword, silver sword with feather-shaped crossguard. Row2: Wind Axe, steel axe with feather engraving; Wind Hammer, steel hammer with winged-face head; Wind Mace, spiral finned steel mace; Fire Staff, wooden staff with small red gem in brass cap, no flame. Row3: Hidden Staff, plain dark wood walking stick with subtle carved handle; Serpent Wand, wooden wand ending in carved snake head; Speed Boots, leather boots with wing-shaped buckles; Flying Cloak, pale blue-gray cloak with feather clasp. Row4: Courage Coat, red padded coat with lion-shaped clasp; Shade Ring, angular silver ring set with dark oval stone; Kelder Crown, heavy dark iron crown with three pointed gold-edged prongs; Sheller Ward, small closed shield-shaped silver talisman with engraved concentric rays. HD theme ONLY. Match approved RIGHT hand-painted fantasy inventory art, restrained highlights, textured wood and metal, readable complete silhouettes. No pixel art.",
+      "lineage": {
+        "original_source_basename": "exec-4f5ae158-9ed4-4cc2-a319-e31c8ed4accf.png",
+        "reason": "首版劍尖碰到圖稿上緣，另生成修正版；不把裁斷圖接入正式圖集。",
+        "repair_prompt": "Edit this transparent 4x4 inventory atlas only to fix margins and clipped edges. Preserve all sixteen item identities, motifs, materials and hand-painted style. Shrink every object to fit inside the central 70 percent of its own equal square cell, with at least 35 pixels completely transparent margin on each side. First-row sword tips currently touch or clip the top: restore complete blade tips inside their cells. Every weapon must be complete including tip and pommel. Maintain exact same row/column item order. No objects may touch image edges or cross cell boundaries. Do not add labels, borders, backgrounds, shadows, glow or new items. Genuine transparent alpha.",
+        "original_sha256": "36713a7811101582ae91eb596b76a47eaba4e957c0c59568acee47b7c1937ce4",
+        "retained_work_file": "workplace/forge-icons-readme-20261029/special-hd-before-repair.png"
+      }
+    },
+    {
+      "id": "ornaments-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-ornaments-original-20261029.png",
+      "sha256": "92c5cca92c56f3c6fe6f42fb6c2b1a669a6a1053d68f340b43162a090bbe475d",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ruby_ring",
+        "opal_ring",
+        "copper_ring",
+        "gold_earring",
+        "ruby_earring",
+        "silver_seal",
+        "sapphire_pin",
+        "topaz_pin",
+        "black_choker",
+        "blue_chain",
+        "gold_bracer",
+        "medallion",
+        "jade_frog",
+        "orb",
+        "black_lotus",
+        "crown"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory atlas. Approved reference image is STYLE only. NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen complete standalone objects. Every object strictly inside central70% of its cell with wide transparent margins. No captions, letters, numbers, frames, background, drop shadow, hands or people. Practical readable shapes. These are newly designed symbolic illustrations, no visual effects suggesting new gameplay. Row1 left to right: ruby ring in gold four-prong setting; opal ring with pale iridescent oval stone in silver; simple hammered copper ring; plain gold hoop earring. Row2: single ruby drop earring in gold; silver seal with embossed abstract heraldic bird; sapphire pin in silver leaf setting; golden topaz pin in sun-shaped setting. Row3: black velvet choker with square silver buckle; fine blue enamel chain necklace; gold bracer with raised spiral ridges; round bronze medallion on leather cord. Row4: carved green jade frog statuette; polished amber-colored crystal orb in small bronze stand; closed black lotus flower with pointed petals; gold crown with five blunt rounded trefoils. ORIGINAL/EGA theme ONLY. Match approved LEFT crisp chunky pixel art, hard square clusters and limited EGA-like colors. No antialiasing, blur, smooth gradients or painterly texture. Native32x32 each.",
+      "lineage": null
+    },
+    {
+      "id": "ornaments-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-ornaments-hd-20261029.png",
+      "sha256": "c22fcc9d887fb5af633e72f1a6feeb4b09ce6b29d7480419c99867a8e5e9ce58",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ruby_ring",
+        "opal_ring",
+        "copper_ring",
+        "gold_earring",
+        "ruby_earring",
+        "silver_seal",
+        "sapphire_pin",
+        "topaz_pin",
+        "black_choker",
+        "blue_chain",
+        "gold_bracer",
+        "medallion",
+        "jade_frog",
+        "orb",
+        "black_lotus",
+        "crown"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory atlas. Approved reference image is STYLE only. NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen complete standalone objects. Every object strictly inside central70% of its cell with wide transparent margins. No captions, letters, numbers, frames, background, drop shadow, hands or people. Practical readable shapes. These are newly designed symbolic illustrations, no visual effects suggesting new gameplay. Row1 left to right: ruby ring in gold four-prong setting; opal ring with pale iridescent oval stone in silver; simple hammered copper ring; plain gold hoop earring. Row2: single ruby drop earring in gold; silver seal with embossed abstract heraldic bird; sapphire pin in silver leaf setting; golden topaz pin in sun-shaped setting. Row3: black velvet choker with square silver buckle; fine blue enamel chain necklace; gold bracer with raised spiral ridges; round bronze medallion on leather cord. Row4: carved green jade frog statuette; polished amber-colored crystal orb in small bronze stand; closed black lotus flower with pointed petals; gold crown with five blunt rounded trefoils. HD theme ONLY. Match approved RIGHT hand-painted fantasy inventory art, restrained highlights, textured wood and metal, readable complete silhouettes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "valuables-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-valuables-original-20261029.png",
+      "sha256": "3012be87058e9d4d5cce960ecaf1874e3141ac47d01736012fb39b062fcce45d",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "gold_chain",
+        "silver_chain",
+        "bracelet",
+        "brass_medal",
+        "gold_clasp",
+        "brooch",
+        "silver_fork",
+        "silver_knife",
+        "silver_spoon",
+        "brass_buckle",
+        "coat_of_arms",
+        "village_flag",
+        "ship_wheel",
+        "paddle",
+        "red_canary",
+        "air_cushion"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference image is approved STYLE direction only. Create a NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen separate standalone objects. Each object strictly INSIDE central70% of its cell, broad transparent margins. Every tip and handle complete, not touching cell boundary or image edge. No captions, text, numerals, cell borders, frames, backgrounds, hands, people or cast shadows. Row1 left to right: plain gold chain necklace; plain silver chain necklace; closed thin gold bracelet; round brass medal on red ribbon. Row2: small gold clasp with leaf engraving; silver brooch with simple amber oval stone; single silver dining fork; single silver table knife. Row3: single silver spoon; square brass belt buckle; small shield-shaped painted heraldic plaque; folded blue village flag attached to short wooden staff. Row4: eight-spoke wooden ship wheel; wooden canoe paddle; small red canary perched on a narrow branch; closed flat red-brown leather air cushion with small nozzle. ORIGINAL/EGA theme ONLY. Approved reference LEFT chunky pixel art, crisp solid square clusters, limited EGA-like palette, no blur, antialiasing or painterly textures. Native32x32 per icon.",
+      "lineage": null
+    },
+    {
+      "id": "valuables-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-valuables-hd-20261029.png",
+      "sha256": "2245e5963cadc819e102fbbb5109d08f9246392cc3f8b6281248d5ddde7b34c0",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "gold_chain",
+        "silver_chain",
+        "bracelet",
+        "brass_medal",
+        "gold_clasp",
+        "brooch",
+        "silver_fork",
+        "silver_knife",
+        "silver_spoon",
+        "brass_buckle",
+        "coat_of_arms",
+        "village_flag",
+        "ship_wheel",
+        "paddle",
+        "red_canary",
+        "air_cushion"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference image is approved STYLE direction only. Create a NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen separate standalone objects. Each object strictly INSIDE central70% of its cell, broad transparent margins. Every tip and handle complete, not touching cell boundary or image edge. No captions, text, numerals, cell borders, frames, backgrounds, hands, people or cast shadows. Row1 left to right: plain gold chain necklace; plain silver chain necklace; closed thin gold bracelet; round brass medal on red ribbon. Row2: small gold clasp with leaf engraving; silver brooch with simple amber oval stone; single silver dining fork; single silver table knife. Row3: single silver spoon; square brass belt buckle; small shield-shaped painted heraldic plaque; folded blue village flag attached to short wooden staff. Row4: eight-spoke wooden ship wheel; wooden canoe paddle; small red canary perched on a narrow branch; closed flat red-brown leather air cushion with small nozzle. HD theme ONLY. Approved reference RIGHT hand-painted fantasy inventory art, textured medieval metal, leather, stone and wood, restrained highlights, readable small silhouettes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "materials-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-materials-original-20261029.png",
+      "sha256": "8abfa7ab1df9685f8b04661b01f64265c6ef2a98851c512714d82d2209857e4f",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "narcissus",
+        "orc_nose",
+        "skull",
+        "bone_club",
+        "stone_club",
+        "iron_club",
+        "iron_chain",
+        "charcoal",
+        "ash_wood",
+        "flash_paper",
+        "saltpeter",
+        "soap",
+        "cigars",
+        "tree_gum",
+        "leather_seat",
+        "raw_jade"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference image is approved STYLE direction only. Create a NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen separate standalone objects. Each object strictly INSIDE central70% of its cell, broad transparent margins. Every tip and handle complete, not touching cell boundary or image edge. No captions, text, numerals, cell borders, frames, backgrounds, hands, people or cast shadows. Row1 left to right: small white narcissus flower with green stalk; small stylized green orc nose as severed fantasy trophy, clean no blood; pale human-shaped skull without gore; primitive club made from a large pale bone. Row2: crude stone-headed club on wooden shaft; plain iron club with leather grip; coiled thick iron chain; several lumps of charcoal. Row3: short bundle of ash wood sticks; small folded parchment sheet with bright red wax mark; small cloth pouch spilling white saltpeter crystals; off-white oval bar of soap. Row4: three tied brown cigars; lump of translucent amber tree gum on a leaf; simple leather saddle seat without horse; rough uncut green jade stone. ORIGINAL/EGA theme ONLY. Approved reference LEFT chunky pixel art, crisp solid square clusters, limited EGA-like palette, no blur, antialiasing or painterly textures. Native32x32 per icon.",
+      "lineage": null
+    },
+    {
+      "id": "materials-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-materials-hd-20261029.png",
+      "sha256": "d8c76c49a3ebb21007eda3d6be2c2affe2cb4b1a5a010e612e4642eac0d3b7ad",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "narcissus",
+        "orc_nose",
+        "skull",
+        "bone_club",
+        "stone_club",
+        "iron_club",
+        "iron_chain",
+        "charcoal",
+        "ash_wood",
+        "flash_paper",
+        "saltpeter",
+        "soap",
+        "cigars",
+        "tree_gum",
+        "leather_seat",
+        "raw_jade"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference image is approved STYLE direction only. Create a NEW square genuinely transparent PNG, precise4x4 equal grid, sixteen separate standalone objects. Each object strictly INSIDE central70% of its cell, broad transparent margins. Every tip and handle complete, not touching cell boundary or image edge. No captions, text, numerals, cell borders, frames, backgrounds, hands, people or cast shadows. Row1 left to right: small white narcissus flower with green stalk; small stylized green orc nose as severed fantasy trophy, clean no blood; pale human-shaped skull without gore; primitive club made from a large pale bone. Row2: crude stone-headed club on wooden shaft; plain iron club with leather grip; coiled thick iron chain; several lumps of charcoal. Row3: short bundle of ash wood sticks; small folded parchment sheet with bright red wax mark; small cloth pouch spilling white saltpeter crystals; off-white oval bar of soap. Row4: three tied brown cigars; lump of translucent amber tree gum on a leaf; simple leather saddle seat without horse; rough uncut green jade stone. HD theme ONLY. Approved reference RIGHT hand-painted fantasy inventory art, textured medieval metal, leather, stone and wood, restrained highlights, readable small silhouettes. No pixel art.",
+      "lineage": null
+    },
+    {
+      "id": "food-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-food-original-20261029.png",
+      "sha256": "d9898a685b1841b9d499e1a843c9fed451caeea3ee348dfd0fc923446d460fb0",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "apple",
+        "bread",
+        "cheese",
+        "honey",
+        "steak",
+        "sausage",
+        "jerky",
+        "meat_pie",
+        "fish",
+        "lobster",
+        "shrimp",
+        "clams",
+        "roast_fowl",
+        "lentil_soup",
+        "fish_soup",
+        "nuts"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: red apple with leaf; round brown loaf of bread; triangular wedge of pale cheese with rind; small glazed ceramic honey pot. Row 2: grilled beefsteak on a small wooden platter; linked sausages; strips of dried meat tied with twine; golden meat pie with crimped crust. Row 3: whole fresh silvery fish; cooked orange lobster; pink shrimp; several open clams in shells. Row 4: roast chicken on wooden platter; bowl of lentil soup; bowl of fish soup; small sack of mixed nuts with several nuts spilling. ORIGINAL/EGA theme ONLY, approved reference LEFT crisp chunky pixel art, hard square clusters, limited EGA-like palette, no blur, no antialiasing, no painted textures. Native use32x32.",
+      "lineage": null
+    },
+    {
+      "id": "food-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-food-hd-v2-20261029.png",
+      "sha256": "d828bc41c69718029449c83290070edcf641917b280d2e4454f5f63f5ef11c34",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "apple",
+        "bread",
+        "cheese",
+        "honey",
+        "steak",
+        "sausage",
+        "jerky",
+        "meat_pie",
+        "fish",
+        "lobster",
+        "shrimp",
+        "clams",
+        "roast_fowl",
+        "lentil_soup",
+        "fish_soup",
+        "nuts"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: red apple with leaf; round brown loaf of bread; triangular wedge of pale cheese with rind; small glazed ceramic honey pot. Row 2: grilled beefsteak on a small wooden platter; linked sausages; strips of dried meat tied with twine; golden meat pie with crimped crust. Row 3: whole fresh silvery fish; cooked orange lobster; pink shrimp; several open clams in shells. Row 4: roast chicken on wooden platter; bowl of lentil soup; bowl of fish soup; small sack of mixed nuts with several nuts spilling. HD theme ONLY, approved reference RIGHT hand-painted fantasy inventory style, tactile wood, metal, leather and fabric, restrained highlights, readable at small size, no pixelation.",
+      "lineage": {
+        "original_source_basename": "exec-8d424848-41ac-48f9-a7f5-ec9c51448dd3.png",
+        "reason": "首版龍蝦鬚跨欄，無全高透明間隔；另生成留白修正版，不放寬裁格檢查。",
+        "repair_prompt": "Edit this transparent 4x4 food inventory atlas to correct cell spacing only. Preserve the same sixteen food subjects, row and column order, painted textures and colors. Shrink every complete subject to fit strictly within the CENTRAL 60% of its own equal cell width and height. In particular keep lobster antennae and shrimp feelers fully inside their individual cells, with transparent space separating adjacent cells. No ingredient, plate, nut or feeler may cross a cell boundary. Keep at least 45 pixels of completely empty transparent space along every side of every cell. Preserve all objects complete, no cropping, no new objects. True alpha transparency. No text, labels, borders, background or shadows.",
+        "original_sha256": "a7e7a195a4dd1f787c99eb0af2f209f282ff98705292f4b7aecf4a79cb5ecac3",
+        "previous_project_file": "docs/verification/local/item-icons-source-20261029/item-icons-food-hd-20261029.png"
+      }
+    },
+    {
+      "id": "drink-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-drink-original-20261029.png",
+      "sha256": "82449aa06d61c83accb956834d9e5e76cd38ec5ac47eeca535642d013ecdfb5e",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ale",
+        "beer_jug",
+        "wine",
+        "brandy",
+        "ale_cask",
+        "canteen",
+        "drinking_horn",
+        "oil_flask",
+        "wood_bowl",
+        "brass_bowl",
+        "silver_cup",
+        "gold_goblet",
+        "iron_pot",
+        "salt_cellar",
+        "pottery_vial",
+        "bronze_vial"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: pewter mug of foaming amber ale; dark stoneware jug of beer; green glass bottle of red wine; brown glass brandy bottle. Row 2: small oak cask with metal hoops; metal canteen with leather strap; drinking horn with iron rim; corked flask of golden oil. Row 3: simple wooden bowl; polished brass bowl; plain silver drinking cup; golden stemmed goblet. Row 4: black iron cooking pot with handle; pewter salt cellar; plain clay pottery vial with cork; cylindrical bronze vial with stopper. ORIGINAL/EGA theme ONLY, approved reference LEFT crisp chunky pixel art, hard square clusters, limited EGA-like palette, no blur, no antialiasing, no painted textures. Native use32x32.",
+      "lineage": null
+    },
+    {
+      "id": "drink-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-drink-hd-20261029.png",
+      "sha256": "8204f8e71b91a20d9184baf65df48c55ed7b933c015447105411ac47b6600e1c",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "ale",
+        "beer_jug",
+        "wine",
+        "brandy",
+        "ale_cask",
+        "canteen",
+        "drinking_horn",
+        "oil_flask",
+        "wood_bowl",
+        "brass_bowl",
+        "silver_cup",
+        "gold_goblet",
+        "iron_pot",
+        "salt_cellar",
+        "pottery_vial",
+        "bronze_vial"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: pewter mug of foaming amber ale; dark stoneware jug of beer; green glass bottle of red wine; brown glass brandy bottle. Row 2: small oak cask with metal hoops; metal canteen with leather strap; drinking horn with iron rim; corked flask of golden oil. Row 3: simple wooden bowl; polished brass bowl; plain silver drinking cup; golden stemmed goblet. Row 4: black iron cooking pot with handle; pewter salt cellar; plain clay pottery vial with cork; cylindrical bronze vial with stopper. HD theme ONLY, approved reference RIGHT hand-painted fantasy inventory style, tactile wood, metal, leather and fabric, restrained highlights, readable at small size, no pixelation.",
+      "lineage": null
+    },
+    {
+      "id": "tools-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-tools-original-20261029.png",
+      "sha256": "851eec7b6da9c99354c5fa5a36652e8d9f113a18934af1278304d725886e8338",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "awl",
+        "tongs",
+        "file",
+        "iron_spikes",
+        "lantern",
+        "oil_lamp",
+        "tinderbox",
+        "matches",
+        "pipe",
+        "tobacco",
+        "comb",
+        "metal_mirror",
+        "string",
+        "quill",
+        "balance_scales",
+        "shackles"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: small iron awl with wooden handle; open iron blacksmith tongs; small steel file with leather wrapped handle; three iron spikes bound together. Row 2: brass oil lantern; small brass oil lamp with handle and wick; open tin tinderbox with flint and steel; small wooden case of unlit matchsticks. Row 3: plain curved briar smoking pipe; tied tobacco pouch with dried leaves; ivory comb; oval steel hand mirror. Row 4: bundled white string; white quill feather; brass balance scales; iron shackles joined by short chain. ORIGINAL/EGA theme ONLY, approved reference LEFT crisp chunky pixel art, hard square clusters, limited EGA-like palette, no blur, no antialiasing, no painted textures. Native use32x32.",
+      "lineage": null
+    },
+    {
+      "id": "tools-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-tools-hd-20261029.png",
+      "sha256": "1249112e5cb89933462162e0a76654e66db80388ad08d9bb95aacff43f4537c0",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "awl",
+        "tongs",
+        "file",
+        "iron_spikes",
+        "lantern",
+        "oil_lamp",
+        "tinderbox",
+        "matches",
+        "pipe",
+        "tobacco",
+        "comb",
+        "metal_mirror",
+        "string",
+        "quill",
+        "balance_scales",
+        "shackles"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: small iron awl with wooden handle; open iron blacksmith tongs; small steel file with leather wrapped handle; three iron spikes bound together. Row 2: brass oil lantern; small brass oil lamp with handle and wick; open tin tinderbox with flint and steel; small wooden case of unlit matchsticks. Row 3: plain curved briar smoking pipe; tied tobacco pouch with dried leaves; ivory comb; oval steel hand mirror. Row 4: bundled white string; white quill feather; brass balance scales; iron shackles joined by short chain. HD theme ONLY, approved reference RIGHT hand-painted fantasy inventory style, tactile wood, metal, leather and fabric, restrained highlights, readable at small size, no pixelation.",
+      "lineage": null
+    },
+    {
+      "id": "clothing-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-clothing-original-20261029.png",
+      "sha256": "734a65e5a53ca166013e207b28f79a3ca65f238fc6f273b056c820e53d220b86",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "red_wool",
+        "wool_cape",
+        "fur_cape",
+        "linen",
+        "black_hat",
+        "pirate_hat",
+        "fur_cap",
+        "headband",
+        "belt",
+        "gauntlets",
+        "slippers",
+        "wooden_clogs",
+        "canvas_sack",
+        "coin_bag",
+        "fur_pelt",
+        "teddy_bear"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: folded deep red wool cloth; simple blue wool cape with clasp; brown fur cape; folded off-white linen sheet. Row 2: black wide-brimmed felt hat; black pirate tricorn hat; soft brown fur cap; simple leather headband. Row 3: broad brown leather belt with brass buckle; paired steel gauntlets; red silk slippers pair; chunky wooden clogs pair. Row 4: drawstring canvas sack; small leather coin pouch with two coins; folded animal fur pelt; small brown teddy bear with stitched face. ORIGINAL/EGA theme ONLY, approved reference LEFT crisp chunky pixel art, hard square clusters, limited EGA-like palette, no blur, no antialiasing, no painted textures. Native use32x32.",
+      "lineage": null
+    },
+    {
+      "id": "clothing-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-clothing-hd-20261029.png",
+      "sha256": "b8727194e6443150fe5cbc9ebc5c5da954cc0d7a9fa7e8bdfb307a7e0dc67131",
+      "grid": [
+        4,
+        4
+      ],
+      "items": [
+        "red_wool",
+        "wool_cape",
+        "fur_cape",
+        "linen",
+        "black_hat",
+        "pirate_hat",
+        "fur_cap",
+        "headband",
+        "belt",
+        "gauntlets",
+        "slippers",
+        "wooden_clogs",
+        "canvas_sack",
+        "coin_bag",
+        "fur_pelt",
+        "teddy_bear"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake transparent inventory atlas. Reference is approved art direction only. NEW square transparent PNG, exact 4x4 grid, sixteen completely separate centered objects in equal cells. Each object fits INSIDE middle 70% of cell width and height, broad transparent margins. No object touches its cell border. No backdrop, cell borders, frames, captions, letters, numerals, hands, people or cast shadows. Complete silhouettes. Row 1 left to right: folded deep red wool cloth; simple blue wool cape with clasp; brown fur cape; folded off-white linen sheet. Row 2: black wide-brimmed felt hat; black pirate tricorn hat; soft brown fur cap; simple leather headband. Row 3: broad brown leather belt with brass buckle; paired steel gauntlets; red silk slippers pair; chunky wooden clogs pair. Row 4: drawstring canvas sack; small leather coin pouch with two coins; folded animal fur pelt; small brown teddy bear with stitched face. HD theme ONLY, approved reference RIGHT hand-painted fantasy inventory style, tactile wood, metal, leather and fabric, restrained highlights, readable at small size, no pixelation.",
+      "lineage": null
+    },
+    {
+      "id": "natural-original",
+      "theme": "original",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-natural-original-20261029.png",
+      "sha256": "517bc7bb400903803f0fd49326f8c767d8bc332a031cb74a8a1c832e34fd6578",
+      "grid": [
+        4,
+        3
+      ],
+      "items": [
+        "boulder",
+        "muck",
+        "scale_shield",
+        "small_scale_shield",
+        "air_marker",
+        "earth_marker",
+        "fire_marker",
+        "water_marker",
+        "hide_patch",
+        "skin_patch",
+        "spines",
+        "scales_patch"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory and innate-material marker atlas. Approved reference is STYLE direction only. NEW transparent PNG, precise 4 columns by 3 rows grid, twelve fully separate subjects centered in equal cells. Every subject inside central65% of its cell, complete and with wide transparent margins. No captions, text, letters, borders, backgrounds, cast shadows, hands or people. These are presentation-only illustrations; elemental symbols label existing monster innate armor, NOT new collectible magic objects or weapon effects. Row1 left to right: a single rounded gray boulder; a low amorphous dark brown puddle of mud; round shield faced with overlapping dark green scales and iron rim; smaller round scale-faced buckler with bronze rim and plain central boss. Row2: white curled air-current symbol; earthy brown cracked stone material symbol; small red-orange flame symbol; clear blue water-droplet symbol. Row3: irregular brown animal-hide leather patch with rough edges and NO fur; smooth pale tan skin-like material patch with irregular edges, no gore; cluster of short pale ivory spines on a small neutral base; a patch of overlapping dark gray-green reptile scales. Keep shield designs visibly defensive equipment; keep last two rows simple material markers and never render humanoids. ORIGINAL/EGA ONLY: follow approved LEFT crisp hard-edged chunky pixel clusters, limited EGA-like colors, no antialiasing, blur or painterly texture. Intended32x32 native markers.",
+      "lineage": null
+    },
+    {
+      "id": "natural-hd",
+      "theme": "hd",
+      "file": "docs/verification/local/item-icons-source-20261029/item-icons-natural-hd-20261029.png",
+      "sha256": "546790275d407112d14afab096db09193cad9ab47b166520b8f8afff1e6b56c4",
+      "grid": [
+        4,
+        3
+      ],
+      "items": [
+        "boulder",
+        "muck",
+        "scale_shield",
+        "small_scale_shield",
+        "air_marker",
+        "earth_marker",
+        "fire_marker",
+        "water_marker",
+        "hide_patch",
+        "skin_patch",
+        "spines",
+        "scales_patch"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: Knights of Legend remake inventory and innate-material marker atlas. Approved reference is STYLE direction only. NEW transparent PNG, precise 4 columns by 3 rows grid, twelve fully separate subjects centered in equal cells. Every subject inside central65% of its cell, complete and with wide transparent margins. No captions, text, letters, borders, backgrounds, cast shadows, hands or people. These are presentation-only illustrations; elemental symbols label existing monster innate armor, NOT new collectible magic objects or weapon effects. Row1 left to right: a single rounded gray boulder; a low amorphous dark brown puddle of mud; round shield faced with overlapping dark green scales and iron rim; smaller round scale-faced buckler with bronze rim and plain central boss. Row2: white curled air-current symbol; earthy brown cracked stone material symbol; small red-orange flame symbol; clear blue water-droplet symbol. Row3: irregular brown animal-hide leather patch with rough edges and NO fur; smooth pale tan skin-like material patch with irregular edges, no gore; cluster of short pale ivory spines on a small neutral base; a patch of overlapping dark gray-green reptile scales. Keep shield designs visibly defensive equipment; keep last two rows simple material markers and never render humanoids. HD ONLY: follow approved RIGHT hand-painted fantasy inventory look, restrained highlights, tactile rock, mud, metal and leather. Simple readable symbols, no excessive glow or pixel art.",
+      "lineage": null
+    }
+  ]
+}

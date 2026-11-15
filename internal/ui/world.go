@@ -204,7 +204,12 @@ func WorldCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 	fill(dst, l.DateX, l.DateY, l.DateW, l.DateH, town.ColourBoxEdge)
 	fill(dst, l.DateX+1, l.DateY+1, l.DateW-2, l.DateH-2, town.ColourBoxFill)
 	dateLines := s.DateZh
-	if s.Clock != nil {
+	if englishText(t) {
+		dateLines = s.Date
+		if s.Clock != nil {
+			dateLines = s.Clock.DateLines()
+		}
+	} else if s.Clock != nil {
 		dateLines = s.Clock.DateLinesZh()
 	} else if len(dateLines) == 0 {
 		dateLines = s.Date
@@ -376,6 +381,9 @@ func drawWorldPromptCJK(dst *ebiten.Image, f *font.Font, t Translator, sess *wor
 	sc := world.CJK.Scale
 	b, p := world.PromptBox, world.PromptText
 	drawBattleBoxCJK(dst, b.X, b.Y, b.Width, b.Height, sc)
+	if drawReadingSized(dst, f, t, lines, image.Rect(p.X*sc, p.Y*sc, (b.X+b.Width-4)*sc, (b.Y+b.Height-4)*sc)) {
+		return nil
+	}
 	for i, line := range lines {
 		f.Draw(dst, p.X*sc, (p.Y+i*p.Step)*sc, line,
 			town.ColourText[0], town.ColourText[1], town.ColourText[2])

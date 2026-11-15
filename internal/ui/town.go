@@ -2,6 +2,7 @@ package ui
 
 import (
 	"github.com/hajimehoshi/ebiten/v2"
+	"image"
 	"strings"
 
 	"github.com/wicanr2/kol-remake-cht/internal/font"
@@ -11,6 +12,9 @@ import (
 // Inn 畫出旅店畫面：紅磚底圖之上疊隊員頭像格、對話對象肖像、標題框、對話框與圖示列。
 // 每一塊的座標都由原版畫面機械量得（RE-054）。
 func Inn(dst *ebiten.Image, sprites Sprites, small, large *font.Font, in *town.Inn) error {
+	if in.Service != nil {
+		return drawServicePage(dst, sprites, large, in, 1)
+	}
 	bg, err := sprites.Get(town.Background.Archive, town.Background.Index)
 	if err != nil {
 		return err
@@ -102,6 +106,9 @@ func Inn(dst *ebiten.Image, sprites Sprites, small, large *font.Font, in *town.I
 			// 商品明細畫在同一個對話框裡，座標由記錄自己帶（RE-075）。
 			for _, seg := range in.Detail {
 				cell(dst, large, seg.Col, seg.Row, seg.Text)
+			}
+			if in.Preview != nil && len(in.Detail) > 0 {
+				drawItemIcon(dst, sprites, in.Preview.Name, image.Rect(264, 80, 296, 112))
 			}
 		}
 	}
@@ -242,6 +249,9 @@ func drawQuestBadges(dst *ebiten.Image, sprites Sprites, list *town.QuestList) e
 // 隊員名字是原版角色名，維持原文。這個模式不對拍。
 func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 	in *town.Inn) error {
+	if in.Service != nil {
+		return drawServicePage(dst, sprites, f, in, 3)
+	}
 	l := town.CJKInn
 	bg, err := sprites.Get(town.Background.Archive, town.Background.Index)
 	if err != nil {
@@ -318,7 +328,7 @@ func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 	fill(dst, l.DialogX, l.DialogY, l.DialogW, l.DialogH, town.ColourBoxEdge)
 	fill(dst, l.DialogX+1, l.DialogY+1, l.DialogW-2, l.DialogH-2, town.ColourBoxFill)
 	lines := in.DialogZh
-	if len(lines) == 0 {
+	if englishText(t) || len(lines) == 0 {
 		lines = in.Dialog
 	}
 	if in.List != nil {
@@ -379,9 +389,16 @@ func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 		cellCJKAt(dst, f, seg.Col*town.CellWidth*l.Scale, seg.Row*l.Scale,
 			displayName(t, t.T(seg.Text)))
 	}
+	if in.Preview != nil && len(in.Detail) > 0 {
+		drawItemIcon(dst, sprites, in.Preview.Name, image.Rect(264*l.Scale, 80*l.Scale, 296*l.Scale, 112*l.Scale))
+	}
 	dialogY := l.DialogTextY
 	if in.DialogRow != 0 {
 		dialogY = in.DialogRow * l.Scale
+	}
+	if len(in.Detail) == 0 && in.Steed == nil && !strings.Contains(strings.Join(lines, ""), town.TextCaret) && !NativeRendering(dst) &&
+		drawReadingSized(dst, f, t, lines, image.Rect(l.DialogTextX, dialogY, l.DialogX+l.DialogW-12, l.DialogY+l.DialogH-8)) {
+		return drawIconBarCJK(dst, sprites, in)
 	}
 	for i, line := range lines {
 		x, y := l.DialogTextX, dialogY+i*l.DialogStep

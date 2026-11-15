@@ -1,0 +1,8763 @@
+{
+  "schema": "kol-item-icons/1",
+  "status": "ASSETS_VALIDATED",
+  "limits": "素材轉換與邊界驗證；遊戲接入及抽驗範圍另見docs/spec/046-item-icons.md，不代表原版外觀或全部物品可取得。",
+  "tool": "tools/build_item_icons.py",
+  "tool_sha256": "b672e837245bdafb431088e4f8faabe36b59b4f0340b3d5d47e4ab6e8203bf57",
+  "pillow_version": "9.4.0",
+  "source_sha256": "ebea6d59d530c57936339a5f5b053b0d12ceca117cfdaa73793f406ce61f8c7a",
+  "original_palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      170
+    ],
+    [
+      0,
+      170,
+      0
+    ],
+    [
+      0,
+      170,
+      170
+    ],
+    [
+      170,
+      0,
+      0
+    ],
+    [
+      170,
+      0,
+      170
+    ],
+    [
+      170,
+      85,
+      0
+    ],
+    [
+      170,
+      170,
+      170
+    ],
+    [
+      85,
+      85,
+      85
+    ],
+    [
+      85,
+      85,
+      255
+    ],
+    [
+      85,
+      255,
+      85
+    ],
+    [
+      85,
+      255,
+      255
+    ],
+    [
+      255,
+      85,
+      85
+    ],
+    [
+      255,
+      85,
+      255
+    ],
+    [
+      255,
+      255,
+      85
+    ],
+    [
+      255,
+      255,
+      255
+    ]
+  ],
+  "coverage": {
+    "mapped_names": 370,
+    "pending_names": [],
+    "unique_designs": 197,
+    "catalog_sha256": "53b6f1f1ddd39135601f4d2a4c933f06dc10ca778e390a650e4922d3bb0a055b"
+  },
+  "sheets": [
+    {
+      "id": "forge-original",
+      "theme": "original",
+      "file": "assets/item-icons/forge-original.png",
+      "sha256": "05d92feecdf095ad54311dbefa5c43b4fab168fd6d41b0604aeae32a7250319a",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-forge-original-20261029.png",
+      "source_sha256": "5d610a4a8636aeb6b7ac6d46e4a5c46d211ce737440b079735f5a886fd155170",
+      "native_size": 32,
+      "size": [
+        96,
+        96
+      ],
+      "items": [
+        {
+          "id": "copper_ingot",
+          "source_rect": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "source_bbox": [
+            86,
+            124,
+            371,
+            407
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "magic_ingot",
+          "source_rect": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "source_bbox": [
+            66,
+            123,
+            368,
+            408
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_ingot",
+          "source_rect": [
+            836,
+            0,
+            1254,
+            421
+          ],
+          "source_bbox": [
+            65,
+            123,
+            355,
+            419
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "copper_sword",
+          "source_rect": [
+            0,
+            418,
+            418,
+            836
+          ],
+          "source_bbox": [
+            76,
+            55,
+            386,
+            390
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "magic_sword",
+          "source_rect": [
+            418,
+            418,
+            836,
+            836
+          ],
+          "source_bbox": [
+            59,
+            46,
+            368,
+            390
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_sword",
+          "source_rect": [
+            836,
+            421,
+            1254,
+            836
+          ],
+          "source_bbox": [
+            46,
+            46,
+            349,
+            387
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "copper_mail",
+          "source_rect": [
+            0,
+            836,
+            418,
+            1254
+          ],
+          "source_bbox": [
+            53,
+            20,
+            376,
+            324
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "magic_mail",
+          "source_rect": [
+            418,
+            836,
+            836,
+            1254
+          ],
+          "source_bbox": [
+            47,
+            19,
+            371,
+            324
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_mail",
+          "source_rect": [
+            836,
+            836,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            43,
+            20,
+            369,
+            324
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forge-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/forge-hd.png",
+      "sha256": "be9a42cc47dbb0bde8737dc46cd9e29dc4b5b537e7a8cb54a48d671dd275f122",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-forge-hd-20261029.png",
+      "source_sha256": "c4a3941339efae8c89067af1edda9e48a0569401d7314b74dca7982c75e92326",
+      "native_size": 128,
+      "size": [
+        384,
+        384
+      ],
+      "items": [
+        {
+          "id": "copper_ingot",
+          "source_rect": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "source_bbox": [
+            66,
+            72,
+            403,
+            408
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "magic_ingot",
+          "source_rect": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "source_bbox": [
+            58,
+            69,
+            394,
+            412
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_ingot",
+          "source_rect": [
+            836,
+            0,
+            1254,
+            418
+          ],
+          "source_bbox": [
+            52,
+            64,
+            379,
+            413
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "copper_sword",
+          "source_rect": [
+            0,
+            418,
+            418,
+            840
+          ],
+          "source_bbox": [
+            51,
+            17,
+            408,
+            420
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "magic_sword",
+          "source_rect": [
+            418,
+            418,
+            836,
+            840
+          ],
+          "source_bbox": [
+            45,
+            11,
+            394,
+            420
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_sword",
+          "source_rect": [
+            836,
+            418,
+            1254,
+            841
+          ],
+          "source_bbox": [
+            32,
+            10,
+            384,
+            421
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "copper_mail",
+          "source_rect": [
+            0,
+            840,
+            418,
+            1254
+          ],
+          "source_bbox": [
+            31,
+            17,
+            398,
+            366
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "magic_mail",
+          "source_rect": [
+            418,
+            840,
+            836,
+            1254
+          ],
+          "source_bbox": [
+            21,
+            17,
+            394,
+            366
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_mail",
+          "source_rect": [
+            836,
+            841,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            15,
+            16,
+            389,
+            365
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weapons-original",
+      "theme": "original",
+      "file": "assets/item-icons/weapons-original.png",
+      "sha256": "bdafdfdc7c936723e70fa2a98a3ed74a6748cf6c0b7b9bef880aa7d38cc5bd52",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-weapons-original-20261029.png",
+      "source_sha256": "89c1456c72cd5169e91041cd1a3d027a59fc8cb7b96f909f6a7b459eb4a4acb4",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "dagger",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            63,
+            117,
+            244,
+            304
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "shortsword",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            39,
+            73,
+            259,
+            304
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "longsword",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            24,
+            25,
+            294,
+            304
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "scimitar",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            55,
+            48,
+            276,
+            304
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "club",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            44,
+            47,
+            295,
+            305
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "mace",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            48,
+            41,
+            301,
+            301
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "morningstar",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            57,
+            34,
+            308,
+            294
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "war_hammer",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            41,
+            38,
+            283,
+            300
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "hand_axe",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            39,
+            63,
+            280,
+            287
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "battle_axe",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            31,
+            22,
+            307,
+            294
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "halberd",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            24,
+            7,
+            298,
+            302
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "spear",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            28,
+            7,
+            286,
+            294
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "quarterstaff",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            37,
+            22,
+            296,
+            280
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "long_bow",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            31,
+            9,
+            292,
+            282
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "crossbow",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            24,
+            40,
+            310,
+            281
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "flail",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            29,
+            23,
+            300,
+            279
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weapons-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/weapons-hd.png",
+      "sha256": "16fb35d157d335d40a29b4d9f006ae229b443ad09f913bff0e3cbaefac413a46",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-weapons-hd-20261029.png",
+      "source_sha256": "6a7ea4d2d626aaab5ca02ab4b3b456fdde68ef260d9c50b4daa36b68ffb09d3e",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "dagger",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            58,
+            76,
+            253,
+            288
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "shortsword",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            42,
+            48,
+            266,
+            294
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "longsword",
+          "source_rect": [
+            627,
+            0,
+            951,
+            313
+          ],
+          "source_bbox": [
+            23,
+            20,
+            293,
+            306
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "scimitar",
+          "source_rect": [
+            951,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            31,
+            23,
+            273,
+            303
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "club",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            35,
+            22,
+            294,
+            295
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "mace",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            41,
+            18,
+            293,
+            293
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "morningstar",
+          "source_rect": [
+            627,
+            313,
+            951,
+            623
+          ],
+          "source_bbox": [
+            37,
+            23,
+            303,
+            294
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "war_hammer",
+          "source_rect": [
+            951,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            22,
+            18,
+            279,
+            286
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "hand_axe",
+          "source_rect": [
+            0,
+            627,
+            313,
+            936
+          ],
+          "source_bbox": [
+            40,
+            41,
+            289,
+            286
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "battle_axe",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            36,
+            4,
+            307,
+            299
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "halberd",
+          "source_rect": [
+            627,
+            623,
+            951,
+            940
+          ],
+          "source_bbox": [
+            18,
+            3,
+            302,
+            313
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "spear",
+          "source_rect": [
+            951,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            6,
+            5,
+            277,
+            304
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "quarterstaff",
+          "source_rect": [
+            0,
+            936,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            23,
+            3,
+            303,
+            284
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "long_bow",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            10,
+            6,
+            301,
+            284
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "crossbow",
+          "source_rect": [
+            627,
+            940,
+            951,
+            1254
+          ],
+          "source_bbox": [
+            24,
+            24,
+            322,
+            285
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "flail",
+          "source_rect": [
+            951,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            21,
+            9,
+            274,
+            273
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment-original",
+      "theme": "original",
+      "file": "assets/item-icons/equipment-original.png",
+      "sha256": "be8eaf2c0485e6caad3501aaf3c4d6d693960d893e7c1567897121fc1dbe2bb7",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-equipment-original-20261029.png",
+      "source_sha256": "4ba80e6dc128ebaf98c7b33f5c40a7f9fc3585588a0784a8c0a1f204dc87d1c5",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "conical_helm",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            74,
+            77,
+            262,
+            294
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "basinet",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            76,
+            65,
+            263,
+            303
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "chain_coif",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            54,
+            54,
+            291,
+            303
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "leather_hood",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            62,
+            62,
+            273,
+            303
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "jerkin",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            51,
+            33,
+            285,
+            292
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "cloth_aketon",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            36,
+            31,
+            298,
+            292
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "chain_shirt",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            23,
+            32,
+            300,
+            292
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "breastplate",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            57,
+            38,
+            270,
+            290
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "leather_pants",
+          "source_rect": [
+            0,
+            627,
+            313,
+            938
+          ],
+          "source_bbox": [
+            61,
+            17,
+            285,
+            266
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "chain_pants",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            73,
+            11,
+            263,
+            271
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "plate_greaves",
+          "source_rect": [
+            627,
+            627,
+            940,
+            938
+          ],
+          "source_bbox": [
+            63,
+            25,
+            272,
+            277
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gloves",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            891
+          ],
+          "source_bbox": [
+            30,
+            46,
+            274,
+            251
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "boots",
+          "source_rect": [
+            0,
+            938,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            44,
+            3,
+            280,
+            245
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "sandals",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            20,
+            34,
+            298,
+            227
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "buckler",
+          "source_rect": [
+            627,
+            938,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            43,
+            3,
+            279,
+            244
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "kite_shield",
+          "source_rect": [
+            940,
+            891,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            69,
+            3,
+            246,
+            314
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/equipment-hd.png",
+      "sha256": "31d426bfd00f0a5a7fdbabc0e7b6427f90b4fbb29e1978de9d5e56646b53cbab",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-equipment-hd-20261029.png",
+      "source_sha256": "9deaa0da10301dd3ed979dc39d20ea35063231054aed728cd9c7175014477836",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "conical_helm",
+          "source_rect": [
+            0,
+            0,
+            315,
+            313
+          ],
+          "source_bbox": [
+            61,
+            36,
+            265,
+            296
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "basinet",
+          "source_rect": [
+            315,
+            0,
+            628,
+            313
+          ],
+          "source_bbox": [
+            58,
+            34,
+            270,
+            296
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "chain_coif",
+          "source_rect": [
+            628,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            35,
+            34,
+            277,
+            302
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "leather_hood",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            40,
+            40,
+            275,
+            296
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "jerkin",
+          "source_rect": [
+            0,
+            313,
+            315,
+            627
+          ],
+          "source_bbox": [
+            54,
+            23,
+            272,
+            301
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "cloth_aketon",
+          "source_rect": [
+            315,
+            313,
+            628,
+            627
+          ],
+          "source_bbox": [
+            7,
+            18,
+            301,
+            299
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "chain_shirt",
+          "source_rect": [
+            628,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            12,
+            23,
+            306,
+            300
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "breastplate",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            49,
+            24,
+            270,
+            302
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "leather_pants",
+          "source_rect": [
+            0,
+            627,
+            315,
+            940
+          ],
+          "source_bbox": [
+            48,
+            11,
+            272,
+            279
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "chain_pants",
+          "source_rect": [
+            315,
+            627,
+            628,
+            940
+          ],
+          "source_bbox": [
+            47,
+            9,
+            263,
+            279
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "plate_greaves",
+          "source_rect": [
+            628,
+            627,
+            940,
+            937
+          ],
+          "source_bbox": [
+            48,
+            9,
+            306,
+            282
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gloves",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            905
+          ],
+          "source_bbox": [
+            39,
+            34,
+            294,
+            260
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "boots",
+          "source_rect": [
+            0,
+            940,
+            315,
+            1254
+          ],
+          "source_bbox": [
+            49,
+            5,
+            313,
+            264
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "sandals",
+          "source_rect": [
+            315,
+            940,
+            628,
+            1254
+          ],
+          "source_bbox": [
+            34,
+            45,
+            311,
+            240
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "buckler",
+          "source_rect": [
+            628,
+            937,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            42,
+            3,
+            284,
+            267
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "kite_shield",
+          "source_rect": [
+            940,
+            905,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            82,
+            3,
+            248,
+            317
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treasures-original",
+      "theme": "original",
+      "file": "assets/item-icons/treasures-original.png",
+      "sha256": "d91921f87eaaaf9ab20f25b9337c8e8b1b6811dee45bdc7603bf9af738a63b87",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-treasures-original-20261029.png",
+      "source_sha256": "dfcc1beb4d20c30d74367860c2e3a5bc2497a2c518fe49b296d800d346a719db",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "ruby_choker",
+          "source_rect": [
+            0,
+            0,
+            313,
+            322
+          ],
+          "source_bbox": [
+            62,
+            96,
+            306,
+            320
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gold_ring",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            78,
+            117,
+            264,
+            311
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "aquamarine",
+          "source_rect": [
+            627,
+            0,
+            940,
+            321
+          ],
+          "source_bbox": [
+            55,
+            108,
+            258,
+            319
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "emerald",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            317
+          ],
+          "source_bbox": [
+            30,
+            102,
+            234,
+            315
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "sapphire",
+          "source_rect": [
+            0,
+            322,
+            313,
+            627
+          ],
+          "source_bbox": [
+            89,
+            66,
+            288,
+            275
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "diamond",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            79,
+            75,
+            267,
+            284
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "pearl_amulet",
+          "source_rect": [
+            627,
+            321,
+            940,
+            627
+          ],
+          "source_bbox": [
+            42,
+            56,
+            267,
+            284
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "onyx_clasp",
+          "source_rect": [
+            940,
+            317,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            47,
+            67,
+            228,
+            286
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "ivory_box",
+          "source_rect": [
+            0,
+            627,
+            313,
+            922
+          ],
+          "source_bbox": [
+            63,
+            43,
+            306,
+            260
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "pirate_chest",
+          "source_rect": [
+            313,
+            627,
+            627,
+            932
+          ],
+          "source_bbox": [
+            51,
+            31,
+            300,
+            260
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "treasure_map",
+          "source_rect": [
+            627,
+            627,
+            940,
+            939
+          ],
+          "source_bbox": [
+            29,
+            25,
+            284,
+            283
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "bronze_idol",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            925
+          ],
+          "source_bbox": [
+            73,
+            20,
+            219,
+            276
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "red_candle",
+          "source_rect": [
+            0,
+            922,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            108,
+            3,
+            264,
+            270
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "blue_vial",
+          "source_rect": [
+            313,
+            932,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            88,
+            3,
+            256,
+            250
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "waterskin",
+          "source_rect": [
+            627,
+            939,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            45,
+            3,
+            276,
+            253
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "hourglass",
+          "source_rect": [
+            940,
+            925,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            62,
+            3,
+            227,
+            267
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treasures-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/treasures-hd.png",
+      "sha256": "78a0a7b8a203124e0cfe90ca9e10a7e696623a01705f31f29ab985b1245b17fd",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-treasures-hd-20261029.png",
+      "source_sha256": "233b1cb895df70ee61e2d4f76059ea45097e66913dd4f8f6903ad96f36ab0b4a",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "ruby_choker",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            36,
+            48,
+            305,
+            305
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gold_ring",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            70,
+            73,
+            285,
+            291
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "aquamarine",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            58,
+            62,
+            281,
+            297
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "emerald",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            66,
+            60,
+            272,
+            295
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "sapphire",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            50,
+            52,
+            268,
+            284
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "diamond",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            47,
+            67,
+            291,
+            272
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "pearl_amulet",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            47,
+            26,
+            298,
+            285
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "onyx_clasp",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            54,
+            29,
+            260,
+            293
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "ivory_box",
+          "source_rect": [
+            0,
+            627,
+            313,
+            914
+          ],
+          "source_bbox": [
+            28,
+            49,
+            306,
+            270
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "pirate_chest",
+          "source_rect": [
+            313,
+            627,
+            627,
+            926
+          ],
+          "source_bbox": [
+            27,
+            16,
+            307,
+            277
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "treasure_map",
+          "source_rect": [
+            627,
+            627,
+            940,
+            931
+          ],
+          "source_bbox": [
+            17,
+            9,
+            306,
+            289
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "bronze_idol",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            926
+          ],
+          "source_bbox": [
+            76,
+            12,
+            244,
+            289
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "red_candle",
+          "source_rect": [
+            0,
+            914,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            67,
+            3,
+            250,
+            301
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "blue_vial",
+          "source_rect": [
+            313,
+            926,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            61,
+            3,
+            252,
+            284
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "waterskin",
+          "source_rect": [
+            627,
+            931,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            21,
+            3,
+            294,
+            277
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "hourglass",
+          "source_rect": [
+            940,
+            926,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            52,
+            3,
+            271,
+            289
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-original",
+      "theme": "original",
+      "file": "assets/item-icons/special-original.png",
+      "sha256": "11faa1799967332c26f41a957555d42123dd58ad41a6b7719a4eacfb33da9588",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-special-original-20261029.png",
+      "source_sha256": "9133a036babb9715455a36653641d9551bc8358fd96f4d0be46a6e03a830d878",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "truth_sword",
+          "source_rect": [
+            0,
+            0,
+            313,
+            325
+          ],
+          "source_bbox": [
+            47,
+            46,
+            288,
+            323
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "death_blade",
+          "source_rect": [
+            313,
+            0,
+            627,
+            325
+          ],
+          "source_bbox": [
+            52,
+            44,
+            284,
+            323
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "inlaid_sword",
+          "source_rect": [
+            627,
+            0,
+            940,
+            323
+          ],
+          "source_bbox": [
+            41,
+            48,
+            282,
+            321
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wind_sword",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            325
+          ],
+          "source_bbox": [
+            47,
+            46,
+            276,
+            323
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wind_axe",
+          "source_rect": [
+            0,
+            325,
+            313,
+            627
+          ],
+          "source_bbox": [
+            47,
+            26,
+            301,
+            292
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wind_hammer",
+          "source_rect": [
+            313,
+            325,
+            627,
+            627
+          ],
+          "source_bbox": [
+            44,
+            25,
+            306,
+            292
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wind_mace",
+          "source_rect": [
+            627,
+            323,
+            940,
+            627
+          ],
+          "source_bbox": [
+            41,
+            28,
+            293,
+            292
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fire_staff",
+          "source_rect": [
+            940,
+            325,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            47,
+            25,
+            263,
+            299
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "hidden_staff",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            56,
+            17,
+            280,
+            290
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "serpent_wand",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            65,
+            13,
+            271,
+            291
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "speed_boots",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            22,
+            35,
+            297,
+            282
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "flying_cloak",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            15,
+            39,
+            283,
+            281
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "courage_coat",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            36,
+            6,
+            309,
+            269
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "shade_ring",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            54,
+            31,
+            264,
+            251
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "kelder_crown",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            24,
+            23,
+            291,
+            252
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "sheller_ward",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            75,
+            6,
+            237,
+            259
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/special-hd.png",
+      "sha256": "cdbcfb19fcfa0489925f12bffe91d83ba7c9c03b096db3c8008d27a9435e02c9",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-special-hd-20261029.png",
+      "source_sha256": "eab339d05167f7b32249f2206a3bab935f4f2325bb1f2d0d8d2d15899d7b1d08",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "truth_sword",
+          "source_rect": [
+            0,
+            0,
+            315,
+            313
+          ],
+          "source_bbox": [
+            60,
+            56,
+            303,
+            306
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "death_blade",
+          "source_rect": [
+            315,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            59,
+            53,
+            296,
+            310
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "inlaid_sword",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            42,
+            55,
+            282,
+            310
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wind_sword",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            42,
+            55,
+            270,
+            311
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wind_axe",
+          "source_rect": [
+            0,
+            313,
+            315,
+            627
+          ],
+          "source_bbox": [
+            59,
+            40,
+            313,
+            304
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wind_hammer",
+          "source_rect": [
+            315,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            53,
+            44,
+            292,
+            303
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wind_mace",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            57,
+            59,
+            269,
+            301
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fire_staff",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            55,
+            41,
+            263,
+            305
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "hidden_staff",
+          "source_rect": [
+            0,
+            627,
+            315,
+            940
+          ],
+          "source_bbox": [
+            52,
+            38,
+            275,
+            291
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "serpent_wand",
+          "source_rect": [
+            315,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            60,
+            36,
+            276,
+            291
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "speed_boots",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            26,
+            65,
+            281,
+            278
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "flying_cloak",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            22,
+            45,
+            287,
+            297
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "courage_coat",
+          "source_rect": [
+            0,
+            940,
+            315,
+            1254
+          ],
+          "source_bbox": [
+            50,
+            14,
+            297,
+            259
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "shade_ring",
+          "source_rect": [
+            315,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            69,
+            53,
+            268,
+            244
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "kelder_crown",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            35,
+            28,
+            283,
+            260
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "sheller_ward",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            79,
+            20,
+            243,
+            257
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ornaments-original",
+      "theme": "original",
+      "file": "assets/item-icons/ornaments-original.png",
+      "sha256": "0359bf49c433acb14a0b259d2bfea6885ca3bf1955e625f7666f753d6345be62",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-ornaments-original-20261029.png",
+      "source_sha256": "92c5cca92c56f3c6fe6f42fb6c2b1a669a6a1053d68f340b43162a090bbe475d",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "ruby_ring",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            62,
+            84,
+            265,
+            296
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "opal_ring",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            61,
+            85,
+            275,
+            296
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "copper_ring",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            61,
+            90,
+            266,
+            295
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gold_earring",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            64,
+            87,
+            256,
+            293
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "ruby_earring",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            99,
+            36,
+            247,
+            292
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_seal",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            55,
+            83,
+            285,
+            278
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "sapphire_pin",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            63,
+            49,
+            262,
+            288
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "topaz_pin",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            48,
+            51,
+            271,
+            281
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_choker",
+          "source_rect": [
+            0,
+            627,
+            313,
+            938
+          ],
+          "source_bbox": [
+            48,
+            79,
+            294,
+            236
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "blue_chain",
+          "source_rect": [
+            313,
+            627,
+            627,
+            938
+          ],
+          "source_bbox": [
+            45,
+            43,
+            289,
+            244
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gold_bracer",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            44,
+            22,
+            280,
+            267
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "medallion",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            80,
+            24,
+            238,
+            268
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "jade_frog",
+          "source_rect": [
+            0,
+            938,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            53,
+            3,
+            288,
+            235
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "orb",
+          "source_rect": [
+            313,
+            938,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            70,
+            3,
+            245,
+            235
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_lotus",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            42,
+            5,
+            280,
+            233
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "crown",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            18,
+            37,
+            300,
+            214
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ornaments-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/ornaments-hd.png",
+      "sha256": "d3292615a7658f3c0fa5153ea703373dba734d3350c4e384436a4d76758b1383",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-ornaments-hd-20261029.png",
+      "source_sha256": "c22fcc9d887fb5af633e72f1a6feeb4b09ce6b29d7480419c99867a8e5e9ce58",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "ruby_ring",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            57,
+            64,
+            291,
+            267
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "opal_ring",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            51,
+            61,
+            282,
+            269
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "copper_ring",
+          "source_rect": [
+            627,
+            0,
+            933,
+            313
+          ],
+          "source_bbox": [
+            40,
+            64,
+            282,
+            280
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gold_earring",
+          "source_rect": [
+            933,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            61,
+            59,
+            269,
+            288
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "ruby_earring",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            99,
+            11,
+            220,
+            288
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_seal",
+          "source_rect": [
+            313,
+            313,
+            627,
+            626
+          ],
+          "source_bbox": [
+            29,
+            36,
+            295,
+            256
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "sapphire_pin",
+          "source_rect": [
+            627,
+            313,
+            933,
+            627
+          ],
+          "source_bbox": [
+            56,
+            15,
+            276,
+            283
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "topaz_pin",
+          "source_rect": [
+            933,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            40,
+            15,
+            284,
+            283
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_choker",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            34,
+            71,
+            306,
+            231
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "blue_chain",
+          "source_rect": [
+            313,
+            626,
+            627,
+            921
+          ],
+          "source_bbox": [
+            35,
+            3,
+            288,
+            252
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gold_bracer",
+          "source_rect": [
+            627,
+            627,
+            933,
+            940
+          ],
+          "source_bbox": [
+            31,
+            38,
+            291,
+            261
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "medallion",
+          "source_rect": [
+            933,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            69,
+            6,
+            257,
+            276
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "jade_frog",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            51,
+            19,
+            304,
+            249
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "orb",
+          "source_rect": [
+            313,
+            921,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            50,
+            3,
+            275,
+            279
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_lotus",
+          "source_rect": [
+            627,
+            940,
+            933,
+            1254
+          ],
+          "source_bbox": [
+            30,
+            8,
+            278,
+            248
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "crown",
+          "source_rect": [
+            933,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            3,
+            20,
+            295,
+            217
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valuables-original",
+      "theme": "original",
+      "file": "assets/item-icons/valuables-original.png",
+      "sha256": "49bd8a9454b61d2e3335cfbec0363b12eaec96c227b9d99ceec84d6c63692368",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-valuables-original-20261029.png",
+      "source_sha256": "3012be87058e9d4d5cce960ecaf1874e3141ac47d01736012fb39b062fcce45d",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "gold_chain",
+          "source_rect": [
+            0,
+            0,
+            313,
+            314
+          ],
+          "source_bbox": [
+            79,
+            89,
+            292,
+            312
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_chain",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            62,
+            89,
+            280,
+            309
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "bracelet",
+          "source_rect": [
+            627,
+            0,
+            939,
+            313
+          ],
+          "source_bbox": [
+            40,
+            146,
+            252,
+            277
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "brass_medal",
+          "source_rect": [
+            939,
+            0,
+            1254,
+            324
+          ],
+          "source_bbox": [
+            72,
+            89,
+            200,
+            322
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gold_clasp",
+          "source_rect": [
+            0,
+            314,
+            313,
+            627
+          ],
+          "source_bbox": [
+            89,
+            89,
+            280,
+            273
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "brooch",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            53,
+            89,
+            281,
+            269
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_fork",
+          "source_rect": [
+            627,
+            313,
+            939,
+            627
+          ],
+          "source_bbox": [
+            41,
+            52,
+            254,
+            289
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_knife",
+          "source_rect": [
+            939,
+            324,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            18,
+            46,
+            235,
+            278
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_spoon",
+          "source_rect": [
+            0,
+            627,
+            313,
+            926
+          ],
+          "source_bbox": [
+            77,
+            37,
+            288,
+            256
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "brass_buckle",
+          "source_rect": [
+            313,
+            627,
+            627,
+            926
+          ],
+          "source_bbox": [
+            67,
+            57,
+            262,
+            246
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "coat_of_arms",
+          "source_rect": [
+            627,
+            627,
+            939,
+            940
+          ],
+          "source_bbox": [
+            52,
+            34,
+            240,
+            263
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "village_flag",
+          "source_rect": [
+            939,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            43,
+            11,
+            239,
+            285
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "ship_wheel",
+          "source_rect": [
+            0,
+            926,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            63,
+            3,
+            307,
+            249
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "paddle",
+          "source_rect": [
+            313,
+            926,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            47,
+            3,
+            289,
+            248
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "red_canary",
+          "source_rect": [
+            627,
+            940,
+            939,
+            1254
+          ],
+          "source_bbox": [
+            33,
+            9,
+            254,
+            234
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "air_cushion",
+          "source_rect": [
+            939,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            3,
+            43,
+            256,
+            204
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valuables-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/valuables-hd.png",
+      "sha256": "a39d54ced2137c38b33d57aabe3b4bec22af52f368b45579edf6921579cbba1e",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-valuables-hd-20261029.png",
+      "source_sha256": "2245e5963cadc819e102fbbb5109d08f9246392cc3f8b6281248d5ddde7b34c0",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "gold_chain",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            43,
+            60,
+            284,
+            298
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_chain",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            45,
+            57,
+            279,
+            298
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "bracelet",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            39,
+            115,
+            275,
+            239
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "brass_medal",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            68,
+            51,
+            250,
+            307
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gold_clasp",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            92,
+            64,
+            253,
+            277
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "brooch",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            37,
+            80,
+            289,
+            253
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_fork",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            42,
+            30,
+            280,
+            292
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_knife",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            35,
+            32,
+            271,
+            292
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_spoon",
+          "source_rect": [
+            0,
+            627,
+            313,
+            931
+          ],
+          "source_bbox": [
+            49,
+            21,
+            284,
+            276
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "brass_buckle",
+          "source_rect": [
+            313,
+            627,
+            627,
+            932
+          ],
+          "source_bbox": [
+            51,
+            45,
+            269,
+            257
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "coat_of_arms",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            59,
+            22,
+            258,
+            280
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "village_flag",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            44,
+            17,
+            276,
+            282
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "ship_wheel",
+          "source_rect": [
+            0,
+            931,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            30,
+            3,
+            300,
+            272
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "paddle",
+          "source_rect": [
+            313,
+            932,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            39,
+            3,
+            291,
+            270
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "red_canary",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            33,
+            30,
+            268,
+            250
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "air_cushion",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            21,
+            43,
+            288,
+            230
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-original",
+      "theme": "original",
+      "file": "assets/item-icons/materials-original.png",
+      "sha256": "43271575566204730d622dcbb12da8caa9fee158be2efe7b968a96f859753b76",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-materials-original-20261029.png",
+      "source_sha256": "8abfa7ab1df9685f8b04661b01f64265c6ef2a98851c512714d82d2209857e4f",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "narcissus",
+          "source_rect": [
+            0,
+            0,
+            313,
+            321
+          ],
+          "source_bbox": [
+            84,
+            66,
+            263,
+            319
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "orc_nose",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            71,
+            113,
+            248,
+            283
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "skull",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            35,
+            94,
+            244,
+            301
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "bone_club",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            330
+          ],
+          "source_bbox": [
+            32,
+            64,
+            263,
+            328
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "stone_club",
+          "source_rect": [
+            0,
+            321,
+            313,
+            627
+          ],
+          "source_bbox": [
+            55,
+            35,
+            294,
+            294
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "iron_club",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            45,
+            43,
+            288,
+            295
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "iron_chain",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            43,
+            79,
+            277,
+            287
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "charcoal",
+          "source_rect": [
+            940,
+            330,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            37,
+            80,
+            262,
+            272
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "ash_wood",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            55,
+            60,
+            300,
+            274
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "flash_paper",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            39,
+            58,
+            287,
+            274
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "saltpeter",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            27,
+            59,
+            288,
+            283
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "soap",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            40,
+            82,
+            255,
+            257
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "cigars",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            55,
+            34,
+            294,
+            246
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "tree_gum",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            32,
+            46,
+            282,
+            254
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "leather_seat",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            32,
+            16,
+            272,
+            254
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "raw_jade",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            43,
+            25,
+            263,
+            254
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/materials-hd.png",
+      "sha256": "a166a8803b4d8d70befec3fbb2f76e87986b174eb4a81259ecece8bfdc239d57",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-materials-hd-20261029.png",
+      "source_sha256": "d8c76c49a3ebb21007eda3d6be2c2affe2cb4b1a5a010e612e4642eac0d3b7ad",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "narcissus",
+          "source_rect": [
+            0,
+            0,
+            317,
+            316
+          ],
+          "source_bbox": [
+            80,
+            54,
+            259,
+            314
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "orc_nose",
+          "source_rect": [
+            317,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            66,
+            60,
+            242,
+            295
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "skull",
+          "source_rect": [
+            627,
+            0,
+            942,
+            313
+          ],
+          "source_bbox": [
+            44,
+            70,
+            276,
+            284
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "bone_club",
+          "source_rect": [
+            942,
+            0,
+            1254,
+            321
+          ],
+          "source_bbox": [
+            32,
+            38,
+            276,
+            319
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "stone_club",
+          "source_rect": [
+            0,
+            316,
+            317,
+            628
+          ],
+          "source_bbox": [
+            47,
+            26,
+            311,
+            310
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "iron_club",
+          "source_rect": [
+            317,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            28,
+            34,
+            295,
+            310
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "iron_chain",
+          "source_rect": [
+            627,
+            313,
+            942,
+            627
+          ],
+          "source_bbox": [
+            33,
+            70,
+            295,
+            299
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "charcoal",
+          "source_rect": [
+            942,
+            321,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            32,
+            64,
+            278,
+            288
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "ash_wood",
+          "source_rect": [
+            0,
+            628,
+            317,
+            940
+          ],
+          "source_bbox": [
+            33,
+            48,
+            314,
+            276
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "flash_paper",
+          "source_rect": [
+            317,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            36,
+            58,
+            294,
+            275
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "saltpeter",
+          "source_rect": [
+            627,
+            627,
+            942,
+            940
+          ],
+          "source_bbox": [
+            31,
+            44,
+            297,
+            288
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "soap",
+          "source_rect": [
+            942,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            36,
+            82,
+            277,
+            271
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "cigars",
+          "source_rect": [
+            0,
+            940,
+            317,
+            1254
+          ],
+          "source_bbox": [
+            40,
+            40,
+            315,
+            240
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "tree_gum",
+          "source_rect": [
+            317,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            47,
+            25,
+            294,
+            247
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "leather_seat",
+          "source_rect": [
+            627,
+            940,
+            942,
+            1254
+          ],
+          "source_bbox": [
+            37,
+            8,
+            313,
+            259
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "raw_jade",
+          "source_rect": [
+            942,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            41,
+            17,
+            275,
+            253
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food-original",
+      "theme": "original",
+      "file": "assets/item-icons/food-original.png",
+      "sha256": "6c801a2135f7f70dddd9a76a4b2e0e180397afa4fab978123fa360011cff5378",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-food-original-20261029.png",
+      "source_sha256": "d9898a685b1841b9d499e1a843c9fed451caeea3ee348dfd0fc923446d460fb0",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "apple",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            65,
+            80,
+            252,
+            300
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "bread",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            40,
+            110,
+            297,
+            300
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "cheese",
+          "source_rect": [
+            627,
+            0,
+            940,
+            315
+          ],
+          "source_bbox": [
+            49,
+            117,
+            271,
+            313
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "honey",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            62,
+            109,
+            243,
+            306
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "steak",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            32,
+            82,
+            308,
+            283
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "sausage",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            40,
+            67,
+            297,
+            285
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "jerky",
+          "source_rect": [
+            627,
+            315,
+            940,
+            627
+          ],
+          "source_bbox": [
+            61,
+            50,
+            263,
+            301
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "meat_pie",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            21,
+            83,
+            285,
+            283
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fish",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            34,
+            30,
+            310,
+            255
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "lobster",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            33,
+            25,
+            305,
+            278
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "shrimp",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            61,
+            38,
+            276,
+            273
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "clams",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            32,
+            40,
+            278,
+            264
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "roast_fowl",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            22,
+            16,
+            311,
+            246
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "lentil_soup",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            40,
+            22,
+            289,
+            239
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fish_soup",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            28,
+            22,
+            277,
+            239
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "nuts",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            20,
+            5,
+            294,
+            255
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/food-hd.png",
+      "sha256": "81b8f3dcd8aaac558d1a728f421ced947772d41d47537814d31694543b02a8a2",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-food-hd-v2-20261029.png",
+      "source_sha256": "d828bc41c69718029449c83290070edcf641917b280d2e4454f5f63f5ef11c34",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "apple",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            86,
+            99,
+            263,
+            288
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "bread",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            65,
+            121,
+            268,
+            288
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "cheese",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            63,
+            119,
+            245,
+            282
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "honey",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            64,
+            94,
+            224,
+            293
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "steak",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            67,
+            112,
+            290,
+            272
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "sausage",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            69,
+            90,
+            263,
+            279
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "jerky",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            52,
+            94,
+            262,
+            283
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "meat_pie",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            49,
+            99,
+            256,
+            274
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fish",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            70,
+            72,
+            287,
+            245
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "lobster",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            66,
+            59,
+            295,
+            258
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "shrimp",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            53,
+            73,
+            262,
+            243
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "clams",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            48,
+            65,
+            265,
+            249
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "roast_fowl",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            63,
+            40,
+            294,
+            224
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "lentil_soup",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            64,
+            45,
+            274,
+            220
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fish_soup",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            50,
+            45,
+            267,
+            222
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "nuts",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            36,
+            38,
+            254,
+            230
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drink-original",
+      "theme": "original",
+      "file": "assets/item-icons/drink-original.png",
+      "sha256": "d9be55611cc937f250034233373186203d32d2186d149dcc41fd631e7b746315",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-drink-original-20261029.png",
+      "source_sha256": "82449aa06d61c83accb956834d9e5e76cd38ec5ac47eeca535642d013ecdfb5e",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "ale",
+          "source_rect": [
+            0,
+            0,
+            313,
+            316
+          ],
+          "source_bbox": [
+            73,
+            95,
+            276,
+            314
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "beer_jug",
+          "source_rect": [
+            313,
+            0,
+            627,
+            327
+          ],
+          "source_bbox": [
+            75,
+            84,
+            261,
+            325
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wine",
+          "source_rect": [
+            627,
+            0,
+            940,
+            327
+          ],
+          "source_bbox": [
+            104,
+            41,
+            214,
+            325
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "brandy",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            325
+          ],
+          "source_bbox": [
+            68,
+            59,
+            243,
+            323
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "ale_cask",
+          "source_rect": [
+            0,
+            316,
+            313,
+            627
+          ],
+          "source_bbox": [
+            42,
+            86,
+            284,
+            303
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "canteen",
+          "source_rect": [
+            313,
+            327,
+            627,
+            627
+          ],
+          "source_bbox": [
+            51,
+            44,
+            299,
+            294
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "drinking_horn",
+          "source_rect": [
+            627,
+            327,
+            940,
+            627
+          ],
+          "source_bbox": [
+            48,
+            55,
+            294,
+            285
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "oil_flask",
+          "source_rect": [
+            940,
+            325,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            71,
+            51,
+            242,
+            287
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wood_bowl",
+          "source_rect": [
+            0,
+            627,
+            313,
+            933
+          ],
+          "source_bbox": [
+            53,
+            92,
+            300,
+            258
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "brass_bowl",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            57,
+            82,
+            293,
+            258
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "silver_cup",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            91,
+            65,
+            259,
+            261
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gold_goblet",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            78,
+            35,
+            236,
+            272
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "iron_pot",
+          "source_rect": [
+            0,
+            933,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            42,
+            3,
+            304,
+            269
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "salt_cellar",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            78,
+            57,
+            263,
+            242
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "pottery_vial",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            89,
+            17,
+            241,
+            260
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "bronze_vial",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            103,
+            8,
+            208,
+            257
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drink-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/drink-hd.png",
+      "sha256": "0bdd6408ec4560b72dff75f22e1d7f972dbde7d4547f3463bd68e880c814edbe",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-drink-hd-20261029.png",
+      "source_sha256": "8204f8e71b91a20d9184baf65df48c55ed7b933c015447105411ac47b6600e1c",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "ale",
+          "source_rect": [
+            0,
+            0,
+            322,
+            324
+          ],
+          "source_bbox": [
+            64,
+            78,
+            288,
+            322
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "beer_jug",
+          "source_rect": [
+            322,
+            0,
+            633,
+            328
+          ],
+          "source_bbox": [
+            65,
+            77,
+            256,
+            326
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wine",
+          "source_rect": [
+            633,
+            0,
+            940,
+            331
+          ],
+          "source_bbox": [
+            97,
+            46,
+            216,
+            329
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "brandy",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            331
+          ],
+          "source_bbox": [
+            75,
+            77,
+            254,
+            329
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "ale_cask",
+          "source_rect": [
+            0,
+            324,
+            322,
+            640
+          ],
+          "source_bbox": [
+            47,
+            71,
+            303,
+            314
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "canteen",
+          "source_rect": [
+            322,
+            328,
+            633,
+            634
+          ],
+          "source_bbox": [
+            52,
+            51,
+            289,
+            304
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "drinking_horn",
+          "source_rect": [
+            633,
+            331,
+            940,
+            629
+          ],
+          "source_bbox": [
+            31,
+            49,
+            291,
+            296
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "oil_flask",
+          "source_rect": [
+            940,
+            331,
+            1254,
+            637
+          ],
+          "source_bbox": [
+            84,
+            48,
+            244,
+            304
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wood_bowl",
+          "source_rect": [
+            0,
+            640,
+            322,
+            930
+          ],
+          "source_bbox": [
+            49,
+            89,
+            305,
+            261
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "brass_bowl",
+          "source_rect": [
+            322,
+            634,
+            633,
+            940
+          ],
+          "source_bbox": [
+            43,
+            92,
+            309,
+            269
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "silver_cup",
+          "source_rect": [
+            633,
+            629,
+            940,
+            940
+          ],
+          "source_bbox": [
+            74,
+            63,
+            256,
+            286
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gold_goblet",
+          "source_rect": [
+            940,
+            637,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            84,
+            44,
+            245,
+            286
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "iron_pot",
+          "source_rect": [
+            0,
+            930,
+            322,
+            1254
+          ],
+          "source_bbox": [
+            43,
+            3,
+            320,
+            271
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "salt_cellar",
+          "source_rect": [
+            322,
+            940,
+            633,
+            1254
+          ],
+          "source_bbox": [
+            84,
+            84,
+            276,
+            245
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "pottery_vial",
+          "source_rect": [
+            633,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            93,
+            20,
+            233,
+            260
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "bronze_vial",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            124,
+            12,
+            208,
+            265
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools-original",
+      "theme": "original",
+      "file": "assets/item-icons/tools-original.png",
+      "sha256": "65935edc391e4d83e379a631813119739256e37cb28d51e0b20346aa3dad7549",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-tools-original-20261029.png",
+      "source_sha256": "851eec7b6da9c99354c5fa5a36652e8d9f113a18934af1278304d725886e8338",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "awl",
+          "source_rect": [
+            0,
+            0,
+            314,
+            313
+          ],
+          "source_bbox": [
+            77,
+            94,
+            275,
+            303
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "tongs",
+          "source_rect": [
+            314,
+            0,
+            627,
+            326
+          ],
+          "source_bbox": [
+            45,
+            65,
+            271,
+            324
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "file",
+          "source_rect": [
+            627,
+            0,
+            940,
+            324
+          ],
+          "source_bbox": [
+            42,
+            88,
+            270,
+            322
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "iron_spikes",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            324
+          ],
+          "source_bbox": [
+            60,
+            86,
+            268,
+            322
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "lantern",
+          "source_rect": [
+            0,
+            313,
+            314,
+            636
+          ],
+          "source_bbox": [
+            85,
+            40,
+            256,
+            321
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "oil_lamp",
+          "source_rect": [
+            314,
+            326,
+            627,
+            627
+          ],
+          "source_bbox": [
+            45,
+            106,
+            299,
+            280
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "tinderbox",
+          "source_rect": [
+            627,
+            324,
+            940,
+            628
+          ],
+          "source_bbox": [
+            50,
+            72,
+            278,
+            302
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "matches",
+          "source_rect": [
+            940,
+            324,
+            1254,
+            628
+          ],
+          "source_bbox": [
+            46,
+            58,
+            268,
+            302
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "pipe",
+          "source_rect": [
+            0,
+            636,
+            314,
+            940
+          ],
+          "source_bbox": [
+            71,
+            69,
+            312,
+            267
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "tobacco",
+          "source_rect": [
+            314,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            33,
+            69,
+            279,
+            295
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "comb",
+          "source_rect": [
+            627,
+            628,
+            940,
+            940
+          ],
+          "source_bbox": [
+            56,
+            69,
+            278,
+            291
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "metal_mirror",
+          "source_rect": [
+            940,
+            628,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            51,
+            40,
+            265,
+            299
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "string",
+          "source_rect": [
+            0,
+            940,
+            314,
+            1254
+          ],
+          "source_bbox": [
+            54,
+            40,
+            275,
+            249
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "quill",
+          "source_rect": [
+            314,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            61,
+            19,
+            280,
+            265
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "balance_scales",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            14,
+            14,
+            283,
+            268
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "shackles",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            15,
+            68,
+            278,
+            263
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/tools-hd.png",
+      "sha256": "8ec719f67c18e0fb2e736c85e3c72c3c2cdc0946fd0302af5032ce048d355aa8",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-tools-hd-20261029.png",
+      "source_sha256": "1249112e5cb89933462162e0a76654e66db80388ad08d9bb95aacff43f4537c0",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "awl",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            58,
+            62,
+            280,
+            293
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "tongs",
+          "source_rect": [
+            313,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            48,
+            49,
+            284,
+            301
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "file",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            43,
+            52,
+            272,
+            302
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "iron_spikes",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            61,
+            53,
+            278,
+            299
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "lantern",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            76,
+            16,
+            242,
+            305
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "oil_lamp",
+          "source_rect": [
+            313,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            34,
+            101,
+            282,
+            285
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "tinderbox",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            40,
+            45,
+            285,
+            305
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "matches",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            36,
+            74,
+            285,
+            282
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "pipe",
+          "source_rect": [
+            0,
+            627,
+            313,
+            940
+          ],
+          "source_bbox": [
+            47,
+            74,
+            310,
+            258
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "tobacco",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            41,
+            36,
+            286,
+            276
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "comb",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            36,
+            61,
+            284,
+            269
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "metal_mirror",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            940
+          ],
+          "source_bbox": [
+            60,
+            14,
+            267,
+            288
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "string",
+          "source_rect": [
+            0,
+            940,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            47,
+            13,
+            291,
+            259
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "quill",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            38,
+            18,
+            285,
+            267
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "balance_scales",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            28,
+            7,
+            283,
+            267
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "shackles",
+          "source_rect": [
+            940,
+            940,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            36,
+            18,
+            277,
+            266
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothing-original",
+      "theme": "original",
+      "file": "assets/item-icons/clothing-original.png",
+      "sha256": "de9acf0568634e0d809125be5141f678f270af91d8489c7cc648add739853af6",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-clothing-original-20261029.png",
+      "source_sha256": "734a65e5a53ca166013e207b28f79a3ca65f238fc6f273b056c820e53d220b86",
+      "native_size": 32,
+      "size": [
+        128,
+        128
+      ],
+      "items": [
+        {
+          "id": "red_wool",
+          "source_rect": [
+            0,
+            0,
+            313,
+            313
+          ],
+          "source_bbox": [
+            45,
+            116,
+            284,
+            304
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wool_cape",
+          "source_rect": [
+            313,
+            0,
+            627,
+            315
+          ],
+          "source_bbox": [
+            38,
+            86,
+            272,
+            313
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fur_cape",
+          "source_rect": [
+            627,
+            0,
+            940,
+            315
+          ],
+          "source_bbox": [
+            30,
+            85,
+            285,
+            313
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "linen",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            315
+          ],
+          "source_bbox": [
+            38,
+            135,
+            270,
+            313
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "black_hat",
+          "source_rect": [
+            0,
+            313,
+            313,
+            627
+          ],
+          "source_bbox": [
+            40,
+            88,
+            302,
+            266
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "pirate_hat",
+          "source_rect": [
+            313,
+            315,
+            627,
+            627
+          ],
+          "source_bbox": [
+            32,
+            106,
+            290,
+            264
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fur_cap",
+          "source_rect": [
+            627,
+            315,
+            940,
+            627
+          ],
+          "source_bbox": [
+            41,
+            97,
+            276,
+            271
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "headband",
+          "source_rect": [
+            940,
+            315,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            43,
+            130,
+            270,
+            264
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "belt",
+          "source_rect": [
+            0,
+            627,
+            313,
+            928
+          ],
+          "source_bbox": [
+            45,
+            62,
+            295,
+            223
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "gauntlets",
+          "source_rect": [
+            313,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            39,
+            35,
+            280,
+            249
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "slippers",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            38,
+            62,
+            276,
+            242
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wooden_clogs",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            938
+          ],
+          "source_bbox": [
+            35,
+            62,
+            273,
+            242
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "canvas_sack",
+          "source_rect": [
+            0,
+            928,
+            313,
+            1254
+          ],
+          "source_bbox": [
+            64,
+            3,
+            279,
+            244
+          ],
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "coin_bag",
+          "source_rect": [
+            313,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            60,
+            39,
+            256,
+            226
+          ],
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fur_pelt",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            14,
+            21,
+            295,
+            233
+          ],
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "teddy_bear",
+          "source_rect": [
+            940,
+            938,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            41,
+            3,
+            248,
+            235
+          ],
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothing-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/clothing-hd.png",
+      "sha256": "3349e73eea8c0ca9932dbe5b093e341da35d142c5ee13fa119c9da24a2b207ac",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-clothing-hd-20261029.png",
+      "source_sha256": "b8727194e6443150fe5cbc9ebc5c5da954cc0d7a9fa7e8bdfb307a7e0dc67131",
+      "native_size": 128,
+      "size": [
+        512,
+        512
+      ],
+      "items": [
+        {
+          "id": "red_wool",
+          "source_rect": [
+            0,
+            0,
+            315,
+            313
+          ],
+          "source_bbox": [
+            31,
+            88,
+            303,
+            283
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wool_cape",
+          "source_rect": [
+            315,
+            0,
+            627,
+            313
+          ],
+          "source_bbox": [
+            42,
+            53,
+            277,
+            304
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fur_cape",
+          "source_rect": [
+            627,
+            0,
+            940,
+            313
+          ],
+          "source_bbox": [
+            30,
+            56,
+            279,
+            304
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "linen",
+          "source_rect": [
+            940,
+            0,
+            1254,
+            313
+          ],
+          "source_bbox": [
+            25,
+            89,
+            286,
+            286
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "black_hat",
+          "source_rect": [
+            0,
+            313,
+            315,
+            627
+          ],
+          "source_bbox": [
+            33,
+            68,
+            313,
+            253
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "pirate_hat",
+          "source_rect": [
+            315,
+            313,
+            627,
+            627
+          ],
+          "source_bbox": [
+            26,
+            88,
+            299,
+            248
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fur_cap",
+          "source_rect": [
+            627,
+            313,
+            940,
+            627
+          ],
+          "source_bbox": [
+            33,
+            67,
+            284,
+            268
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "headband",
+          "source_rect": [
+            940,
+            313,
+            1254,
+            627
+          ],
+          "source_bbox": [
+            32,
+            92,
+            277,
+            231
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "belt",
+          "source_rect": [
+            0,
+            627,
+            315,
+            925
+          ],
+          "source_bbox": [
+            35,
+            56,
+            307,
+            222
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "gauntlets",
+          "source_rect": [
+            315,
+            627,
+            627,
+            940
+          ],
+          "source_bbox": [
+            36,
+            29,
+            299,
+            253
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "slippers",
+          "source_rect": [
+            627,
+            627,
+            940,
+            940
+          ],
+          "source_bbox": [
+            32,
+            56,
+            284,
+            244
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "wooden_clogs",
+          "source_rect": [
+            940,
+            627,
+            1254,
+            924
+          ],
+          "source_bbox": [
+            27,
+            54,
+            285,
+            247
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "canvas_sack",
+          "source_rect": [
+            0,
+            925,
+            315,
+            1254
+          ],
+          "source_bbox": [
+            46,
+            3,
+            273,
+            258
+          ],
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "coin_bag",
+          "source_rect": [
+            315,
+            940,
+            627,
+            1254
+          ],
+          "source_bbox": [
+            43,
+            17,
+            282,
+            234
+          ],
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fur_pelt",
+          "source_rect": [
+            627,
+            940,
+            940,
+            1254
+          ],
+          "source_bbox": [
+            11,
+            19,
+            303,
+            242
+          ],
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "teddy_bear",
+          "source_rect": [
+            940,
+            924,
+            1254,
+            1254
+          ],
+          "source_bbox": [
+            36,
+            3,
+            265,
+            267
+          ],
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "natural-original",
+      "theme": "original",
+      "file": "assets/item-icons/natural-original.png",
+      "sha256": "8ac10d7fa02a1d9c0b2af69045a0a47e0ed25731d82a2593fb7d6813da3bfeac",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-natural-original-20261029.png",
+      "source_sha256": "517bc7bb400903803f0fd49326f8c767d8bc332a031cb74a8a1c832e34fd6578",
+      "native_size": 32,
+      "size": [
+        128,
+        96
+      ],
+      "items": [
+        {
+          "id": "boulder",
+          "source_rect": [
+            0,
+            0,
+            362,
+            373
+          ],
+          "source_bbox": [
+            58,
+            109,
+            332,
+            371
+          ],
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "muck",
+          "source_rect": [
+            362,
+            0,
+            724,
+            372
+          ],
+          "source_bbox": [
+            23,
+            182,
+            331,
+            370
+          ],
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "scale_shield",
+          "source_rect": [
+            724,
+            0,
+            1086,
+            384
+          ],
+          "source_bbox": [
+            22,
+            79,
+            330,
+            382
+          ],
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "small_scale_shield",
+          "source_rect": [
+            1086,
+            0,
+            1448,
+            370
+          ],
+          "source_bbox": [
+            60,
+            126,
+            300,
+            368
+          ],
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "air_marker",
+          "source_rect": [
+            0,
+            373,
+            362,
+            724
+          ],
+          "source_bbox": [
+            46,
+            82,
+            352,
+            346
+          ],
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "earth_marker",
+          "source_rect": [
+            362,
+            372,
+            724,
+            724
+          ],
+          "source_bbox": [
+            69,
+            83,
+            325,
+            347
+          ],
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "fire_marker",
+          "source_rect": [
+            724,
+            384,
+            1086,
+            724
+          ],
+          "source_bbox": [
+            74,
+            40,
+            304,
+            335
+          ],
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "water_marker",
+          "source_rect": [
+            1086,
+            370,
+            1448,
+            724
+          ],
+          "source_bbox": [
+            87,
+            84,
+            257,
+            346
+          ],
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "hide_patch",
+          "source_rect": [
+            0,
+            724,
+            362,
+            1086
+          ],
+          "source_bbox": [
+            47,
+            25,
+            342,
+            323
+          ],
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "skin_patch",
+          "source_rect": [
+            362,
+            724,
+            724,
+            1086
+          ],
+          "source_bbox": [
+            58,
+            39,
+            332,
+            320
+          ],
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "spines",
+          "source_rect": [
+            724,
+            724,
+            1086,
+            1086
+          ],
+          "source_bbox": [
+            38,
+            46,
+            343,
+            303
+          ],
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ]
+        },
+        {
+          "id": "scales_patch",
+          "source_rect": [
+            1086,
+            724,
+            1448,
+            1086
+          ],
+          "source_bbox": [
+            38,
+            40,
+            331,
+            312
+          ],
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "natural-hd",
+      "theme": "hd",
+      "file": "assets/item-icons/natural-hd.png",
+      "sha256": "d7bee1b829edf836380e0948a49b3e809f973a2f91118cc721fc6c8695ce8cad",
+      "source": "docs/verification/local/item-icons-source-20261029/item-icons-natural-hd-20261029.png",
+      "source_sha256": "546790275d407112d14afab096db09193cad9ab47b166520b8f8afff1e6b56c4",
+      "native_size": 128,
+      "size": [
+        512,
+        384
+      ],
+      "items": [
+        {
+          "id": "boulder",
+          "source_rect": [
+            0,
+            0,
+            362,
+            390
+          ],
+          "source_bbox": [
+            47,
+            98,
+            359,
+            388
+          ],
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "muck",
+          "source_rect": [
+            362,
+            0,
+            724,
+            371
+          ],
+          "source_bbox": [
+            42,
+            155,
+            342,
+            369
+          ],
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "scale_shield",
+          "source_rect": [
+            724,
+            0,
+            1086,
+            395
+          ],
+          "source_bbox": [
+            26,
+            87,
+            329,
+            393
+          ],
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "small_scale_shield",
+          "source_rect": [
+            1086,
+            0,
+            1448,
+            395
+          ],
+          "source_bbox": [
+            43,
+            125,
+            308,
+            393
+          ],
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "air_marker",
+          "source_rect": [
+            0,
+            390,
+            362,
+            723
+          ],
+          "source_bbox": [
+            68,
+            48,
+            349,
+            313
+          ],
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "earth_marker",
+          "source_rect": [
+            362,
+            371,
+            724,
+            724
+          ],
+          "source_bbox": [
+            59,
+            59,
+            325,
+            343
+          ],
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "fire_marker",
+          "source_rect": [
+            724,
+            395,
+            1086,
+            724
+          ],
+          "source_bbox": [
+            68,
+            26,
+            295,
+            324
+          ],
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "water_marker",
+          "source_rect": [
+            1086,
+            395,
+            1448,
+            724
+          ],
+          "source_bbox": [
+            92,
+            32,
+            276,
+            318
+          ],
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "hide_patch",
+          "source_rect": [
+            0,
+            723,
+            362,
+            1086
+          ],
+          "source_bbox": [
+            49,
+            3,
+            354,
+            295
+          ],
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "skin_patch",
+          "source_rect": [
+            362,
+            724,
+            724,
+            1086
+          ],
+          "source_bbox": [
+            38,
+            19,
+            340,
+            286
+          ],
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "spines",
+          "source_rect": [
+            724,
+            724,
+            1086,
+            1086
+          ],
+          "source_bbox": [
+            39,
+            26,
+            315,
+            291
+          ],
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ]
+        },
+        {
+          "id": "scales_patch",
+          "source_rect": [
+            1086,
+            724,
+            1448,
+            1086
+          ],
+          "source_bbox": [
+            26,
+            24,
+            319,
+            303
+          ],
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -36,10 +36,12 @@ func (s *Session) SpellNameTyping() bool {
 func (s *Session) showSpellPicker() {
 	s.scroll.stage = scrollEditPick
 	s.scroll.cursor, s.scroll.top = 0, 0
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.Detail = nil
-	s.Inside.List = s.ownSpellView()
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setList(func(v *Session) *InnList { return v.ownSpellView() })
+
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 }
 
@@ -92,12 +94,15 @@ func (s *Session) startSpellEdit(slot int) {
 
 // refreshSpellEdit 重畫編輯頁。原版每一輪都重算一次造價，所以改完馬上看得到。
 func (s *Session) refreshSpellEdit() {
-	s.Inside.Dialog = nil
+	s.setDialog(func(v *Session) []string { return nil })
+
 	s.Inside.DialogZh = nil
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	page := s.spellEditPage()
 	s.Inside.SpellEdit = page
-	s.Inside.Detail = page.Costs
+	s.setDetail(func(v *Session) []Segment { return page.Costs })
+
 	if page.Menu != nil {
 		s.setInsideIcons([]int{IconYes, IconUTurn})
 		return
@@ -210,12 +215,15 @@ func (s *Session) orderAllows(choice int) bool {
 // spellDenied 是不准的那一句：`"That one is unknown to@` ＋ `the Order of the@`
 // ＋ 教派名。
 func (s *Session) spellDenied() {
-	lines := nonEmpty(s.uiLines(SpellDeniedRecord))
-	lines = append(lines, nonEmpty(s.uiLines(SpellDeniedOrderRecord))...)
-	if i := s.speakerIndex(); i >= 0 && s.Party[i].Order != nil {
-		lines = append(lines, s.shownExclaim(s.Party[i].Order.Name))
-	}
-	s.scrollSay(lines, s.refreshSpellEdit)
+	s.Inside.SpellEdit = nil
+	s.scrollSaySource(func(v *Session) []string {
+		lines := nonEmpty(v.uiLines(SpellDeniedRecord))
+		lines = append(lines, nonEmpty(v.uiLines(SpellDeniedOrderRecord))...)
+		if i := v.speakerIndex(); i >= 0 && v.Party[i].Order != nil {
+			lines = append(lines, v.shownExclaim(v.Party[i].Order.Name))
+		}
+		return lines
+	}, s.refreshSpellEdit)
 }
 
 // TypeSpellName 收名稱輸入的一個字。原版收滿12字便確認並關閉輸入框（RE-212）。
@@ -279,9 +287,10 @@ func (s *Session) commitSpellName() {
 func (s *Session) askRecordChanges() {
 	s.scroll.edit.saving = true
 	s.Inside.SpellEdit = nil
-	s.Inside.Detail = nil
-	s.Inside.List = nil
-	s.Inside.Dialog = nonEmpty(s.uiLines(SpellSaveRecord))
+	s.setDetail(func(v *Session) []Segment { return nil })
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(SpellSaveRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -299,11 +308,15 @@ func (s *Session) commitSpell() {
 	ap, gc := SpellCost(s.Magic, e.draft)
 	sheet := s.Party[i].Sheet
 	if s.Party[i].Gold < gc {
-		s.scrollSay(nonEmpty(s.uiLines(NotEnoughRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, s.endScroll)
 		return
 	}
 	if sheet == nil || sheet.AdventurePoints < ap {
-		s.scrollSay(nonEmpty(s.uiLines(NoPointsRecord)), s.endScroll)
+		s.scrollSaySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NoPointsRecord))
+		}, s.endScroll)
 		return
 	}
 	s.Party[i].Gold -= gc

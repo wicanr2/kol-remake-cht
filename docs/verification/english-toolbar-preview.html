@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武士傳說：字型、字級、語言與美術工具列原型</title>
+<style>
+*{box-sizing:border-box}body{margin:24px;background:#0e141c;color:#e6ebf5;font:16px system-ui,sans-serif}main{max-width:1200px;margin:auto}h1{font-size:24px}p{line-height:1.7}a{color:#b9d8ff}.desktop{max-width:960px;position:relative;border:1px solid #526074;background:#161c28}.bar{display:flex;gap:6px;padding:6px;height:48px;background:#161c28;position:relative;z-index:2}button{font:inherit;background:#2a3446;color:#e6ebf5;border:1px solid #536276;border-radius:3px;cursor:pointer;height:36px;padding:0 9px;white-space:nowrap}button:hover,button:focus{outline:2px solid #f0cc73}.group{position:relative}.menu{position:absolute;top:42px;left:0;background:#19202e;padding:6px;min-width:170px;box-shadow:0 8px 20px #0009;display:none}.menu.open{display:grid;gap:6px}.menu button{text-align:left}.active{background:#285a73;border-color:#f0cc73}.game{position:relative;height:600px;overflow:hidden;background:#241b1b}.game img{width:100%;height:100%;object-fit:fill;image-rendering:pixelated}.preview{position:absolute;left:32px;right:32px;bottom:36px;padding:16px;background:#121a22ee;border:1px solid #b5a16a;color:#eee1ca;font-size:20px;line-height:1.8}.note{font-size:14px;color:#bac6d8}kbd{background:#293547;padding:2px 5px;border-radius:3px}.short{font-size:13px;color:#c2cad8;margin-left:4px}.spacer{flex:1}#status{min-height:28px}ul{line-height:1.8}
+</style>
+<main><h1>字型、字級、語言與美術工具列原型</h1>
+<p>參考 MM3 的獨立下拉選單。這是可操作的版面原型，背景是既有遊戲截圖。只改下方示例文字，不執行遊戲規則，也不證明即時切換已接入。</p>
+<div class="desktop"><div class="bar" id="bar">
+<div class="group"><button id="language" data-menu="langs">繁體中文 ▾<span class="short">F2</span></button><div class="menu" id="langs"><button data-lang="zh-Hant">繁體中文</button><button data-lang="en">English</button></div></div>
+<div class="group"><button id="font" data-menu="fonts">字型 ▾<span class="short">F3</span></button><div class="menu" id="fonts"><button data-font="current">現有字型 / Current</button><button data-font="rounded">粉圓柔邊 / Rounded</button></div></div>
+<div class="group"><button id="size" data-menu="sizes">100% ▾<span class="short">F4</span></button><div class="menu" id="sizes"><button data-size="80">80%</button><button data-size="90">90%</button><button data-size="100">100%</button><button data-size="110">110%</button><button data-size="125">125%</button><button data-size="150">150%</button></div></div>
+<button id="art">原貌 / HD<span class="short">F11</span></button>
+<button id="assist">輔助<span class="short">F8</span></button><button id="music">配樂<span class="short">F9</span></button><button id="settings">設定<span class="short">F10</span></button><span class="spacer"></span><button id="pause">暫停<span class="short">F7</span></button><button id="hide">收合<span class="short">F12</span></button>
+</div><div class="game"><img id="scene" src="../screenshots/zh-town-outdoor.png" alt="既有城鎮遊戲截圖，並非本輪驗收"><div class="preview" id="preview"></div></div></div>
+<p id="status" aria-live="polite"></p>
+<ul><li>F2、F3、F4 開啟選單；上下鍵移焦、Enter 套用、Esc 關閉。滑鼠也可選擇。</li><li>F11 直接切換原貌／HD；F10 保留完整設定。F7／F8／F9／F12 沿用既有功能。</li><li>語言、字型、字級與美術彼此獨立。偏好與角色存檔分開保存。</li><li>正式接入須驗證選單暫停、輸入不穿透、切換後仍在同一段對話或戰鬥，以及長字串的可讀範圍。</li></ul>
+<p class="note">字級選項先沿 MM3 的 80／90／100／110／125／150%。這是呈現提案；正式遊戲需逐欄驗證，不能只放大文字再裁掉超出部分。字型預覽使用瀏覽器替代字體，正式版沿既有 PNG 字模。</p></main>
+<script>
+let lang='zh-Hant',face='current',size=100,hd=false,focus=0;
+const $=id=>document.getElementById(id), menus=[...document.querySelectorAll('.menu')];
+function close(){menus.forEach(m=>m.classList.remove('open'))}
+function open(id){const m=$(id),was=m.classList.contains('open');close();if(!was){m.classList.add('open');focus=0;m.children[0].focus()}}
+function draw(){const en=lang==='en';$('language').innerHTML=(en?'English':'繁體中文')+' ▾<span class="short">F2</span>';$('font').innerHTML=(en?'Font':'字型')+' ▾<span class="short">F3</span>';$('size').innerHTML=size+'% ▾<span class="short">F4</span>';$('art').innerHTML=(hd?'HD':en?'Original':'原貌')+'<span class="short">F11</span>';$('art').classList.toggle('active',hd);for(const [id,zh,eng,key] of [['assist','輔助','Assist','F8'],['music','配樂','Music','F9'],['settings','設定','Settings','F10'],['pause','暫停','Pause','F7'],['hide','收合','Hide','F12']])$(id).innerHTML=(en?eng:zh)+'<span class="short">'+key+'</span>';$('preview').textContent=en?'The blacksmith offers to adjust your armor. Keep your party, equipment and quest progress when changing language.':'鐵匠可以調整護甲。切換語言時保留隊伍、裝備、任務進度與目前對話。';$('preview').style.fontSize=(20*size/100)+'px';$('preview').style.fontFamily=face==='rounded'?'ui-rounded,system-ui,sans-serif':'monospace';$('scene').src='../screenshots/'+(en?'en':'zh')+'-town-outdoor.png';$('status').textContent=(en?'Prototype only: ':'僅原型：')+lang+' / '+face+' / '+size+'% / '+(hd?'HD':'Original')}
+document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>open(b.dataset.menu));
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;close();draw()});
+document.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{face=b.dataset.font;close();draw()});
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=Number(b.dataset.size);close();draw()});
+$('art').onclick=()=>{hd=!hd;close();draw()};$('hide').onclick=()=>{$('bar').style.visibility='hidden'};
+document.addEventListener('keydown',e=>{if(['F2','F3','F4','F11','F12','Escape','ArrowUp','ArrowDown','Enter'].includes(e.key))e.preventDefault();if(e.key==='F2')open('langs');if(e.key==='F3')open('fonts');if(e.key==='F4')open('sizes');if(e.key==='F11')$('art').click();if(e.key==='F12')$('bar').style.visibility=$('bar').style.visibility==='hidden'?'visible':'hidden';if(e.key==='Escape')close();const m=menus.find(m=>m.classList.contains('open'));if(m&&(e.key==='ArrowDown'||e.key==='ArrowUp')){focus=(focus+(e.key==='ArrowDown'?1:-1)+m.children.length)%m.children.length;m.children[focus].focus()}if(m&&e.key==='Enter'){e.stopPropagation();document.activeElement.click()}});
+draw();
+</script></html>

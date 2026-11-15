@@ -58,4 +58,8 @@ func (s *Session) closeSheetOutside() {
 	s.Mode = h.mode
 	s.Cursor = h.cursor
 	s.syncParty()
+	if s.material != nil {
+		s.material.problem = ""
+	}
+	s.refreshService()
 }

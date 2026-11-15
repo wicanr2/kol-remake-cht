@@ -151,4 +151,6 @@ func restoreWorld(s *save.Save, w *world.Screen, session *town.Session) {
 	w.Group = w.Clock.Weather
 	w.SyncTerrain()
 	session.LeftTown = s.Location.Kind == save.LocationWorld
+	// 讀回野外位置時已經完成出城，後續城鎮共用介面不能再呼叫OnLeaveTown。
+	session.WorldEntered = session.LeftTown
 }

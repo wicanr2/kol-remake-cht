@@ -1,0 +1,1347 @@
+{
+  "status": "PASS",
+  "binary_sha256": "e685520422b6938652dca7d56cada1d95d0ad2b59c4c2d9ac94df4568265caaf",
+  "verifier_sha256": "76c7c02ff4db471274288cd7839fcbded18153deb02bf933d157d58237986e5c",
+  "input_sha256": "a2e0aefa49cc588c9cb4bee1f5546955700deb2d68c79b635f7db2f23183e783",
+  "checks": [
+    {
+      "start": "current-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "current",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    },
+    {
+      "start": "rounded-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "rounded",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    },
+    {
+      "start": "original-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "original",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    },
+    {
+      "start": "sourceserif4-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "sourceserif4",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    },
+    {
+      "start": "atkinsonhyperlegiblenext-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "atkinsonhyperlegiblenext",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    },
+    {
+      "start": "ibmplexmono-dialogue",
+      "locale": "en_US.UTF-8",
+      "language": "en",
+      "command": [
+        "/out/kol-font-language",
+        "-graphics",
+        "hd",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-load",
+        "/src/workplace/english-font-preview-20261028/party-reported.json",
+        "-save",
+        "/out/font-details/unused-save.dat",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "font": "ibmplexmono",
+      "dialogue_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95",
+      "sheet_model": "6a225d9e0959a132a311be258865e96fc5c4e7227c66f934487807c631195f95"
+    }
+  ],
+  "actions": [
+    {
+      "key": "F10",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        67
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "current-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        109
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "rounded-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        151
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "original-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        193
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "sourceserif4-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        235
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "atkinsonhyperlegiblenext-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F10",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Up",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Down",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        218,
+        277
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F11",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "space",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "greater",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Return",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "F1",
+      "log": "ibmplexmono-dialogue.log"
+    },
+    {
+      "key": "Escape",
+      "log": "ibmplexmono-dialogue.log"
+    }
+  ],
+  "screenshots": {
+    "ibmplexmono-sheet-zh.png": "82f4351a35d9edaaea844bd769857841f137ce502b6ac7613342c8fe0bdc1a4b",
+    "atkinsonhyperlegiblenext-dialogue-150.png": "7e2ba60fbb6f0ac9377cd614b6557163fac17c5c833b31601728ba7d194f5aca",
+    "rounded-dialogue-zh-150.png": "4ffc45f45136c303c9190638cffe54efbd57209d92e59320fa62ac14ab97fbb0",
+    "rounded-sheet-zh.png": "273cf70f60a3aaf6d294990d394a17e04cd89e90624f52ac622857428bcc3ea3",
+    "sourceserif4-dialogue-restored.png": "92205d81786be39b5635be6105531c8c07335c25ce016c6e24712a03c3e7e4ef",
+    "rounded-sheet.png": "65de0a98c237709dc56c40b7caf1b8c9e3ac42de9eac101c53c4577e5a5ce4ff",
+    "ibmplexmono-dialogue-restored.png": "58d2b6d3931800110712c65ec1c1571c4779129803f05cb432d4109832fa82b2",
+    "ibmplexmono-sheet-restored.png": "a4783d9e2b6aeb326ecec17966b3863dff1d8bfafed49ee95921d164897b600b",
+    "ibmplexmono-dialogue-zh-150.png": "18e32dad51c36c0dfbdbe214205752f493bffe099eb40f332a463542acf9c44f",
+    "rounded-sheet-restored.png": "1b7b3b965180ca2faaf1d9dd1366bd2072279e450e2c78979bc767b6e392e886",
+    "sourceserif4-dialogue-original-art.png": "7c7728145022af8c4e3af79ce1cbf973264f83d910fe86a57ae65018f34ce781",
+    "atkinsonhyperlegiblenext-sheet-zh.png": "e8d309a49374e705285d7f453e2ff4acfde70cae55051dffb26202c7df2b12b0",
+    "sourceserif4-dialogue-100.png": "da514199c143c6f9066716020519ed7ee562632e20cef6e2f0b4732e54b750a9",
+    "original-dialogue-restored.png": "22afde2ee692576265f598d24668d7b5a3f47aeaaf15c3a4df5559e2c2cfb846",
+    "atkinsonhyperlegiblenext-sheet.png": "f2d7f2e260d277ea7892a121f9783980e3e567b04a7913a9f5763215d9630a94",
+    "original-dialogue-zh-150.png": "3a8c75f7fc738e1f0e88ce76a272bf043e5c04cfedb774cef57e370582307aa1",
+    "original-dialogue-original-art.png": "aaecde528a7f2f1e2d148049f9f04d8ae87f68451e47a2087d4eb5b8671e4f3b",
+    "atkinsonhyperlegiblenext-dialogue-zh-150.png": "5b94b06f206f8d4ecb0abf100d4d0a774b97140b7572a0d0d8180b415483afaf",
+    "ibmplexmono-dialogue-100.png": "c68bd4937d0e04c1fc45945fa009d7336825265a0b1047e377b798450fd16322",
+    "sourceserif4-sheet-zh.png": "ae48a1fc4877d7b82e3773afc4e50ffa9e94f91f2f7c58bb26eebe4dc7837c55",
+    "rounded-dialogue-100.png": "43aea08cc59a4f21e6370c7a8c12208f22cb43add67c37b169ae30c7a0d75c78",
+    "ibmplexmono-dialogue-original-art.png": "be318b14eb35243f095aecc4a39a1e1c2c8f8fab357f7feec9f6d8c818ea5d2a",
+    "original-sheet-zh.png": "5ef9d381fcd0c1012422977fcf4c6f9e5518ca9590bb7d99be67a9c3f7624a3f",
+    "current-dialogue-restored.png": "5f75402b04327f69aa3b49632875a8f1232bc342e4e118f0fca8d5571d84cc71",
+    "sourceserif4-sheet-restored.png": "b6e31caf99c8678ed5bcb6f901764fc8bac6815ace9e681e68cbbcc373fd7400",
+    "rounded-dialogue-restored.png": "905d5cbe6ed02d9e969e9a18a7942b9f386a4307e6a926ac14ce16ce92b861fd",
+    "current-dialogue-original-art.png": "e3754590b981779dd3e99164004f6c65f585767886a18ad60d39a5f140faa341",
+    "rounded-dialogue-original-art.png": "91828e8cd7fadfa1d2cd1e6c646d8d17224d65a3be21a29954372936fe4b4608",
+    "atkinsonhyperlegiblenext-sheet-restored.png": "29735413688abf440b00ac7691beb8768d784f84a7e43ef758174c49a46972a5",
+    "atkinsonhyperlegiblenext-dialogue-original-art.png": "5327e51309ff6d829801bc950505cafd0a8b24cce1743f38ff136d50f53f5468",
+    "original-sheet-restored.png": "764df86fd0c863ede6044d81586ac3480cf592c7c72a19bee8771a090a99bb59",
+    "sourceserif4-dialogue-zh-150.png": "d52de05065b7d56b9f823269e7ad180b863ba260a331e30fbfb35824f927a078",
+    "rounded-dialogue-150.png": "310347ab03f490fccc94ba420502debd258bd2b3db60ca9eee56d21540113b43",
+    "atkinsonhyperlegiblenext-dialogue-restored.png": "afe07681a6921d4f18b812ea0332317c91b7a40d4ca9f239056a60b3d2324dbd",
+    "current-dialogue-150.png": "ec3f6a73300eeefb1c553077e20a3b659f45bd6cc948b15660e8c4f974edb538",
+    "sourceserif4-dialogue-150.png": "c736b4bbc3c53921b7c6d83437af3fdce365a8904e9e1fde6b298de6f84f4591",
+    "sourceserif4-sheet.png": "7947ac46bda7c087d8853eefc2128e584fa7285a9954caa8ca41c9628855b92a",
+    "current-sheet.png": "e70710b504a103ee2f8ab8e102a2a8db8d912f6bce467553176916a99f13b5cf",
+    "ibmplexmono-sheet.png": "fbc86e71f59bb430430c826dddcf7c992d7520371327972b804af4910dedf043",
+    "original-sheet.png": "68c8bf2f2dd961fcbf0c1a259ecb69f443e4579b4981688a3ea6dfa30ae8c12d",
+    "ibmplexmono-dialogue-150.png": "b4cc43a8dbc47740fc31a998c2313a9c35e3a8c96f6f8eb246e82bb53bda2b6c",
+    "atkinsonhyperlegiblenext-dialogue-100.png": "8d4791202c6505e5f531bbb30d0543041b29b4cc4261ef5b8ea893fd80e321ec",
+    "current-sheet-zh.png": "489894fbb4daa2eb5e0dd228f686886c92ad3cd0c1aefc706cf328a52d3a033a",
+    "original-dialogue-150.png": "2e9c0178b00f042fe5247ab986ce5118e999ccd9f684df24135650fba65095dc",
+    "current-dialogue-zh-150.png": "fa113845a2b073180a33f0f94ef4cc8a0034ac5229243da1179949c8b877ce37",
+    "original-dialogue-100.png": "2b1cda1b01a2825ff1e1a9d34123ba77ff6c9b364a507f53f07cb310213e792e",
+    "current-sheet-restored.png": "c6383ef4b514f550159e10f242f9653f50273c76ac0965d1918c098ecadf4ea8",
+    "current-dialogue-100.png": "5ed36cf4bb75ed2239ebed17c30a424277a910e9e253da4ffc378975359997fd"
+  },
+  "limitations": [
+    "Linux Docker/Xvfb受控單人場景，非Windows/macOS真機或全部畫面驗收"
+  ]
+}

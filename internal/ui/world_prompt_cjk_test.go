@@ -126,3 +126,71 @@ func TestWorldPromptCJKRealCatalogFitsAndPreservesOriginal(t *testing.T) {
 		t.Fatal("溢出問句未拒絕")
 	}
 }
+
+// 同一份67段原文／譯文，檢查英文模式與所有字級，不改提示的原始內容。
+func TestWorldPromptBothLanguagesAndReadingSizesPreserveFullCatalog(t *testing.T) {
+	f, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tab, err := i18n.Load("../../docs/i18n/newchar-zh-Hant.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = tab.LoadParagraphs("../../docs/i18n/world-prompts-zh-Hant.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	file, err := os.Open("../../docs/i18n/world-prompts-zh-Hant.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	reader := csv.NewReader(file)
+	reader.Comma = '\t'
+	rows, err := reader.ReadAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+	sc := world.CJK.Scale
+	width := float64((world.PromptBox.X + world.PromptBox.Width - 4 - world.PromptText.X) * sc)
+	height := float64((world.PromptBox.Y + world.PromptBox.Height - 4 - world.PromptText.Y) * sc)
+	measure := func(s string, size float64) float64 {
+		w, _ := f.Measure(s)
+		return float64(w) * size / float64(f.Height())
+	}
+	for _, language := range []string{"en", "zh-Hant"} {
+		tab.Language = language
+		for _, row := range rows[1:] {
+			prompt := &world.Prompt{Lines: []string{row[1]}, Ask: "Will you partake?"}
+			lines, _, err := worldPromptCJKLines(f, tab, prompt)
+			if err != nil {
+				t.Fatalf("%s/%s: %v", language, row[0], err)
+			}
+			want := row[1] + "Will you partake?"
+			if language != "en" {
+				want = row[2] + "要接下嗎？"
+			}
+			if compact(strings.Join(lines, "")) != compact(want) {
+				t.Fatal("原文或譯文遺失", language, row[0], lines)
+			}
+			for _, percent := range []int{80, 90, 100, 110, 125, 150} {
+				wrapped, size, step := fitReading(lines, language == "en", float64(f.Height()*percent)/100, width, height, measure)
+				if size == 0 || float64(len(wrapped)*step) > height {
+					t.Fatal("無法完整容納", language, row[0], percent)
+				}
+				if compact(strings.Join(wrapped, "")) != compact(want) {
+					t.Fatal("重排文字遺失", language, row[0], percent)
+				}
+				for _, line := range wrapped {
+					if measure(line, size) > width {
+						t.Fatal("超出安全寬度", row[0], percent)
+					}
+				}
+			}
+			if prompt.Lines[0] != row[1] || prompt.Ask != "Will you partake?" {
+				t.Fatal("回寫原始資料")
+			}
+		}
+	}
+}

@@ -22,6 +22,13 @@ import (
 //go:embed toolbarfont/*.png toolbarfont/manifest.json toolbarfont/OFL.txt toolbarfont/source.json
 var toolbarFonts embed.FS
 
+func (g *game) interfaceText(key string) string {
+	if g.interfaceStrings != nil {
+		return g.interfaceStrings.T(key)
+	}
+	return g.strings.T(key)
+}
+
 // 偏好只保存數字，不保存任何戰鬥輔助啟用狀態。
 type toolbarPreferences struct {
 	EnemyMultiplier int    `json:"enemy_multiplier"`
@@ -29,10 +36,14 @@ type toolbarPreferences struct {
 	Skills          string `json:"skills_floor"`
 	Gold            string `json:"gold_floor"`
 	GameFont        string `json:"game_font"`
+	EnglishFont     string `json:"english_font"`
+	Language        string `json:"language"`
+	TextPercent     int    `json:"text_percent"`
+	Graphics        string `json:"graphics"`
 }
 
 func defaultToolbarPreferences() toolbarPreferences {
-	return toolbarPreferences{6, "", "200", "9000", "current"}
+	return toolbarPreferences{EnemyMultiplier: 6, Skills: "200", Gold: "9000", GameFont: "current", EnglishFont: "current", TextPercent: 100, Graphics: "ega"}
 }
 
 func toolbarPreferencesPath() (string, error) {
@@ -55,8 +66,22 @@ func loadToolbarPreferences(path string) (toolbarPreferences, error) {
 	if err = json.Unmarshal(raw, &p); err != nil {
 		return defaultToolbarPreferences(), err
 	}
+	// 舊偏好使用單一字型，先沿用到英文，之後兩種語言分開保存。
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return defaultToolbarPreferences(), err
+	}
+	if _, exists := fields["english_font"]; !exists {
+		p.EnglishFont = p.GameFont
+	}
 	if p.GameFont != "current" && p.GameFont != "rounded" {
 		return defaultToolbarPreferences(), fmt.Errorf("無效的遊戲字型")
+	}
+	if !validEnglishFont(p.EnglishFont) {
+		return defaultToolbarPreferences(), fmt.Errorf("無效的英文字型")
+	}
+	if p.Language != "" && p.Language != "en" && p.Language != "zh-Hant" || p.Graphics != "ega" && p.Graphics != "hd" || !validTextPercent(p.TextPercent) {
+		return defaultToolbarPreferences(), fmt.Errorf("無效的語言、字級或美術偏好")
 	}
 	if p.EnemyMultiplier != 1 && p.EnemyMultiplier != 2 && p.EnemyMultiplier != 3 && p.EnemyMultiplier != 6 {
 		return defaultToolbarPreferences(), fmt.Errorf("無效的疲勞倍率")
@@ -99,6 +124,8 @@ func saveToolbarPreferences(path string, p toolbarPreferences) error {
 }
 
 type toolbarState struct {
+	menu                                                        int
+	menuFocus                                                   int
 	awaitFrame                                                  bool
 	ready, hidden, quick, paused, help, character, all, release bool
 	focus                                                       int
@@ -170,22 +197,23 @@ func (g *game) rememberToolbar() {
 		err = saveToolbarPreferences(p, g.toolbar.prefs)
 	}
 	if err != nil {
-		g.toolbar.message = "偏好保存失敗：" + err.Error()
+		g.toolbar.message = g.interfaceText("remake.error.preferences.save") + err.Error()
 	}
 }
 func (g *game) toolbarAction(i int) {
 	t := &g.toolbar
+	t.menu = 0
 	defer g.resizeToolbarWindow()
 	switch i {
 	case 0, 1:
 		mode := []string{"ega", "hd"}[i]
 		if i == 1 && (g.strings == nil || !g.hdInstalled()) {
-			t.message = "此版本沒有可用的HD素材"
+			t.message = g.interfaceText("remake.error.hd.missing")
 			t.help = true
 			return
 		}
 		if err := g.setGraphics(mode); err != nil {
-			t.message = "畫面切換失敗"
+			t.message = g.interfaceText("remake.error.display")
 			t.help = true
 		}
 		g.displayEvent(mode)
@@ -254,17 +282,17 @@ func (g *game) resizeToolbarWindow() {
 func (g *game) strengthenFromToolbar(kind string, value string) {
 	t := &g.toolbar
 	if g.quest != nil && g.quest.state != nil {
-		t.message = "戰鬥結束後才能永久修改角色"
+		t.message = "remake.error.assist.battle"
 		return
 	}
 	s := g.toolbarSession()
 	if s == nil {
-		t.message = "目前沒有隊伍"
+		t.message = g.interfaceText("remake.error.party")
 		return
 	}
 	n, err := strconv.Atoi(value)
 	if err != nil {
-		t.message = "請輸入範圍內的整數"
+		t.message = g.interfaceText("remake.error.number")
 		return
 	}
 	count, err := s.Strengthen(t.all, kind, n)
@@ -276,7 +304,7 @@ func (g *game) strengthenFromToolbar(kind string, value string) {
 	if g.play == s {
 		g.worldParty = s.Party
 	}
-	t.message = fmt.Sprintf("已套用%d名角色；住宿時保存", count)
+	t.message = fmt.Sprintf(g.interfaceText("remake.assist.done"), count)
 	if g.logInput {
 		raw, _ := json.Marshal(s.Party)
 		fmt.Printf("toolbar-party %s\n", raw)
@@ -322,21 +350,34 @@ func (g *game) updateToolbar() (bool, error) {
 			t.prefs, err = loadToolbarPreferences(path)
 		}
 		if err != nil {
-			t.message = "偏好無法讀取，已回預設"
+			t.message = g.interfaceText("remake.error.preferences.load")
 			t.help = true
 		}
-		if err := g.setGameFont(t.prefs.GameFont); err != nil {
+		_ = g.setTextPercent(t.prefs.TextPercent)
+		if g.languageArgument != "" {
+			t.prefs.Language = g.languageArgument
+		}
+		if err := g.applyGameFonts(); err != nil {
 			t.prefs.GameFont = "current"
-			t.message = "字模無法載入，保留目前字型。"
+			t.prefs.EnglishFont = "current"
+			_ = g.applyGameFonts()
+			t.message = g.interfaceText("remake.error.font")
 			t.help = true
 		}
 		t.ready = true
 	}
 	g.syncAssistance()
+	x, y := ebiten.CursorPosition()
+	w, _ := g.desktopSize()
+	p := image.Pt(x*960/w, y*960/w)
+	click := inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft)
+	if g.updateLiveControls(p, click) {
+		return true, nil
+	}
 	for _, hot := range []struct {
 		k      ebiten.Key
 		action int
-	}{{ebiten.KeyF8, 2}, {ebiten.KeyF7, 5}, {ebiten.KeyF12, 7}, {ebiten.KeyF9, 3}, {ebiten.KeyF10, 4}} {
+	}{{ebiten.KeyF1, 6}, {ebiten.KeyF8, 2}, {ebiten.KeyF7, 5}, {ebiten.KeyF12, 7}, {ebiten.KeyF9, 3}, {ebiten.KeyF10, 4}} {
 		if inpututil.IsKeyJustPressed(hot.k) {
 			g.toolbarAction(hot.action)
 			return true, nil
@@ -350,21 +391,15 @@ func (g *game) updateToolbar() (bool, error) {
 		} else {
 			if !toolbarInputHeld() {
 				t.release = false
+				if g.logInput {
+					fmt.Println("toolbar-input-ready")
+				}
 			}
 			return true, nil
 		}
 	}
-	x, y := ebiten.CursorPosition()
-	w, _ := g.desktopSize()
-	p := image.Pt(x*960/w, y*960/w)
-	click := inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft)
 	if click && !t.hidden && p.Y < g.toolbarHeader() {
-		for i, r := range toolbarTop {
-			if p.In(r) {
-				g.toolbarAction(i)
-				return true, nil
-			}
-		}
+
 		if t.quick {
 			for i, r := range toolbarQuick {
 				if p.In(r) {
@@ -500,18 +535,30 @@ func (g *game) toolbarButton(dst *ebiten.Image, r image.Rectangle, s string, on,
 	if focus {
 		vector.StrokeRect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), 1, color.RGBA{240, 204, 115, 255}, false)
 	}
-	g.toolbarText(dst, r.Min.X+6, r.Min.Y+6, s)
+	w, h := g.toolbar.face.Measure(s)
+	if w <= r.Dx()-12 && h <= r.Dy()-8 {
+		g.toolbarText(dst, r.Min.X+6, r.Min.Y+6, s)
+	} else if w > 0 {
+		label := ebiten.NewImage(w, h)
+		g.toolbarText(label, 0, 0, s)
+		scale := float64(r.Dx()-12) / float64(w)
+		if fit := float64(r.Dy()-8) / float64(h); fit < scale {
+			scale = fit
+		}
+		var op ebiten.DrawImageOptions
+		op.GeoM.Scale(scale, scale)
+		op.GeoM.Translate(float64(r.Min.X+6), float64(r.Min.Y)+(float64(r.Dy())-float64(h)*scale)/2)
+		op.Filter = ebiten.FilterLinear
+		dst.DrawImage(label, &op)
+	}
 }
 func (g *game) drawToolbar(dst *ebiten.Image) {
 	t := &g.toolbar
 	if !t.hidden {
 		toolbarRect(dst, image.Rect(0, 0, 960, g.toolbarHeader()), color.RGBA{22, 28, 40, 255})
-		for i, s := range []string{"原貌", "HD畫面", "輔助 F8", "配樂 F9", "畫面 F10", "暫停", "快捷鍵", "收起 F12"} {
-			on := i == 0 && g.hd == nil || i == 1 && g.hd != nil || i == 2 && t.quick || i == 3 && g.musicEnabled || i == 5 && t.paused || i == 6 && t.help
-			g.toolbarButton(dst, toolbarTop[i], s, on, false)
-		}
+
 		if t.quick {
-			for i, s := range []string{"玩家不疲勞：" + toolbarOn(t.assist.NoFatigue), fmt.Sprintf("敵疲勞：%d倍", t.assist.Multiplier()), "免怯戰：" + toolbarOn(t.assist.FearImmune), "角色強化（永久）", "戰鬥輔助歸零"} {
+			for i, s := range []string{fmt.Sprintf(g.interfaceText("remake.assist.fatigue"), g.toolbarOn(t.assist.NoFatigue)), fmt.Sprintf(g.interfaceText("remake.assist.enemy"), t.assist.Multiplier()), fmt.Sprintf(g.interfaceText("remake.assist.fear"), g.toolbarOn(t.assist.FearImmune)), g.interfaceText("remake.assist.permanent"), g.interfaceText("remake.assist.reset")} {
 				g.toolbarButton(dst, toolbarQuick[i], s, i == 0 && t.assist.NoFatigue || i == 1 && t.assist.Multiplier() > 1 || i == 2 && t.assist.FearImmune, t.focus == i && !t.character)
 			}
 		}
@@ -519,35 +566,36 @@ func (g *game) drawToolbar(dst *ebiten.Image) {
 	if t.character || t.help || t.paused {
 		toolbarRect(dst, image.Rect(184, 136, 888, 554), color.RGBA{25, 32, 46, 250})
 		if t.character {
-			g.toolbarText(dst, 208, 156, "角色強化（永久）")
-			g.toolbarText(dst, 208, 210, "套用目標")
-			labels := []string{"目前發言者", "全隊", t.prefs.Stats, "套用", t.prefs.Skills, "套用", t.prefs.Gold, "補足", "返回 Esc"}
+			g.toolbarText(dst, 208, 156, g.interfaceText("remake.assist.permanent"))
+			g.toolbarText(dst, 208, 210, g.interfaceText("remake.assist.target"))
+			labels := []string{g.interfaceText("remake.assist.speaker"), g.interfaceText("remake.assist.party"), t.prefs.Stats, g.interfaceText("remake.assist.apply"), t.prefs.Skills, g.interfaceText("remake.assist.apply"), t.prefs.Gold, g.interfaceText("remake.assist.topup"), g.interfaceText("remake.back")}
 			for i, s := range labels {
 				g.toolbarButton(dst, toolbarCharacter[i], s, i == 0 && !t.all || i == 1 && t.all, t.focus == i)
 			}
-			g.toolbarText(dst, 208, 270, "屬性下限 1~170")
-			g.toolbarText(dst, 208, 330, "已學技能 1~200")
-			g.toolbarText(dst, 208, 390, "金幣下限")
-			g.toolbarText(dst, 208, 440, "關閉輔助不還原角色變更；住宿時保存。")
-			g.toolbarText(dst, 208, 470, toolbarMessage(t.message))
+			g.toolbarText(dst, 208, 270, g.interfaceText("remake.assist.stats"))
+			g.toolbarText(dst, 208, 330, g.interfaceText("remake.assist.skills"))
+			g.toolbarText(dst, 208, 390, g.interfaceText("remake.assist.gold"))
+			g.toolbarText(dst, 208, 440, g.interfaceText("remake.assist.warning"))
+			g.toolbarText(dst, 208, 470, toolbarMessage(g.interfaceText(t.message)))
 		} else {
-			title := "快捷鍵與工具列"
+			title := g.interfaceText("remake.help.title")
 			if t.paused {
-				title = "遊戲已暫停"
+				title = g.interfaceText("remake.help.paused")
 			}
 			g.toolbarText(dst, 208, 160, title)
-			for i, s := range []string{"F8 輔助　F9 配樂　F10 畫面設定", "F7 暫停　F12 收合工具列", "方向鍵或Tab移焦，Enter執行，Esc返回", "角色欄位：數字輸入，Ctrl+A清空", "輔助每次啟動關閉，角色強化永久保存", "設定期間遊戲暫停，返回後先放開按鍵", toolbarMessage(t.message)} {
+			for i, s := range []string{g.interfaceText("remake.help.live"), g.interfaceText("remake.help.controls"), g.interfaceText("remake.help.pause"), g.interfaceText("remake.help.navigate"), g.interfaceText("remake.help.numbers"), g.interfaceText("remake.help.assists"), g.interfaceText("remake.help.release"), toolbarMessage(g.interfaceText(t.message))} {
 				g.toolbarText(dst, 208, 216+i*40, s)
 			}
 		}
 	}
 	g.drawDesktopDisplay(dst)
+	g.drawLiveControls(dst)
 }
-func toolbarOn(on bool) string {
+func (g *game) toolbarOn(on bool) string {
 	if on {
-		return "開"
+		return g.interfaceText("remake.state.on")
 	}
-	return "關"
+	return g.interfaceText("remake.state.off")
 }
 func toolbarMessage(s string) string {
 	r := []rune(s)

@@ -140,7 +140,8 @@ func (s *Session) EnterArena(inside *Inn) bool {
 	s.Mode = ModeInside
 	s.arena = &arenaState{chosen: -1}
 	s.Inside.Portrait.Archive, s.Inside.Portrait.Index = ArenaPortraitArchive, ArenaPortraitTester
-	s.Inside.Title = s.uiLines(ArenaTitleRecord)
+	s.setTitle(func(v *Session) []string { return v.uiLines(ArenaTitleRecord) })
+
 	cands := ArenaCandidates(s.Party)
 	if len(cands) == 0 {
 		record := ArenaNotYouRecord
@@ -148,7 +149,9 @@ func (s *Session) EnterArena(inside *Inn) bool {
 			record = ArenaNoneRecord
 		}
 		s.arena.stage = arenaDone
-		s.say(nonEmpty(s.uiLines(record)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(record))
+		}, nil)
 		return true
 	}
 	s.arena.candidates = cands
@@ -160,8 +163,9 @@ func (s *Session) EnterArena(inside *Inn) bool {
 		return true
 	}
 	s.arena.stage = arenaChoosing
-	s.Inside.List = s.arenaList()
-	s.Inside.Dialog = nonEmpty(s.uiLines(ArenaWhichRecord))
+	s.setList(func(v *Session) *InnList { return v.arenaList() })
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ArenaWhichRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 	return true
@@ -178,7 +182,7 @@ func (s *Session) arenaList() *InnList {
 }
 
 // InArena 回報現在是不是在競技場的對話裡。
-func (s *Session) InArena() bool { return s.arena != nil }
+func (s *Session) InArena() bool { return s.arena != nil || s.material != nil }
 
 // MoveArenaList 移動「誰要上場」那張清單的反白。
 func (s *Session) MoveArenaList(delta int) {
@@ -199,12 +203,14 @@ func (s *Session) ArenaChoose() {
 	}
 	i := s.Inside.List.Selected
 	if !s.arenaReady(i) {
-		s.Inside.Dialog = nonEmpty(s.uiLines(ArenaNotYouRecord))
+		s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ArenaNotYouRecord)) })
+
 		s.Inside.DialogZh = nil
 		return
 	}
 	s.arena.chosen = i
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	s.askArenaSure()
 }
 
@@ -219,8 +225,9 @@ func (s *Session) arenaReady(i int) bool {
 
 func (s *Session) askArenaSure() {
 	s.arena.stage = arenaConfirm
-	s.Inside.List = nil
-	s.Inside.Dialog = nonEmpty(s.uiLines(ArenaSureRecord))
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ArenaSureRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -234,7 +241,9 @@ func (s *Session) ArenaAnswer(yes bool) *ArenaFight {
 	i := s.arena.chosen
 	if !yes || i < 0 || i >= len(s.Party) || s.Party[i].Sheet == nil {
 		s.arena.stage = arenaDone
-		s.say(nonEmpty(s.uiLines(ArenaCourageRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ArenaCourageRecord))
+		}, nil)
 		return nil
 	}
 	if len(s.Party) > 1 {
@@ -258,8 +267,11 @@ func (s *Session) openBooth() {
 	s.arena.stage = arenaBetAsk
 	s.arena.bets = make([]int, len(s.Party))
 	s.arena.better = -1
-	s.Inside.Title = s.uiLines(ArenaBoothRecord)
-	s.say(nonEmpty(s.uiLines(ArenaBetTunnelRecord)), nil)
+	s.setTitle(func(v *Session) []string { return v.uiLines(ArenaBoothRecord) })
+
+	s.saySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(ArenaBetTunnelRecord))
+	}, nil)
 	s.Inside.Portrait.Index = ArenaPortraitBetter
 }
 
@@ -271,8 +283,9 @@ func (s *Session) askBet() {
 	if len(s.Party) == 1 {
 		record = ArenaBetAskOne
 	}
-	s.Inside.List = nil
-	s.Inside.Dialog = nonEmpty(s.uiLines(record))
+	s.setList(func(v *Session) *InnList { return nil })
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(record)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -286,8 +299,9 @@ func (s *Session) BetAnswer(yes bool) *ArenaFight {
 		return s.startFight()
 	}
 	s.arena.stage = arenaBetWho
-	s.Inside.List = s.arenaList()
-	s.Inside.Dialog = nonEmpty(s.uiLines(ArenaBetWhoRecord))
+	s.setList(func(v *Session) *InnList { return v.arenaList() })
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ArenaBetWhoRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconUTurn})
 	return nil
@@ -303,19 +317,26 @@ func (s *Session) BetChoose() {
 	switch {
 	case i == s.arena.chosen:
 		s.arena.stage = arenaBetAsk
-		s.Inside.List = nil
-		s.say(nonEmpty(s.uiLines(ArenaBetSelfRecord)), nil)
+		s.setList(func(v *Session) *InnList { return nil })
+
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ArenaBetSelfRecord))
+		}, nil)
 		return
 	case i < len(s.arena.bets) && s.arena.bets[i] != 0:
 		s.arena.stage = arenaBetAsk
-		s.Inside.List = nil
-		s.say(nonEmpty(s.uiLines(ArenaBetAgainRecord)), nil)
+		s.setList(func(v *Session) *InnList { return nil })
+
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(ArenaBetAgainRecord))
+		}, nil)
 		return
 	}
 	s.arena.better = i
 	s.arena.digits = nil
 	s.arena.stage = arenaBetAmount
-	s.Inside.List = nil
+	s.setList(func(v *Session) *InnList { return nil })
+
 	s.refreshBet()
 }
 
@@ -357,11 +378,14 @@ func (s *Session) SubmitBet() {
 	i := s.arena.better
 	if i < 0 || i >= len(s.Party) || amount > s.Party[i].Gold {
 		s.arena.stage = arenaBetAsk
-		s.say(nonEmpty(s.uiLines(NotEnoughRecord)), nil)
+		s.saySource(func(v *Session) []string {
+			return nonEmpty(v.uiLines(NotEnoughRecord))
+		}, nil)
 		return
 	}
 	s.arena.stage = arenaBetSide
-	s.Inside.Dialog = nonEmpty(s.uiLines(ArenaBetFriendRecord))
+	s.setDialog(func(v *Session) []string { return nonEmpty(v.uiLines(ArenaBetFriendRecord)) })
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons([]int{IconYes, IconNo})
 }
@@ -388,16 +412,19 @@ func (s *Session) BetSide(win bool) {
 		return
 	}
 	s.arena.stage = arenaBetAsk
-	s.say(nonEmpty(s.uiLines(ArenaBetGoodRecord)), nil)
+	s.saySource(func(v *Session) []string {
+		return nonEmpty(v.uiLines(ArenaBetGoodRecord))
+	}, nil)
 }
 
 // refreshBet 把「多少錢」那一問與打到一半的數字放進對話框。金額那格與 MOUTH、
 // 訓練共用原版的 `sub_1B5C8`（呼叫點 `0x1353E`），所以筆尖那格畫的是同一條橫槓
 // （見 TextCaret）——原版沒有取到競技場的畫格，這一條是從共用同一支函式推出來的。
 func (s *Session) refreshBet() {
-	lines := nonEmpty(s.uiLines(ArenaBetHowMuchRecord))
-	lines = append(lines, string(s.arena.digits)+TextCaret)
-	s.Inside.Dialog = lines
+	s.setDialog(func(v *Session) []string {
+		return append(nonEmpty(v.uiLines(ArenaBetHowMuchRecord)), string(v.arena.digits)+TextCaret)
+	})
+
 	s.Inside.DialogZh = nil
 	s.setInsideIcons(nil)
 }

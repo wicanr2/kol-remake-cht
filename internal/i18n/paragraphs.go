@@ -49,7 +49,7 @@ func (t *Table) LoadParagraphs(path string) error {
 
 // Paragraph 只翻譯完整的顯示段落，查不到時沿用現有一般 UI 查表。
 func (t *Table) Paragraph(en string) string {
-	if t == nil {
+	if t.IsEnglish() {
 		return en
 	}
 	if zh, ok := t.paragraphs[en]; ok {

@@ -28,8 +28,8 @@ func (g *game) setGraphics(mode string) error {
 		g.hd, g.presentation = nil, nil
 		return nil
 	}
-	if mode != "hd" || g.hdLanguage != "zh-Hant" {
-		return fmt.Errorf("graphics須為ega或hd；HD首批只支援zh-Hant")
+	if mode != "hd" || g.hdLanguage != "zh-Hant" && g.hdLanguage != "en" {
+		return fmt.Errorf("graphics須為ega或hd；語言須為zh-Hant或en")
 	}
 	if g.hdCache == nil {
 		lib, err := assets.LoadHD(g.hdDir, assets.DeferHDPixels)

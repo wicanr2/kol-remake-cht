@@ -106,7 +106,7 @@ func drawSheetBodyCJK(dst *ebiten.Image, f *font.Font, t Translator, labels []to
 
 	// 武器表頭那一段是「武器技能　攻擊　防禦」一整串，原版靠串裡的空白把後兩個字
 	// 推到欄位上。中文字比原版窄，照空白拆開分別擺才對得齊底下的數值。
-	header := strings.Fields(labelRaw(labels, sheetLabelWeaponHeader))
+	header := sheetWeaponHeaders(labelRaw(labels, sheetLabelWeaponHeader))
 	for i, col := range [3]int{l.WeaponNameCol, l.WeaponOffCol, l.WeaponDefCol} {
 		if i < len(header) {
 			cellCJK(dst, f, s, col, town.SheetWeaponHeaderRow, header[i])
@@ -153,6 +153,15 @@ func drawSheetBodyCJK(dst *ebiten.Image, f *font.Font, t Translator, labels []to
 		seg := labelSeg(labels, sheetLabelBars+i)
 		cellCJKAt(dst, f, seg.Col*town.CellWidth*s, seg.Row*s, label(labels, sheetLabelBars+i))
 	}
+}
+
+// 英文的 WEAPON SKILL 是同一欄；攻擊與防禦取最後兩段。
+func sheetWeaponHeaders(raw string) []string {
+	words := strings.Fields(raw)
+	if len(words) > 3 {
+		return []string{strings.Join(words[:len(words)-2], " "), words[len(words)-2], words[len(words)-1]}
+	}
+	return words
 }
 
 // drawSpellCellsCJK 是法術一覽的中文模式：同一份 `SpellPage`，框的四個邊乘上倍率，
