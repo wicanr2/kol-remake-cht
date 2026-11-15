@@ -34,24 +34,24 @@
 音樂、音效、商標或其轉換產物。所有素材都要分成「可公開」、「private GitHub 可保存」、
 「僅本機」與「來源／權利未知而拒絕發布」四類。
 
-本專案經使用者於 2026-09-01 明確決定，允許把從固定原版輸入可重生、已通過格式與視覺
-驗證的 PNG 衍生物提交到目前的 private GitHub 儲存庫，並於同日再決定原版執行畫面的
-截圖 PNG 同樣適用。此例外只適用 PNG，不包含原版 ZIP、EXE、archive、PDF、地圖、盒面、
-原始音訊、反組譯 payload 或未驗證圖片；也不等於取得公開散布權。抽取器產生的素材 PNG
-放在 `assets/original-derived-png/`；由模擬器擷取的執行畫面 PNG 與其收據同目錄放在
-`docs/verification/`，因為收據以相對路徑索引畫格。兩者都必須隨附來源 entry、
-來源 SHA-256、抽取器／版本、圖號或畫格編號、PNG SHA-256、證據狀態與權利分類 manifest。儲存庫若
-轉為 public、建立 public fork、GitHub Release 或公開 `dist-all/.../release/`，必須先停止
-並重新做權利審查；不得把 private repo 決策自動延伸成公開授權。
+GitHub 儲存庫目前為 public。使用者於 2026-10-17 明確要求公開儲存庫，並把正式遊戲用的
+HD 素材全部收錄 GitHub，範圍包含既有儲存庫及其歷史。可提交的原作衍生物只有兩類：從固定
+原版輸入可重生、已通過格式與視覺驗證的 PNG，以及模擬器擷取的執行畫面 PNG。原版 ZIP、
+EXE、archive、PDF、地圖、盒面、原始音訊、WAV、反組譯 payload、生成原稿與未驗證圖片
+不加入 Git，完整版與影片留在本機。抽取器產生的素材 PNG 放在 `assets/original-derived-png/`；
+執行畫面 PNG 與其收據同目錄放在 `docs/verification/`，因為收據以相對路徑索引畫格。
+兩者都必須隨附來源 entry、來源 SHA-256、抽取器／版本、圖號或畫格編號、PNG SHA-256、
+證據狀態與權利分類 manifest。
 
-2026-10-17使用者另明確要求儲存庫轉為public，正式遊戲用HD素材全部收錄GitHub。
-此新決定取代先前僅private保存的操作限制，範圍包含既有儲存庫及其歷史。
-目前公開方式、逐檔清冊與遠端回讀以[公開化審查](docs/RELEASE-RIGHTS-REVIEW.md#儲存庫公開化與hd全量收錄)
-及[公開化清冊](docs/verification/public-repository-20261017.json)為準。
-舊素材manifest與收據的private文字及原雜湊保留。此決定不授予原作權利，原作散布
-授權仍未確認；RRSAL-1.0與第三方條款保持。原始ZIP、EXE、PDF、WAV及生成原稿
-不因此加入Git，完整版與影片仍留本機。可見度核對入口為`tools/check_repo_visibility.sh`，
-依本次決定接受public，查詢失敗或其他可見度即停止。
+本專案用生成工具新畫的素材不屬於原作衍生物，例如 `assets/item-icons/`。來源、提示雜湊
+與權利說明記在同目錄的 `source.json`；檔名中的 `original` 指原版配色主題，不代表取自原版。
+
+公開方式、逐檔清冊與遠端回讀以[公開化審查](docs/RELEASE-RIGHTS-REVIEW.md#儲存庫公開化與hd全量收錄)
+及[公開化清冊](docs/verification/public-repository-20261017.json)為準。舊素材 manifest 與收據
+中的 private 文字及原雜湊保留。公開儲存庫不授予原作權利，原作散布授權仍未確認；
+RRSAL-1.0 與第三方條款保持。建立 GitHub Release、public fork 或公開 `dist-all/.../release/`
+之前，先重新做權利審查。可見度核對入口為 `tools/check_repo_visibility.sh`，接受 public，
+查詢失敗或其他可見度即停止。
 
 ## 專案起源與玩家觀點研究
 

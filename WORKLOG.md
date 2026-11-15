@@ -12338,3 +12338,9 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
 - 中英README、規格、目前狀態與資料化工作清單同步。新收據docs/verification/arena-smith-runtime-20261029.json與八張選用PNG已掛入口。既有六包與影片保持，未提交、推送、發布、分享、聯絡Logan或操作外部Issue。工作區完整封存與容器／擁有權檢查於本節下方追加。
 
 - 最後核對：本批967項，原155211426 bytes、封存100671408 bytes，SHA-256為888e0071eddfa8106a0c365e28a8582d364964e1cdf886e249d0b8bcf63632ff。獨立唯讀逐檔核對後，再比對來源只清理本輪，workplace為空。629份目前來源雜湊一致，589個本機連結目標存在，八張選用PNG及索引保持。清單19開放／97完成、15人工項，2319行宣告全部認領。git diff --check通過，新增來源與輸出UID/GID1000:1000，全專案root-owned與.md目錄均0。既有異動及使用者文字檔保持，未重建封包、提交、推送、發布或分享；本週停止於此階段。
+
+## 2026-11-15 權利段落整併
+
+- AGENTS.md（CLAUDE.md 為其 symlink）把 2026-09-01 的 private 例外與 2026-10-17 的公開決定整併為單一現況段落，內容不變：可提交的原作衍生物仍限已驗證 PNG 與執行畫面 PNG，原始輸入、音訊、反組譯 payload 與生成原稿不進 Git，Release、public fork 與公開 release 前先做權利審查。
+- 新增說明：`assets/item-icons/` 是本專案生成的素材，不屬於原作衍生物；檔名的 `original` 指原版配色主題。依據為同目錄 `source.json` 的 tool、mode 與 rights 欄位。
+- 同日 commit b788ed82 提交英文支援、競技場與鐵匠、物品小圖與驗證截圖；之後依使用者確認清理 `docs/verification/local` 本機證據約 19.7G，其中 `original/` 副本保留。
