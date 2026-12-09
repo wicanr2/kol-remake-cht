@@ -3,6 +3,7 @@ package ui
 import (
 	"testing"
 
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 	"github.com/wicanr2/kol-remake-cht/internal/roster"
 )
 
@@ -29,10 +30,21 @@ func TestLocationCJKTranslatesPlaceAndTownSeparately(t *testing.T) {
 	}
 }
 
-func TestMovementCJKAddsRate(t *testing.T) {
-	for in, want := range map[string]string{"U": "U（20）", "E": "E（4）", "": ""} {
-		if got := movementCJK(in); got != want {
-			t.Errorf("movementCJK(%q) = %q，應為 %q", in, got, want)
+func TestSheetMovementFormatFollowsLanguage(t *testing.T) {
+	en := i18n.English()
+	zh := namesStub(nil)
+	for _, tc := range []struct{ letter, english, chinese string }{
+		{"U", "U (20)", "U（20）"},
+		{"G", "G (6)", "G（6）"},
+		{"E", "E (4)", "E（4）"},
+		{"", "", ""},
+		{"[", "[", "["},
+	} {
+		if got := sheetMovementText(en, tc.letter); got != tc.english {
+			t.Errorf("English movement %q = %q, want %q", tc.letter, got, tc.english)
+		}
+		if got := sheetMovementText(zh, tc.letter); got != tc.chinese {
+			t.Errorf("繁中移動率 %q = %q，應為 %q", tc.letter, got, tc.chinese)
 		}
 	}
 }

@@ -62,6 +62,8 @@ if [ "${1:-}" = "--in-container" ]; then
 #!/bin/sh
 # AppImage 掛在暫時目錄，資源要從這裡找而不是玩家當下的工作目錄。
 HERE="$(dirname "$(readlink -f "$0")")"
+KOL_LAUNCH_DIR="$(pwd -P)" || exit 1
+export KOL_LAUNCH_DIR
 cd "$HERE" || exit 1
 exec "$HERE/usr/bin/kol" "$@"
 RUN
@@ -121,7 +123,7 @@ TXT
     for item in assets docs LICENSE README.md DO-NOT-DISTRIBUTE.txt tools; do
       if [ -e "$SRC/$item" ]; then cp -a "$SRC/$item" "$APP/Contents/Resources/"; fi
     done
-    convert "$ICON" "$APP/Contents/Resources/kol.icns"
+    python3 /src/tools/make_macos_icon.py "$ICON" "$APP/Contents/Resources/kol.icns"
     sed -e "s/@VERSION@/$VERSION/g" > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

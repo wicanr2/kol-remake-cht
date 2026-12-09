@@ -26,7 +26,7 @@ func battleItem(g *town.Good) *battle.Item {
 	if g == nil {
 		return nil
 	}
-	i := &battle.Item{Name: g.Name, Price: g.Price, Kind: g.Kind, Damage: g.Damage,
+	i := &battle.Item{Index: g.Index, Name: g.Name, Price: g.Price, Kind: g.Kind, Damage: g.Damage,
 		Hands: g.Hands, Class: g.Class, Position: g.Position, Encumbrance: g.Encumbrance,
 		Condition: g.Condition, Percent: g.Percent, SizeClass: g.SizeClass, Record: g.Record}
 	i.Dice.Count, i.Dice.Sides, i.Dice.Bonus = g.Dice.Count, g.Dice.Sides, g.Dice.Bonus
@@ -38,7 +38,7 @@ func battleGood(i *battle.Item) *town.Good {
 	if i == nil {
 		return nil
 	}
-	return &town.Good{Name: i.Name, Price: i.Price, Kind: i.Kind, Damage: i.Damage,
+	return &town.Good{Index: i.Index, Name: i.Name, Price: i.Price, Kind: i.Kind, Damage: i.Damage,
 		Hands: i.Hands, Class: i.Class, Position: i.Position, Encumbrance: i.Encumbrance,
 		Condition: i.Condition, Percent: i.Percent, SizeClass: i.SizeClass, Record: i.Record,
 		Dice: town.Dice{Count: i.Dice.Count, Sides: i.Dice.Sides, Bonus: i.Dice.Bonus, Low: i.Dice.Low, High: i.Dice.High}}

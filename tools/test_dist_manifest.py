@@ -3,7 +3,9 @@ import json
 import importlib.util
 import os
 from pathlib import Path
+import plistlib
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -11,6 +13,10 @@ import unittest
 import hashlib
 import zipfile
 import signal
+import zlib
+
+from make_macos_icon import make_icns
+from repack_full_variants import FULL_PLATFORMS, FULL_THEMES, package_index, package_path
 
 TOOLS = Path(__file__).resolve().parent
 # 只作隔離測試輸入，不是本專案的正式版號。
@@ -22,6 +28,41 @@ INVALID_VERSIONS = ("0.2.2", "20261004", "v1.0.0-20261004",
 def executable(path, text):
     path.write_text(text)
     path.chmod(0o755)
+
+
+class MacOSDeploymentTest(unittest.TestCase):
+    def verify_target(self, load_commands):
+        return subprocess.run(
+            ['awk', '-v', 'arch=arm64', '-f', TOOLS / 'verify_macos_target.awk'],
+            input=load_commands, text=True, capture_output=True, timeout=10,
+        )
+
+    def test_exact_macos_deployment_target(self):
+        modern = 'Load command 0\n cmd LC_BUILD_VERSION\n platform 1\n minos 11.0\n version 711.0\n'
+        legacy = 'Load command 0\n cmd LC_VERSION_MIN_MACOSX\n version 11.0\n sdk 15.5\n'
+        for load in (modern, modern.replace('platform 1', 'platform macos'),
+                     modern.replace('minos 11.0', 'minos 11.0.0'), legacy):
+            with self.subTest(load=load):
+                result = self.verify_target(load)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.strip(), '11.0')
+
+        invalid = {
+            'nonzero patch': modern.replace('minos 11.0', 'minos 11.0.1'),
+            'newer macOS': modern.replace('minos 11.0', 'minos 12.0'),
+            'wrong platform': modern.replace('platform 1', 'platform 2'),
+            'legacy wrong platform': legacy.replace('MACOSX', 'IPHONEOS'),
+            'missing platform': modern.replace(' platform 1\n', ''),
+            'missing minimum': modern.replace(' minos 11.0\n', ''),
+            'minimum outside target command': modern.replace(' minos', 'Load command 1\n cmd LC_UUID\n minos'),
+            'duplicate target command': modern + legacy.replace('command 0', 'command 1'),
+            'missing target command': 'Load command 0\n cmd LC_UUID\n',
+        }
+        for case, load in invalid.items():
+            with self.subTest(case=case):
+                result = self.verify_target(load)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn('arm64', result.stderr)
 
 
 class ReleaseEntryTest(unittest.TestCase):
@@ -292,8 +333,10 @@ sys.exit(79)
         self.assertEqual(len(calls), 3)
         for platform, args in calls[:2]:
             self.assertEqual(args[args.index("-ldflags") + 1], f"-X main.buildVersion={VERSION}")
-        self.assertEqual(calls[0][0], "")
-        self.assertEqual(calls[1][0], "GOOS=windows GOARCH=amd64 CGO_ENABLED=0")
+            self.assertIn("-mod=readonly", args)
+            self.assertIn("-buildvcs=false", args)
+        self.assertEqual(calls[0][0], "GOWORK=off GOOS=linux GOARCH=amd64 CGO_ENABLED=1")
+        self.assertEqual(calls[1][0], "GOWORK=off GOOS=windows GOARCH=amd64 CGO_ENABLED=0")
         self.assertEqual(calls[2], [VERSION, [f"dist-all/{VERSION}/full/kol-macos"]])
 
     def test_macos_forwards_version_and_links_both_architectures(self):
@@ -317,10 +360,17 @@ sys.exit(79)
         # 實際執行容器命令，只替換來源／輸出掛載位置；編譯器與 lipo 是隔離替身。
         cache = self.root / "mod"
         cache.mkdir()
+        output = self.root / "build"
         inner = inner.replace("/go/pkg/mod /tmp/mod", f"{cache} {self.root}/copied-mod")
-        inner = inner.replace('"/src/$KOL_OUT"', f'"{self.root}/$KOL_OUT"')
+        inner = inner.replace('--tmpdir=/out', f'--tmpdir="{output}"')
+        inner = inner.replace('"/out/$KOL_OUT"', f'"{output}/$KOL_OUT"')
         executable(self.bin / "osxcross-conf", "#!/bin/bash\necho OSXCROSS_TARGET=darwin24.5\n")
-        executable(self.bin / "x86_64-apple-darwin24.5-lipo", "#!/bin/bash\nexit 0\n")
+        executable(self.bin / "x86_64-apple-darwin24.5-lipo", f'''#!{sys.executable}
+from pathlib import Path
+import sys
+if "-create" in sys.argv:
+    Path(sys.argv[sys.argv.index("-output") + 1]).write_bytes(b"universal")
+''')
         executable(self.bin / "go", f'''#!{sys.executable}
 import json, os, sys
 with open(os.environ["KOL_TEST_MARKER"], "a") as log:
@@ -329,8 +379,12 @@ with open(os.environ["KOL_TEST_MARKER"], "a") as log:
         for version in (VERSION, ""):
             self.marker.unlink()
             shutil.rmtree(self.root / "copied-mod", ignore_errors=True)
-            subprocess.run(["bash", "-c", inner], check=True, capture_output=True,
-                           env=dict(self.env, KOL_BUILD_VERSION=version, KOL_MACOS_MIN="11.0", KOL_OUT="build/kol"), timeout=15)
+            result = subprocess.run(["bash", "-c", inner], capture_output=True, text=True,
+                                    env=dict(self.env, KOL_BUILD_VERSION=version, KOL_MACOS_MIN="11.0", KOL_OUT="kol"),
+                                    timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((output / "kol").read_bytes(), b"universal")
+            self.assertEqual(list(output.iterdir()), [output / "kol"])
             calls = [json.loads(line) for line in self.marker.read_text().splitlines()]
             self.assertEqual([call[0] for call in calls], ["arm64", "amd64"])
             for arch, args in calls:
@@ -448,24 +502,71 @@ class StageTest(unittest.TestCase):
         self.run_stage("manifest").check_returncode()
         packages = self.out / "packages"
         packages.mkdir()
+
+        def png_chunk(kind, payload):
+            body = kind + payload
+            return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body))
+        icon = self.out / "fixture.png"
+        icon.write_bytes(b"\x89PNG\r\n\x1a\n"
+                         + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 256, 256, 1, 0, 0, 0, 0))
+                         + png_chunk(b"IDAT", zlib.compress(bytes(33 * 256)))
+                         + png_chunk(b"IEND", b""))
+        icns = self.out / "fixture.icns"
+        make_icns(icon, icns)
+
+        def make_package(path, executable_name, bundle, icon_data, *,
+                         plist_fields=None, mode=0o100755):
+            prefix = path.stem
+            with zipfile.ZipFile(path, "w") as archive:
+                entry = zipfile.ZipInfo(f"{prefix}/{executable_name}")
+                entry.external_attr = mode << 16
+                archive.writestr(entry, b"binary fixture")
+                archive.writestr(f"{prefix}/如何開始.txt", b"instructions fixture")
+                if "/Contents/MacOS/" in executable_name:
+                    fields = {"CFBundleIconFile": "kol", "CFBundleExecutable": "kol",
+                              "CFBundlePackageType": "APPL", "LSMinimumSystemVersion": "11.0"}
+                    fields.update(plist_fields or {})
+                    contents = f"{prefix}/{executable_name.rsplit('/MacOS/', 1)[0]}"
+                    archive.writestr(f"{contents}/Info.plist", plistlib.dumps(fields))
+                    archive.writestr(f"{contents}/Resources/kol.icns", icon_data)
+                if bundle == "full":
+                    archive.writestr(f"{prefix}/assets/data.txt", b"private fixture")
+
+        launch_path = "武士傳說.app/Contents/MacOS/kol"
         for bundle in ("full", "release"):
             prefix = f"kol-{VERSION}-{bundle}"
             appimage = packages / f"{prefix}-linux-x86_64.AppImage"
             appimage.write_bytes(b"\x7fELFfixture")
             appimage.chmod(0o755)
             for target, executable_name in (("windows-amd64", "kol.exe"),
-                                            ("macos-universal", "app/Contents/MacOS/kol")):
-                with zipfile.ZipFile(packages / f"{prefix}-{target}.zip", "w") as archive:
-                    entry = zipfile.ZipInfo(f"{prefix}/{executable_name}")
-                    entry.external_attr = 0o755 << 16
-                    archive.writestr(entry, b"binary fixture")
-                    archive.writestr(f"{prefix}/如何開始.txt", b"instructions fixture")
-                    if target == "macos-universal":
-                        archive.writestr(f"{prefix}/app/Contents/Info.plist", b"plist fixture")
-                    if bundle == "full":
-                        archive.writestr(f"{prefix}/assets/data.txt", b"private fixture")
+                                            ("macos-universal", launch_path)):
+                make_package(packages / f"{prefix}-{target}.zip", executable_name, bundle, icns.read_bytes())
         result = self.run_content()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        mac = packages / f"kol-{VERSION}-release-macos-universal.zip"
+        for invalid in (icon.read_bytes(), icns.read_bytes()[:-1]):
+            make_package(mac, launch_path, "release", invalid)
+            result = self.run_content()
+            self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+            self.assertIn("ICNS 檔頭或檔案長度不符", result.stdout)
+        for field, invalid in (("CFBundleExecutable", "missing"), ("CFBundlePackageType", "BNDL"),
+                               ("LSMinimumSystemVersion", "15.0")):
+            with self.subTest(field=field):
+                make_package(mac, launch_path, "release", icns.read_bytes(), plist_fields={field: invalid})
+                result = self.run_content()
+                self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+                self.assertIn(field, result.stdout)
+        for entry, mode, reason in (
+            ("other.app/Contents/MacOS/kol", 0o100755, "必須有唯一的"),
+            (launch_path, 0o100644, "缺少 Unix 執行權限"),
+            (launch_path, 0o120777, "須為非空的一般檔案"),
+        ):
+            with self.subTest(entry=entry, mode=mode):
+                make_package(mac, entry, "release", icns.read_bytes(), mode=mode)
+                result = self.run_content()
+                self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+                self.assertIn(reason, result.stdout)
+        make_package(mac, launch_path, "release", icns.read_bytes())
         path = self.out / "full/manifest.json"
         manifest = json.loads(path.read_text())
         path.write_text(json.dumps(dict(manifest, version="v.0.0.1-20000101")))
@@ -480,6 +581,31 @@ class StageTest(unittest.TestCase):
 
 
 class ManifestTest(unittest.TestCase):
+    def test_full_variant_index_requires_unique_complete_matrix(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            rows = []
+            for theme in FULL_THEMES:
+                for platform in FULL_PLATFORMS:
+                    path = package_path(VERSION, theme, platform)
+                    target = root / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.touch()
+                    rows.append(dict(path=path.as_posix(), platform=platform, graphics=theme,
+                                     bundle="full", local_only=True))
+            index = root / "SHA256SUMS.json"
+            index.write_text(json.dumps(dict(version=VERSION, files=rows)))
+            self.assertEqual(package_index(root, VERSION)[0], rows)
+            for entries in ([], rows[:-1], rows[:-1] + [rows[0]]):
+                with self.subTest(entries=len(entries)):
+                    index.write_text(json.dumps(dict(version=VERSION, files=entries)))
+                    with self.assertRaisesRegex(AssertionError, "三平台各兩種畫風"):
+                        package_index(root, VERSION)
+            index.write_text(json.dumps(dict(version=VERSION, files=rows)))
+            (root / rows[-1]["path"]).rename(root / "full" / "different.zip")
+            with self.assertRaisesRegex(AssertionError, "完整版目錄與封包清冊不符"):
+                package_index(root, VERSION)
+
     def test_version_and_nested_manifests(self):
         tool = Path(__file__).with_name("write_dist_manifest.py")
         with tempfile.TemporaryDirectory() as temporary:

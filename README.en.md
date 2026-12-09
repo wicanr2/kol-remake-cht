@@ -60,6 +60,8 @@ Progress is saved through inn stays. Save files and preferences live in the user
 
 From v1.0.6 onward, startup automatically resumes an existing `save.dat`. The public v1.0.5 engine still requires explicit `-load <path>`. Corrupt startup saves report an error rather than silently replacing the data.
 
+In the development build, press F5 at the first party member’s command bar when a round begins, or choose **Save battle** on the F8 toolbar. The game writes `save.dat.battle.json` beside your regular save. Normal startup resumes a valid battle save until you save again at an inn. Use `-load save.dat` to open the inn save directly. [Save specification](docs/spec/023-complete-save.md)
+
 Language, font, size, and graphics preferences are stored separately in `toolbar.json`. They do not alter character, quest, or item data and do not require an inn stay. Windows startup errors are logged to `kol.log`; the previous log is `kol-previous.log` in the same configuration directory.
 
 ## Language, fonts, and controls
@@ -80,6 +82,8 @@ The following live display controls apply to the **development build**. They are
 | Toolbar visibility | F12 | Hide or show the toolbar. |
 
 The toolbar dropdowns support mouse selection, arrow keys, and Enter. Esc closes a menu. Inputs are kept within the open settings or dropdown so they do not also trigger a game action.
+
+In the development build, F8 also offers repeat shot, fast out of contact, and target ring playback at 1×, 1.5×, or 2×. All three settings persist across restarts. Fast out of contact advances confirmed turns and returns control as soon as a party member sees an enemy. [Combat speed specification](docs/spec/028-optional-battle-speed.md)
 
 With no manually saved language choice, interactive startup detects the system language. Chinese locales use Traditional Chinese; other unsupported languages fall back to English. A saved manual choice takes precedence over the system, and explicit `-lang` takes precedence over saved preferences. F2 can restore following the system.
 
@@ -107,7 +111,7 @@ The local v1.0.7 packages include optional player no-fatigue, enemy fatigue mult
 
 Permanent floors can target the current speaker or the whole party. They raise values only when below the chosen floor. The UI uses displayed attribute units from 1 to 170; weapon-skill and gold fields are prefilled with 200 and 9,000. These are optional assist inputs, not normal progression changes. Permanent changes are saved through an inn stay; disabling assists does not undo them. Permanent editing is unavailable during combat.
 
-![Toolbar and optional assists](docs/verification/assist-toolbar-20261024/quick-controls.png)
+See the [current toolbar screenshots](#screenshots) for the development build with live English controls.
 
 The v1.0.6 fixes, also included in v1.0.7, cover automatic save resume, arrow-key choices, character switching with 1–6, case-sensitive character naming, item selling, clickable training and spell lists, attack-location choices, and held-arrow movement. Held movement stops at doors, encounters, and prompts until the key is released and pressed again.
 
@@ -115,25 +119,23 @@ The existing armour fitting and weight-adjustment services have also been checke
 
 ## Screenshots
 
-### HD overview
+### English HD overview
 
-![HD overview: books, inn, shop, equipment, towns, world, combat, wounds, monsters, weather, events and settings](docs/screenshots/hd-overview.png)
+![English HD overview with inn dialogue, town, wilderness, encounter, combat and spell editor](docs/screenshots/current-overview-en.png)
 
-The overview combines actual package and validation captures. The [overview manifest](docs/screenshots/hd-overview.json) identifies the individual frames. A screenshot demonstrates its recorded scene and version; it does not establish a complete playthrough.
+The current Linux development build was captured in controlled scenes. The [screenshot manifest](docs/screenshots/current-manifest.json) records the executable, inputs, actions and image hashes.
 
-### English dialogue
+### English dialogue and controls
 
-These development-build captures were taken during actual Linux GUI checks with an isolated test party. They are not screenshots of the older downloads listed above.
+F2 selects the language, F3 the font, F4 the text size and F11 the graphics mode. F8 opens the Assists menu, where you can save at the start of a combat planning round. The captures below use an isolated test party.
 
-Inn dialogue with Source Serif 4 and the 150% text-size preference:
-
-![English HD inn dialogue using Source Serif 4](docs/verification/english-support-20261027/fonts-source-serif-dialogue.png)
-
-Arena betting dialogue with the current font and 100% text size:
-
-![English HD arena betting dialogue](docs/verification/english-support-20261027/arena-bet-draft-en.png)
-
-Language roundtrips were checked without changing game state. Sources, frame hashes, and limitations are recorded in the [English validation page](docs/verification/english-support-20261027.md).
+| Inn dialogue with Source Serif 4 at 150% | Font menu |
+|---|---|
+| ![English HD inn dialogue using Source Serif 4](docs/screenshots/current-inn-dialogue-en-hd.png) | ![English font menu with all six options](docs/screenshots/current-fonts-en.png) |
+| **Wilderness quest prompt** | **Combat planning** |
+| ![English wilderness quest prompt](docs/screenshots/current-quest-en-hd.png) | ![English combat planning](docs/screenshots/current-battle-en-hd.png) |
+| **Inn dialogue in Original mode** | **Combat assists in HD** |
+| ![English inn dialogue in Original mode](docs/screenshots/current-inn-dialogue-en-ega.png) | ![English combat assists toolbar in HD](docs/screenshots/current-battle-assists-en-hd.png) |
 
 ### What “Original/EGA” and “HD” mean
 

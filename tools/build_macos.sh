@@ -5,9 +5,8 @@
 #   KOL_BUILD_VERSION=<完整版號> tools/build_macos.sh <輸出路徑>
 #
 # 為什麼要單獨一支：Ebitengine 的 macOS 後端走 Cocoa／Metal，**一定要 CGO**，
-# 所以 `CC` 得指到 osxcross 的 clang wrapper；而那份工具鏈的執行檔要 glibc 2.38，
-# 本專案鎖定的 Go image 是 Debian 12（2.36）跑不動，只好另外一個 image
-#（`docker/Dockerfile.osxcross-go`，Ubuntu 24.04 起底再把 Go 與 module cache 搬過去）。
+# 所以 `CC` 得指到 osxcross 的 clang wrapper。建置映像與離線重建方式見
+# `docker/Dockerfile.osxcross-go`。
 #
 # 前綴帶 SDK 次版號（SDK 15.5 → `darwin24.5`），**從 `osxcross-conf` 讀，不寫死**。
 #
@@ -23,22 +22,25 @@ if [ -n "${KOL_BUILD_VERSION:-}" ] && \
   exit 2
 fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:20260907}"
+IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r2}"
 CPUS="${KOL_GO_CPUS:-2}"
 MIN="${KOL_MACOS_MIN:-11.0}"
 
 case "$OUT" in /*) ABS="$OUT" ;; *) ABS="$REPO_ROOT/$OUT" ;; esac
-mkdir -p "$(dirname "$ABS")"
-REL="${ABS#"$REPO_ROOT"/}"
+OUT_DIR="$(dirname "$ABS")"
+OUT_NAME="$(basename "$ABS")"
+mkdir -p "$OUT_DIR"
+OUT_DIR="$(cd "$OUT_DIR" && pwd -P)"
 
 exec timeout "${KOL_MAC_TIMEOUT:-1800}" docker run --rm \
-  --network none \
+  --pull never --network none \
   --memory 6g --cpus "$CPUS" --pids-limit 512 \
   --log-opt max-size=10m --log-opt max-file=3 \
   -u "$(id -u):$(id -g)" \
-  -e HOME=/tmp -e "KOL_MACOS_MIN=$MIN" -e "KOL_OUT=$REL" \
+  -e "KOL_MACOS_MIN=$MIN" -e "KOL_OUT=$OUT_NAME" \
   -e "KOL_BUILD_VERSION=${KOL_BUILD_VERSION:-}" \
-  -v "$REPO_ROOT:/src" -w /src \
+  --mount "type=bind,source=$REPO_ROOT,target=/src,readonly" \
+  --mount "type=bind,source=$OUT_DIR,target=/out" -w /src \
   --tmpfs "/tmp:exec,uid=$(id -u),gid=$(id -g),size=2g" \
   "$IMAGE" \
   bash -c '
@@ -46,7 +48,7 @@ exec timeout "${KOL_MAC_TIMEOUT:-1800}" docker run --rm \
     eval "$(osxcross-conf)"
     cp -a /go/pkg/mod /tmp/mod
     export GOMODCACHE=/tmp/mod GOCACHE=/tmp/gocache GOPATH=/tmp/gopath
-    export GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOWORK=off GOFLAGS=-mod=mod
+    export GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOWORK=off GOFLAGS=-mod=readonly
     export CGO_ENABLED=1 GOOS=darwin
     export MACOSX_DEPLOYMENT_TARGET=$KOL_MACOS_MIN
     link_flags=()
@@ -62,9 +64,13 @@ exec timeout "${KOL_MAC_TIMEOUT:-1800}" docker run --rm \
       env GOARCH=$arch CC=$pre-clang CXX=$pre-clang++ \
           CGO_CFLAGS="-mmacosx-version-min=$KOL_MACOS_MIN" \
           CGO_LDFLAGS="-mmacosx-version-min=$KOL_MACOS_MIN" \
-        go build -trimpath "${link_flags[@]}" -o /tmp/kol-$arch ./cmd/kol
+        go build -trimpath -buildvcs=false "${link_flags[@]}" -o /tmp/kol-$arch ./cmd/kol
     done
-    x86_64-apple-$OSXCROSS_TARGET-lipo -create /tmp/kol-arm64 /tmp/kol-amd64 \
-      -output "/src/$KOL_OUT"
-    x86_64-apple-$OSXCROSS_TARGET-lipo -info "/src/$KOL_OUT"
+    # 先在同一個輸出檔案系統組合雙架構，再以搬移更新正式輸出。
+    stage=$(mktemp -d --tmpdir=/out)
+    trap '\''rm -rf -- "$stage"'\'' EXIT
+    lipo=x86_64-apple-$OSXCROSS_TARGET-lipo
+    "$lipo" -create /tmp/kol-arm64 /tmp/kol-amd64 -output "$stage/kol"
+    "$lipo" -info "$stage/kol"
+    mv -fT -- "$stage/kol" "/out/$KOL_OUT"
   '

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"slices"
 )
 
 // 戰後的戰利品（RE-096）。原版在報完冒險點數與金冠之後呼叫 `sub_289EE(0)`：
@@ -70,6 +71,7 @@ func (s *State) DropSpoils(items []SpoilItem, rng Rand) []int {
 			continue
 		}
 		item := it.Item
+		item.Index = it.Index
 		item.Condition = condition
 		if len(item.Record) == 32 {
 			item.Record = item.Record[:22] + fmt.Sprintf("%02x", condition) + item.Record[24:]
@@ -198,8 +200,8 @@ var SpoilBox = struct{ X, Y, Width, Height int }{X: 4, Y: 7, Width: 125, Height:
 // 第七個參數的 13 欄只用來擺捲動箭頭，而這張清單的可見列數等於總筆數（最多十六件，
 // 十六列 × 8 放得進框裡），所以**永遠不捲動、不畫箭頭**，寬度在這裡沒有作用。
 //
-// **還沒對拍**：原版收據裡沒有戰利品畫面（要打贏一場而且擲中兩成的掉落），
-// 這一組是靜態讀出來的。
+// RE-186／187 已驗原版正常勝利、領取戰鎚及持物回寫。
+// SPEC-008 已核對同隊伍、同掉落物的兩張清單與勝利圖。
 var SpoilList = struct{ Col, Row, LineStep int }{Col: 1, Row: 0x13, LineStep: 8}
 
 // SpoilPhase 是戰利品畫面停在哪一關。
@@ -238,8 +240,8 @@ type SpoilScreen struct {
 	Icon int
 	// Slot 是在第一關選好的那一格。
 	Slot int
-	// Say 是領完之後要說的那一句（只有背包塞不下時才有，記錄 0x183）。
-	Say int
+	// SwapPending 讓畫面先保留提示，確認鍵才執行交換。
+	SwapPending bool
 }
 
 // BeginSpoils 進戰利品畫面，回傳還有沒有東西可領。
@@ -315,10 +317,7 @@ func (s *State) SpoilConfirm() (name string, record int, done bool) {
 		return "", 0, true
 	}
 	if s.Spoil.Phase == SpoilPickTaker {
-		name, record = s.TakeSpoil(s.Spoil.Slot, list[s.Spoil.Cursor])
-		done = !s.BeginSpoils()
-		s.Spoil.Say = record
-		return name, record, done
+		return s.confirmSpoilFor(list[s.Spoil.Cursor])
 	}
 	s.Spoil.Slot = list[s.Spoil.Cursor]
 	takers := s.SpoilTakers()
@@ -326,13 +325,22 @@ func (s *State) SpoilConfirm() (name string, record int, done bool) {
 	case 0:
 		return "", 0, true
 	case 1:
-		name, record = s.TakeSpoil(s.Spoil.Slot, takers[0])
-		done = !s.BeginSpoils()
-		s.Spoil.Say = record
-		return name, record, done
+		return s.confirmSpoilFor(takers[0])
 	}
 	s.Spoil.Phase, s.Spoil.Takers, s.Spoil.Cursor = SpoilPickTaker, takers, 0
 	return "", 0, false
+}
+
+func (s *State) confirmSpoilFor(actor int) (string, int, bool) {
+	m := s.member(actor)
+	if m != nil && m.HasWeapon && !s.Spoil.SwapPending && !slices.Contains(m.Pack[:], "") {
+		// sub_289EE:0x28EB7..0x28EDA 先顯示記錄 0x183 並等鍵，再交換原始記錄。
+		s.Spoil.SwapPending = true
+		return "", EmptyHandsRecord, false
+	}
+	name, _ := s.TakeSpoil(s.Spoil.Slot, actor)
+	s.Spoil.SwapPending = false
+	return name, 0, !s.BeginSpoils()
 }
 
 // SpoilLines 是目前這張清單要顯示的文字，順序同游標。

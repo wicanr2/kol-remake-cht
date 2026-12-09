@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核對顯示譯名 TSV 與怪物、裝備及任務資料的實際英文名稱。"""
+"""核對顯示譯名 TSV 與原始資料、鐵匠成品的英文名稱。"""
 
 from __future__ import annotations
 
@@ -10,6 +10,13 @@ import pathlib
 import sys
 
 HEADER = ["key", "en", "zh-Hant", "status", "source"]
+
+# SPEC-045 的六件正式成品由鐵匠建立，不會出現在原版資料中。
+FORGED_NAMES = {
+    "Copper Sword", "Copper Mail",
+    "Magic Sword", "Magic Mail",
+    "Black Sword", "Black Mail",
+}
 
 
 def names(node):
@@ -91,7 +98,7 @@ def main() -> int:
             previous = english_to_chinese.setdefault(en, zh)
             if previous != zh:
                 problems.append(f"原名 {en} 有衝突譯名：{previous}／{zh}")
-    required = required_names(pathlib.Path(args.source_root))
+    required = required_names(pathlib.Path(args.source_root)) | FORGED_NAMES
     missing = sorted(required - english_to_chinese.keys())
     orphan = sorted(english_to_chinese.keys() - required)
     if missing:

@@ -143,10 +143,12 @@ run_stage prepare
 #
 #    ⚠ **Linux 容器裡只驗得了結構**：`verify_macos.sh` 的四道與 Windows 的檔頭
 #    都不是真機驗收。三個平台裡只有 linux/amd64 這一份真的跑得起來。
-"$REPO_ROOT/tools/go_docker.sh" build -trimpath -ldflags "-X main.buildVersion=$VERSION" \
-  -o /src/dist-all/"$VERSION"/full/kol ./cmd/kol
-KOL_GO_ENV="GOOS=windows GOARCH=amd64 CGO_ENABLED=0" \
-  "$REPO_ROOT/tools/go_docker.sh" build -trimpath -ldflags "-X main.buildVersion=$VERSION" \
+# 發行建置讀取鎖定的 go.mod，二進位的版號由同一組連結參數注入。
+KOL_GO_ENV="GOWORK=off GOOS=linux GOARCH=amd64 CGO_ENABLED=1" \
+  "$REPO_ROOT/tools/go_docker.sh" build -mod=readonly -trimpath -buildvcs=false \
+  -ldflags "-X main.buildVersion=$VERSION" -o /src/dist-all/"$VERSION"/full/kol ./cmd/kol
+KOL_GO_ENV="GOWORK=off GOOS=windows GOARCH=amd64 CGO_ENABLED=0" \
+  "$REPO_ROOT/tools/go_docker.sh" build -mod=readonly -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$VERSION" \
   -o /src/dist-all/"$VERSION"/full/kol.exe ./cmd/kol
 KOL_BUILD_VERSION="$VERSION" "$REPO_ROOT/tools/build_macos.sh" "dist-all/$VERSION/full/kol-macos"
 "$REPO_ROOT/tools/verify_macos.sh" "dist-all/$VERSION/full/kol-macos"

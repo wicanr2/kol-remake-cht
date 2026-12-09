@@ -95,11 +95,13 @@ type Round struct {
 	InspectionRoll     int
 	inspectionPosition int
 	inspectionRand     Rand
+	choseCommand       bool
 }
 
 // BeginPlanning 開新的一回合，排出誰先決定。法術倒數已在回合末結算（RE-208）。
 func (s *State) BeginPlanning(rng Rand) {
 	s.Round.Number++
+	s.Round.choseCommand = false
 	s.Round.Replans = 0 // `0x2119B`
 	s.Replan(rng)
 }

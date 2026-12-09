@@ -25,8 +25,8 @@ archive。完整反組譯與原始 bytes 僅存本機 ignored 證據；版控內
 | `0x1a446..0x1a469` | byte 0 是項目數；索引 word 是 payload offset | 已證實 | count 比較與 offset 傳入解碼器 |
 | `0x1a49a..0x1a4c4` | 最末項長度來自 offset 10 的 word；其餘為相鄰 offset 差 | 已證實 | 兩條長度分支均流入同一解碼器 |
 
-清冊找到 44 個實體圖片候選，歸併為 30 個邏輯 archive，共 1,022 個索引項。所有 payload
-都位於所屬分卷範圍內；單卷 archive 中 29 個恰好抵達檔尾。`AWD1PICS.0`
+目前清冊有 45 個實體圖片候選。專用圖片容器含 31 個邏輯 archive、40 個分卷與 1,026 個
+索引項。所有 payload 都位於所屬分卷範圍內，40 個分卷中有 39 個恰好抵達檔尾。`AWD1PICS.0`
 在索引 payload 後另有 520 bytes。KOLBOOK `_main` 以 `sub_137C0` 將 PICS、PCGA、HERC
 三個工作區 buffer 各固定寫成 `0x0fa0 = 4000` bytes；KOLTOWN `sub_168F8` 則以
 `sub_1A4FE` 只依 PICS 索引載入指定 payload。故這 520 bytes 已排除於 KOLTOWN 的索引
@@ -45,6 +45,11 @@ archive。完整反組譯與原始 bytes 僅存本機 ignored 證據；版控內
 外觀或空白槽自行命名。
 `STEEDPIC` 是這條儲存流程的單數輸出；另有 `steedpics` 由 `sub_14779` 以最大
 `0x7530` bytes 載入，兩者不得混為同一格式。
+
+馬廄的 `STEEDS.0` 是 2,101 bytes 的單卷圖片容器。四筆索引的起點是 200、660、1,121
+及 1,585，最後一筆到達檔尾。每筆 LZW 解碼後為 761 bytes，前 760 bytes 依已驗證的
+40×38 EGA 排列拆成色碼，末端的 `0x00` 不進像素。四筆色碼及 PNG 雜湊均符合既有探針。
+[像素證據](steeds-ega-visual-probe.json) [清冊重驗](../verification/local/issue-22-steeds-inventory-20261207/receipt.json)
 
 ### TWN 多分卷契約
 
@@ -88,9 +93,8 @@ KOLTOWN `sub_11302` 的原始矩形與圖號奇偶分支、`sub_14047` 的圖號
 - 字典項保存前綴碼與尾 byte，並處理 `code == next_code` 的 LZW 特例；
 - 壓縮流長度由上述索引契約提供，沒有在此證據中發現獨立 end code。
 
-結論等級為 `強推論`：靜態控制流與資料流一致，而且一次性探針已對 30 個 archive、1,022 個
-payload 全部完成機械解碼，沒有越界或無效字典碼。但尚未證實解碼輸出的尺寸、位平面、
-palette、透明色與畫面方向，因此不能把「可解出 bytes」升格成「圖片已正確抽取」。
+靜態控制流與資料流一致。現行探針也已對 31 個 archive、1,026 筆 payload 完成機械解碼，
+沒有越界或無效字典碼。解碼結果的尺寸、位平面、調色盤、透明色與方向依各圖片規格核對。
 
 ### COMBPICS 的二階像素流
 
@@ -188,20 +192,83 @@ MAKEMODE `_main` 的提示 consumer 明確提供 CGA 與 Hercules 兩種轉換�
 `_main` 在 loaded-MZ EA `0x1019d..0x103c4` 對 28 個 archive 基名逐一呼叫
 `sub_10464`，每筆同時傳入全域圖數與 transform case。28 個圖數全部與 v2 邏輯清冊相符，
 包括 TWN 分卷的 25／34／30／26／26／30／26／46；不在表內的是 AWD 編輯器工作區與
-動態角色 `CHARPICS`。安全 catalog 保存在
+獨立的 `CHARPICS.0` 角色模板與 `STEEDS.0` 馬廄圖片。安全清冊保存在
 `ida-fingerprints/MAKEMODE-display-selection-summary.json`。
 
 `sub_10464` 讀 `basepics.0` 的 header／全域 offsets，並以 `base+suffix+volume` 寫出新
 archive。靜態資料流串接 `sub_114F4` 的 LZW 解碼、依 transform case 的矩形處理、
 `sub_11734` 的二階 RLE／四 EGA planes 展開、`sub_118A8` 的 4-plane 至 packed 2-bit
 映射、`sub_11242` 的重壓縮，以及 `sub_1142C` 的 checked DOS write。官方「由 PICS
-生成 PCGA／HERC」的來源與輸出契約為 `已證實`；完整 transform-case 幾何、CGA palette、
-Hercules 單色／抖色規則及生成檔的動態 round-trip 尚未驗證，整體像素轉換仍是
-`強推論`，不得直接寫成 production converter。
+生成 PCGA／HERC」的來源與輸出契約為 `已證實`。下列合成色帶及全量轉換記錄動態驗證。
 
-這形成一個產品範圍決策：remake 可只以固定安裝的 EGA PICS 作必要基準，也可把官方
-生成的 CGA／Hercules 當額外原版 theme。此決定會改變抽取、驗證與發行範圍，尚未由
-使用者確認，因此 SPEC-002 不代選。
+**2026-12-04 範圍勘誤。** 使用者於 2026-09-01 確認首版採 EGA。CGA 與 Hercules
+列為後續選項。唯讀重驗固定 ZIP 的 75 個檔案及 30 組 EGA 邏輯 archive。ZIP 內帶
+PCGA 與 HERC 後綴的兩份檔案為上述編輯器工作區，各自的 CRC 及 SHA-256 與清冊相符。
+[首版範圍](../spec/002-png-asset-extraction.md)
+[清冊重驗](../verification/local/issue-7-22-20261204/archive-receipt.json)
+
+
+**2026-12-05 合成輸入實測。** 以同一固定 `MAKEMODE.EXE` 在 dosgolem
+讀取 14 張自行產生的色帶。沿既有 `0x101a9` 的 BOOK 轉換呼叫及 transform case 7。
+PCGA 和 HERC 各重跑一次，兩種輸出及各自重跑均逐位元組相同。
+兩種模式都完成寫出 BOOK，接下來遇到未提供的 HANDPICS 即停止。
+
+- `已證實，限本案例`。兩個單卷輸出的五個門檻字均為 0，第一筆從 200 開始。
+  索引從 byte 20 開始，第 15 個 little-endian offset 等於檔尾 8,681。
+  第 14 筆的起點加上 header offset 10 的長度也等於檔尾。
+- `已證實，限本案例`。既有 LZW 解碼後，依幾何逐筆讀取每 byte 四個 2-bit 色碼。
+  從高位依序讀 bits 7–6、5–4、3–2、1–0，14 張共 292,704 像素與合成色帶的色碼對映相符。
+  以低位開始時，跨位元組的色帶比對會失敗。
+- `未知`。既有 LZW 解碼器在有效色碼後多回傳一個 0 byte，該 byte 位於已核對的像素範圍之外。
+  其他 archive、轉換分支及實際顯示 palette 尚未驗證。
+- 分卷清冊補驗末卷最後一筆必須精確到達檔尾。單卷編輯器尾區仍按上述工作區契約處理。
+  固定 EGA 清冊重新生成後逐位元組相符。[實測與重播](../verification/local/issue-22-20261205/receipt.json)
+
+### 三種圖片格式的全量驗證
+
+固定 ZIP 內有 31 組 EGA 專用圖片容器、40 卷、1,026 筆索引。另有三個無副檔名的角色
+固定記錄表，格式見本頁「容器索引契約」。EGA 逐家族的編碼、幾何、圖號與遮罩見
+[完整抽取表](../spec/002-ega-extraction-set.md)。
+
+`已證實`。在固定版 dosgolem 以原版 `MAKEMODE.EXE` 分別輸入 `1y`、`2y`。兩次皆以
+DOS 離開碼 0 結束。每種模式輸出 28 組 archive、29 卷及 918 筆索引。相同家族的 PCGA
+與 HERC 卷逐位元組相同，每種模式共 703,924 位元組。收據逐組列出原版轉換呼叫位址、
+圖數、transform case、索引容量、分卷界線、長度及 SHA-256。
+
+| 欄位 | PCGA 與 HERC 原版工具輸出 |
+|---|---|
+| byte 0 至 9 | 五個 little-endian 16-bit word。單卷為全零。多卷從第一欄起列下一卷的起始圖號，其餘是零。圖數取原版呼叫端的家族清冊。 |
+| byte 10 至 19 | 五個 little-endian 16-bit word，依序記各卷最後一筆的壓縮長度，未用卷為零。 |
+| byte 20 起 | 全域圖號對應 little-endian 16-bit 卷內 offset。第 0 筆起點為 200、240 或 300，依序容納 90、110 或 140 個索引槽。後續各卷的起始 offset 為零。全域圖數位置的終止 offset 等於末卷長度。其後保留槽可為非零，讀取時略過。 |
+| 分卷 | 原版工具輸出只有 TWN7 分兩卷。圖號 0 至 40 在 64,303 bytes 的 .0，圖號 41 至 45 在 10,007 bytes 的 .1。每卷最後一筆依長度欄核對檔尾。 |
+| 圖片內容 | 先用既有 LZW 解碼。一般彩圖為每 byte 四個色碼，依 bits 7–6、5–4、3–2、1–0 讀取。依家族幾何限制有效長度。 |
+
+每種模式的 918 筆索引逐筆比對 EGA 解碼結果。
+
+| 筆數 | 類型 | 轉換規則 |
+|---|---|---|
+| 640 | 2-bit 資料 | EGA 二階 RLE 展開後，色碼 0 至 15 依序映射成 `0 1 1 1 2 2 2 1 1 2 3 1 2 2 3 3`，再以高位優先打包。包括 WEATPICS 的 12 筆彩色圖層與 2 筆四平面 AND 遮罩。現有 LZW 解碼器在每筆有效像素之後均另回傳一個零位元組。 |
+| 249 | 1-bit AND 遮罩 | LZW 解碼資料與 EGA 逐位元組相同。包括常規配對遮罩、KOLMPICS 共用遮罩與 WEATPICS 的 4 筆一位元遮罩。 |
+| 3 | KOLPICS 特殊平面資料 | 圖號 0、8、12 的 LZW 解碼資料與 EGA 逐位元組相同，沿用原專用繪圖入口。 |
+| 26 | 非圖片佔位 | LZW 解碼結果為 1 byte，其值可能不同於 EGA 的 `0x66`。依清冊的固定圖號排除。 |
+
+ZIP 內的 `AWD1PCGA.0`、`AWD1HERC.0` 另各有 24 筆 24×21 圖像，覆蓋相同對照表的
+15 個可觀察 EGA 色碼。兩檔長 4,000 bytes，前 2,286 bytes 逐位元組相同，末 1,714 bytes
+屬編輯器工作區尾區。兩份角色／馬廄圖片 archive 與三份角色固定記錄表有各自的既有 EGA
+規格，原版工具的 28 組轉換清單未包含它們。
+
+`已證實，限標題路徑`。原版 `KOL.EXE` 啟動 `TITLE.EXE`，兩種模式都讀取各自的 SET0
+及 BACK 檔。測試於 `0x100da` 提供非 EGA 的 BIOS 查詢結果。Hercules 另於 `0x1011d`
+提供 `AX=7`，接續原版模式初始化。原版於 `0x10100..0x10111` 等待 `0x3ba` bit 7
+翻轉，虛擬硬體沒有提供這次啟動偵測所需的翻轉。目標模式載入與畫面資料皆由原版程式產生。
+
+- CGA 以 mode 04 顯示 320×200 的四個色碼，dosgolem 以 `B8000` 的奇偶雙 bank
+  取樣。取樣配色依索引為黑、亮青、亮洋紅、白。
+- Hercules 以 mode 07 顯示 720×348 單色，dosgolem 以 `B0000` 的四個交錯 bank
+  取樣，每列 90 bytes。單色轉換的畫面樣式以原版標題路徑為驗證範圍。
+
+[全量驗收收據](../verification/issue-22-three-display-formats-20261208.json)　
+[本機重播配方](../verification/local/issue-22-mode-formats-20261208/replay.sh)
 
 ## Loader 與 consumer
 
@@ -469,13 +536,13 @@ consumer 共同支持。逐張職業、裝備與姿勢名稱仍為 `未知`，ma
 
 ## 未關閉問題
 
-1. 固定 EGA `PICS` 母體的 30 個邏輯 archive、1,022 payload 已全部具 disposition；
-   996 筆來源已證實、26 筆為非圖片，沒有 `excluded_unknown`。
-2. PCGA／HERC 的像素轉換規則尚未關閉；是否納入首版等待使用者決定。
+1. 固定 EGA 專用圖片容器的 31 個邏輯 archive、1,026 筆 payload 已分類。1,000 筆來源
+   已證實，26 筆為非圖片。
+2. PCGA／HERC 列為後續顯示選項。原版格式見「三種圖片格式的全量驗證」。
 3. dynamic caller 的畫面位置／裁切屬 UI parity 證據，不影響已關閉的 lossless extraction
    shapes；未來實作 UI 時仍須逐玩家路徑驗證。
 4. COMBPICS 全 archive 已關閉，且兩張有外部原版截圖交叉驗證；仍待本機 runtime
    framebuffer 的無損抽樣。
 
-在完整命名、manifest 與失敗政策關閉前，`SPEC-002` 保持 DRAFT；一次性解碼成功不得
-接入 Go／Ebitengine。
+EGA 的命名、manifest 與失敗政策依現行 [SPEC-002](../spec/002-png-asset-extraction.md)。
+若後續實作 PCGA／HERC 顯示選項，依全量原版收據驗證新轉換器與遊戲畫面。

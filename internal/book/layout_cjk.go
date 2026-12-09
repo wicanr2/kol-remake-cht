@@ -16,6 +16,9 @@ const CJKScale = 3
 // CJKCell 是中文字模格的邊長。
 const CJKCell = 16
 
+// CJKPortraitNamePadding 是加寬名牌兩側各自保留的像素數。
+const CJKPortraitNamePadding = 4
+
 // CJKLayout 是中文 New Character 頁的座標表（單位是放大後的像素）。
 var CJKLayout = struct {
 	HeadingX, HeadingY             int

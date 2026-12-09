@@ -416,13 +416,18 @@ func orderTokenGood(order Order) (Good, bool) {
 	if err != nil || len(raw) != CarriedStride || raw[0] == 0 || order.Token == "" {
 		return Good{}, false
 	}
+	return goodFromRecord(order.Token, order.TokenRecord, raw), true
+}
+
+// goodFromRecord 解碼 RE-075 已知欄位。呼叫端先核對記錄長度和名稱。
+func goodFromRecord(name, record string, raw []byte) Good {
 	bonus := int(raw[8] >> 4)
 	if bonus > 7 {
 		bonus = -(bonus - 8)
 	}
 	count := int(raw[12]/32) + 1
 	sides := [8]int{3, 4, 6, 8, 10, 12, 20, 100}[(raw[12]/4)&7]
-	good := Good{Name: order.Token, Record: order.TokenRecord,
+	good := Good{Name: name, Record: record,
 		Price: int(raw[8]&15)*256 + int(raw[9]), Kind: int(raw[12] & 3), Damage: raw[12]&1 != 0,
 		Hands: int((raw[13] & 2) >> 1), Class: int(raw[13]), Position: int(raw[14] >> 4),
 		Encumbrance: int(raw[10]), Condition: int(raw[11]), SizeClass: int(raw[14] & 15),
@@ -430,7 +435,7 @@ func orderTokenGood(order Order) (Good, bool) {
 	if good.Position == ShieldPosition {
 		good.Percent = int(raw[14]&3)*10 + 20
 	}
-	return good, true
+	return good
 }
 
 // offerSpell 是選中一筆法術：先看法術槽滿了沒，再問價錢。

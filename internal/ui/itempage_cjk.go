@@ -104,8 +104,8 @@ func drawItemPageCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Transla
 					cellCJKAt(dst, f, m.SkillX()*s, third, m.Skill)
 				}
 				weight := fmt.Sprintf("%d", m.Weight)
-				ww, _ := f.Measure(weight)
-				cellCJKAt(dst, f, x+w-2*s-ww, third, weight)
+				weightWidth, weightHeight := fixedGridCellSize(dst, f, weight)
+				drawCJKCell(dst, f, x+w-2*s-weightWidth, third, weightWidth, weightHeight, weight)
 			}
 		}
 	}

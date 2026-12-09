@@ -35,3 +35,25 @@ func TestCommandPanelSourcesAndGate(t *testing.T) {
 		t.Fatal("空格應清框")
 	}
 }
+
+func TestSpellListsKeepPreviousCommandPanel(t *testing.T) {
+	s := &State{
+		Stage:  StageField,
+		Party:  []Member{{}},
+		Actors: []Actor{{Side: SideParty, Member: 0, Command: CmdPickUp}},
+		Round:  Round{Order: []int{0}},
+		Plan:   Planning{BodyActor: 1, Command: CmdCast},
+	}
+	for _, prompt := range []Prompt{PromptSpell, PromptAffect, PromptSpell} {
+		s.Plan.Prompt = prompt
+		got := s.CommandPanel()
+		if len(got) != 1 || got[0].Code != CmdPickUp {
+			t.Fatalf("法術選單 %d 應保留先前命令，實際 %v", prompt, got)
+		}
+	}
+	s.Plan.Prompt = PromptTarget
+	got := s.CommandPanel()
+	if len(got) != 1 || got[0].Code != CmdCast {
+		t.Fatalf("選目標時應顯示施法命令，實際 %v", got)
+	}
+}

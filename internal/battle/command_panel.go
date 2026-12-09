@@ -20,8 +20,13 @@ func (s *State) CommandPanel() []CommandPanelIcon {
 		return nil
 	}
 	command, style, guard := a.Command, a.Style, a.Guard
-	if i == current && s.Plan.Prompt != PromptCommand {
-		command, style, guard = s.Plan.Command, s.Plan.Style, s.Plan.Guard
+	if i == current {
+		switch s.Plan.Prompt {
+		case PromptCommand, PromptSpell, PromptAffect:
+			// 法術及效果清單沿用主指令列原先畫出的命令圖示。
+		default:
+			command, style, guard = s.Plan.Command, s.Plan.Style, s.Plan.Guard
+		}
 	}
 	var out []CommandPanelIcon
 	add := func(label string, x, y, code int) { out = append(out, CommandPanelIcon{label, x, y, code}) }

@@ -41,6 +41,7 @@ ALLOWED_OUTPUT_PARENT = pathlib.PurePosixPath("assets/original-derived-data")
 TEXT_BASE = 128          # 文字格的起點
 SLOT_BYTES = 16
 SLOT_CHARS = 24
+DISPLAY_CHARS = 24       # sub_1B94F 的輸出緩衝區寬度
 # 一則訊息固定 4 格 ＝ 64 byte；原版對話框一次顯示一或兩則（最多八行）。
 SLOTS_PER_MESSAGE = 4
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
@@ -79,7 +80,9 @@ def slot_values(data: bytes, offset: int, count: int) -> list[int]:
     return out
 
 
-def render(values: list[int], capitalise: bool = False) -> tuple[str, list[int]]:
+def render(
+    values: list[int], capitalise: bool = False, *, display_limit: int | None = None
+) -> tuple[str, list[int]]:
     """照 `sub_1B94F` 的語意解一格文字。回傳（文字, 未定的跳脫序列）。
 
     `capitalise` 對應 `sub_1B94F` 的第二個引數：對話走 0（原樣），
@@ -89,6 +92,9 @@ def render(values: list[int], capitalise: bool = False) -> tuple[str, list[int]]
     unknown: list[int] = []
     escaped = capitalise
     for v in values:
+        # sub_1B94F 寫滿 DS:2D50h…2D67h 即停止，後續引號也不再回收空白。
+        if display_limit is not None and len(out) >= display_limit:
+            break
         if v == ESCAPE and not escaped:
             escaped = True
             continue
@@ -124,7 +130,7 @@ def render(values: list[int], capitalise: bool = False) -> tuple[str, list[int]]
         out.append(PLAIN[v])
         out.extend(" " * SPACE_AFTER.get(v, 0))
         escaped = v in OPENS_ESCAPE
-    return "".join(out), unknown
+    return "".join(out[:display_limit]), unknown
 
 
 def building_lines(data: bytes) -> tuple[list[dict], list[dict]]:
@@ -141,8 +147,9 @@ def building_lines(data: bytes) -> tuple[list[dict], list[dict]]:
             continue
         values = slot_values(data, offset, count)
         text, unknown = render(values)
+        display, _ = render(values, display_limit=DISPLAY_CHARS)
         entry = {"slot": slot, "offset": offset, "chars": count,
-                 "text": text, "display": text.rstrip()}
+                 "text": text, "display": display.rstrip()}
         if unknown:
             entry["unknown_escapes"] = unknown
         lines.append(entry)
@@ -227,8 +234,8 @@ def main() -> int:
             "alphabet": {"0": "空白", "1-26": "a-z（跳脫時大寫）",
                          "27": "!＋兩個空白", "28": ",＋一個空白",
                          "29": ".＋兩個空白", "31": "'"},
-            "display_rule": "空白與大小寫都由解碼器 sub_1B94F 決定，"
-                            "text 欄已經是畫面上的樣子；display 只是去掉行尾空白。",
+            "display_rule": "sub_1B94F 在輸出滿 24 字元時停止解碼；display 另去掉行尾空白。"
+                            "text 保留未套輸出上限的解碼文字。",
             "escape": {"code": ESCAPE, "letter": "轉大寫",
                        "27": '"（開頭引號，會吃掉前面的空白）', "28": "原始 byte 1Ch",
                        "29": ":", "30": "-", "31": "?"},

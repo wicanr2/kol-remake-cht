@@ -8,6 +8,35 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/save"
 )
 
+func TestResolveUserPaths(t *testing.T) {
+	resourceDir := t.TempDir()
+	t.Chdir(resourceDir)
+	callerDir := t.TempDir()
+	rel := filepath.Join("存檔 目錄", "隊伍 原檔.json")
+	for _, tc := range []struct {
+		name, launchDir, base string
+	}{
+		{"直接啟動", "", resourceDir},
+		{"非絕對啟動位置", "another-dir", resourceDir},
+		{"AppImage", callerDir, callerDir},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("KOL_LAUNCH_DIR", tc.launchDir)
+			load, save := rel, filepath.Join(callerDir, "save.dat")
+			shot, textLog, empty := filepath.Join("驗收 截圖", "封面.png"), "繪字紀錄.jsonl", ""
+			if err := resolveUserPaths(&load, &save, &shot, &textLog, &empty); err != nil {
+				t.Fatal(err)
+			}
+			if load != filepath.Join(tc.base, rel) || save != filepath.Join(callerDir, "save.dat") || empty != "" {
+				t.Fatalf("load=%q save=%q empty=%q", load, save, empty)
+			}
+			if shot != filepath.Join(tc.base, "驗收 截圖", "封面.png") || textLog != filepath.Join(tc.base, "繪字紀錄.jsonl") {
+				t.Fatalf("shot=%q textLog=%q", shot, textLog)
+			}
+		})
+	}
+}
+
 func TestInteractiveSavePaths(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	p, err := defaultSavePath()

@@ -47,7 +47,7 @@ func TestArmourBattleExitWritesRecordAndCarried(t *testing.T) {
 		for pos, condition := range []byte{32, 200} {
 			raw := make([]byte, 16)
 			raw[0], raw[10], raw[11], raw[15] = 1, 4, condition, 0x20
-			m.Worn[pos] = &town.Good{Name: "ARMOUR", Record: hex.EncodeToString(raw), Condition: int(condition), Encumbrance: 4, Percent: 40}
+			m.Worn[pos] = &town.Good{Index: 17 + pos, Name: "ARMOUR", Record: hex.EncodeToString(raw), Condition: int(condition), Encumbrance: 4, Percent: 40}
 		}
 		bm := battleMember(m)
 		s := battle.NewQuest(&battle.Site{Index: -1, PartyX: []int{0}, PartyY: []int{0}}, []battle.Member{bm}, battle.Monster{}, nil)
@@ -57,7 +57,7 @@ func TestArmourBattleExitWritesRecordAndCarried(t *testing.T) {
 		g := &game{play: &town.Session{Party: []town.Member{m}}}
 		g.writeBattleParty(s)
 		got := g.play.Party[0]
-		if got.Worn[0] != nil || got.Worn[1] == nil || got.Worn[1].Condition != 136 || got.Worn[1].Percent != 40 {
+		if got.Worn[0] != nil || got.Worn[1] == nil || got.Worn[1].Condition != 136 || got.Worn[1].Percent != 40 || got.Worn[1].Index != 18 {
 			t.Fatalf("結局=%v：破損或耐久未回寫：%+v", verdict, got.Worn)
 		}
 		if len(got.Carried) != 17 || got.Carried[7][0] != 0 || got.Carried[8][11] != 136 {
@@ -82,8 +82,8 @@ func TestBattleAdapterPreservesWardAndBelt(t *testing.T) {
 }
 
 func TestBattleExitPreservesInventoryAndWounds(t *testing.T) {
-	weapon := town.Good{Name: "SWORD", Class: 0x21, Price: 78, Condition: 99, Record: "0102030405060708090a0b0c0d0e0f10"}
-	loot := town.Good{Name: "TOKEN", Price: 13, Record: "1102030405060708090a0b0c0d0e0f10"}
+	weapon := town.Good{Index: 21, Name: "SWORD", Class: 0x21, Price: 78, Condition: 99, Record: "0102030405060708090a0b0c0d0e0f10"}
+	loot := town.Good{Index: 12, Name: "TOKEN", Price: 13, Record: "1102030405060708090a0b0c0d0e0f10"}
 	for _, verdict := range []battle.Verdict{battle.VerdictWon, battle.VerdictFled} {
 		member := town.Member{Name: "CHECK", Sheet: &town.Sheet{}, InHand: &weapon}
 		bm := battleMember(member)
@@ -93,7 +93,7 @@ func TestBattleExitPreservesInventoryAndWounds(t *testing.T) {
 		g := &game{play: &town.Session{Party: []town.Member{member}}, quest: &questBattle{state: s}, arenaFighter: -1}
 		g.battleStep()
 		m := g.play.Party[0]
-		if g.quest.state != nil || m.Wounds != 11 || len(m.Backpack) != 1 || m.Backpack[0].Record != loot.Record || m.InHand.Price != weapon.Price || m.InHand.Condition != weapon.Condition || len(m.Carried) != 17 || m.Carried[1][0] != 0x11 {
+		if g.quest.state != nil || m.Wounds != 11 || len(m.Backpack) != 1 || m.Backpack[0] != loot || m.InHand == nil || *m.InHand != weapon || len(m.Carried) != 17 || m.Carried[1][0] != 0x11 {
 			t.Fatalf("戰後未保留完整結果：%+v", m)
 		}
 	}

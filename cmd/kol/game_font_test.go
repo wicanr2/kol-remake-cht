@@ -1,15 +1,166 @@
 package main
 
 import (
-	"github.com/wicanr2/kol-remake-cht/internal/i18n"
+	"encoding/csv"
 	"image"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"unicode/utf8"
 
+	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/wicanr2/kol-remake-cht/internal/battle"
 	"github.com/wicanr2/kol-remake-cht/internal/font"
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
+	"github.com/wicanr2/kol-remake-cht/internal/town"
+	"github.com/wicanr2/kol-remake-cht/internal/ui"
+	"github.com/wicanr2/kol-remake-cht/internal/world"
 )
+
+func TestNextRoundQuestionWithModernFont(t *testing.T) {
+	face, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bank, err := town.LoadUIText("../../assets/original-derived-data/ui-text.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := &battle.State{Stage: battle.StageField}
+	state.Plan.Prompt = battle.PromptNextRound
+	g := &game{quest: &questBattle{state: state, bank: bank}}
+	canvas := ebiten.NewImage(960, 600)
+	t.Cleanup(canvas.Deallocate)
+	if err := g.drawNextRoundQuestion(canvas, face, 3); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestBattleEquipmentTextFitsSupportedFonts(t *testing.T) {
+	f, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	large, err := font.Load("../../assets/original-derived-png/fonts", "book-large")
+	if err != nil {
+		t.Fatal(err)
+	}
+	table, err := i18n.Load("../../docs/i18n/newchar-zh-Hant.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const namesPath = "../../docs/i18n/display-names-zh-Hant.tsv"
+	if err := table.LoadDisplayNames(namesPath); err != nil {
+		t.Fatal(err)
+	}
+	catalogue, err := os.Open(namesPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer catalogue.Close()
+	tsv := csv.NewReader(catalogue)
+	tsv.Comma = '\t'
+	names, err := tsv.ReadAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	g := &game{cjk: f, large: large, strings: table}
+	g.toolbar.prefs = defaultToolbarPreferences()
+	layout := ui.BattleCJKTextLayout()
+	verify := func(area string, row int, text string) {
+		t.Helper()
+		field := layout[area]
+		w, h := f.Measure(text)
+		at := field.Bounds.Min.Add(image.Pt(0, row*field.Step))
+		if box := image.Rect(at.X, at.Y, at.X+w, at.Y+h); !box.In(field.Bounds) {
+			t.Errorf("%s/%s %s %q: %v 超出 %v", table.Language, g.activeGameFont(), area, text, box, field.Bounds)
+		}
+	}
+	for _, language := range []string{"zh-Hant", "en"} {
+		table.Language = language
+		for _, mode := range g.fontModes() {
+			if err := g.setGameFont(mode); err != nil {
+				t.Fatal(err)
+			}
+			verify("equipment_name", 0, strings.Repeat("W", 16))
+			for row, label := range battle.EquipmentLabels {
+				verify("equipment_labels", row, table.T(label))
+			}
+			// 六列共用寬度。最後一列同時檢查靠近彈藥列的高度界線。
+			for _, name := range names[1:] {
+				verify("equipment_values", 5, table.DisplayName(name[1]))
+			}
+			verify("equipment_ammo", 0, table.T("ARROWS:")+"255")
+			verify("equipment_ammo", 0, table.T("BOLTS:")+"255")
+		}
+	}
+}
+
+func TestWorldLabelsFitSupportedFonts(t *testing.T) {
+	cjk, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	large, err := font.Load("../../assets/original-derived-png/fonts", "book-large")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stringsTable, err := i18n.Load("../../docs/i18n/newchar-zh-Hant.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bank, err := town.LoadUIText("../../assets/original-derived-data/ui-text.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	trans, err := loadTranslations("../../docs/i18n/town-zh-Hant.json", "../../docs/i18n/ui-zh-Hant.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	g := &game{cjk: cjk, large: large, strings: stringsTable}
+	g.toolbar.prefs = defaultToolbarPreferences()
+	fields := world.CJKLabelBounds()
+	for _, language := range []string{"zh-Hant", "en"} {
+		stringsTable.Language = language
+		namer := world.BankNamer{Padded: func(index int) string { return bank.RecordPadded(town.BankUI, index) }}
+		if language == "zh-Hant" {
+			namer.Zh = trans.UIRecord
+		}
+		labels := [2][]string{{namer.CampingText()}, nil}
+		for index := range world.TimeNames {
+			labels[0] = append(labels[0], namer.TimeText(index))
+		}
+		for code := range world.TerrainNames {
+			labels[1] = append(labels[1], namer.TerrainText(code))
+		}
+		for _, mode := range g.fontModes() {
+			if err := g.setGameFont(mode); err != nil {
+				t.Fatal(err)
+			}
+			for row, values := range labels {
+				maxWidth, widest := 0, ""
+				field := fields[row]
+				for _, raw := range values {
+					text := strings.TrimSpace(raw)
+					w, h := cjk.Measure(text)
+					x := field.Min.X + (field.Dx()-w)/2
+					box := image.Rect(x, field.Min.Y, x+w, field.Min.Y+h)
+					if text == "" || !box.In(field) {
+						t.Errorf("%s/%s label %q: %v exceeds %v", language, mode, text, box, field)
+					}
+					if w > maxWidth {
+						maxWidth, widest = w, text
+					}
+				}
+				t.Logf("%s/%s row %d: widest %q %d/%d", language, mode, row+1, widest, maxWidth, field.Dx())
+			}
+		}
+	}
+}
 
 func TestGameFontPreferenceMigrationAndReopen(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "toolbar.json")
@@ -133,6 +284,49 @@ func TestGameFontEmbeddedSelectionAndPanelFit(t *testing.T) {
 	}
 	if !desktopDisplay.panel.In(imageForPanel()) {
 		t.Fatal("面板超出最小桌面")
+	}
+}
+
+func TestInnSaveFailureFitsDialogue(t *testing.T) {
+	text := &i18n.Table{Language: "en"}
+	if err := text.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	if line := text.T(town.SaveFailedKey); utf8.RuneCountInString(line) > town.DialogBox.Cells {
+		t.Errorf("英文住宿失敗提示超出原貌的 %d 個字格：%q", town.DialogBox.Cells, line)
+	}
+	f, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	large, err := font.Load("../../assets/original-derived-png/fonts", "book-large")
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := fs.Sub(toolbarFonts, "toolbarfont")
+	if err != nil {
+		t.Fatal(err)
+	}
+	face, err := font.LoadFS(root, "toolbar")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := &game{cjk: f, large: large, strings: text}
+	g.toolbar.prefs, g.toolbar.face = defaultToolbarPreferences(), face
+	l := town.CJKInn
+	width, height := l.DialogX+l.DialogW-1-l.DialogTextX, l.DialogY+l.DialogH-1-l.DialogTextY
+	for _, language := range []string{"en", "zh-Hant"} {
+		text.Language = language
+		line := text.T(town.SaveFailedKey)
+		for _, mode := range g.fontModes() {
+			if err := g.setGameFont(mode); err != nil {
+				t.Fatal(language, mode, err)
+			}
+			w, h := f.Measure(line)
+			if w > width || h > height {
+				t.Errorf("%s/%s：住宿失敗提示 %dx%d 超出 %dx%d", language, mode, w, h, width, height)
+			}
+		}
 	}
 }
 

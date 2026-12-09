@@ -29,8 +29,8 @@ func (c *Clock) ReturnCost(index uint16, movement int, random Rand) (int, bool) 
 // ResumeAfterBattle 只覆寫仍在等待的步行索引；換日及無待處理步行時沒有索引。
 // 呼叫端必須先完成搜刮及清除實際隨機戰鬥狀態（SPEC-011 RE-185／187／195）。
 func (s *Session) ResumeAfterBattle(index uint16) {
-	if s.pendingStepIndex != nil {
-		*s.pendingStepIndex = index
+	if update := s.pendingTimePart; update != nil && update.stepIndex != nil {
+		*update.stepIndex = index
 	}
 	s.ResumeTimePart()
 }

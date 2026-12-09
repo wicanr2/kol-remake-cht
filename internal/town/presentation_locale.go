@@ -108,6 +108,9 @@ func (s *Session) refreshLocaleView(in *Inn) {
 	}
 	if in.ItemPage != nil {
 		in.ItemPage.Rows = s.itemRows()
+		if mark := in.ItemPage.Mark; mark != nil {
+			mark.Slot = s.itemMarkLabel(in.ItemPage.Selected)
+		}
 		if len(in.ItemPage.Note) > 0 {
 			in.ItemPage.Note = nonEmpty(s.uiLines(in.ItemPage.noteRecord))
 		}

@@ -10,28 +10,34 @@
 #   1. 雙弧（arm64 ＋ x86_64）。
 #   2. arm64 必須有 `LC_CODE_SIGNATURE`。ld64 連結 arm64 時會自己補 ad-hoc 簽章，
 #      少了它使用者那邊會看到 `Killed: 9`（x86_64 沒這限制）。
-#   3. 最低系統版本讀得出來。
+#   3. 兩個架構的最低部署目標都是 macOS 11.0。
 #   4. 動態相依只能落在 `/usr/lib/` 與 `/System/Library/`；其他都是連到編譯機。
 #      `otool -L` 對 fat binary 會為每個架構印檔名標頭，所以要先 `lipo -thin`。
 set -euo pipefail
 
 BIN="${1:?用法：verify_macos.sh <binary>}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:20260907}"
-case "$BIN" in /*) REL="${BIN#"$REPO_ROOT"/}" ;; *) REL="$BIN" ;; esac
+IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r2}"
+case "$BIN" in /*) ABS="$BIN" ;; *) ABS="$REPO_ROOT/$BIN" ;; esac
+if [ ! -f "$ABS" ]; then
+  echo "找不到 macOS 執行檔：$ABS" >&2
+  exit 2
+fi
+ABS="$(realpath -- "$ABS")"
 
-exec timeout 300 docker run --rm --network none \
+exec timeout 300 docker run --rm --pull never --network none \
   --memory 2g --cpus 2 --pids-limit 128 \
   --log-opt max-size=10m --log-opt max-file=3 \
-  -u "$(id -u):$(id -g)" -e HOME=/tmp -e "KOL_BIN=$REL" \
-  -v "$REPO_ROOT:/src:ro" -w /src \
+  -u "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$REPO_ROOT,target=/src,readonly" \
+  --mount "type=bind,source=$ABS,target=/input/kol,readonly" -w /src \
   --tmpfs "/tmp:exec,uid=$(id -u),gid=$(id -g),size=512m" \
   "$IMAGE" \
   bash -c '
     set -euo pipefail
     eval "$(osxcross-conf)"
     T=x86_64-apple-$OSXCROSS_TARGET
-    B=/src/$KOL_BIN
+    B=/input/kol
     info=$($T-lipo -info "$B")
     echo "$info"
     for a in arm64 x86_64; do
@@ -50,7 +56,8 @@ exec timeout 300 docker run --rm --network none \
           *) echo "arm64 沒有 LC_CODE_SIGNATURE（使用者會看到 Killed: 9）" >&2; exit 1 ;;
         esac
       fi
-      echo "-- $a $(printf "%s\n" "$load" | grep -m1 minos || echo "（沒有 minos）")"
+      minimum=$(printf "%s\n" "$load" | awk -v "arch=$a" -f /src/tools/verify_macos_target.awk)
+      echo "-- $a macOS $minimum"
       libs=$($T-otool -L /tmp/$a)
       bad=$(printf "%s\n" "$libs" | tail -n +2 | awk "{print \$1}" \
             | grep -vE "^(/usr/lib/|/System/Library/)" || true)

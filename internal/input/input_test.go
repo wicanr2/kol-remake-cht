@@ -35,9 +35,12 @@ func TestRowRect(t *testing.T) {
 // 圖示列是橫的，白框走 `<` `>`。
 func TestCellTokens(t *testing.T) {
 	got := Cell(8, 176, 24, 20, 26, 4, 1).Tokens
-	want := []string{">", ">", ">", "RET"}
+	want := []string{">", ">", ">"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("得到 %v，期望 %v", got, want)
+	}
+	if got := Cell(8, 176, 24, 20, 26, 4, 4).Tokens; !reflect.DeepEqual(got, []string{"RET"}) {
+		t.Fatalf("第二次點選得到 %v，期望確認", got)
 	}
 }
 

@@ -10,6 +10,7 @@ import (
 
 	"github.com/wicanr2/dosgolem/oracle"
 	"github.com/wicanr2/kol-remake-cht/internal/battle"
+	"github.com/wicanr2/kol-remake-cht/internal/rng"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 )
 
@@ -103,8 +104,9 @@ type pickupCase struct {
 	quest     bool // 任務戰鬥（word_34968 = 1）
 	called    bool // 這一場已經喊過 0x113（word_32382 = 1）
 	handFull  bool
-	items     []int // 地上哪幾格有東西；都擺在腳下，第 0 個以外的名字不同
-	questSlot int   // 哪一格是任務物品，-1 表示沒有
+	items     []int // 地上使用的槽；預設在參戰者腳下
+	offsets   map[int]battle.Cell
+	questSlot int // 哪一格是任務物品，-1 表示沒有
 	keys      []byte
 }
 
@@ -116,7 +118,7 @@ func TestQuestPickUpOriginal(t *testing.T) {
 	quest := []byte{0x51, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0x0F}
 	other := []byte{0x52, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5}
 	held := []byte{0x53, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7}
-	const who, x, y = 2, 20, 30
+	const x, y = 20, 30
 	cases := []pickupCase{
 		{name: "任務物品、手空、答 y", quest: true, items: []int{0}, questSlot: 0, keys: []byte{'y'}},
 		{name: "同一場第二次撿到", quest: true, called: true, items: []int{0}, questSlot: 0, keys: []byte{'Y'}},
@@ -127,29 +129,51 @@ func TestQuestPickUpOriginal(t *testing.T) {
 		{name: "隨機遭遇撿到同一件", quest: false, items: []int{0}, questSlot: 0, keys: []byte{'y'}},
 		{name: "腳下沒有東西", quest: true, items: nil, questSlot: -1, keys: nil},
 		{name: "敵人撿", foe: true, quest: true, items: []int{0}, questSlot: 0, keys: nil},
+		{name: "敵人只撿同格的第一件普通物品", foe: true, quest: true, items: []int{1, 4}, questSlot: 4},
+		{name: "敵人再次撿到任務物品", foe: true, quest: true, called: true, items: []int{3}, questSlot: 3},
+		{name: "敵人手上有物品仍撿取", foe: true, quest: true, handFull: true, items: []int{3}, questSlot: 3},
+		{name: "敵人腳下沒有東西", foe: true, quest: true, items: nil, questSlot: -1},
+		{name: "敵人不撿 X 相同、Y 差一格的物品", foe: true, quest: true, items: []int{0}, questSlot: 0,
+			offsets: map[int]battle.Cell{0: {Col: 1}}},
+		{name: "敵人不撿 Y 相同、X 差一格的物品", foe: true, quest: true, items: []int{0}, questSlot: 0,
+			offsets: map[int]battle.Cell{0: {Row: 1}}},
+		{name: "敵人略過前位的鄰格任務物品，撿腳下普通物品", foe: true, quest: true,
+			items: []int{0, 4}, questSlot: 0, offsets: map[int]battle.Cell{0: {Col: 1}}},
 	}
 	for _, c := range cases {
+		cells := func(slot int) (int, int) {
+			offset := c.offsets[slot]
+			return x + offset.Row, y + offset.Col
+		}
 		o.Restore(initial)
+		o.WriteU16(o.IDA(seedLow), 1)
+		o.WriteU16(o.IDA(seedHigh), 0)
 		entry := bridge(o, 4, 0x202D6, 0x2050E)
 		// 原版這一側。
-		o.WriteU16(o.IDA(0x37D2A), who)
-		ar := uint16(actorRecord + who*0x32)
+		who := 2
+		rec := uint16(questRecords + who*0x300)
+		handOffset := uint16(0x30)
 		side := byte(0)
 		if c.foe {
+			who = battle.PartySlots + 1
+			// sub_22296 以怪物索引定位本體，手持位於該記錄 +0x20（RE-162）。
+			rec = uint16(0xCD92 + (who-battle.PartySlots)*0x80)
+			handOffset = 0x20
 			side = 1
 		}
+		o.WriteU16(o.IDA(0x37D2A), uint16(who))
+		ar := uint16(actorRecord + who*0x32)
 		o.WriteU8(o.DS(ar+1), side)
 		o.WriteU8(o.DS(ar+0x1F), x)
 		o.WriteU8(o.DS(ar+0x20), y)
 		o.WriteU8(o.DS(ar+0x25), 0x26)
 		o.WriteU8(o.DS(ar+0x2B), 1)
-		rec := uint16(questRecords + who*0x300)
 		o.WriteU8(o.DS(rec), 1)
 		hand := make([]byte, 16)
 		if c.handFull {
 			hand = held
 		}
-		o.WriteBytes(o.DS(rec+0x30), hand)
+		o.WriteBytes(o.DS(rec+handOffset), hand)
 		o.WriteU16(o.IDA(0x39A48), rec)
 		for i := 0; i < 16; i++ {
 			o.WriteBytes(o.DS(uint16(groundRecord+16*i)), make([]byte, 16))
@@ -161,9 +185,10 @@ func TestQuestPickUpOriginal(t *testing.T) {
 			if i == c.questSlot {
 				item = quest
 			}
+			gx, gy := cells(i)
 			o.WriteBytes(o.DS(uint16(groundRecord+16*i)), item)
-			o.WriteU8(o.DS(uint16(groundX+i)), x)
-			o.WriteU8(o.DS(uint16(groundY+i)), y)
+			o.WriteU8(o.DS(uint16(groundX+i)), byte(gx))
+			o.WriteU8(o.DS(uint16(groundY+i)), byte(gy))
 		}
 		flag := uint16(0)
 		if c.quest {
@@ -194,7 +219,7 @@ func TestQuestPickUpOriginal(t *testing.T) {
 		if _, err := o.Call(entry); err != nil {
 			t.Fatalf("%s：%v", c.name, err)
 		}
-		gotHand := o.Bytes(o.DS(rec+0x30), 16)
+		gotHand := o.Bytes(o.DS(rec+handOffset), 16)
 		gotCmd := int(o.Byte(o.DS(ar + 0x25)))
 		gotPicked := int(o.Byte(o.DS(ar + 0x2B)))
 		gotCalled := o.Word(o.IDA(0x32382))
@@ -204,7 +229,7 @@ func TestQuestPickUpOriginal(t *testing.T) {
 		}
 
 		// remake 這一側：同樣的地上物品、手上狀態與回答。
-		s := &battle.State{Stage: battle.StageField, Actors: make([]battle.Actor, 7),
+		s := &battle.State{Stage: battle.StageField, Actors: make([]battle.Actor, who+1),
 			Party: make([]battle.Member, 6)}
 		site := -1
 		if c.quest {
@@ -220,20 +245,27 @@ func TestQuestPickUpOriginal(t *testing.T) {
 		a.X, a.Y, a.Command, a.PickedUp, a.Member = x, y, 0x26, 1, who
 		if c.foe {
 			a.Side, a.Member = battle.SideMonster, -1
+			a.Unarmed = !c.handFull
 		} else {
 			a.Side = battle.SideParty
 		}
 		if c.handFull {
-			s.Party[who].HasWeapon = true
-			s.Party[who].WeaponName = "HELD"
-			s.Party[who].HandItem = &battle.Item{Name: "HELD", Record: hex.EncodeToString(held)}
+			item := &battle.Item{Name: "HELD", Record: hex.EncodeToString(held)}
+			if c.foe {
+				a.HandItem = item
+			} else {
+				s.Party[who].HasWeapon = true
+				s.Party[who].WeaponName = "HELD"
+				s.Party[who].HandItem = item
+			}
 		}
 		for _, i := range c.items {
 			item := other
 			if i == c.questSlot {
 				item = quest
 			}
-			s.Ground[i] = battle.GroundItem{Name: fmt.Sprintf("ITEM%d", i), X: x, Y: y,
+			gx, gy := cells(i)
+			s.Ground[i] = battle.GroundItem{Name: fmt.Sprintf("ITEM%d", i), X: gx, Y: gy,
 				Item: &battle.Item{Name: fmt.Sprintf("ITEM%d", i), Record: hex.EncodeToString(item)}}
 		}
 		if c.called {
@@ -241,19 +273,24 @@ func TestQuestPickUpOriginal(t *testing.T) {
 			s.QuestItemCall(&battle.Item{Record: hex.EncodeToString(quest)})
 		}
 		var want []int
+		random := rng.NewState(1)
 		if c.foe {
-			if slot := s.GroundUnder(who, 0); slot >= 0 {
-				// 0x113 印完一樣要按一鍵才往下。
-				if out := s.EnemyPickUp(who, slot); out.Message != 0 {
-					want = append(want, out.Message, -1)
-				}
+			a.Head, a.Chest = 10, 10
+			s.Exec.Order = []int{who}
+			out, ok := s.Act(random)
+			if !ok || out.Actor != who || out.Command != battle.CmdPickUp {
+				t.Fatalf("%s：重製版未執行敵人拾取：%+v", c.name, out)
+			}
+			// 0x113 印完一樣要按一鍵才往下。
+			if out.Message != 0 {
+				want = append(want, out.Message, -1)
 			}
 		} else if slot := s.GroundUnder(who, 0); slot >= 0 {
 			want = append(want, battle.FoundItemRecord)
 			s.PickUp = &battle.PickUpAsk{Actor: who, Slot: slot}
 			for _, k := range c.keys {
 				if s.AnswerPickUp(k == 'y' || k == 'Y') {
-					out, _ := s.Act(nil)
+					out, _ := s.Act(random)
 					want = append(want, out.Message)
 					// 執行段一句一個鍵：0x112／0x113 印完要按一鍵才往下。
 					if out.Message != battle.FoundItemRecord {
@@ -265,18 +302,30 @@ func TestQuestPickUpOriginal(t *testing.T) {
 		if fmt.Sprint(said) != fmt.Sprint(want) {
 			t.Fatalf("%s：訊息 原版=%#x remake=%#x", c.name, said, want)
 		}
+		if seedOf(o) != 1 || random.State() != 1 {
+			t.Fatalf("%s：拾取改變了亂數狀態，原版=%d、重製=%d", c.name, seedOf(o), random.State())
+		}
+		heldItem := a.HandItem
 		if !c.foe {
-			remakeHand := make([]byte, 16)
-			if h := s.Party[who].HandItem; h != nil {
-				remakeHand, _ = hex.DecodeString(h.Record)
-			}
-			if !bytes.Equal(gotHand, remakeHand) {
-				t.Fatalf("%s：手上 原版=% x remake=% x", c.name, gotHand, remakeHand)
-			}
+			heldItem = s.Party[who].HandItem
+		}
+		remakeHand := make([]byte, 16)
+		if heldItem != nil {
+			remakeHand, _ = hex.DecodeString(heldItem.Record)
+		}
+		if !bytes.Equal(gotHand, remakeHand) {
+			t.Fatalf("%s：手上 原版=% x remake=% x", c.name, gotHand, remakeHand)
 		}
 		for i, gone := range cleared {
 			if gone != (s.Ground[i].Name == "") {
 				t.Fatalf("%s：地上第 %d 格 原版清掉=%t remake=%q", c.name, i, gone, s.Ground[i].Name)
+			}
+			if !gone {
+				left := s.Ground[i]
+				if o.Byte(o.DS(uint16(groundX+i))) != byte(left.X) || o.Byte(o.DS(uint16(groundY+i))) != byte(left.Y) ||
+					hex.EncodeToString(o.Bytes(o.DS(uint16(groundRecord+16*i)), 16)) != left.Item.Record {
+					t.Fatalf("%s：未拾取的地面第 %d 格未保留位置與完整記錄", c.name, i)
+				}
 			}
 		}
 		if gotCmd != a.Command {

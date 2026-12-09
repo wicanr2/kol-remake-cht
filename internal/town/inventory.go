@@ -1,6 +1,63 @@
 package town
 
-import "encoding/hex"
+import (
+	"encoding/binary"
+	"encoding/hex"
+	"fmt"
+	"strings"
+)
+
+// DecodeCarriedGood 還原 v1 保存的十六位元組物品。第一個 byte 為零時是空槽（RE-170）。
+func DecodeCarriedGood(raw []byte) (*Good, error) {
+	if len(raw) != CarriedStride {
+		return nil, fmt.Errorf("物品記錄長度為 %d，應為 %d", len(raw), CarriedStride)
+	}
+	if raw[0] == 0 {
+		return nil, nil
+	}
+	name := carriedGoodName(raw)
+	if name == "" {
+		return nil, fmt.Errorf("非空物品缺少名稱")
+	}
+	good := goodFromRecord(name, hex.EncodeToString(raw), raw)
+	return &good, nil
+}
+
+// carriedGoodName 依 RE-064 的名稱模式解碼。高四位存字數，其後每五位是一個字碼。
+func carriedGoodName(raw []byte) string {
+	plain := [5]string{"!  ", ", ", ".  ", "", "'"}
+	escaped := [5]string{"\"", ";", ":", "-", "?  "}
+	upper := true
+	var name []byte
+	for i := 0; i < int(raw[0]>>4); i++ {
+		bit := 4 + 5*i
+		code := byte(binary.BigEndian.Uint16(raw[bit/8:])>>(11-bit%8)) & 31
+		switch {
+		case code == 0:
+			name = append(name, ' ')
+			upper = true
+		case code <= 26:
+			letter := 'a' + code - 1
+			if upper {
+				letter = 'A' + code - 1
+			}
+			name = append(name, letter)
+			upper = false
+		case upper:
+			if code == 27 {
+				for len(name) > 0 && name[len(name)-1] == ' ' {
+					name = name[:len(name)-1]
+				}
+			}
+			name = append(name, escaped[code-27]...)
+			upper = code == 31
+		default:
+			name = append(name, plain[code-27]...)
+			upper = code == 27 || code == 29 || code == 30
+		}
+	}
+	return strings.TrimRight(string(name), " ")
+}
 
 // emptyPackSlot 找原版六格中的第一個空位；中間空格不以slice長度判滿。
 func (m Member) emptyPackSlot() int {

@@ -13,6 +13,8 @@ import time
 import numpy as np
 from PIL import Image
 
+from repack_full_variants import program_inputs
+
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--root', type=Path, required=True)
 p.add_argument('--bin', type=Path, required=True)
@@ -49,6 +51,7 @@ def start(name, language=None):
     global proc, stream, logfile, window
     logfile = out / (name + '.log'); stream = logfile.open('w')
     cmd = [str(binary), '-scale', '1', '-seed', '1', '-music', 'off', '-log-input']
+    cmd += ['-text-log', str(out / (name + '-text.jsonl'))]
     if language is not None: cmd += ['-lang', language]
     proc = subprocess.Popen(cmd, cwd=root, env=env, stdout=stream, stderr=stream)
     def visible():
@@ -169,7 +172,33 @@ try:
     key(*(['Down']*names.index('ZyX')),'Return',game=True)
     initial=sha(save)
     original=shot('english-inn')
-    key('F1');shot('english-help');key('Escape')
+    click(745,24);shot('english-help');key('Escape')
+    key('F1');key('Escape')
+    for shortcut in ('F2', 'F3', 'F4'):
+        key(shortcut);key('Escape')
+    click(480,24);click(650,72);shot('english-character-assists')
+    key('Escape');key('Escape')
+    click(820,24)
+    paused_input = logfile.read_text().count('input scene=')
+    key('space')
+    assert logfile.read_text().count('input scene=') == paused_input
+    click(820,24)
+    click(565,24);click(565,24)
+    assert 'display action=music-true' in logfile.read_text()
+    assert 'display action=music-false' in logfile.read_text()
+    click(660,24);key('Right');shot('english-view-fonts');key('Escape')
+    english_text = {json.loads(line)['text'] for line in
+                    (out / 'normal-player-text.jsonl').read_text().splitlines()}
+    required = {
+        'Help F1', 'Shortcuts and toolbar', 'Follow system', 'Game paused', 'Boost characters',
+        'Reset assists', 'Display settings', 'Music On', 'Music Off', 'Original bitmap',
+        'Current font', 'Rounded font', 'IBM Plex Mono', 'Source Serif 4',
+        'Atkinson Next', '80%', '90%', '100%', '110%', '125%', '150%',
+    }
+    assert required <= english_text, f'英文工具列缺少欄位 {sorted(required - english_text)}'
+    assert all(text in {'繁體中文'} or not re.search(r'[\u3400-\u9fff]|\[remake\.|%!', text)
+               for text in english_text), '英文工具列或玩家畫面混入未翻譯文字'
+    checks.append('實際點開說明、角色輔助、暫停、配樂與設定；核對三組下拉與英文文案')
     key('F2'); baseline=state(); before=logfile.read_text().count('input scene=')
     key('space','1')
     assert logfile.read_text().count('input scene=')==before,'下拉輸入穿透'
@@ -205,7 +234,11 @@ try:
     assert [saved['characters'][i]['gold'] for i in (14,15)]==[1440,1440]
     saved_sha=sha(save)
     # 保存英文、HD、粉圓、125%，下一個程序不傳語言或美術。
-    choices(3,4);key('F11');key('greater','Return',game=True)
+    choices(3,4)
+    ready = logfile.read_text().count('toolbar-input-ready')
+    click(365,24)
+    wait(lambda: logfile.read_text().count('toolbar-input-ready') > ready)
+    key('greater','Return',game=True)
     before_reload=shot('saved-character-sheet')
     assert json.loads(prefs.read_text())['graphics']=='hd'
     stop()
@@ -221,7 +254,23 @@ try:
     checks.append('正常住宿只扣一次60、新程序無-load重載、實際開人物頁及雙語往返；四項偏好保存')
     assert 'i18n missing key=' not in logfile.read_text()
     stop()
-    sources={str(f.relative_to(root)):sha(f) for d in ('cmd','internal') for f in sorted((root/d).rglob('*.go'))}
+
+    start('language-override', 'zh-Hant')
+    assert 'interface-language language=zh-Hant explicit=true saved="en"' in logfile.read_text()
+    click(260,24)
+    click(306,67+42)
+    saved_preferences = json.loads(prefs.read_text())
+    assert saved_preferences['text_percent'] == 90
+    assert saved_preferences['language'] == 'en', '字級調整覆寫了已保存的語言'
+    stop()
+    start('language-override-reload')
+    assert 'interface-language language=en explicit=false saved="en"' in logfile.read_text()
+    choices(1,2)
+    assert sha(save) == saved_sha
+    checks.append('命令列語言只套用本次啟動；調整字級保留已保存語言，F2 可改回跟隨系統')
+    stop()
+
+    sources=program_inputs(root)
     receipt=dict(status='PASS',spec='docs/spec/044-english-support.md',binary_sha256=sha(binary),
       verifier_sha256=sha(Path(__file__)),program_inputs=sources,seed=1,checks=checks,actions=actions,
       save_sha256=saved_sha,screenshots={f.name:sha(f) for f in out.glob('*.png')},

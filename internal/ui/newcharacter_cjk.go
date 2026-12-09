@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"image/color"
+	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
 
@@ -144,7 +145,19 @@ func NewCharacterCJK(dst *ebiten.Image, sprites Sprites, f *font.Font,
 			return err
 		}
 		drawScaled(dst, portrait, l.PortraitX, l.PortraitY, s)
-		f.Draw(dst, l.PortraitNameX, l.PortraitNameY, st.Name,
+		nameX := l.PortraitNameX
+		width, _ := f.Measure(st.Name)
+		available := l.PortraitFrameX + l.PortraitFrameW - 2 - nameX
+		if activeHDUI == nil && width > available && strings.TrimSpace(st.Name) != "" {
+			const padding = book.CJKPortraitNamePadding
+			plateWidth := width + 2*padding
+			left := l.PortraitFrameX + l.PortraitFrameW/2 - plateWidth/2
+			height := l.PortraitFrameY + l.PortraitFrameH - l.PortraitDivider
+			fill(dst, left, l.PortraitDivider, plateWidth, height, book.ColourInactive)
+			fill(dst, left+2, l.PortraitDivider+2, plateWidth-4, height-4, book.ColourValue)
+			nameX = left + padding
+		}
+		f.Draw(dst, nameX, l.PortraitNameY, st.Name,
 			book.PageInk.R, book.PageInk.G, book.PageInk.B)
 	}
 	return nil

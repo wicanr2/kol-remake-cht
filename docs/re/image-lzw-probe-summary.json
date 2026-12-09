@@ -3,8 +3,8 @@
   "input_name": "Knights-of-legend.zip",
   "input_sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46",
   "status": "mechanical decode only; dimensions, pixels and palette not validated",
-  "archive_count": 30,
-  "image_count": 1022,
+  "archive_count": 31,
+  "image_count": 1026,
   "records": [
     {
       "name": "Knights-of-legend/AWD1PICS",
@@ -5471,6 +5471,47 @@
           "compressed_bytes": 121,
           "decoded_bytes": 367,
           "decoded_sha256": "d5a24e9086990fbfd329eb9cde2dd3b02ed802898729d4b893ead1732bab6bd6"
+        }
+      ]
+    },
+    {
+      "name": "Knights-of-legend/STEEDS",
+      "outputs": [
+        {
+          "index": 0,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "compressed_offset": 200,
+          "compressed_bytes": 460,
+          "decoded_bytes": 761,
+          "decoded_sha256": "bfe44b84f3134cacc250f51954126a7464307b7b3c48e850979ecbf506eacb40"
+        },
+        {
+          "index": 1,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "compressed_offset": 660,
+          "compressed_bytes": 461,
+          "decoded_bytes": 761,
+          "decoded_sha256": "dc00920b9c42ee0d16422436431993a74e7ba42cf86f6d6e79a68ec5fe35c1f3"
+        },
+        {
+          "index": 2,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "compressed_offset": 1121,
+          "compressed_bytes": 464,
+          "decoded_bytes": 761,
+          "decoded_sha256": "99835363951e9d4290d52ea84684b7ac6d1e4e84a7436fc244841f01f53f27d8"
+        },
+        {
+          "index": 3,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "compressed_offset": 1585,
+          "compressed_bytes": 516,
+          "decoded_bytes": 761,
+          "decoded_sha256": "1929f65936384fbb7c190c9d17bc1f937eaa73f200f1b9e00065173378f4f991"
         }
       ]
     },

@@ -6,6 +6,8 @@ import (
 	"errors"
 	"reflect"
 	"testing"
+
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 )
 
 func forgeCatalogForTest(t *testing.T) *ForgeCatalog {
@@ -35,6 +37,41 @@ func forgeMemberBytes(t *testing.T, m Member) string {
 		t.Fatal(err)
 	}
 	return string(b)
+}
+
+func TestForgePreviewLocalizesCurrencyAndStats(t *testing.T) {
+	words := i18n.English()
+	if err := words.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	const name = "WWWWWWWWWWWWWWWW"
+	s := &Session{
+		Inside:        &Inn{},
+		Party:         []Member{{Name: name, Gold: forgeMaxGold}},
+		ForgeCatalog:  forgeCatalogForTest(t),
+		InterfaceText: words.T,
+	}
+	for _, tc := range []struct {
+		lang, balance, weapon, armour string
+	}{
+		{"en", name + "  GC:16777215", "DMG: 1d8+1  ENC:35", "PRT: 2d6+7  ENC:135"},
+		{"zh-Hant", name + "  金冠：16777215", "傷害：1d8+1  負重：35", "防護：2d6+7  負重：135"},
+	} {
+		words.Language = tc.lang
+		s.startForge()
+		if got := s.Inside.List.Rows[0]; got != tc.balance {
+			t.Fatalf("%s 打造者餘額 %q，預期 %q", tc.lang, got, tc.balance)
+		}
+		s.forge.member, s.forge.stage = 0, "confirm"
+		for index, want := range map[int]string{0: tc.weapon, 5: tc.armour} {
+			s.forge.recipe = index
+			s.refreshService()
+			lines := s.Inside.Service.Lines
+			if got := lines[len(lines)-1]; got != want {
+				t.Fatalf("%s 配方 %d 顯示 %q，預期 %q", tc.lang, index, got, want)
+			}
+		}
+	}
 }
 
 func TestForgeSixRecipesReplaceMaterialAndSyncRecords(t *testing.T) {

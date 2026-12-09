@@ -143,7 +143,8 @@ func drawItemPage(dst *ebiten.Image, sprites Sprites, small, large *font.Font,
 	}
 	if p.Detail != nil {
 		if p.Preview != nil {
-			drawItemIcon(dst, sprites, p.Preview.Name, image.Rect(218, 95, 250, 127))
+			// SPEC-046：320×200 的明細小圖在右上角，底緣貼齊欄位的起點。
+			drawItemIcon(dst, sprites, p.Preview.Name, image.Rect(233, 59, 256, 82))
 		}
 		for _, seg := range p.Detail {
 			cell(dst, f, seg.Col-sc+dc, seg.Row-sr+dr, seg.Text)

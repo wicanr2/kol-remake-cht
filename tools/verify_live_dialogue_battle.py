@@ -51,7 +51,7 @@ def start(name, language='en',load=None,sites=None):
     logfile = out / (name + '.log'); stream = logfile.open('w')
     cmd = [str(binary), '-scale', '1', '-seed', '1', '-music', 'off', '-log-input']
     if language is not None: cmd += ['-lang', language]
-    cmd += ['-graphics','hd','-load',str(load)]
+    cmd += ['-graphics','hd','-load',str(load),'-save',str(out / (name + '-save.json'))]
     if sites is not None:cmd += ['-quest-sites',str(sites)]
     proc = subprocess.Popen(cmd, cwd=root, env=env, stdout=stream, stderr=stream)
     def visible():
@@ -70,6 +70,12 @@ def start(name, language='en',load=None,sites=None):
 
 def key(*keys, game=False, event=False):
     for k in keys:
+        if game:
+            text = logfile.read_text()
+            actions_log = list(re.finditer(r'^display action=(\S+)', text, re.M))
+            if actions_log and actions_log[-1][1] in ('toolbar-back', 'live-back', 'live-choice', 'live-graphics'):
+                offset = actions_log[-1].end()
+                wait(lambda: 'toolbar-input-ready' in logfile.read_text()[offset:])
         before = logfile.read_text().count('input scene=')
         offset = len(logfile.read_text())
         xdo('keydown', '--window', window, k)
@@ -163,8 +169,14 @@ def roundtrip(name,region=None):
     choices(1,0,True)
     zhrow,zhmodel=observe();zh=shot(name+'-zh')
     assert zhmodel==model, name+'：切中文改變規則或亂數'
-    if name=='import-notice':
-        assert np.count_nonzero(np.abs(en[70:300,20:930]-zh[70:300,20:930])>1)>100,'通知本文仍停留在英文'
+    if region:
+        x0,y0,x1,y1=region
+        assert np.count_nonzero(np.abs(en[y0:y1,x0:x1]-zh[y0:y1,x0:x1])>1)>100,name+'：文字區未切換'
+    en_message = ' '.join((before.get('battle') or {}).get('exec_text') or [])
+    if en_message:
+        zh_message = ' '.join((zhrow.get('battle') or {}).get('exec_text') or [])
+        assert not re.search(r'[\u3400-\u9fff]', en_message), (name, en_message)
+        assert re.search(r'[\u3400-\u9fff]', zh_message), (name, zh_message)
     choices(1,1)
     after,againmodel=observe();again=shot(name+'-en-restored')
     assert after==before and againmodel==model,name+'：英文往返沒有恢復同一狀態／訊息'

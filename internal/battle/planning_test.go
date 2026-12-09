@@ -349,6 +349,79 @@ func TestPlanningYesRepeatsLastCommand(t *testing.T) {
 	}
 }
 
+func TestPlanningValidatesPreviousShotBeforeConfirming(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		edit func(*State)
+		want RepeatShotError
+	}{
+		{"相同目標", func(*State) {}, RepeatShotValid},
+		{"彈藥用完", func(s *State) {
+			s.Actors[0].Kind = 0
+			s.Actors[0].ConsumeAmmunition()
+		}, RepeatShotNoAmmo},
+		{"尚未裝填", func(s *State) {
+			s.Actors[0].Flag1D = 0
+			s.Actors[0].Command = CmdLoad
+		}, RepeatShotNotLoaded},
+		{"武器換掉", func(s *State) { s.Actors[0].Weapon.Kind = 6 }, RepeatShotWeaponChanged},
+		{"原敵離開記憶格", func(s *State) {
+			s.Actors[PartySlots].Y++
+		}, RepeatShotInvalidTarget},
+		{"原敵由另一名取代", func(s *State) {
+			s.Actors[PartySlots+1] = s.Actors[PartySlots]
+			s.Actors[PartySlots].Y--
+		}, RepeatShotInvalidTarget},
+		{"射線被牆擋住", func(s *State) {
+			a := s.Actors[0]
+			s.Field.Tiles[a.X*FieldSide+(a.Y-2)] = 0x29
+		}, RepeatShotInvalidTarget},
+		{"射手移出射程", func(s *State) { s.Actors[0].Y++ }, RepeatShotInvalidTarget},
+		{"關閉時沿用既有確認", func(s *State) {
+			s.Plan.ValidateRepeatShot = false
+			s.Actors[PartySlots].Y--
+		}, RepeatShotValid},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			s := planningState(Member{HasWeapon: true, Weapon: Weapon{Kind: 1, Code: 1}})
+			a := &s.Actors[0]
+			a.Flag1D = 1
+			s.BeginTurn()
+			s.Actors[PartySlots] = Actor{Side: SideMonster, X: a.X, Y: a.Y - 4, Head: 10, Chest: 10}
+			selectIcon(t, s, CmdMissile)
+			s.Choose()
+			s.MoveCursor(4, 0, true)
+			if !commitThenYes(t, s) {
+				t.Fatal("未確認上一輪的射擊")
+			}
+			previousCell := s.Plan.Memo[0]
+			s.Round.Number++
+			s.Round.Turn = 0
+			s.Plan.ValidateRepeatShot = true
+			c.edit(s)
+			s.BeginTurn()
+			ammo := a.Kind
+			done := s.Choose()
+			if done != (c.want == RepeatShotValid) || s.Plan.RepeatShotError != c.want {
+				t.Fatalf("完成規劃 %t，失效原因 %d，預期 %d", done, s.Plan.RepeatShotError, c.want)
+			}
+			if a.Kind != ammo || s.Plan.Memo[0] != previousCell {
+				t.Fatal("規劃確認改變了彈藥或射擊格")
+			}
+			if !done {
+				if s.Current() != 0 || s.Plan.Prompt != PromptCommand {
+					t.Fatal("失效指令應保留原隊員的指令列")
+				}
+				selectIcon(t, s, CmdRest)
+				s.Choose()
+				if !s.Choose() || a.Command != CmdRest {
+					t.Fatal("重新選擇指令後無法確認")
+				}
+			}
+		})
+	}
+}
+
 // RE-171：主指令摘要不依格上有人與否，人物條件只控制合成暫存重建。
 func TestPlanningSummaryMarksTarget(t *testing.T) {
 	s := planningState(Member{Name: "Poontang", HasWeapon: true, Weapon: Weapon{Kind: 0x20, Code: 1}})

@@ -14,6 +14,8 @@ import tarfile
 import tempfile
 import zipfile
 
+from make_macos_icon import make_icns, verify_bundle_icon
+
 SRC, OUT = Path('/src'), Path('/out')
 VERSION = None  # 必須由 --version 指定，拒絕覆寫既有版本。
 LIMITS = '''本版包含13類圖形與操作介面的手繪HD、四首原創配樂及遊戲內 EGA／HD 切換。
@@ -291,7 +293,7 @@ exec "$HERE/usr/bin/kol" "$@"
                 shutil.copytree(base, res, ignore=shutil.ignore_patterns('kol', 'kol.exe', 'kol-macos', '*.AppImage', '*.zip'))
                 copy(base / 'kol-macos', mac / 'MacOS/kol')
                 (mac / 'MacOS/kol').chmod(0o755)
-                run(['convert', str(icon), str(res / 'kol.icns')])
+                make_icns(icon, res / 'kol.icns')
                 (mac / 'Info.plist').write_bytes(plistlib.dumps(dict(
                     CFBundleName='武士傳說', CFBundleDisplayName='武士傳說', CFBundleExecutable='kol',
                     CFBundleIdentifier='tw.wicanr2.kol-remake-cht', CFBundleVersion=VERSION[2:].split('-')[0],
@@ -402,8 +404,10 @@ def verify():
                         assert content.startswith(b'\xef\xbb\xbf') and b'\r\n' in content
                 if platform.startswith('macos'):
                     assert (z.getinfo(exe).external_attr >> 16) & 0o111
-                    plist = plistlib.loads(z.read(next(n for n in names if n.endswith('/Info.plist'))))
+                    contents = exe.removesuffix('MacOS/kol')
+                    plist = plistlib.loads(z.read(contents + 'Info.plist'))
                     assert plist['KOLReleaseVersion'] == VERSION
+                    verify_bundle_icon(plist, z.read(contents + 'Resources/kol.icns'))
                 if bundle == 'release':
                     assert not any('/assets/' in n for n in names), 'release leaked assets'
                     assert not any('/docs/manual/' in n for n in names), 'release leaked manual'

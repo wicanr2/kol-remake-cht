@@ -12,6 +12,8 @@ import tempfile
 import zipfile
 
 import repack_full_variants as full
+from make_macos_icon import make_icns
+from verify_packages import verify_macos_app
 
 ROOT = Path('/src')
 VERSION = 'v.1.0.5-20261018'
@@ -129,12 +131,14 @@ def assemble(out, work):
                         CFBundleShortVersionString='1.0.5', KOLReleaseVersion=VERSION,
                         CFBundlePackageType='APPL', CFBundleIconFile='kol',
                         LSMinimumSystemVersion='11.0', NSHighResolutionCapable=True)))
-                    full.run(['convert', icon, base / 'kol.icns'])
+                    make_icns(icon, base / 'kol.icns')
                 elif platform == 'linux-x86_64':
                     (base / 'usr/bin').mkdir(parents=True)
                     shutil.copy2(work / binary, base / 'usr/bin/kol')
                     (base / 'AppRun').write_text('''#!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
+KOL_LAUNCH_DIR="$(pwd -P)" || exit 1
+export KOL_LAUNCH_DIR
 if [ -n "${KOL_DATA_DIR:-}" ]; then cd "$KOL_DATA_DIR" || exit 1; else cd "$HERE" || exit 1; fi
 exec "$HERE/usr/bin/kol" "$@"
 ''')
@@ -200,16 +204,14 @@ def verify(out, work):
             else:
                 with zipfile.ZipFile(package) as z:
                     assert z.testzip() is None
-                    z.extractall(dest)
                     if row['platform'] == 'macos-universal':
-                        exe = next(n for n in z.namelist() if n.endswith('/Contents/MacOS/kol'))
-                        assert (z.getinfo(exe).external_attr >> 16) & 0o111
+                        plist = verify_macos_app(z, package.stem)
+                        assert plist['KOLReleaseVersion'] == VERSION
+                    z.extractall(dest)
                 staged = next(dest.iterdir())
                 if row['platform'] == 'macos-universal':
                     base = staged / '武士傳說.app/Contents/Resources'
                     executable = staged / '武士傳說.app/Contents/MacOS/kol'
-                    plist = plistlib.loads((staged / '武士傳說.app/Contents/Info.plist').read_bytes())
-                    assert plist['KOLReleaseVersion'] == VERSION and plist['LSMinimumSystemVersion'] == '11.0'
                 else:
                     base, executable = staged, staged / 'kol.exe'
             assert full.sha(executable) == inputs['binaries'][row['platform']]['sha256']
@@ -292,7 +294,7 @@ def finish(out, work):
         windows_real_machine=False, macos_real_machine=False, original_parity_claimed=False,
         upload_allowlist=[Path(r['path']).name for r in packages]+['SHA256SUMS.txt'],
         rights='公開只上傳六個無素材引擎包及SHA256SUMS.txt；完整版與影片留本機。',
-        tool_sha256={n:full.sha(ROOT/'tools'/n) for n in ('pack_release_variants.py','verify_full_variants_runtime.py','repack_full_variants.py')})
+        tool_sha256={n:full.sha(ROOT/'tools'/n) for n in ('pack_release_variants.py','verify_full_variants_runtime.py','repack_full_variants.py','make_macos_icon.py','verify_packages.py')})
     receipt['attachments'] = {str(p.relative_to(work)): dict(size=p.stat().st_size, sha256=full.sha(p))
                               for p in sorted(work.rglob('*')) if p.is_file() and p.name != 'receipt.json'}
     write(work / 'receipt.json', receipt)

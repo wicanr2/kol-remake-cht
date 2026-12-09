@@ -258,11 +258,13 @@ func WorldCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 			}
 		}
 	}
+	labelBounds := world.CJKLabelBounds()
 	for i, line := range labelLines {
 		text := strings.TrimSpace(line)
-		w, _ := f.Measure(text)
-		x := l.LabelX + (l.LabelW-w)/2
-		f.Draw(dst, x, l.LabelTextY+i*l.LabelStep, text,
+		w, _ := fixedGridCellSize(dst, f, text)
+		bounds := labelBounds[i]
+		x := bounds.Min.X + (bounds.Dx()-w)/2
+		f.Draw(dst, x, bounds.Min.Y, text,
 			town.ColourText[0], town.ColourText[1], town.ColourText[2])
 	}
 
@@ -340,20 +342,28 @@ func worldPromptParagraph(t Translator, lines []string) string {
 	return en
 }
 
+func worldPromptParagraphs(t Translator, q *world.Prompt) []string {
+	paragraphs := []string{worldPromptParagraph(t, q.Lines)}
+	if q.Ask != "" {
+		paragraphs = append(paragraphs, "", worldPromptParagraph(t, []string{q.Ask}))
+	}
+	return paragraphs
+}
+
 // worldPromptCJKLines 使用原提示框的內縮與倍率，依實際字模重新換行。
 // 正式 catalog 必須完整放入；拒絕溢出，不依賴畫布裁切吞掉敘述或問句。
-func worldPromptCJKLines(f *font.Font, t Translator, q *world.Prompt) ([]string, int, error) {
+func worldPromptCJKLines(f *font.Font, paragraphs []string) ([]string, int, error) {
 	sc := world.CJK.Scale
 	b, p := world.PromptBox, world.PromptText
 	width := (b.X + b.Width - 8 - p.X) * sc
-	body := rewrapCJK(f, []string{worldPromptParagraph(t, q.Lines)}, plainTranslator{}, width)
+	body := wrapCJKParagraph(f, paragraphs[0], width)
 	if len(body) > 8 {
 		return nil, 0, fmt.Errorf("世界提示敘述超出八列")
 	}
 	lines := append([]string(nil), body...)
-	if q.Ask != "" {
+	if len(paragraphs) > 1 {
 		lines = append(lines, "")
-		lines = append(lines, rewrapCJK(f, []string{worldPromptParagraph(t, []string{q.Ask})}, plainTranslator{}, width)...)
+		lines = append(lines, wrapCJKParagraph(f, paragraphs[2], width)...)
 	}
 	_, height := f.Measure("M")
 	bottom := (b.Y + b.Height - 8) * sc
@@ -366,22 +376,20 @@ func worldPromptCJKLines(f *font.Font, t Translator, q *world.Prompt) ([]string,
 	return lines, width, nil
 }
 
-type plainTranslator struct{}
-
-func (plainTranslator) T(text string) string { return text }
-
 func drawWorldPromptCJK(dst *ebiten.Image, f *font.Font, t Translator, sess *world.Session) error {
 	if sess == nil || sess.Prompt == nil {
 		return nil
 	}
-	lines, _, err := worldPromptCJKLines(f, t, sess.Prompt)
+	paragraphs := worldPromptParagraphs(t, sess.Prompt)
+	lines, _, err := worldPromptCJKLines(f, paragraphs)
 	if err != nil {
 		return err
 	}
 	sc := world.CJK.Scale
 	b, p := world.PromptBox, world.PromptText
 	drawBattleBoxCJK(dst, b.X, b.Y, b.Width, b.Height, sc)
-	if drawReadingSized(dst, f, t, lines, image.Rect(p.X*sc, p.Y*sc, (b.X+b.Width-4)*sc, (b.Y+b.Height-4)*sc)) {
+	// 依新字級重排原段落，避免把預設版面的換行誤當成字間空格。
+	if drawReadingSized(dst, f, t, paragraphs, image.Rect(p.X*sc, p.Y*sc, (b.X+b.Width-4)*sc, (b.Y+b.Height-4)*sc)) {
 		return nil
 	}
 	for i, line := range lines {

@@ -149,11 +149,13 @@ func TestSpellListMouseCancelsBothLayers(t *testing.T) {
 		}
 		b := town.IconBar
 		for _, want := range []battle.Prompt{battle.PromptSpell, battle.PromptCommand} {
-			keys := input.Hit(battleTargets(s, cjk), (b.X+b.Step+1)*scale, (b.Y+1)*scale, "")
-			if len(keys) == 0 {
-				t.Fatal("取消圖示沒有點擊區域")
+			before := s.Plan.Prompt
+			x, y := (b.X+b.Step+1)*scale, (b.Y+1)*scale
+			spellListKeys(t, g, s, input.Hit(battleTargets(s, cjk), x, y, "")...)
+			if s.Plan.Prompt != before || s.Plan.Selected != 1 {
+				t.Fatalf("中文=%v：第一次應只選取取消圖示", cjk)
 			}
-			spellListKeys(t, g, s, keys...)
+			spellListKeys(t, g, s, input.Hit(battleTargets(s, cjk), x, y, "")...)
 			if s.Plan.Prompt != want {
 				t.Fatalf("中文=%v：取消到%d，期望%d", cjk, s.Plan.Prompt, want)
 			}

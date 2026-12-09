@@ -282,6 +282,11 @@ func Read(path string) (*Save, error) {
 	if err != nil {
 		return nil, fmt.Errorf("讀取存檔失敗：%w", err)
 	}
+	return Decode(body)
+}
+
+// Decode 讀取並驗證存檔內容。匯入時可用同一份 bytes 核對來源雜湊。
+func Decode(body []byte) (*Save, error) {
 	out, err := decodeSave(body)
 	if err != nil {
 		return nil, fmt.Errorf("解析存檔失敗：%w", err)
@@ -295,6 +300,15 @@ func Read(path string) (*Save, error) {
 // Write 原子寫入：先寫同目錄的暫存檔再 rename。中途失敗不會留下半個存檔，
 // 也不會把既有的存檔改成壞的。
 func Write(path string, s *Save) error {
+	return write(path, s, os.Rename)
+}
+
+// WriteNew 以硬連結原子建立完整存檔。目的地已存在時保留原檔。
+func WriteNew(path string, s *Save) error {
+	return write(path, s, os.Link)
+}
+
+func write(path string, s *Save, publish func(string, string) error) error {
 	if err := s.Validate(); err != nil {
 		return err
 	}
@@ -303,6 +317,16 @@ func Write(path string, s *Save) error {
 		return fmt.Errorf("序列化存檔失敗：%w", err)
 	}
 	body = append(body, '\n')
+	return writeFile(path, body, publish)
+}
+
+// WriteCheckpoint writes a separately versioned checkpoint using the same
+// transaction as the regular save.
+func WriteCheckpoint(path string, body []byte) error {
+	return writeFile(path, body, os.Rename)
+}
+
+func writeFile(path string, body []byte, publish func(string, string) error) error {
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("建立存檔目錄失敗：%w", err)
@@ -312,22 +336,19 @@ func Write(path string, s *Save) error {
 		return fmt.Errorf("建立暫存檔失敗：%w", err)
 	}
 	name := tmp.Name()
+	defer os.Remove(name)
 	if _, err := tmp.Write(body); err != nil {
 		tmp.Close()
-		os.Remove(name)
 		return fmt.Errorf("寫入暫存檔失敗：%w", err)
 	}
 	if err := tmp.Sync(); err != nil {
 		tmp.Close()
-		os.Remove(name)
 		return fmt.Errorf("同步暫存檔失敗：%w", err)
 	}
 	if err := tmp.Close(); err != nil {
-		os.Remove(name)
 		return fmt.Errorf("關閉暫存檔失敗：%w", err)
 	}
-	if err := os.Rename(name, path); err != nil {
-		os.Remove(name)
+	if err := publish(name, path); err != nil {
 		return fmt.Errorf("換上存檔失敗：%w", err)
 	}
 	return nil

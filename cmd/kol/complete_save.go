@@ -5,11 +5,62 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+
 	"github.com/wicanr2/kol-remake-cht/internal/roster"
 	"github.com/wicanr2/kol-remake-cht/internal/save"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 	"github.com/wicanr2/kol-remake-cht/internal/world"
 )
+
+// overlayLegacyInventory 以 v1 已保存的格子覆蓋原始名冊預設值（SPEC-023）。
+func overlayLegacyInventory(m *town.Member, defaults [][]byte, legacy []string) error {
+	if len(legacy) == 0 {
+		return nil
+	}
+	var carried [1 + town.BackpackSlots + town.WornSlots][]byte
+	if len(legacy) > len(carried) {
+		return fmt.Errorf("%s 的物品欄位超出 %d 格", m.Name, len(carried))
+	}
+	copy(carried[:], defaults)
+	restored := *m
+	var pack [town.BackpackSlots]town.Good
+	copy(pack[:], restored.Backpack)
+	for slot, row := range legacy {
+		raw, err := hex.DecodeString(row)
+		if err != nil {
+			return fmt.Errorf("%s 的物品欄位 %d 不是十六進位：%w", m.Name, slot, err)
+		}
+		// v1 從 nil 切片寫出的空槽是空字串。
+		if row == "" {
+			raw = make([]byte, town.CarriedStride)
+		}
+		good, err := town.DecodeCarriedGood(raw)
+		if err != nil {
+			return fmt.Errorf("%s 的物品欄位 %d：%w", m.Name, slot, err)
+		}
+		carried[slot] = raw
+		switch {
+		case slot == 0:
+			restored.InHand = good
+		case slot <= town.BackpackSlots:
+			pack[slot-1] = town.Good{}
+			if good != nil {
+				pack[slot-1] = *good
+			}
+		default:
+			restored.Worn[slot-1-town.BackpackSlots] = good
+		}
+	}
+	last := len(pack)
+	for last > 0 && pack[last-1].Name == "" {
+		last--
+	}
+	restored.Backpack = pack[:last]
+	restored.Carried = carried[:]
+	restored.SyncCarried()
+	*m = restored
+	return nil
+}
 
 func savedCharacter(m town.Member) (*save.Character, error) {
 	raw, err := json.Marshal(m)

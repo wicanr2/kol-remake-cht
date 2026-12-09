@@ -2,8 +2,8 @@
 
 - 狀態：`READY`
 - 日期：2026-09-01
-- 母體：`docs/re/image-asset-inventory.json` 的 30 個邏輯 archive、1,022 個 payload
-- 適用範圍：固定原版 ZIP 的 EGA `PICS`；不含 PCGA／HERC、無副檔名固定記錄表或玩法資料
+- 母體：`docs/re/image-asset-inventory.json` 的 31 個邏輯 archive、1,026 個 payload
+- 適用範圍：固定原版 ZIP 的 EGA 專用圖片容器，含馬廄的 `STEEDS.0`。八組城鎮混合資料容器、無副檔名固定記錄表及 PCGA／HERC 各循其規格。
 
 本表是 SPEC-002 的完整 EGA 母體，不是 production manifest。`已證實來源` 表示來源
 payload 已有足夠契約；多筆彩圖／遮罩可合成一張 runtime PNG，所以不必等於 PNG 數。
@@ -31,6 +31,7 @@ payload 已有足夠契約；多筆彩圖／遮罩可合成一張 runtime PNG，
 | SET1PICS | 6 | 6 | 0 | 0 | 6 | direct color | `title-set-face-ega-visual-probe.json` |
 | SET2PICS | 6 | 6 | 0 | 0 | 6 | direct color | `title-set-face-ega-visual-probe.json` |
 | SHLDPICS | 8 | 8 | 0 | 0 | 4 | color＋AND-mask | `shldpics-ega-visual-probe.json` |
+| STEEDS | 4 | 4 | 0 | 0 | 4 | 40×38 EGA 彩圖，取每筆解碼後前 760 bytes | `steeds-ega-visual-probe.json` |
 | TORPICS | 108 | 108 | 0 | 0 | 54 | color＋AND-mask | `bodypics-ega-visual-probe.json` |
 | TWN0PICS | 25 | 25 | 0 | 0 | 25 | direct color | `twn-archives-ega-visual-probe.json` |
 | TWN1PICS | 34 | 33 | 0 | 1 | 33 | 圖號 0 color＋共享 mask | `twn-archives-ega-visual-probe.json` |
@@ -42,7 +43,7 @@ payload 已有足夠契約；多筆彩圖／遮罩可合成一張 runtime PNG，
 | TWN7PICS | 46 | 45 | 0 | 1 | 45 | 圖號 0 color＋共享 mask | `twn-archives-ega-visual-probe.json` |
 | WEAPPICS | 56 | 56 | 0 | 0 | 28 | color＋AND-mask | `weappics-ega-visual-probe.json` |
 | WEATPICS | 18 | 18 | 0 | 0 | 18 | 三層 data PNG；另可重生六張 preview | `koltown-weatpics-layered-visual-probe.json` |
-| **總計** | **1,022** | **996** | **0** | **26** | **752** |  |  |
+| **總計** | **1,026** | **1,000** | **0** | **26** | **756** |  |  |
 
 ## 來源關閉狀態
 
@@ -53,16 +54,17 @@ payload 已有足夠契約；多筆彩圖／遮罩可合成一張 runtime PNG，
 
 - `KOLMPICS`：12 筆一-byte placeholder。
 - `KOLPICS`：6 筆一-byte placeholder。
-- `MISCPICS`：1 筆一-byte placeholder。
+- `MISCPICS`：圖號 2 為一-byte placeholder。
 - `TWN1PICS` 至 `TWN7PICS`：各 1 筆圖號 1 placeholder，共 7 筆。
 
 ## 升級條件
 
-- 本表的 archive 名稱、payload 數與總和必須由 verifier 對清冊重算，禁止手工漂移。
+- `tools/verify_ega_extraction_set.py` 核對本表、清冊及正式抽取計畫的 archive 集合，並重算來源及輸出總量。來源分卷界線錯誤時拒絕交付。
+- `tools/extract_ega_assets.py` 檢查各圖片容器的計畫索引及八個城鎮的地圖索引。索引須完整、唯一且落在原有範圍，彩圖也須對到該圖組的遮罩。固定原版 ZIP 中的 26 筆非圖片來源解碼後均為單一 `0x66` 位元組。計畫略過圖片時須通過此檢查。[反例與重生收據](../verification/local/issue-22-plan-coverage-20261208/receipt.json)
 - 待證實來源降為 0，或由使用者明確縮小 extraction set 並接受排除，才可通過
   「每種預定輸出格式皆有已證實契約」的 READY gate。
 - 顯示 theme 已由使用者於 2026-09-01 決定為首版 EGA-only；本表即首版 extraction set，
   CGA／Hercules 若日後納入必須另立母體與 gate。
 - production 抽取器必須原子化輸出、寫 manifest、重讀 PNG 並執行權利 deny-list。
-  `tools/extract_ega_assets.py` 已滿足這些條件並產出全部 752 個 PNG 單位，逐張與
+  `tools/extract_ega_assets.py` 已產出全部 756 個 PNG 單位，逐張與
   visual probe 紀錄的 SHA-256 相符。

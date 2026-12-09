@@ -12,6 +12,17 @@ type ServicePage struct {
 	Preview *Good    `json:"preview,omitempty"`
 }
 
+// ServiceLayout 供打造與領料頁繪圖及清單命中共用。座標以 320×200 畫布計。
+var ServiceLayout = struct {
+	Panel     Box
+	TitleY    int
+	ListWidth int
+	Preview   Rect
+}{
+	Panel:  Box{X: 12, Y: 60, Width: 296, Height: 108, TextX: 20, TextY: 78, LineStep: 10},
+	TitleY: 64, ListWidth: 224, Preview: Rect{258, 100, 297, 139},
+}
+
 type forgeFlow struct {
 	stage                        string
 	cursor, member, recipe, slot int
@@ -99,7 +110,7 @@ func (s *Session) refreshService() {
 			page.Lines = []string{s.serviceWord("choose_crafter")}
 			rows := make([]string, len(s.Party))
 			for i, m := range s.Party {
-				rows[i] = fmt.Sprintf("%s  GC:%d", m.Name, m.Gold)
+				rows[i] = s.serviceWord("crafter_balance", m.Name, m.Gold)
 			}
 			s.serviceList(rows, f.cursor)
 			s.serviceIcons([]int{IconYes, IconUTurn})
@@ -118,11 +129,12 @@ func (s *Session) refreshService() {
 			material, _ := s.ForgeCatalog.Material(r.Material)
 			page.Preview = &r.Result
 			page.Lines = []string{s.serviceWord("crafter", s.Party[f.member].Name), s.serviceName(r.Result.Name), s.serviceWord("material", s.serviceName(material.Name)), s.serviceWord("fee", r.Fee), s.serviceWord("gold", s.Party[f.member].Gold)}
-			stat := "PRT"
+			stat := "protection_stats"
 			if r.Result.Damage {
-				stat = "DMG"
+				stat = "damage_stats"
 			}
-			page.Lines = append(page.Lines, fmt.Sprintf("%s: %dd%d%+d  ENC:%d", stat, r.Result.Dice.Count, r.Result.Dice.Sides, r.Result.Dice.Bonus, r.Result.Encumbrance))
+			dice := fmt.Sprintf("%dd%d%+d", r.Result.Dice.Count, r.Result.Dice.Sides, r.Result.Dice.Bonus)
+			page.Lines = append(page.Lines, s.serviceWord(stat, dice, r.Result.Encumbrance))
 			if f.stage == "result" {
 				page.Lines = []string{s.serviceWord(f.problem), s.serviceName(r.Result.Name)}
 			}

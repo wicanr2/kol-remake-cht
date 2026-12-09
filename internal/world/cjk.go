@@ -1,5 +1,7 @@
 package world
 
+import "image"
+
 // 野外畫面的中文模式版面。與城鎮的中文版面一樣是 remake 自訂的（不對拍）：
 // 素材放大三倍（`book.CJKScale`），左欄由上而下是日期框、天候圖、時段／地形標籤，
 // 右邊是地圖視窗。左欄的框比原版高——英文版面把標籤擠在 67×15 裡，中文一行要 18 px。
@@ -35,4 +37,15 @@ var CJK = struct {
 	MarkerSide: 6,
 	IconX:      96, IconY: 522, IconStep: 96, IconW: 72, IconH: 66,
 	Scale: 3,
+}
+
+// CJKLabelBounds 回報左欄兩行文字的安全矩形，供繪製及版面驗收。
+func CJKLabelBounds() [2]image.Rectangle {
+	l := CJK
+	left, right := l.LabelX+1, l.LabelX+l.LabelW-1
+	secondY := l.LabelTextY + l.LabelStep
+	return [2]image.Rectangle{
+		image.Rect(left, l.LabelTextY, right, secondY),
+		image.Rect(left, secondY, right, l.LabelY+l.LabelH-1),
+	}
 }

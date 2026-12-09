@@ -7,13 +7,15 @@ import json
 import re
 from pathlib import Path
 
+from extract_ega_assets import FAMILIES
+
 
 ROW = re.compile(
-    r"^\| (?P<name>[A-Z0-9]+PICS) \| (?P<payload>[0-9,]+) \| "
+    r"^\| (?P<name>[A-Z0-9]+) \| (?P<payload>[0-9,]+) \| "
     r"(?P<confirmed>[0-9,]+) \| (?P<pending>[0-9,]+) \| "
     r"(?P<non_image>[0-9,]+) \| (?P<png>[0-9,]+) \|"
 )
-EXPECTED_TOTALS = (1022, 996, 0, 26, 752)
+EXPECTED_TOTALS = (1026, 1000, 0, 26, 756)
 
 
 def number(value: str) -> int:
@@ -27,10 +29,19 @@ def main() -> None:
     args = parser.parse_args()
 
     inventory = json.loads(args.inventory.read_text(encoding="utf-8"))
-    archives = {
-        record["root_name"].rsplit("/", 1)[-1]: record["count"]
-        for record in inventory["logical_archives"]
-    }
+    archives = {}
+    for record in inventory["logical_archives"]:
+        name = record["root_name"].rsplit("/", 1)[-1]
+        if name in archives:
+            raise SystemExit(f"重複清冊 archive：{name}")
+        if not record["all_payload_bounds_valid"]:
+            raise SystemExit(f"{name} 的分卷界線不符")
+        archives[name] = record["count"]
+    planned = {family["archive"] for family in FAMILIES}
+    if archives.keys() != planned:
+        missing = sorted(planned - archives.keys())
+        extra = sorted(archives.keys() - planned)
+        raise SystemExit(f"清冊與正式抽取計畫的 archive 集合不符：missing={missing} extra={extra}")
     rows: dict[str, tuple[int, int, int, int, int]] = {}
     for line in args.extraction_set.read_text(encoding="utf-8").splitlines():
         match = ROW.match(line)

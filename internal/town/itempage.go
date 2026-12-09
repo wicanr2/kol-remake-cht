@@ -631,6 +631,10 @@ func (m ItemMark) SkillX() int {
 	return (m.X/CellWidth + 8) * CellWidth
 }
 
+func (s *Session) itemMarkLabel(row int) string {
+	return strings.ToUpper(s.uiRecord(SlotNameRecord+min(row, SlotNameLast))) + ":"
+}
+
 // refreshItemMark 重算左上角那個小框。位置來自版面表裡「那個部位在立繪上的高度」。
 func (s *Session) refreshItemMark() {
 	if !s.ShowingItemPage() {
@@ -655,12 +659,8 @@ func (s *Session) refreshItemMark() {
 	if p.Selected == WornSlots {
 		x = MarkWeapon
 	}
-	name := p.Selected
-	if name > SlotNameLast {
-		name = SlotNameLast
-	}
 	mark := &ItemMark{X: x, Y: s.Portraits.SlotMarks[race][p.Selected],
-		Slot: strings.ToUpper(s.uiRecord(SlotNameRecord+name)) + ":"}
+		Slot: s.itemMarkLabel(p.Selected)}
 	if g := m.itemAt(p.Selected); g != nil {
 		mark.Name = strings.ToUpper(g.Name)
 		mark.Weight = g.Encumbrance

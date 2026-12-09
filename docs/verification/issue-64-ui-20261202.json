@@ -1,0 +1,35 @@
+{
+  "schema": "kol-ui-issue-verification-v1",
+  "issue": 64,
+  "date": "2026-12-02",
+  "checks": [
+    {
+      "id": "spell-list",
+      "evidence": "docs/verification/local/issue-64-native-20261202/aligned-receipt.json",
+      "result": "法術、正面、負面及返回四張英文原貌畫格。左下命令圖示修正前各差 181 像素，修正後只剩原版滑鼠 67 像素。"
+    },
+    {
+      "id": "spoils",
+      "evidence": "docs/verification/local/issue-64-native-20261202/aligned-receipt.json",
+      "result": "Olear 與 Theodoric 的 War Hammer 戰利品及領取人兩頁。領取人只差原版滑鼠 67 像素，戰利品另含依 SPEC-046 新增的物品圖示 133 像素。"
+    },
+    {
+      "id": "target-ring",
+      "evidence": "docs/verification/battle-target-cursor-20261001/remake-receipt.json",
+      "result": "52 個原版圓環及 104 個重製倍率框同相位逐像素相同。"
+    },
+    {
+      "id": "target-cursor",
+      "evidence": "docs/verification/battle-target-cursor-20261001/lifecycle-receipt.json",
+      "result": "目標選取、取消、空格與有人格摘要、四個子選單及遠距外圈依各自畫格核對。"
+    },
+    {
+      "id": "item-details-mode-8",
+      "evidence": "docs/verification/item-detail-20261001/all-slots-receipt.json",
+      "result": "固定種子正常路徑的 18 張明細及 2 張返回畫格已重驗，英文原貌差異只有原版滑鼠及 SPEC-046 的物品圖示。"
+    }
+  ],
+  "aligned_frame_receipt_sha256": "c02062b551687bb9b473b561ae6895786187d9de927beed0e7c89d0111f5bbe7",
+  "linux_candidate_sha256": "1cdc4ae70fafc820b4d1981279314ec0ac9dd7d10e4d67b2ca8cbb7ae02e52a4",
+  "scope": "原版兩條正常輸入路線及對齊畫面狀態的重製版渲染。重製版另跑雙語原貌與 HD 正常施法及受控戰利品。證據範圍為五項介面及收據中的場景。"
+}

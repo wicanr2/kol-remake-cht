@@ -51,7 +51,7 @@ func fontLabelKey(mode string) string {
 type gameFontSettings struct {
 	normal, large *font.Font
 	tab           int
-	problem       string
+	problem       toolbarStatus
 	latin         map[string]*font.Font
 }
 
@@ -177,14 +177,14 @@ func (g *game) toggleDisplayPanel() {
 	g.displaySettings.Open = !g.displaySettings.Open
 	g.displaySettings.Cursor = g.displayCursor()
 	g.displaySettings.Problem = false
-	g.gameFont.problem = ""
+	g.gameFont.problem = toolbarStatus{}
 	g.toolbar.release = true
 }
 
 func (g *game) switchDisplayTab(tab int) {
 	g.gameFont.tab = tab
 	g.displaySettings.Cursor = g.displayCursor()
-	g.gameFont.problem = ""
+	g.gameFont.problem = toolbarStatus{}
 	g.displayEvent(fmt.Sprintf("tab-%d", tab))
 }
 
@@ -231,9 +231,9 @@ func (g *game) updateDesktopDisplay(point image.Point, clicked bool) {
 	if g.gameFont.tab == 1 {
 		mode := g.fontModes()[choice]
 		if err := g.setGameFont(mode); err != nil {
-			g.gameFont.problem = g.interfaceText("remake.error.font")
+			g.gameFont.problem = toolbarStatus{key: "remake.error.font"}
 		} else {
-			g.toolbar.message = ""
+			g.toolbar.message = toolbarStatus{}
 			g.rememberToolbar()
 			g.gameFont.problem = g.toolbar.message
 		}
@@ -320,28 +320,28 @@ func (g *game) drawDesktopDisplay(dst *ebiten.Image) {
 	} else if g.strings.IsEnglish() {
 		lines[1] = g.interfaceText("remake.display.englishfont")
 	}
-	if g.gameFont.problem != "" {
-		lines[0] = toolbarMessage(g.gameFont.problem)
+	if g.gameFont.problem.key != "" {
+		lines[0] = g.toolbarStatusText(g.gameFont.problem)
 	}
 	if len(labels) > 2 {
-		g.toolbarText(dst, 422, 526, displayPanelMessage(g.toolbar.face, lines[0]))
+		g.toolbarLine(dst, 422, 526, 500, lines[0])
 	} else {
 		for i, y := range []int{454, 488, 520} {
-			g.toolbarText(dst, 422, y, displayPanelMessage(g.toolbar.face, lines[i]))
+			g.toolbarLine(dst, 422, y, 500, lines[i])
 		}
 	}
 	label(desktopDisplay.back, g.interfaceText("remake.display.back"), false, g.displaySettings.Cursor == len(labels), 22)
 }
 
-func displayPanelMessage(face *font.Font, text string) string {
-	if width, _ := face.Measure(text); width <= 500 {
+func fitToolbarText(face *font.Font, text string, maxWidth int) string {
+	if width, _ := face.Measure(text); width <= maxWidth {
 		return text
 	}
 	runes := []rune(text)
 	for len(runes) > 0 {
 		runes = runes[:len(runes)-1]
 		result := string(runes) + "…"
-		if width, _ := face.Measure(result); width <= 500 {
+		if width, _ := face.Measure(result); width <= maxWidth {
 			return result
 		}
 	}

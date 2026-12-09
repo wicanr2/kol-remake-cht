@@ -459,11 +459,18 @@ func loadTranslations(townPath, uiPath string) (*town.Translations, error) {
 
 func (g *game) applyBattleToken(s *battle.State, token string,
 	step func(*battle.State)) error {
+	s.Plan.ValidateRepeatShot = g.toolbar.prefs.RepeatShot
 	if s.Stage == battle.StageEncounter {
 		s.Continue(s.Rand)
 		return nil
 	}
 	if s.Stage == battle.StageSpoils {
+		if s.Spoil.SwapPending {
+			if token == "RET" || token == "SPACE" {
+				g.battleTakeSpoil(s)
+			}
+			return nil
+		}
 		switch token {
 		case "U":
 			s.SpoilMove(-1)
@@ -475,9 +482,7 @@ func (g *game) applyBattleToken(s *battle.State, token string,
 			s.SpoilIconMove(1)
 		case "RET", "SPACE":
 			// 白框停在 U-TURN 就是取消，與原版的回傳值判讀相同（RE-115）。
-			if _, _, done := s.SpoilAccept(); done {
-				s.Stage = battle.StageDone
-			}
+			g.battleTakeSpoil(s)
 		case "N", "ESC":
 			// 原版另外看 `word_2DF20`（ESC），與圖示無關。
 			if s.SpoilCancel() {
@@ -1009,6 +1014,13 @@ func applyWorldToken(s *world.Session, token string) error {
 	case "TICK":
 		s.Screen.Phase++
 	default:
+		if value, ok := strings.CutPrefix(token, "ICON:"); ok {
+			i, err := strconv.Atoi(value)
+			if err == nil && i >= 0 && i < len(s.Screen.Icons) && i != s.Cursor {
+				s.MoveCursor(i - s.Cursor)
+			}
+			return nil
+		}
 		return fmt.Errorf("未知的野外操作 token：%q", token)
 	}
 	return nil
@@ -1075,7 +1087,11 @@ type game struct {
 	worldState          *world.Screen
 	worldSession        *world.Session
 	// quest 是走到任務地點之後開起來的那一場戰鬥；用指標是因為建構之後才會被填。
-	quest *questBattle
+	quest           *questBattle
+	roundBase       string
+	roundCampaign   func() (*save.Save, error)
+	fastBattle      *battle.State
+	fastBattleTicks int
 	// battleAtlas 是戰場磚圖。
 	battleAtlas *ebiten.Image
 	worldParty  []town.Member
@@ -1091,7 +1107,7 @@ type game struct {
 	strings            *i18n.Table
 	interfaceStrings   *i18n.Table
 	localeApply        func(string)
-	languageArgument   string
+	languageOverride   bool
 	localeTranslations *town.Translations
 	localeSubtitles    *titleSubtitles
 	roster             *roster.Roster
@@ -1101,6 +1117,7 @@ type game struct {
 	play               *town.Session
 	flow               *flow.Flow
 	walkTick           int
+	walkMouseDirection string
 	movementGate       input.MovementGate
 	markerStep         int
 	canvas             *screen.Canvas
@@ -1374,6 +1391,9 @@ func (g *game) snapshot() map[string]any {
 			b["spoil_lines"] = st.SpoilLines()
 			b["spoil_cursor"] = st.Spoil.Cursor
 			b["spoil_icon"] = st.Spoil.Icon
+			if st.Spoil.SwapPending {
+				b["spoil_swap_pending"] = true
+			}
 		}
 		// 指令列、游標與參戰者只有產生腳本的時候要看；收據裡逐步記會把軌跡
 		// 撐大好幾倍，`-trace-detail` 才寫。
@@ -1651,10 +1671,7 @@ func (g *game) render() error {
 			}
 			return ui.Inn(g.canvas.Image(), g.sprites, g.small, g.large, g.play.Inside)
 		}
-		if g.strings != nil {
-			return ui.OutdoorCJK(g.canvas.Image(), g.sprites, g.cjk, g.strings, g.play.Outdoor)
-		}
-		return ui.Outdoor(g.canvas.Image(), g.sprites, g.small, g.play.Outdoor)
+		return g.renderTownOutdoor(g.canvas.Image(), g.play.Outdoor)
 	case sceneWorld:
 		if g.strings != nil {
 			return ui.WorldCJK(g.canvas.Image(), g.sprites, g.cjk, g.strings,
@@ -1847,12 +1864,15 @@ func (g *game) Update() error {
 			return ebiten.Termination
 		}
 		if consumed, err := g.updateToolbar(); consumed || err != nil {
+			g.stopFastBattle("toolbar")
 			return err
 		}
 		if g.updateMusicControls() {
+			g.stopFastBattle("music-controls")
 			return nil
 		}
 		if g.updateDisplaySettings() {
+			g.stopFastBattle("display-settings")
 			if !g.displaySettings.Open {
 				g.toolbar.release = true
 			}
@@ -1988,12 +2008,28 @@ func (g *game) renderFlow() error {
 			}
 			return ui.Inn(dst, g.sprites, g.small, g.large, g.flow.Town.Inside)
 		}
-		if g.strings != nil {
-			return ui.OutdoorCJK(dst, g.sprites, g.cjk, g.strings, g.flow.Town.Outdoor)
-		}
-		return ui.Outdoor(dst, g.sprites, g.small, g.flow.Town.Outdoor)
+		return g.renderTownOutdoor(dst, g.flow.Town.Outdoor)
 	}
 	return fmt.Errorf("未知的 flow 畫面：%s", g.flow.Scene)
+}
+
+func (g *game) renderTownOutdoor(dst *ebiten.Image, outdoor *town.Outdoor) error {
+	view := g.townOutdoorForDisplay(outdoor)
+	if g.strings != nil {
+		return ui.OutdoorCJK(dst, g.sprites, g.cjk, g.strings, view)
+	}
+	return ui.Outdoor(dst, g.sprites, g.small, view)
+}
+
+// 城鎮地圖來自對拍樣本，日期則跟隨遊戲目前的日曆。
+func (g *game) townOutdoorForDisplay(outdoor *town.Outdoor) *town.Outdoor {
+	if outdoor == nil || g.worldState == nil || g.worldState.Clock == nil {
+		return outdoor
+	}
+	view := *outdoor
+	view.Date = g.worldState.Clock.DateLines()
+	view.DateZh = g.worldState.Clock.DateLinesZh()
+	return &view
 }
 
 // walkTicksPerFrame 是隊伍標記的動畫節拍。原版用 `word_2DF28` 當延遲計數，
@@ -2059,6 +2095,11 @@ func (g *game) updateInteractive() error {
 			}
 		}
 		return nil
+	}
+	if len(tokens) == 0 {
+		g.advanceFastBattle()
+	} else {
+		g.stopFastBattle("player-input")
 	}
 	if g.logInput && len(tokens) > 0 {
 		mx, my := g.cursorPosition()
@@ -2196,16 +2237,18 @@ func (g *game) battleSpellRows() []string {
 }
 
 // battleTakeSpoil 在戰利品清單按下確認：白框停在 U-TURN 就取消，否則領走一件。
-// 背包塞不下的時候原版會說一句（記錄 0x183），把它排進訊息區。
-func (g *game) battleTakeSpoil() {
-	s := g.quest.state
-	_, _, done := s.SpoilAccept()
-	if s.Spoil.Say != 0 {
-		record := s.Spoil.Say
+// 背包塞不下且手上有物時，先顯示記錄 0x183，等確認後才交換。
+func (g *game) battleTakeSpoil(s *battle.State) {
+	pending := s.Spoil.SwapPending
+	_, record, done := s.SpoilAccept()
+	if record != 0 {
 		g.presentBattleText(func(view *game, state *battle.State) {
 			ctx := battle.MessageContext{Lookup: view.battleRecord}
 			state.Exec.Text = battle.WrapMessage(ctx.Substitute(view.battleRecords([]int{record})))
 		})
+	} else if pending {
+		s.Exec.Text = nil
+		g.battleLocale = nil
 	}
 	if done {
 		s.Stage = battle.StageDone
@@ -2379,6 +2422,7 @@ func (g *game) battleStep() {
 		// 玩家才能繼續走。傷勢與既有裝備修改已依 SPEC-027 回寫；
 		// SPEC-027搜刮與傷勢已接共同出口；完整原版保存鏈另驗。
 		g.quest.state = nil
+		g.quest.awarded, g.quest.spoilsOpened = false, false
 		if g.arenaMaterial != nil {
 			g.play.BeginArenaMaterial(g.arenaMaterial)
 			g.arenaMaterial = nil
@@ -2406,6 +2450,7 @@ func (g *game) battleStep() {
 		var ok bool
 		r, ok = s.Step(s.Rand)
 		if !ok {
+			g.stopFastBattle("player-required")
 			// 還沒分勝負但站到了戰場邊上：問「要逃嗎」（記錄 0x109，RE-103）。
 			if s.Plan.Prompt == battle.PromptFlee {
 				g.presentBattleText(func(view *game, state *battle.State) {
@@ -2416,8 +2461,20 @@ func (g *game) battleStep() {
 			g.presentBattleText(func(view *game, state *battle.State) { state.Exec.Text = view.battleVerdictLines() })
 			return
 		}
-		if r.Message != 0 || r.Outcome != nil || len(r.Records) > 0 ||
-			r.Exhausted != 0 || r.KnockOnly {
+		show := r.Message != 0 || r.Outcome != nil || len(r.Records) > 0 ||
+			r.Exhausted != 0 || r.KnockOnly
+		if g.fastBattle == s {
+			if reason := fastBattleBlocker(s); reason != "" {
+				g.stopFastBattle(reason)
+			} else if show && !fastBattleRoutine(r) {
+				g.stopFastBattle("battle-message")
+			}
+			if !show {
+				s.Exec.Text = nil
+				return
+			}
+		}
+		if show {
 			break
 		}
 	}
@@ -2554,6 +2611,13 @@ func townCarried(slots []roster.CarriedSlot) [][]byte {
 func (g *game) chooseNextRound(s *battle.State) bool {
 	switch s.ChooseNextRound() {
 	case battle.NextRoundExecute:
+		if g.interactive && g.toolbar.prefs.FastBattle && fastBattleBlocker(s) == "" {
+			g.fastBattle = s
+			g.fastBattleTicks = 0
+			if g.logInput {
+				fmt.Fprintf(os.Stderr, "fast-battle start round=%d\n", s.Round.Number)
+			}
+		}
 		return true
 	case battle.NextRoundAskFlee:
 		g.presentBattleText(func(view *game, state *battle.State) {
@@ -2646,28 +2710,11 @@ func (g *game) updateBattle() {
 		return
 	}
 	if s.Stage == battle.StageSpoils {
-		if inpututil.IsKeyJustPressed(ebiten.KeyArrowUp) {
-			s.SpoilMove(-1)
-		}
-		if inpututil.IsKeyJustPressed(ebiten.KeyArrowDown) {
-			s.SpoilMove(1)
-		}
-		// `,`／`.`（不按 Shift 的 `<`／`>`）移圖示列的白框，與城鎮同一組鍵。
-		if inpututil.IsKeyJustPressed(ebiten.KeyComma) {
-			s.SpoilIconMove(-1)
-		}
-		if inpututil.IsKeyJustPressed(ebiten.KeyPeriod) {
-			s.SpoilIconMove(1)
-		}
-		if inpututil.IsKeyJustPressed(ebiten.KeyEnter) ||
-			inpututil.IsKeyJustPressed(ebiten.KeyNumpadEnter) ||
-			inpututil.IsKeyJustPressed(ebiten.KeySpace) {
-			g.battleTakeSpoil()
-		}
-		if inpututil.IsKeyJustPressed(ebiten.KeyN) ||
-			inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
-			if s.SpoilCancel() {
-				s.Stage = battle.StageDone
+		pending := s.Spoil.SwapPending
+		for _, token := range keyboardTokens(false, false, false) {
+			_ = g.applyBattleToken(s, token, nil)
+			if s.Stage != battle.StageSpoils || s.Spoil.SwapPending != pending {
+				break
 			}
 		}
 		return
@@ -3077,7 +3124,13 @@ func main() {
 		fmt.Println(buildVersion)
 		return
 	}
-	// 發行包被雙擊時工作目錄不是程式所在地，先把它擺正再解析任何相對路徑。
+	if err := resolveUserPaths(
+		loadPath, savePath, shot, shotDir, titleShots, bookShots, titleTimeline,
+		tracePath, textLog, dumpLayout, writeTemplate, writeRecord, writeOut,
+	); err != nil {
+		fmt.Fprintln(os.Stderr, "無法解析檔案路徑：", err)
+		os.Exit(1)
+	}
 	useResourceDir(*assetRoot)
 	if *textLog != "" {
 		if err := startTextLog(*textLog); err != nil {
@@ -3095,6 +3148,9 @@ func main() {
 	// 一張圖也產不出來。列旗標名而不是列條件，是因為新增一個產檔旗標時漏掉
 	// 這裡的代價是「批次流程靜靜地卡住」，很難查。
 	interactive := scene(*sceneName) == sceneGame
+	var roundOnBoot *roundSave
+	var roundLoadWarning bool
+	var snapshotCampaign func() (*save.Save, error)
 	if interactive {
 		flag.Visit(func(f *flag.Flag) {
 			if batchFlags[f.Name] {
@@ -3105,12 +3161,12 @@ func main() {
 	if !interactive && scene(*sceneName) == sceneGame {
 		*sceneName = string(sceneCover)
 	}
+	langSet := false
 	if interactive {
 		*sceneName = string(sceneFlow)
 		startRuntimeLog(true, *logInput, time.Now())
 		// 互動依系統語言；手動偏好與明確-lang優先。
 		// 原英文字模的批次對拍入口一律明寫-scene，不會走到這裡。
-		langSet := false
 		flag.Visit(func(f *flag.Flag) {
 			if f.Name == "lang" {
 				langSet = true
@@ -3156,12 +3212,25 @@ func main() {
 				loadSet = true
 			}
 		})
+		if *savePath == "" && strings.HasSuffix(*loadPath, roundSaveSuffix) {
+			*savePath = strings.TrimSuffix(*loadPath, roundSaveSuffix)
+		}
 		writePath, readPath, err := interactiveSavePaths(*savePath, *loadPath, loadSet)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "無法使用存檔：", err)
 			os.Exit(1)
 		}
 		*savePath, *loadPath = writePath, readPath
+		selected, checkpoint, err := startupRoundSave(writePath, readPath, loadSet)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "戰鬥續玩檔：", err)
+			if loadSet {
+				os.Exit(1)
+			}
+			roundLoadWarning = true
+		} else {
+			*loadPath, roundOnBoot = selected, checkpoint
+		}
 	}
 
 	if *lang != "en" && *lang != "zh-Hant" {
@@ -3256,6 +3325,14 @@ func main() {
 			"cell": book.CJKCell, "layout": book.CJKLayout, "text_box": book.CJKTextBox,
 			"confirm": book.CJKConfirm, "town_inn": town.CJKInn,
 			"town_outdoor": town.CJKOutdoor, "world": world.CJK,
+			"world_labels": map[string]any{
+				"bounds":    world.CJKLabelBounds(),
+				"time_base": world.TimeRecordBase, "time_count": len(world.TimeNames),
+				"terrain_base": world.TerrainRecordBase, "terrain_count": len(world.TerrainNames),
+				"camp": world.CampRecord,
+			},
+			"battle":                ui.BattleCJKTextLayout(),
+			"portrait_name_padding": book.CJKPortraitNamePadding,
 		}, "", "  ")
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -3577,36 +3654,32 @@ func main() {
 		}
 		// 讀檔要在載入格子陣列之前決定城鎮編號——地圖檔是逐城鎮的（SPEC-006）。
 		var loaded *save.Save
+		var legacySourceSHA256 string
 		if *loadPath != "" {
-			if loaded, err = save.Read(*loadPath); err != nil {
+			if roundOnBoot != nil {
+				loaded = roundOnBoot.campaign
+			} else if loaded, legacySourceSHA256, err = readStartupSave(*loadPath); err != nil {
 				fmt.Fprintln(os.Stderr, err)
 				os.Exit(1)
 			}
-			state.Party = savedParty(loaded)
 			if loaded.Schema == save.Schema {
 				importedLegacy = true
-				fmt.Fprintln(os.Stderr, "正在匯入 v1：舊格式未保存的能力、裝備變更與世界時間無法還原，缺項使用原始名冊與起始時間。原始 v1 檔案保留。")
-				if *savePath == "" {
-					*savePath = *loadPath + ".v2.json"
-				}
-				a, _ := filepath.Abs(*savePath)
-				b, _ := filepath.Abs(*loadPath)
-				sameFile := false
-				if src, e := os.Stat(*loadPath); e == nil {
-					if dst, e := os.Stat(*savePath); e == nil {
-						sameFile = os.SameFile(src, dst)
-					}
-				}
-				if a == b || sameFile {
-					*savePath = *loadPath + ".v2.json"
-				}
-				if src, e := os.Stat(*loadPath); e == nil {
-					if dst, e := os.Stat(*savePath); e == nil && os.SameFile(src, dst) {
-						fmt.Fprintln(os.Stderr, "v2 目的地指向原始 v1，拒絕覆寫")
+				if sceneVerificationSnapshot() == nil {
+					path, resumed, err := legacyImportDestination(*loadPath, *savePath, legacySourceSHA256)
+					if err != nil {
+						fmt.Fprintln(os.Stderr, "v1 匯入失敗：", err)
 						os.Exit(1)
 					}
+					*savePath = path
+					if resumed != nil {
+						loaded, *loadPath, importedLegacy = resumed, path, false
+					}
+				}
+				if importedLegacy {
+					fmt.Fprintln(os.Stderr, "正在匯入 v1：舊格式未保存的能力、裝備變更與世界時間無法還原，缺項使用原始名冊與起始時間。原始 v1 檔案保留。")
 				}
 			}
+			state.Party = savedParty(loaded)
 			if loaded.Location.Kind == save.LocationTown {
 				state.Town = loaded.Location.Town
 				state.EntryPoint = loaded.Location.EntryPoint
@@ -3798,6 +3871,12 @@ func main() {
 					if playSession.Party[i].Backpack == nil {
 						playSession.Party[i].Backpack = append([]town.Good(nil), c.Backpack...)
 					}
+					if loaded != nil && loaded.Schema == save.Schema {
+						if err := overlayLegacyInventory(&playSession.Party[i], c.Carried, loaded.Party[i].Carried); err != nil {
+							fmt.Fprintln(os.Stderr, "v1 匯入失敗：", err)
+							os.Exit(1)
+						}
+					}
 					// 法術同理：存檔沒帶就照角色檔補（RE-100）。
 					if playSession.Party[i].Spells == nil {
 						playSession.Party[i].Spells = c.Spells
@@ -3925,17 +4004,32 @@ func main() {
 		}
 		playSession.FaithfulInnStay = *faithfulInn
 		if *savePath != "" {
-			playSession.SaveGame = func() error {
+			newImport := importedLegacy
+			snapshotCampaign = func() (*save.Save, error) {
 				snapshot, err := buildCompleteSave(playSession, worldScreenState, slots, *faithfulInn)
 				if err != nil {
-					return err
+					return nil, err
 				}
 				if loaded != nil {
 					snapshot.Settings.Extra = loaded.Settings.Extra
 					snapshot.Origin = loaded.Origin
-					if loaded.Schema == save.Schema {
-						snapshot.Origin = save.Origin{Kind: "imported", Tool: "kol-v1-to-v2", Note: "由 v1 匯入；舊格式未保存的變更無法還原，缺項以原始名冊與起始時間補齊。"}
+					if importedLegacy {
+						snapshot.Origin = save.Origin{Kind: "imported", Tool: legacyImportTool, SourceSHA256: legacySourceSHA256, Note: "由 v1 匯入；舊格式未保存的變更無法還原，缺項以原始名冊與起始時間補齊。"}
 					}
+				}
+				return snapshot, nil
+			}
+			playSession.SaveGame = func() error {
+				snapshot, err := snapshotCampaign()
+				if err != nil {
+					return err
+				}
+				if newImport {
+					if err := save.WriteNew(*savePath, snapshot); err != nil {
+						return err
+					}
+					newImport = false
+					return nil
 				}
 				return save.Write(*savePath, snapshot)
 			}
@@ -4262,12 +4356,12 @@ func main() {
 				}
 			}
 		}
-		if loaded != nil && loaded.Schema == save.Schema && playSession.SaveGame != nil {
+		if importedLegacy && playSession.SaveGame != nil {
 			if err := playSession.SaveGame(); err != nil {
 				fmt.Fprintln(os.Stderr, "v1 匯入失敗：", err)
 				os.Exit(1)
 			}
-			fmt.Fprintln(os.Stderr, "v2 匯入完成：", *savePath)
+			fmt.Fprintln(os.Stderr, "v3 匯入完成：", *savePath)
 		}
 		// LISTEN 的挑槽在截圖與玩家路徑裡必須可重播，因此用固定序列而不是真亂數。
 		listenPick := 0
@@ -4354,6 +4448,8 @@ func main() {
 		worldSession:        worldSessionState,
 		worldParty:          worldPartyState,
 		quest:               quest,
+		roundBase:           *savePath,
+		roundCampaign:       snapshotCampaign,
 		tracePath:           *tracePath,
 		traceDetail:         *traceDetail,
 		arena:               arenaDep,
@@ -4365,13 +4461,7 @@ func main() {
 		g.remove = roster.NewDeleteFlow(slots)
 	}
 	g.localeApply = localeApply
-	if interactive {
-		flag.Visit(func(f *flag.Flag) {
-			if f.Name == "lang" {
-				g.languageArgument = *lang
-			}
-		})
-	}
+	g.languageOverride = langSet
 	if g.play != nil {
 		g.play.InterfaceText = g.interfaceText
 	}
@@ -4400,6 +4490,18 @@ func main() {
 	}
 	if importedLegacy {
 		g.notice = g.saveNotice("import")
+	} else if roundLoadWarning {
+		g.notice = g.saveNotice("round-read-error")
+	}
+	if roundOnBoot != nil {
+		atlas, err := loadBattlePNG(*battleTiles)
+		if err == nil {
+			err = g.restoreRoundSave(roundOnBoot, ui.NewBattleTiles(atlas))
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "戰鬥續玩檔：", err)
+			os.Exit(1)
+		}
 	}
 	var creationData *creationStart
 	if playSession != nil && slots != nil {

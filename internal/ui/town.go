@@ -108,7 +108,7 @@ func Inn(dst *ebiten.Image, sprites Sprites, small, large *font.Font, in *town.I
 				cell(dst, large, seg.Col, seg.Row, seg.Text)
 			}
 			if in.Preview != nil && len(in.Detail) > 0 {
-				drawItemIcon(dst, sprites, in.Preview.Name, image.Rect(264, 80, 296, 112))
+				drawItemIcon(dst, sprites, in.Preview.Name, shopPreviewRect(1))
 			}
 		}
 	}
@@ -174,15 +174,13 @@ func drawInnList(dst *ebiten.Image, f *font.Font, list *town.InnList) {
 		}
 		f.Draw(dst, b.TextX, b.TextY+i*b.LineStep, line, c[0], c[1], c[2])
 	}
-	// 捲不動就沒有箭頭；捲得動時往下那一個畫在**最後一列**，不是固定第八列。
-	if !list.Scrolls() {
+	up, down := list.DialogArrows(false)
+	if up.Empty() {
 		return
 	}
-	x := b.TextX + town.ListColumn*f.Advance()
 	a := town.ColourListArrow
-	f.Draw(dst, x, b.TextY, string(rune(town.ListArrowUp)), a[0], a[1], a[2])
-	f.Draw(dst, x, b.TextY+(len(list.Rows)-1)*b.LineStep,
-		string(rune(town.ListArrowDown)), a[0], a[1], a[2])
+	f.Draw(dst, up.Min.X, up.Min.Y, string(rune(town.ListArrowUp)), a[0], a[1], a[2])
+	f.Draw(dst, down.Min.X, down.Min.Y, string(rune(town.ListArrowDown)), a[0], a[1], a[2])
 }
 
 // drawBox 畫一個城鎮文字視窗：先投影、再白框黑底，最後逐行畫字。
@@ -349,7 +347,8 @@ func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 				}
 				text = text[:len(text)-1]
 			}
-			f.Draw(dst, l.DialogTextX, l.DialogTextY+i*16, string(text), c[0], c[1], c[2])
+			y := l.DialogTextY + i*town.CJKListRowStep
+			f.Draw(dst, l.DialogTextX, y, string(text), c[0], c[1], c[2])
 			// 選中那一列的注解接在名字後面（SPEC-034）；用未選取的顏色，放不下就截斷，
 			// 不蓋到右側的捲動箭頭。
 			if i == in.List.Selected && i < len(in.List.Notes) && in.List.Notes[i] != "" {
@@ -364,15 +363,14 @@ func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 					note = note[:len(note)-1]
 				}
 				g := town.ColourListIdle
-				f.Draw(dst, x, l.DialogTextY+i*16, string(note), g[0], g[1], g[2])
+				f.Draw(dst, x, y, string(note), g[0], g[1], g[2])
 			}
 		}
-		if in.List.Scrolls() {
+		if up, down := in.List.DialogArrows(true); !up.Empty() {
 			a := town.ColourListArrow
-			x := l.DialogX + l.DialogW - 20
 			// 中文字模的 ▲▼（docs/i18n/ui-symbols-zh-Hant.json）；半形 v 在中文畫面像字母。
-			f.Draw(dst, x, l.DialogTextY, "▲", a[0], a[1], a[2])
-			f.Draw(dst, x, l.DialogTextY+7*16, "▼", a[0], a[1], a[2])
+			f.Draw(dst, up.Min.X, up.Min.Y, "▲", a[0], a[1], a[2])
+			f.Draw(dst, down.Min.X, down.Min.Y, "▼", a[0], a[1], a[2])
 		}
 		lines = nil
 	}
@@ -390,7 +388,7 @@ func InnCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator,
 			displayName(t, t.T(seg.Text)))
 	}
 	if in.Preview != nil && len(in.Detail) > 0 {
-		drawItemIcon(dst, sprites, in.Preview.Name, image.Rect(264*l.Scale, 80*l.Scale, 296*l.Scale, 112*l.Scale))
+		drawItemIcon(dst, sprites, in.Preview.Name, shopPreviewRect(l.Scale))
 	}
 	dialogY := l.DialogTextY
 	if in.DialogRow != 0 {

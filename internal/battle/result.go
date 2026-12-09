@@ -36,10 +36,18 @@ var ResultPictureAt = struct{ X, Y int }{X: 8, Y: 8}
 // ResultFrame 是圖外那一圈白框與投影的範圍：(7,7)–(305,152)，含端點。
 var ResultFrame = struct{ X, Y, Width, Height int }{X: 7, Y: 7, Width: 299, Height: 146}
 
-// ResultPicture 回報這一場收尾要畫哪一張結果圖；還沒分勝負、戰場邊上的逃走，
-// 或已經進到戰利品畫面時回 ResultNone。
+// ResultPicture 回報這一場收尾要畫哪一張結果圖。戰利品及領取人清單疊在勝利圖上。
 func (s *State) ResultPicture() int {
-	if s.Stage != StageDone || s.resultOver {
+	switch s.Stage {
+	case StageSpoils:
+		if s.Verdict != VerdictWon {
+			return ResultNone
+		}
+	case StageDone:
+		if s.resultOver {
+			return ResultNone
+		}
+	default:
 		return ResultNone
 	}
 	switch s.Verdict {

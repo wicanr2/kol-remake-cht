@@ -70,16 +70,21 @@ type Session struct {
 	OnTimePart func()
 	// OnTimePartBusy回報遭遇回呼是否仍在等待戰鬥。提示頁由Session自行檢查。
 	OnTimePartBusy func() bool
-	// 時段更新的後續操作只保留一次，不進存檔（SPEC-011 RE-187）。
-	pendingTimePart func()
-	// 步行索引在遭遇返回後才讀，不進存檔（SPEC-011 RE-195）。
-	pendingStepIndex *uint16
+	// 時段更新的後續操作只執行一次（SPEC-011 RE-187）。
+	pendingTimePart *timePartUpdate
 	// 任務到達先等問答及實際戰鬥返回，再更新時段及扣一步成本（RE-214）。
 	// 只在本次到達期間存在，不進存檔。
 	pendingArrivalIndex *uint16
 	pendingArrivalDY    int
 	// UnresolvedReturnIndex 記錄仍未實作的表外讀取；nil 表示最近一步已解決。
 	UnresolvedReturnIndex *uint16
+}
+
+type timePartUpdate struct {
+	stepIndex *uint16
+	dy        int
+	cost      int
+	newDay    bool
 }
 
 // Rand 是可注入的亂數來源；n 為骰面數，回傳 1…n。與角色建立用的是同一個介面。
@@ -229,18 +234,7 @@ func (s *Session) advanceTimeIndex(index uint16, dy int) {
 		return
 	}
 	s.UnresolvedReturnIndex = nil
-	s.pendingStepIndex = &index
-	s.updatePart(func() {
-		s.pendingStepIndex = nil
-		cost, ok := c.ReturnCost(index, s.Screen.Movement, s.Rand)
-		if !ok {
-			// 這條既有近似尚未修正；保留診斷，不宣稱表外成本已完成。
-			unresolved := index
-			s.UnresolvedReturnIndex = &unresolved
-			cost = c.StepCost(dy, s.Screen.Movement)
-		}
-		s.finishTime(cost)
-	})
+	s.updatePart(timePartUpdate{stepIndex: &index, dy: dy})
 }
 
 // spendTime 是 `sub_297F2`：**先**依扣之前的時刻判時段（`sub_29987`，換了就擲
@@ -254,7 +248,7 @@ func (s *Session) spendTime(cost int) {
 	if c == nil {
 		return
 	}
-	s.updatePart(func() { s.finishTime(cost) })
+	s.updatePart(timePartUpdate{cost: cost})
 }
 
 func (s *Session) finishTime(cost int) {
@@ -275,17 +269,14 @@ func (s *Session) finishTime(cost int) {
 // 走進某一格不會擲，所以一天最多四次（RE-078）。
 //
 // 遭遇提示與戰鬥完成後才接著擲天候及執行finish（SPEC-011 RE-187）。
-func (s *Session) updatePart(finish func()) {
+func (s *Session) updatePart(update timePartUpdate) {
 	c := s.Screen.Clock
 	if !c.UpdatePart() {
-		finish()
+		s.finishTimePart(update)
 		return
 	}
 	s.Screen.TimeIndex = c.Part
-	s.pendingTimePart = func() {
-		s.rollWeather()
-		finish()
-	}
+	s.pendingTimePart = &update
 	if s.OnTimePart != nil {
 		s.OnTimePart()
 	}
@@ -297,9 +288,31 @@ func (s *Session) ResumeTimePart() {
 	if s.pendingTimePart == nil || s.Prompt != nil || (s.OnTimePartBusy != nil && s.OnTimePartBusy()) {
 		return
 	}
-	finish := s.pendingTimePart
+	update := s.pendingTimePart
 	s.pendingTimePart = nil
-	finish()
+	s.rollWeather()
+	s.finishTimePart(*update)
+}
+
+func (s *Session) finishTimePart(update timePartUpdate) {
+	c := s.Screen.Clock
+	if update.newDay {
+		c.Weather, s.Screen.Group = ClearWeather, ClearWeather
+		c.NextDay()
+		s.Screen.Date = c.DateLines()
+		return
+	}
+	cost := update.cost
+	if update.stepIndex != nil {
+		index := *update.stepIndex
+		var ok bool
+		cost, ok = c.ReturnCost(index, s.Screen.Movement, s.Rand)
+		if !ok {
+			s.UnresolvedReturnIndex = &index
+			cost = c.StepCost(update.dy, s.Screen.Movement)
+		}
+	}
+	s.finishTime(cost)
 }
 
 // ResumeArrival 接續已回答且沒有實際戰鬥等待的到達操作。清除後才更新時段，
@@ -333,15 +346,10 @@ func (s *Session) EndCamping() {
 		return
 	}
 	s.Camping = false
-	c := s.Screen.Clock
 	// 原版等到那一鍵之後才判時段（`sub_297F2` 換日分支裡的 `sub_29987`）：時刻已經
 	// 歸位成 4200，由 TWILIGHT 換成 DAWN，擲天候與遭遇；接著把天候設回第 1 組、
 	// 推日期、重畫日期框（`0x298FC`…`0x2997C`，RE-151）。
-	s.updatePart(func() {
-		c.Weather, s.Screen.Group = ClearWeather, ClearWeather
-		c.NextDay()
-		s.Screen.Date = c.DateLines()
-	})
+	s.updatePart(timePartUpdate{newDay: true})
 }
 
 // MoveCursor 移動圖示列的白框，兩端繞回。

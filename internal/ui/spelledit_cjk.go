@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"strings"
+
 	"github.com/hajimehoshi/ebiten/v2"
 
 	"github.com/wicanr2/kol-remake-cht/internal/book"
@@ -26,7 +28,16 @@ func drawSpellEditCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Transl
 
 	ink := town.ColourSpellField
 	for _, seg := range p.Labels {
-		f.Draw(dst, seg.Col*town.CellWidth*s, seg.Row*s, seg.Text, ink[0], ink[1], ink[2])
+		x, y := seg.Col*town.CellWidth*s, seg.Row*s
+		if seg.Text == "RANGE DUR  DMG" {
+			// 英文原文用固定字格分欄。現代字型仍在原文各字的起始欄繪製。
+			for _, label := range strings.Fields(seg.Text) {
+				offset := strings.Index(seg.Text, label) * town.CellWidth * s
+				f.Draw(dst, x+offset, y, label, ink[0], ink[1], ink[2])
+			}
+			continue
+		}
+		f.Draw(dst, x, y, seg.Text, ink[0], ink[1], ink[2])
 	}
 	for _, r := range p.Rules {
 		fill(dst, r.X1*s, r.Y*s, (r.X2-r.X1+1)*s, s, town.ColourSpellRule)
@@ -60,20 +71,22 @@ func drawSpellEditCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Transl
 	}
 	if p.Menu != nil {
 		// 選單開在被編輯欄位的另一側、欄名列下方：正在改的那一欄與欄名都看得到。
-		x, y, _, _ := town.SpellMenuGeometry(p, true)
-		drawSpellMenuCJK(dst, f, t, p.Menu, x-12, y-12)
+		drawSpellMenuCJK(dst, f, t, p)
 	}
 	return nil
 }
 
-// drawSpellMenuCJK 把欄位選單畫成黑底清單框，左上角在 (x, y)。
-func drawSpellMenuCJK(dst *ebiten.Image, f *font.Font, t Translator, m *town.InnList, x, y int) {
+// drawSpellMenuCJK 把欄位選單畫成黑底清單框。
+func drawSpellMenuCJK(dst *ebiten.Image, f *font.Font, t Translator, p *town.SpellEditPage) {
 	if n := activeHDUI; n != nil && n.dst == dst {
 		paper := n.paper
 		n.paper = false
 		defer func() { n.paper = paper }()
 	}
-	const w, rowH, pad = 280, 18, 12
+	const pad = 12
+	textX, textY, textW, rowH := town.SpellMenuGeometry(p, true)
+	x, y, w := textX-pad, textY-pad, textW+2*pad
+	m := p.Menu
 	h := town.ListRows*rowH + 2*pad
 	shadow(dst, x, y, w, h)
 	fill(dst, x, y, w, h, town.ColourBoxEdge)
@@ -86,11 +99,11 @@ func drawSpellMenuCJK(dst *ebiten.Image, f *font.Font, t Translator, m *town.Inn
 		if i == m.Selected {
 			c = town.ColourText
 		}
-		f.Draw(dst, x+pad, y+pad+i*rowH, displayName(t, row), c[0], c[1], c[2])
+		f.Draw(dst, textX, textY+i*rowH, displayName(t, row), c[0], c[1], c[2])
 	}
-	if m.Scrolls() {
+	if up, down := p.SpellMenuArrows(); !up.Empty() {
 		a := town.ColourListArrow
-		f.Draw(dst, x+w-24, y+pad, "▲", a[0], a[1], a[2])
-		f.Draw(dst, x+w-24, y+pad+(town.ListRows-1)*rowH, "▼", a[0], a[1], a[2])
+		f.Draw(dst, up.Min.X, up.Min.Y, "▲", a[0], a[1], a[2])
+		f.Draw(dst, down.Min.X, down.Min.Y, "▼", a[0], a[1], a[2])
 	}
 }

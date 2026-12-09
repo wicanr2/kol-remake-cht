@@ -75,6 +75,12 @@ def start(name, language='en',load=None,sites=None,save_to=None):
 
 def key(*keys, game=False, event=False):
     for k in keys:
+        if game:
+            text = logfile.read_text()
+            actions_log = list(re.finditer(r'^display action=(\S+)', text, re.M))
+            if actions_log and actions_log[-1][1] in ('toolbar-back', 'live-back', 'live-choice', 'live-graphics'):
+                offset = actions_log[-1].end()
+                wait(lambda: 'toolbar-input-ready' in logfile.read_text()[offset:])
         before = logfile.read_text().count('input scene=')
         offset = len(logfile.read_text())
         xdo('keydown', '--window', window, k)

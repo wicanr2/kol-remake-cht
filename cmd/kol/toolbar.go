@@ -29,21 +29,30 @@ func (g *game) interfaceText(key string) string {
 	return g.strings.T(key)
 }
 
-// 偏好只保存數字，不保存任何戰鬥輔助啟用狀態。
+// 偏好保存顯示選擇、可調數值與戰鬥加速。臨時戰鬥輔助每次啟動都關閉。
 type toolbarPreferences struct {
-	EnemyMultiplier int    `json:"enemy_multiplier"`
-	Stats           string `json:"stats_floor"`
-	Skills          string `json:"skills_floor"`
-	Gold            string `json:"gold_floor"`
-	GameFont        string `json:"game_font"`
-	EnglishFont     string `json:"english_font"`
-	Language        string `json:"language"`
-	TextPercent     int    `json:"text_percent"`
-	Graphics        string `json:"graphics"`
+	EnemyMultiplier          int    `json:"enemy_multiplier"`
+	Stats                    string `json:"stats_floor"`
+	Skills                   string `json:"skills_floor"`
+	Gold                     string `json:"gold_floor"`
+	GameFont                 string `json:"game_font"`
+	EnglishFont              string `json:"english_font"`
+	Language                 string `json:"language"`
+	TextPercent              int    `json:"text_percent"`
+	Graphics                 string `json:"graphics"`
+	RepeatShot               bool   `json:"repeat_shot"`
+	FastBattle               bool   `json:"fast_battle"`
+	BattleMarkerSpeedPercent int    `json:"battle_marker_speed_percent"`
 }
 
+const normalBattleMarkerSpeed = 100
+
 func defaultToolbarPreferences() toolbarPreferences {
-	return toolbarPreferences{EnemyMultiplier: 6, Skills: "200", Gold: "9000", GameFont: "current", EnglishFont: "current", TextPercent: 100, Graphics: "ega"}
+	return toolbarPreferences{
+		EnemyMultiplier: 6, Skills: "200", Gold: "9000", GameFont: "current",
+		EnglishFont: "current", TextPercent: 100, Graphics: "ega",
+		BattleMarkerSpeedPercent: normalBattleMarkerSpeed,
+	}
 }
 
 func toolbarPreferencesPath() (string, error) {
@@ -86,6 +95,11 @@ func loadToolbarPreferences(path string) (toolbarPreferences, error) {
 	if p.EnemyMultiplier != 1 && p.EnemyMultiplier != 2 && p.EnemyMultiplier != 3 && p.EnemyMultiplier != 6 {
 		return defaultToolbarPreferences(), fmt.Errorf("無效的疲勞倍率")
 	}
+	switch p.BattleMarkerSpeedPercent {
+	case normalBattleMarkerSpeed, 150, 200:
+	default:
+		p.BattleMarkerSpeedPercent = normalBattleMarkerSpeed
+	}
 	for i, v := range []string{p.Stats, p.Skills, p.Gold} {
 		if i == 0 && v == "" {
 			continue
@@ -123,13 +137,26 @@ func saveToolbarPreferences(path string, p toolbarPreferences) error {
 	return os.Rename(name, path)
 }
 
+type toolbarStatus struct {
+	key  string
+	args []any
+}
+
+func (g *game) toolbarStatusText(status toolbarStatus) string {
+	text := g.interfaceText(status.key)
+	if len(status.args) != 0 {
+		text = fmt.Sprintf(text, status.args...)
+	}
+	return text
+}
+
 type toolbarState struct {
 	menu                                                        int
 	menuFocus                                                   int
 	awaitFrame                                                  bool
 	ready, hidden, quick, paused, help, character, all, release bool
 	focus                                                       int
-	message                                                     string
+	message                                                     toolbarStatus
 	prefs                                                       toolbarPreferences
 	assist                                                      battle.Assistance
 	face                                                        *font.Font
@@ -142,7 +169,13 @@ var toolbarTop = []image.Rectangle{
 }
 var toolbarQuick = []image.Rectangle{
 	image.Rect(8, 56, 184, 88), image.Rect(192, 56, 400, 88), image.Rect(408, 56, 552, 88), image.Rect(560, 56, 752, 88), image.Rect(760, 56, 952, 88),
+	image.Rect(8, 96, 232, 128), image.Rect(240, 96, 464, 128),
+	image.Rect(472, 96, 696, 128),
+	image.Rect(704, 96, 952, 128),
 }
+
+const battleMarkerSpeedButton = 8
+
 var toolbarCharacter = []image.Rectangle{
 	image.Rect(320, 204, 536, 240), image.Rect(552, 204, 840, 240),
 	image.Rect(448, 264, 648, 300), image.Rect(680, 264, 840, 300),
@@ -155,7 +188,7 @@ func (g *game) toolbarHeader() int {
 		return 0
 	}
 	if g.toolbar.quick {
-		return 96
+		return toolbarQuick[len(toolbarQuick)-1].Max.Y + 8
 	}
 	return 48
 }
@@ -197,7 +230,8 @@ func (g *game) rememberToolbar() {
 		err = saveToolbarPreferences(p, g.toolbar.prefs)
 	}
 	if err != nil {
-		g.toolbar.message = g.interfaceText("remake.error.preferences.save") + err.Error()
+		fmt.Fprintln(os.Stderr, err)
+		g.toolbar.message = toolbarStatus{key: "remake.error.preferences.save"}
 	}
 }
 func (g *game) toolbarAction(i int) {
@@ -208,12 +242,12 @@ func (g *game) toolbarAction(i int) {
 	case 0, 1:
 		mode := []string{"ega", "hd"}[i]
 		if i == 1 && (g.strings == nil || !g.hdInstalled()) {
-			t.message = g.interfaceText("remake.error.hd.missing")
+			t.message = toolbarStatus{key: "remake.error.hd.missing"}
 			t.help = true
 			return
 		}
 		if err := g.setGraphics(mode); err != nil {
-			t.message = g.interfaceText("remake.error.display")
+			t.message = toolbarStatus{key: "remake.error.display"}
 			t.help = true
 		}
 		g.displayEvent(mode)
@@ -258,9 +292,33 @@ func (g *game) toolbarAction(i int) {
 	case 11:
 		t.character = true
 		t.focus = 0
-		t.message = ""
+		t.message = toolbarStatus{}
 	case 12:
 		t.assist = battle.Assistance{}
+	case 13:
+		t.prefs.RepeatShot = !t.prefs.RepeatShot
+		g.rememberToolbar()
+		g.displayEvent("repeat-shot")
+	case 14:
+		t.prefs.FastBattle = !t.prefs.FastBattle
+		g.rememberToolbar()
+		g.displayEvent("fast-battle")
+	case 15:
+		g.requestRoundSave()
+		t.release = true
+		g.displayEvent("round-save")
+		return
+	case 8 + battleMarkerSpeedButton:
+		switch t.prefs.BattleMarkerSpeedPercent {
+		case normalBattleMarkerSpeed:
+			t.prefs.BattleMarkerSpeedPercent = 150
+		case 150:
+			t.prefs.BattleMarkerSpeedPercent = 200
+		default:
+			t.prefs.BattleMarkerSpeedPercent = normalBattleMarkerSpeed
+		}
+		g.rememberToolbar()
+		g.displayEvent("battle-marker-speed")
 	}
 	t.release = true
 	g.syncAssistance()
@@ -282,29 +340,29 @@ func (g *game) resizeToolbarWindow() {
 func (g *game) strengthenFromToolbar(kind string, value string) {
 	t := &g.toolbar
 	if g.quest != nil && g.quest.state != nil {
-		t.message = "remake.error.assist.battle"
+		t.message = toolbarStatus{key: "remake.error.assist.battle"}
 		return
 	}
 	s := g.toolbarSession()
 	if s == nil {
-		t.message = g.interfaceText("remake.error.party")
+		t.message = toolbarStatus{key: "remake.error.party"}
 		return
 	}
 	n, err := strconv.Atoi(value)
 	if err != nil {
-		t.message = g.interfaceText("remake.error.number")
+		t.message = toolbarStatus{key: "remake.error.number"}
 		return
 	}
 	count, err := s.Strengthen(t.all, kind, n)
 	if err != nil {
-		t.message = err.Error()
+		t.message = toolbarStatus{key: err.Error()}
 		return
 	}
 	// 世界隊伍與城鎮持有同一份角色，回城／新戰鬥也應看到修改。
 	if g.play == s {
 		g.worldParty = s.Party
 	}
-	t.message = fmt.Sprintf(g.interfaceText("remake.assist.done"), count)
+	t.message = toolbarStatus{key: "remake.assist.done", args: []any{count}}
 	if g.logInput {
 		raw, _ := json.Marshal(s.Party)
 		fmt.Printf("toolbar-party %s\n", raw)
@@ -350,18 +408,15 @@ func (g *game) updateToolbar() (bool, error) {
 			t.prefs, err = loadToolbarPreferences(path)
 		}
 		if err != nil {
-			t.message = g.interfaceText("remake.error.preferences.load")
+			t.message = toolbarStatus{key: "remake.error.preferences.load"}
 			t.help = true
 		}
 		_ = g.setTextPercent(t.prefs.TextPercent)
-		if g.languageArgument != "" {
-			t.prefs.Language = g.languageArgument
-		}
 		if err := g.applyGameFonts(); err != nil {
 			t.prefs.GameFont = "current"
 			t.prefs.EnglishFont = "current"
 			_ = g.applyGameFonts()
-			t.message = g.interfaceText("remake.error.font")
+			t.message = toolbarStatus{key: "remake.error.font"}
 			t.help = true
 		}
 		t.ready = true
@@ -377,7 +432,7 @@ func (g *game) updateToolbar() (bool, error) {
 	for _, hot := range []struct {
 		k      ebiten.Key
 		action int
-	}{{ebiten.KeyF1, 6}, {ebiten.KeyF8, 2}, {ebiten.KeyF7, 5}, {ebiten.KeyF12, 7}, {ebiten.KeyF9, 3}, {ebiten.KeyF10, 4}} {
+	}{{ebiten.KeyF1, 6}, {ebiten.KeyF5, 15}, {ebiten.KeyF8, 2}, {ebiten.KeyF7, 5}, {ebiten.KeyF12, 7}, {ebiten.KeyF9, 3}, {ebiten.KeyF10, 4}} {
 		if inpututil.IsKeyJustPressed(hot.k) {
 			g.toolbarAction(hot.action)
 			return true, nil
@@ -508,7 +563,7 @@ func (g *game) Draw(dst *ebiten.Image) {
 		return
 	}
 	if t.uiLayer == nil {
-		t.uiLayer = ebiten.NewImage(960, 696)
+		t.uiLayer = ebiten.NewImage(960, 600+toolbarQuick[len(toolbarQuick)-1].Max.Y+8)
 	}
 	t.uiLayer.Clear()
 	g.drawToolbar(t.uiLayer)
@@ -523,9 +578,27 @@ func (g *game) Draw(dst *ebiten.Image) {
 func toolbarRect(dst *ebiten.Image, r image.Rectangle, c color.RGBA) {
 	vector.DrawFilledRect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), c, false)
 }
-func (g *game) toolbarText(dst *ebiten.Image, x, y int, s string) {
-	g.toolbar.face.Draw(dst, x, y, s, 230, 235, 245)
+
+func (g *game) toolbarTextFont(text string) *font.Font {
+	if g.cjk != nil {
+		for _, ch := range text {
+			if ch != ' ' && !g.toolbar.face.HasRune(ch) {
+				return g.cjk
+			}
+		}
+	}
+	return g.toolbar.face
 }
+
+func (g *game) toolbarText(dst *ebiten.Image, x, y int, s string) {
+	g.toolbarTextFont(s).DrawBase(dst, x, y, s, 230, 235, 245)
+}
+
+func (g *game) toolbarLine(dst *ebiten.Image, x, y, maxWidth int, text string) {
+	face := g.toolbarTextFont(text)
+	face.DrawBase(dst, x, y, fitToolbarText(face, text, maxWidth), 230, 235, 245)
+}
+
 func (g *game) toolbarButton(dst *ebiten.Image, r image.Rectangle, s string, on, focus bool) {
 	c := color.RGBA{42, 52, 70, 255}
 	if on {
@@ -535,7 +608,7 @@ func (g *game) toolbarButton(dst *ebiten.Image, r image.Rectangle, s string, on,
 	if focus {
 		vector.StrokeRect(dst, float32(r.Min.X), float32(r.Min.Y), float32(r.Dx()), float32(r.Dy()), 1, color.RGBA{240, 204, 115, 255}, false)
 	}
-	w, h := g.toolbar.face.Measure(s)
+	w, h := g.toolbarTextFont(s).Measure(s)
 	if w <= r.Dx()-12 && h <= r.Dy()-8 {
 		g.toolbarText(dst, r.Min.X+6, r.Min.Y+6, s)
 	} else if w > 0 {
@@ -561,8 +634,19 @@ func (g *game) drawToolbar(dst *ebiten.Image) {
 			for i, s := range []string{fmt.Sprintf(g.interfaceText("remake.assist.fatigue"), g.toolbarOn(t.assist.NoFatigue)), fmt.Sprintf(g.interfaceText("remake.assist.enemy"), t.assist.Multiplier()), fmt.Sprintf(g.interfaceText("remake.assist.fear"), g.toolbarOn(t.assist.FearImmune)), g.interfaceText("remake.assist.permanent"), g.interfaceText("remake.assist.reset")} {
 				g.toolbarButton(dst, toolbarQuick[i], s, i == 0 && t.assist.NoFatigue || i == 1 && t.assist.Multiplier() > 1 || i == 2 && t.assist.FearImmune, t.focus == i && !t.character)
 			}
+			label := fmt.Sprintf(g.interfaceText("remake.assist.repeat_shot"), g.toolbarOn(t.prefs.RepeatShot))
+			g.toolbarButton(dst, toolbarQuick[5], label, t.prefs.RepeatShot, t.focus == 5 && !t.character)
+			label = fmt.Sprintf(g.interfaceText("remake.assist.fast_battle"), g.toolbarOn(t.prefs.FastBattle))
+			g.toolbarButton(dst, toolbarQuick[6], label, t.prefs.FastBattle, t.focus == 6 && !t.character)
+			g.toolbarButton(dst, toolbarQuick[7], g.interfaceText("remake.battle.save"), false, t.focus == 7 && !t.character)
+			speed := t.prefs.BattleMarkerSpeedPercent
+			rate := strconv.FormatFloat(float64(speed)/normalBattleMarkerSpeed, 'f', -1, 64)
+			label = fmt.Sprintf(g.interfaceText("remake.assist.marker_speed"), rate)
+			g.toolbarButton(dst, toolbarQuick[battleMarkerSpeedButton], label,
+				speed != normalBattleMarkerSpeed, t.focus == battleMarkerSpeedButton && !t.character)
 		}
 	}
+	g.drawRepeatShotNotice(dst)
 	if t.character || t.help || t.paused {
 		toolbarRect(dst, image.Rect(184, 136, 888, 554), color.RGBA{25, 32, 46, 250})
 		if t.character {
@@ -576,31 +660,44 @@ func (g *game) drawToolbar(dst *ebiten.Image) {
 			g.toolbarText(dst, 208, 330, g.interfaceText("remake.assist.skills"))
 			g.toolbarText(dst, 208, 390, g.interfaceText("remake.assist.gold"))
 			g.toolbarText(dst, 208, 440, g.interfaceText("remake.assist.warning"))
-			g.toolbarText(dst, 208, 470, toolbarMessage(g.interfaceText(t.message)))
+			g.toolbarLine(dst, 208, 470, 656, g.toolbarStatusText(t.message))
 		} else {
 			title := g.interfaceText("remake.help.title")
 			if t.paused {
 				title = g.interfaceText("remake.help.paused")
 			}
 			g.toolbarText(dst, 208, 160, title)
-			for i, s := range []string{g.interfaceText("remake.help.live"), g.interfaceText("remake.help.controls"), g.interfaceText("remake.help.pause"), g.interfaceText("remake.help.navigate"), g.interfaceText("remake.help.numbers"), g.interfaceText("remake.help.assists"), g.interfaceText("remake.help.release"), toolbarMessage(g.interfaceText(t.message))} {
-				g.toolbarText(dst, 208, 216+i*40, s)
+			for i, s := range []string{g.interfaceText("remake.help.live"), g.interfaceText("remake.help.controls"), g.interfaceText("remake.help.pause"), g.interfaceText("remake.help.navigate"), g.interfaceText("remake.help.numbers"), g.interfaceText("remake.help.assists"), g.interfaceText("remake.help.release"), g.toolbarStatusText(t.message)} {
+				g.toolbarLine(dst, 208, 216+i*40, 656, s)
 			}
 		}
 	}
 	g.drawDesktopDisplay(dst)
 	g.drawLiveControls(dst)
 }
+
+func (g *game) drawRepeatShotNotice(dst *ebiten.Image) {
+	if !g.toolbar.prefs.RepeatShot || g.toolbar.quick || g.quest == nil || g.quest.state == nil {
+		return
+	}
+	plan := &g.quest.state.Plan
+	if plan.Prompt != battle.PromptCommand || plan.RepeatShotError == battle.RepeatShotValid {
+		return
+	}
+	key := map[battle.RepeatShotError]string{
+		battle.RepeatShotNoAmmo:        "remake.repeat_shot.ammo",
+		battle.RepeatShotNotLoaded:     "remake.repeat_shot.load",
+		battle.RepeatShotWeaponChanged: "remake.repeat_shot.weapon",
+		battle.RepeatShotInvalidTarget: "remake.repeat_shot.target",
+	}[plan.RepeatShotError]
+	y := g.toolbarHeader() + 6
+	toolbarRect(dst, image.Rect(430, y, 952, y+34), color.RGBA{25, 32, 46, 245})
+	g.toolbarLine(dst, 438, y+7, 506, g.interfaceText(key))
+}
+
 func (g *game) toolbarOn(on bool) string {
 	if on {
 		return g.interfaceText("remake.state.on")
 	}
 	return g.interfaceText("remake.state.off")
-}
-func toolbarMessage(s string) string {
-	r := []rune(s)
-	if len(r) > 32 {
-		return string(r[:31]) + "…"
-	}
-	return s
 }

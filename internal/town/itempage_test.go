@@ -131,6 +131,37 @@ func TestItemSelectionWrapsAround(t *testing.T) {
 	}
 }
 
+func TestItemMarkLabelFollowsLocaleWithoutChangingSelection(t *testing.T) {
+	s := itemSession(t)
+	layout, err := portrait.Load(filepath.Join("..", "..", "assets", "original-derived-data", "portrait-layout.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.Portraits = layout
+	s.Party[0].InHand = &Good{Name: "Long Spear", Encumbrance: 55}
+	openItems(s)
+	s.MoveItemSelection(WornSlots)
+	page := s.Inside.ItemPage
+	mark := page.Mark
+	if mark == nil || mark.Slot != "WEAPON:" {
+		t.Fatalf("未選到英文武器小框：%+v", mark)
+	}
+	zh := &Translations{UI: NewUITranslations(map[string]string{
+		itoa(SlotNameRecord + WornSlots): "武器",
+	})}
+	want := *mark
+	for _, change := range []struct {
+		locale *Translations
+		label  string
+	}{{zh, "武器:"}, {nil, "WEAPON:"}} {
+		s.SetLocale(change.locale, nil, nil)
+		want.Slot = change.label
+		if page.Selected != WornSlots || page.Mark != mark || *mark != want {
+			t.Fatalf("切換後的小框為 %+v，預期 %+v", page.Mark, want)
+		}
+	}
+}
+
 // 空的那一格印「You have nothing on your <部位>」；背包那六格換成 pocket 那一句。
 func TestEmptySlotMessage(t *testing.T) {
 	s := itemSession(t)

@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"image"
+	"os"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
@@ -11,7 +12,8 @@ import (
 var textPercents = []int{80, 90, 100, 110, 125, 150}
 var liveButtons = []image.Rectangle{
 	image.Rect(6, 6, 122, 42), image.Rect(128, 6, 210, 42), image.Rect(216, 6, 306, 42), image.Rect(312, 6, 432, 42),
-	image.Rect(438, 6, 520, 42), image.Rect(526, 6, 608, 42), image.Rect(614, 6, 710, 42), image.Rect(780, 6, 870, 42), image.Rect(876, 6, 954, 42),
+	image.Rect(438, 6, 520, 42), image.Rect(526, 6, 608, 42), image.Rect(614, 6, 710, 42), image.Rect(716, 6, 774, 42),
+	image.Rect(780, 6, 870, 42), image.Rect(876, 6, 954, 42),
 }
 
 func validTextPercent(n int) bool {
@@ -86,6 +88,7 @@ func (g *game) setLanguage(language string) error {
 	g.refreshBattleLocale(previous, language)
 	g.invalidateBookText()
 	g.toolbar.prefs.Language = language
+	g.languageOverride = false
 	g.drawn = false
 	return nil
 }
@@ -107,12 +110,13 @@ func (g *game) openLiveMenu(menu int) {
 	}
 	t.menu = menu
 	t.menuFocus = 0
-	t.quick, t.character, t.help = false, false, false
+	// 下拉選單暫時接管輸入，保留已開啟的說明與通知供切換後重畫。
+	t.quick, t.character = false, false
 	g.displaySettings.Open = false
 	if menu == 1 && g.strings.IsEnglish() {
 		t.menuFocus = 1
 	}
-	if menu == 1 && t.prefs.Language == "" {
+	if menu == 1 && t.prefs.Language == "" && !g.languageOverride {
 		t.menuFocus = 2
 	}
 	if menu == 2 {
@@ -152,20 +156,25 @@ func liveMenuRect(menu, i int) image.Rectangle {
 func (g *game) applyLiveChoice(i int) {
 	t := &g.toolbar
 	var err error
+	var errorKey string
 	switch t.menu {
 	case 1:
+		errorKey = "remake.error.language"
 		if i == 2 {
 			err = g.followSystemLanguage()
 		} else {
 			err = g.setLanguage([]string{"zh-Hant", "en"}[i])
 		}
 	case 2:
+		errorKey = "remake.error.font"
 		err = g.setGameFont(g.fontModes()[i])
 	case 3:
+		errorKey = "remake.error.number"
 		err = g.setTextPercent(textPercents[i])
 	}
 	if err != nil {
-		t.message = err.Error()
+		fmt.Fprintln(os.Stderr, err)
+		t.message = toolbarStatus{key: errorKey}
 		t.help = true
 	} else {
 		g.rememberToolbar()
@@ -204,8 +213,10 @@ func (g *game) updateLiveControls(p image.Point, click bool) bool {
 			case 6:
 				g.toolbarAction(4)
 			case 7:
-				g.toolbarAction(5)
+				g.toolbarAction(6)
 			case 8:
+				g.toolbarAction(5)
+			case 9:
 				g.toolbarAction(7)
 			}
 			return true
@@ -249,8 +260,14 @@ func (g *game) toggleLiveGraphics() {
 	if g.hd != nil {
 		mode = "ega"
 	}
-	if err := g.setGraphics(mode); err != nil {
-		g.toolbar.message = g.interfaceText("remake.error.hd.load")
+	var errorKey string
+	if mode == "hd" && !g.hdInstalled() {
+		errorKey = "remake.error.hd.missing"
+	} else if err := g.setGraphics(mode); err != nil {
+		errorKey = "remake.error.hd.load"
+	}
+	if errorKey != "" {
+		g.toolbar.message = toolbarStatus{key: errorKey}
 		g.toolbar.help = true
 	} else {
 		g.toolbar.prefs.Graphics = mode
@@ -273,7 +290,11 @@ func (g *game) drawLiveControls(dst *ebiten.Image) {
 		if g.hd != nil {
 			art = "HD"
 		}
-		labels := []string{language + " F2", g.interfaceText("remake.live.font"), fmt.Sprintf("%d%% F4", t.prefs.TextPercent), art + " F11", g.interfaceText("remake.live.assist"), g.interfaceText("remake.live.music"), g.interfaceText("remake.live.settings"), g.interfaceText("remake.live.pause"), g.interfaceText("remake.live.hide")}
+		labels := []string{
+			language + " F2", g.interfaceText("remake.live.font"), fmt.Sprintf("%d%% F4", t.prefs.TextPercent), art + " F11",
+			g.interfaceText("remake.live.assist"), g.interfaceText("remake.live.music"), g.interfaceText("remake.live.settings"),
+			g.interfaceText("remake.toolbar.help") + " F1", g.interfaceText("remake.live.pause"), g.interfaceText("remake.live.hide"),
+		}
 		for i, label := range labels {
 			g.toolbarButton(dst, liveButtons[i], label, i == t.menu-1 && t.menu > 0, false)
 		}

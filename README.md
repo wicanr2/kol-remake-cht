@@ -127,7 +127,7 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 規格見 [SPEC-042](docs/spec/042-assist-toolbar.md)。
 [操作與保存驗收](docs/verification/assist-toolbar-20261024.md)附正式程式截圖及測試範圍。
 
-![正式遊戲的工具列與輔助控制](docs/verification/assist-toolbar-20261024/quick-controls.png)
+![正式遊戲的工具列與輔助控制](docs/screenshots/current-assists-zh.png)
 
 | 工具列 | 快捷鍵 | 操作 |
 |---|---|---|
@@ -140,10 +140,12 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 | 收起 | F12 | 隱藏或顯示工具列，保留完整遊戲畫面 |
 
 設定頁開啟時遊戲暫停。方向鍵或Tab移動焦點，Enter執行，Esc返回。
+開發版的 F8 也提供重複射擊、未接敵快轉，以及選敵圓環的 1×、1.5×、2× 播放速度。
+這三項會跨重啟保存。未接敵快轉只推進玩家已確認的回合，看見敵人就交回控制。[戰鬥加速規格](docs/spec/028-optional-battle-speed.md)
 戰鬥輔助每次啟動都關閉。敵疲勞可選1、2、3、6倍，只增加疲勞累積量，休息回復保持。
 免怯戰避免隊員因恐懼取消行動；不疲勞不會復活角色或免除傷害。「戰鬥輔助歸零」關閉這些效果。
 
-![正式遊戲的永久角色強化面板](docs/verification/assist-toolbar-20261024/character-controls.png)
+![正式遊戲的永久角色強化面板](docs/screenshots/current-character-assists-zh.png)
 
 角色強化先選「目前發言者」或「全隊」，輸入下限，再按該列「套用」或「補足」。
 欄位可用Ctrl+A清空，Backspace刪字。屬性下限使用人物頁單位，範圍1至170；
@@ -164,7 +166,7 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 Atkinson Hyperlegible Next及IBM Plex Mono。中英分別記住選擇，預設維持現有字型。
 這項功能尚未納入上方的v.1.0.7六個完整版及影片。
 
-![遊戲內粉圓字型設定](docs/verification/rounded-font-20261024/font-settings-ega.png)
+![遊戲內繁中字型選單](docs/screenshots/current-fonts-zh.png)
 
 - 用滑鼠點選「字型」分頁，再點選字型；鍵盤可用左右鍵切分頁、上下鍵或Tab移焦、Enter套用。
 - 切換後立即預覽。預設使用現有字型，選擇另存於使用者設定目錄的`kol-remake-cht/toolbar.json`，重開遊戲仍保留。
@@ -210,6 +212,12 @@ F2可即時選繁中、英文或「跟隨系統」。手動偏好優先於系統
 用 `-load <路徑>` 讀回來。
 v1.0.6起已加入自動讀回既有存檔，並修正試玩回報的選項、販賣與攻擊部位操作；目前v1.0.7完整版已包含，
 見[驗證範圍](docs/verification/player-feedback-20261024.md)。目前下載的 v1.0.5 仍需明確 `-load`。
+
+開發版可在每輪開始、第一位可規劃隊員的主指令列按 F5，或點 F8 工具列的「戰鬥存檔」。
+續玩點存成相鄰的 `save.dat.battle.json`。一般啟動會接續有效的戰鬥存檔；可用
+`-load save.dat` 指定旅店存檔。住宿更新存檔後，後續啟動會以新的旅店存檔為準。
+[存讀檔規格](docs/spec/023-complete-save.md)
+
 Windows 雙擊啟動後的錯誤日誌位於 `%AppData%\kol-remake-cht\kol.log`，前次紀錄為 `kol-previous.log`。
 
 macOS 那一份沒有 Apple 開發者簽章，第一次開啟要在「系統設定 → 隱私權與安全性」
@@ -218,277 +226,50 @@ macOS 那一份沒有 Apple 開發者簽章，第一次開啟要在「系統設�
 
 ## 目前畫面
 
-以下截圖沿用各批已驗證畫格，來源版本依各圖清冊。本次重建保持全部圖稿與配樂位元組。
+以下為 Linux 開發版遊戲視窗截圖，使用隔離存檔進入代表性場景。片頭、書本、建角與雪景由同版程式以受控場景擷取。上方列出的下載版發布較早，版本與驗收範圍見[目前狀態](CONTEXT.md)。
 
-### HD 總覽
+### 繁體中文與英文 HD 總覽
 
-![武士傳說HD總覽：書本、旅店、商店、人物裝備、城鎮、世界、戰場、傷勢、怪物、天候、事件與遊戲內畫面設定](docs/screenshots/hd-overview.png)
+兩組依序展示旅店對話、城鎮、野外、怪物遭遇、戰鬥規劃及法術編輯。點圖可開啟完整總覽。
 
-這12格涵蓋本版的主要圖形與操作介面，整張總覽為768×768。畫格來自本版實際AppImage與各批正式HD驗收，逐格來源見[總覽清冊](docs/screenshots/hd-overview.json)。小圖方便看整體風格，細節與同場景比較見下方。
+[![繁體中文 HD 總覽](docs/screenshots/current-overview-zh.png)](docs/screenshots/current-overview-zh.png)
 
-### 英文對話
+[![English HD overview](docs/screenshots/current-overview-en.png)](docs/screenshots/current-overview-en.png)
 
-以下是開發版在Linux實際操作擷取的HD畫面，使用隔離的驗收隊伍；尚未納入上方下載版本。
-對話沿用原版英文，遊戲中可切換語言、字型與字級。
+### 英文介面與對話
 
-旅店長對話，Source Serif 4字型、150%字級：
+上方工具列可用 F2 切換語言、F3 選字型、F4 調整字級、F8 開啟輔助選單、F11 切換原貌與 HD。戰鬥每輪開始規劃時，可在輔助選單存檔。[英文支援規格](docs/spec/044-english-support.md)
 
-![開發版HD英文旅店長對話，Source Serif 4字型與150%字級](docs/verification/english-support-20261027/fonts-source-serif-dialogue.png)
-
-競技場下注對話，現有字型、100%字級：
-
-![開發版HD英文競技場下注對話，金額輸入中](docs/verification/english-support-20261027/arena-bet-draft-en.png)
-
-兩圖均已檢查中英往返切換保持遊戲狀態，來源與圖片雜湊見
-[字型驗收](docs/verification/english-support-20261027.md#系統語言依語言字型與服務驗收)及
-[競技場驗收](docs/verification/english-support-20261027.md#競技場對話落敗結算與保存驗收)。
-開發版英文已依代表性抽驗收尾，未驗範圍見[英文支援規格](docs/spec/044-english-support.md)。上述公開下載與本機完整版尚未重建納入英文及即時語言控制。
-
-### 原版、中文 EGA 與 HD 的差異
-
-| 項目 | 原版 DOS | 重製中文 EGA | 重製 HD |
-|---|---|---|---|
-| 畫布 | 320×200 | 960×600 | 1920×1200，保持原比例 |
-| 美術 | 原版EGA像素圖 | 原版圖像以最近鄰放大 | 依核准風格重繪人物、場景、圖示與面板 |
-| 文字 | 原版英文與點陣字型 | 繁體中文點陣字 | 原生HD繁體中文，採Noto Serif CJK TC |
-| 比較來源 | 下方結局圖由dosgolem執行原版擷取 | 下方EGA圖由重製程式繪製 | 同場景HD圖由重製程式繪製 |
-
-原版沒有繁體中文模式。下方「重製中文EGA／HD」比較的是同一場景切換前後的呈現；「原版DOS／HD」結局比較才包含原版執行畫面。HD改換美術與文字呈現，原地圖、規則和v3存檔格式保持。按F10即可在遊戲內切換並立即比較。
-
-### HD 畫面
-
-HD採1920×1200原比例，包含核准的操作介面、原生中文字、六人肖像與旅店老闆頭像。
-旅店與設定截圖來自本版實際AppImage，縮圖最長邊768。13類圖形及操作頁均已納入本版；下方各批對比保留原驗收來源。HD圖片依場景按需讀取，快取容量受限；回到EGA會釋放，再切回時重新讀取目前需要的圖片。
-
-手繪旅店門面與六人隊伍：
-
-![HD 旅店門面、六人肖像與操作介面，1920×1200](docs/verification/hd-interface-runtime-20261012/door-hd.png)
-
-![本版HD旅店頭像、原生中文字與配樂控制](docs/verification/release-v1.0.3-20261017/inn-hd-controls.png)
-
-| 同一旅店的 EGA 畫面設定 | 同一旅店的 HD 畫面設定 |
+| 英文旅店對話，Source Serif 4、150% | 英文字型選單 |
 |---|---|
-| ![本版實際封包的EGA畫面設定](docs/verification/release-v1.0.3-20261017/game-menu-ega.png) | ![本版實際封包的HD畫面設定](docs/verification/release-v1.0.3-20261017/game-menu-hd.png) |
+| ![English inn dialogue in HD](docs/screenshots/current-inn-dialogue-en-hd.png) | ![English font menu in HD](docs/screenshots/current-fonts-en.png) |
+| **英文野外任務問句** | **英文戰鬥規劃** |
+| ![English quest prompt in HD](docs/screenshots/current-quest-en-hd.png) | ![English combat planning in HD](docs/screenshots/current-battle-en-hd.png) |
+| **英文法術編輯器** | **英文原貌顯示設定** |
+| ![English spell editor in HD](docs/screenshots/current-spell-editor-en.png) | ![English display settings in EGA](docs/screenshots/current-settings-en-ega.png) |
+| **英文原貌旅店對話** | **英文戰鬥輔助選單** |
+| ![English inn dialogue in Original mode](docs/screenshots/current-inn-dialogue-en-ega.png) | ![English combat assists toolbar in HD](docs/screenshots/current-battle-assists-en-hd.png) |
 
-兩圖是同一隊伍、同一旅店。HD使用手繪隊員與老闆頭像、原生中文字及銅框面板；EGA保留像素美術與點陣文字。設定選項、人物狀態與操作位置保持，F10切換後可立即返回遊戲。
+### 繁中原貌與 HD
 
-按 F10 或點下緣「畫面 F10」，即可在同一場景切換 EGA／HD；Esc 返回遊戲。
-三組[同主題、同場景比較](docs/verification/hd-interface-runtime-20261012.md#同主題比較)沿用相同人物與門面。
-圖片來源、畫格、SHA-256與權利分類見[正式介面截圖清冊](docs/verification/hd-interface-runtime-20261012/manifest.json)。
-新版旅店及設定畫面來自實際AppImage，來源見[新版截圖清冊](docs/verification/release-v1.0.3-20261017/screenshots.json)。
+原貌模式保留 EGA 像素美術，HD 使用手繪場景、角色與操作介面。兩種畫面都可遊玩繁體中文或英文。下列各列取自同一組場景輸入。遊戲中可按 F11 在同一位置切換。
 
-### 完整 HD
-
-目前玩家路徑使用的13類圖形及操作介面已接入同一手繪主題，包含片頭與翻書、天候、傷勢、走路與戰鬥標記、戰場及各操作子頁。新遊戲圖片及下方縮圖最長邊768，遊戲畫布保持1920×1200。下圖是同一受控場景的重製中文EGA／HD，已納入本版。
-
-| 重製中文 EGA | 手繪 HD | 可見差異 |
-|---|---|---|
-| ![片頭EGA](docs/verification/hd-full-runtime-20261017/title-02-SET2PICS-05-ega.png) | ![片頭HD](docs/verification/hd-full-runtime-20261017/title-02-SET2PICS-05-hd.png) | 像素片頭改為手繪背景與覆蓋幀，保留原序列。 |
-| ![書封EGA](docs/verification/hd-full-runtime-20261017/book-cover-ega.png) | ![書封HD](docs/verification/hd-full-runtime-20261017/book-cover-hd.png) | 書封重繪材質與字標，畫布保持原比例。 |
-| ![翻書EGA](docs/verification/hd-full-runtime-20261017/book-open-018-ega.png) | ![翻書HD](docs/verification/hd-full-runtime-20261017/book-open-018-hd.png) | 書頁改用手繪底圖與原生中文，保留翻頁進度。 |
-| ![雪景EGA](docs/verification/hd-full-runtime-20261017/weather-4-01-ega.png) | ![雪景HD](docs/verification/hd-full-runtime-20261017/weather-4-01-hd.png) | 地景、雪幕與介面換成HD，天候及所在位置相同。 |
-| ![本版戰場EGA](docs/verification/release-v1.0.3-20261017/battle-ega.png) | ![本版戰場HD](docs/verification/release-v1.0.3-20261017/battle-hd.png) | 地形、單位、身體圖與操作圖示重繪，格位及戰鬥狀態相同。 |
-| ![傷勢EGA](docs/verification/hd-full-runtime-20261017/body-1-1-ega.png) | ![傷勢HD](docs/verification/hd-full-runtime-20261017/body-1-1-hd.png) | 像素身體改為手繪身體與部位遮罩，傷勢數值相同。 |
-| ![怪物群像EGA](docs/verification/hd-full-runtime-20261017/monster-native-encounter-ega.png) | ![怪物群像HD](docs/verification/hd-full-runtime-20261017/monster-native-encounter-hd.png) | 怪物改為手繪群像，保留數量、比例與前後遮擋。 |
-| ![長對話排版EGA](docs/verification/hd-full-runtime-20261017/long-inn-ega.png) | ![長對話排版HD](docs/verification/hd-full-runtime-20261017/long-inn-hd.png) | 頭像、面板及中文字型改為HD，沿用相同對話內容。 |
-
-[完整驗收](docs/verification/hd-full-runtime-20261017.md)分階段核對104種場景，中文缺字0、EGA往返零差、HD最多一色階；實際鍵鼠F10共120事件保持狀態。[比較頁](docs/verification/hd-full-runtime-20261017/review.html)及[截圖清冊](docs/verification/hd-full-runtime-20261017/manifest.json)保存來源與雜湊。自訂點陣內容、地圖索引與結構遮罩保持資料用途。結果依受控場景規則，不代表自然全程通關。
-
-### 世界與戰鬥事件 HD
-
-世界地點與野營、戰鬥勝敗、競技場人物及訊息卷軸已接入手繪HD。下列為同一受控場景的重製中文EGA／HD，縮圖最長邊768，已納入本版。
-
-| 重製中文 EGA | 手繪 HD |
+| 繁中原貌 | 繁中 HD |
 |---|---|
-| ![野營EGA](docs/verification/hd-scene-events-runtime-20261017/world-05-ega.png) | ![手繪野營HD與紮營中文](docs/verification/hd-scene-events-runtime-20261017/world-05-hd.png) |
-| ![戰鬥勝利EGA](docs/verification/hd-scene-events-runtime-20261017/combat-03-ega.png) | ![手繪戰鬥勝利HD與中文卷軸](docs/verification/hd-scene-events-runtime-20261017/combat-03-hd.png) |
-| ![競技場人物EGA](docs/verification/hd-scene-events-runtime-20261017/arena-05-ega.png) | ![競技場手繪人物HD](docs/verification/hd-scene-events-runtime-20261017/arena-05-hd.png) |
+| ![原貌片頭騎士](docs/screenshots/current-title-ega.png) | ![手繪片頭騎士](docs/screenshots/current-title-hd.png) |
+| ![原貌書封](docs/screenshots/current-cover-ega.png) | ![手繪書封](docs/screenshots/current-cover-hd.png) |
+| ![原貌目錄](docs/screenshots/current-contents-ega.png) | ![手繪書頁與目錄](docs/screenshots/current-contents-hd.png) |
+| ![原貌建角](docs/screenshots/current-character-ega.png) | ![手繪角色建角](docs/screenshots/current-character-hd.png) |
+| ![原貌旅店門面](docs/screenshots/current-inn-door-zh-ega.png) | ![手繪旅店門面](docs/screenshots/current-inn-door-zh-hd.png) |
+| ![原貌旅店與六人隊伍](docs/screenshots/current-inn-zh-ega.png) | ![手繪旅店與六人隊伍](docs/screenshots/current-inn-zh-hd.png) |
+| ![原貌甲冑店清單](docs/screenshots/current-armor-ega.png) | ![手繪甲冑店與商品清單](docs/screenshots/current-armor-hd.png) |
+| ![原貌雪景](docs/screenshots/current-snow-ega.png) | ![手繪雪景](docs/screenshots/current-snow-hd.png) |
+| ![原貌怪物遭遇](docs/screenshots/current-encounter-zh-ega.png) | ![HD 怪物遭遇](docs/screenshots/current-encounter-zh-hd.png) |
+| ![原貌戰鬥規劃](docs/screenshots/current-battle-zh-ega.png) | ![手繪戰鬥規劃](docs/screenshots/current-battle-zh-hd.png) |
+| ![原貌畫面設定](docs/screenshots/current-settings-zh-ega.png) | ![HD 畫面設定](docs/screenshots/current-settings-zh-hd.png) |
 
-[31場景驗收](docs/verification/hd-scene-events-runtime-20261017.md)確認中文、圖片與遊戲內F10；兩種視窗鍵鼠36事件保持狀態。原版DOS結局與HD對比見下方既有結局展示。天候、傷勢、戰場及片頭已完成上述完整HD驗收。
-
-### 書本與操作子頁 HD
-
-本版已接入手繪書頁、三個服務頭像、原生中文與編輯器控制。下列為同一程式、同一狀態的EGA／HD比較，已納入本版。
-
-| EGA | HD |
-|---|---|
-| ![EGA角色選項](docs/verification/hd-native-ui-runtime-20261014/menu-ega.png) | ![HD手繪書頁與角色選項](docs/verification/hd-native-ui-runtime-20261014/menu-hd.png) |
-| ![EGA甲冑店清單](docs/verification/hd-native-ui-runtime-20261014/town-shop-ega.png) | ![HD甲冑店兄弟與清單](docs/verification/hd-native-ui-runtime-20261014/town-shop-hd.png) |
-| ![EGA法術編輯頁](docs/verification/hd-spell-scroll-runtime-20261014/editor-ega.png) | ![HD法術卷軸與十三欄編輯](docs/verification/hd-spell-scroll-runtime-20261014/editor-hd.png) |
-
-[十五組比較頁](docs/verification/hd-native-ui-runtime-20261014/review.html)另含建角、編輯器、訓練、馬廄、法術與任務清單。
-遊戲內F10切換、鍵鼠、兩種視窗與存讀檔已驗證。自訂點陣圖保留內容與色值；NPC、坐騎、裝備及動作圖示的後續結果見下方各批驗收，
-範圍及來源見[正式驗收](docs/verification/hd-native-ui-runtime-20261014.md)。
-法術編輯頁亦已[接入並驗證](docs/verification/hd-spell-scroll-runtime-20261014.md)，名稱輸入、左右選單與遊戲內F10切換保持狀態。
-
-### 八十張角色頭像
-
-八十張角色模板已補齊手繪HD，原核准六圖保留。以下為正式重製程式在同一角色狀態下的比較，已納入本版。
-
-| 重製中文 EGA | 手繪 HD |
-|---|---|
-| ![EGA建立角色頭像](docs/verification/hd-character-templates-20261014/portrait-000-ega.png) | ![HD建立角色頭像](docs/verification/hd-character-templates-20261014/portrait-000-hd.png) |
-| ![EGA有翼角色頭像](docs/verification/hd-character-templates-20261014/portrait-044-ega.png) | ![HD有翼角色頭像](docs/verification/hd-character-templates-20261014/portrait-044-hd.png) |
-
-[五組對比](docs/verification/hd-character-templates-20261014/review.html)另含弓手與矮人。遊戲內F10可切換，16字元姓名完整縮放於原框；新增角色的頭像可隨v3保存重載。
-人物裝備及NPC／坐騎的後續接入見下方各批驗收；角色模板的範圍、來源與限制見[本批驗收](docs/verification/hd-character-templates-20261014.md)。
-
-### 68個原生HD動作圖示
-
-68個動作圖示已沿同一銅色主題接入本版。下方展示相同圖號的來源PNG與正式原生HD，來源展示由重製程式繪製。
-第28圖是城鎮徽章遮罩，保持資料用途。完整裝備頁的後續接入見下節；這批已納入本版。
-
-| 來源PNG圖示展示 | 正式原生HD圖示 |
-|---|---|
-| ![68個來源PNG動作圖示，由重製程式繪製](docs/verification/hd-actions-runtime-20261015/source-symbols.png) | ![同主題68個原生HD動作圖示](docs/verification/hd-actions-runtime-20261015/native-symbols.png) |
-
-[比較頁](docs/verification/hd-actions-runtime-20261015/review.html)另含正常旅店的繁中EGA／HD。遊戲內F10、兩種視窗與存讀檔已驗，圖示切換沿原控制器；來源與完整範圍見[正式驗收](docs/verification/hd-actions-runtime-20261015.md)。
-
-### 完整物品與隊伍頁
-
-完整物品17槽與六型隊伍已接入正式HD呈現，包含身體、裝備、武器、盾牌、手部遮擋與城鎮／野外背板。
-下圖來自正常標題操作，六人由旅店招募；兩側沿相同角色、裝備及隊伍狀態。已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![女性精靈物品17槽EGA](docs/verification/hd-equipment-runtime-20261015/items-ega.png) | ![正式HD物品頁、完整裝備與原生中文](docs/verification/hd-equipment-runtime-20261015/items-hd.png) |
-| ![正常招募六型隊伍EGA](docs/verification/hd-equipment-runtime-20261015/party-ega.png) | ![正式HD六型隊伍與原遮擋順序](docs/verification/hd-equipment-runtime-20261015/party-hd.png) |
-
-[比較頁](docs/verification/hd-equipment-runtime-20261015/review.html)另含卸裝前臂、固定腰帶與預設／自訂盾面。
-已知預設盾面匹配手繪HD，修改盾面保留原40×38點陣；原角色資料與v3格式保持。
-中文、EGA回歸、兩種視窗的鍵鼠F10及正常存讀檔已核對，範圍見[正式驗收](docs/verification/hd-equipment-runtime-20261015.md)。
-地圖、戰場與天候已納入本版；未抽測玩法邊界仍依工作清單處理。
-
-### 七城 NPC 與四種坐騎
-
-七城102張NPC與四種坐騎已補齊手繪HD，四張既有NPC保留。下方來自正式程式的相同受控狀態，包含繁中對話與坐騎資料頁；已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![七城NPC對話EGA](docs/verification/hd-npc-mounts-runtime-20261015/npc-t7-p10-ega.png) | ![手繪NPC與繁中對話HD](docs/verification/hd-npc-mounts-runtime-20261015/npc-t7-p10-hd.png) |
-| ![重型戰馬人物資料頁EGA](docs/verification/hd-npc-mounts-runtime-20261015/mount-sheet-3-ega.png) | ![完整馬身與中文名牌HD](docs/verification/hd-npc-mounts-runtime-20261015/mount-sheet-3-hd.png) |
-
-[七組比較](docs/verification/hd-npc-mounts-runtime-20261015/review.html)另含馬廄、雙人物及原構圖的橫置頭部。
-110個場景的中文、圖片、EGA回歸及HD一色階核對通過；遊戲內F10可在同一場景切換，兩種視窗、鍵鼠與正常存讀檔已驗。
-來源與完整範圍見[正式驗收](docs/verification/hd-npc-mounts-runtime-20261015.md)。地圖、戰場、傷勢、天候、片頭與事件均已納入本版。
-
-### 32種怪物
-
-32種怪物的資訊框與遭遇群像已接入手繪HD。下方由正式程式繪製，兩側使用同一受控狀態；已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![怪物資訊框EGA](docs/verification/hd-monsters-runtime-20261015/monster-10-info-01-ega.png) | ![手繪怪物資訊框HD](docs/verification/hd-monsters-runtime-20261015/monster-10-info-01-hd.png) |
-| ![霧地幼蟲遭遇群像EGA](docs/verification/hd-monsters-runtime-20261015/monster-31-encounter-12-ega.png) | ![12隻霧地幼蟲手繪HD與透明遮擋](docs/verification/hd-monsters-runtime-20261015/monster-31-encounter-12-hd.png) |
-
-[八組比較](docs/verification/hd-monsters-runtime-20261015/review.html)另含牛頭怪、獨眼巨人、小魔怪與火焰人形。128場景的中文、原生圖片、透明遮擋與EGA回歸已核對；遊戲內F10可在同一場景切換，兩種視窗、鍵鼠及正常存讀檔已驗。
-來源、完整提示與驗收範圍見[正式收據](docs/verification/hd-monsters-runtime-20261015.md)。其餘圖形已接入上述完整HD。
-
-### 七城門面與城門林地
-
-七城102張門面及城門林地已接入手繪HD，原核准旅店保持。以下為正式重製程式在同一準備門位的EGA／HD，已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![石造門面EGA](docs/verification/hd-town-facades-runtime-20261015/twn1pics-003-ega.png) | ![手繪石造門面HD](docs/verification/hd-town-facades-runtime-20261015/twn1pics-003-hd.png) |
-| ![海邊樹屋EGA](docs/verification/hd-town-facades-runtime-20261015/twn2pics-021-ega.png) | ![海邊手繪樹屋HD](docs/verification/hd-town-facades-runtime-20261015/twn2pics-021-hd.png) |
-| ![住宅中文告示EGA](docs/verification/hd-town-facades-runtime-20261015/twn5pics-019-ega.png) | ![手繪住宅與原生中文告示HD](docs/verification/hd-town-facades-runtime-20261015/twn5pics-019-hd.png) |
-
-[八組比較](docs/verification/hd-town-facades-runtime-20261015/review.html)另含工坊、石塔、水車、城門與林地。
-103場景中文與畫面已核對；F10可在遊戲內切換，四場景兩種視窗的鍵鼠、完整城鎮狀態及v3存讀檔通過。
-本組門面截圖中的其餘六城徽章沿EGA，七城原生HD徽章見下節；門面驗收範圍見[正式驗收](docs/verification/hd-town-facades-runtime-20261015.md)。
-
-### 七城原生 HD 徽章
-
-七城徽章已沿核准銅框與紋章風格接入，霍布城核准圖保留。以下為正式程式在相同受控城鎮狀態下的比較，已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![第一城徽章與門面EGA](docs/verification/hd-town-crests-runtime-20261015/twn1pics-000-ega.png) | ![第一城原生日輪條紋徽章HD](docs/verification/hd-town-crests-runtime-20261015/twn1pics-000-hd.png) |
-| ![第二城帆船徽章EGA](docs/verification/hd-town-crests-runtime-20261015/twn2pics-000-ega.png) | ![第二城原生帆船與波浪徽章HD](docs/verification/hd-town-crests-runtime-20261015/twn2pics-000-hd.png) |
-| ![第四城新月拱橋徽章EGA](docs/verification/hd-town-crests-runtime-20261015/twn4pics-000-ega.png) | ![第四城原生新月拱橋徽章HD](docs/verification/hd-town-crests-runtime-20261015/twn4pics-000-hd.png) |
-
-[七組比較](docs/verification/hd-town-crests-runtime-20261015/review.html)另含樹木、城門、雙色紋章與保留的霍布城。
-七城中文與圖形已核對，F10可在同一場景切換；兩種視窗的鍵鼠、完整城鎮狀態與v3存讀檔已驗。來源及限制見[正式驗收](docs/verification/hd-town-crests-runtime-20261015.md)。地圖、戰場與天候已完成上述完整HD驗收。
-
-### 第一城連續手繪地圖
-
-第一城已依原地圖位置呈現連續手繪，涵蓋城牆、街區、城堡與河橋。F10可在同一場景切換，隊伍與保存保持。下方為正式重製程式的同狀態比較，已納入本版；走路標記已完成完整HD驗收，全部城鎮及世界背景見下方全地圖入口。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![第一城北側街區EGA](docs/verification/hd-town-maps-runtime-20261016/map-north-ega.png) | ![第一城連續手繪街區HD](docs/verification/hd-town-maps-runtime-20261016/map-north-hd.png) |
-| ![第一城城堡與河岸EGA](docs/verification/hd-town-maps-runtime-20261016/map-castle-ega.png) | ![第一城手繪城堡與河岸HD](docs/verification/hd-town-maps-runtime-20261016/map-castle-hd.png) |
-| ![第一城南側河橋EGA](docs/verification/hd-town-maps-runtime-20261016/map-bridge-ega.png) | ![第一城連續手繪河橋HD](docs/verification/hd-town-maps-runtime-20261016/map-bridge-hd.png) |
-
-[比較頁](docs/verification/hd-town-maps-runtime-20261016/review.html)與[正式驗收](docs/verification/hd-town-maps-runtime-20261016.md)記錄42個區塊、中文、F10及存讀檔範圍。
-
-### 第二城連續手繪地圖
-
-第二城已接入42區連續手繪地圖，涵蓋環水城牆、城內湖岸、城堡與南門木橋。以下為正式重製程式在同一受控狀態下的比較，遊戲內可用F10切換EGA／HD；已納入本版。
-
-| 重製中文 EGA | 正式 HD |
-|---|---|
-| ![第二城湖岸EGA](docs/verification/hd-town2-maps-runtime-20261016/map-lake-ega.png) | ![第二城連續手繪湖岸HD](docs/verification/hd-town2-maps-runtime-20261016/map-lake-hd.png) |
-| ![第二城南門木橋EGA](docs/verification/hd-town2-maps-runtime-20261016/map-gate-ega.png) | ![第二城手繪南門木橋HD](docs/verification/hd-town2-maps-runtime-20261016/map-gate-hd.png) |
-| ![第二城城堡與湖岸EGA](docs/verification/hd-town2-maps-runtime-20261016/map-keep-ega.png) | ![第二城手繪城堡與湖岸HD](docs/verification/hd-town2-maps-runtime-20261016/map-keep-hd.png) |
-
-[比較頁](docs/verification/hd-town2-maps-runtime-20261016/review.html)與[正式驗收](docs/verification/hd-town2-maps-runtime-20261016.md)記錄全4096格、中文及鍵鼠F10驗證。原地圖、門位、通行與存檔格式保持；走路標記已納入完整HD，其餘五城及世界背景見下節。本批為受控場景驗收。
-
-### 七城與世界連續手繪地圖
-
-七座城鎮與世界地圖背景已補齊，沿原地圖座標呈現。新地圖素材採768×768以降低容量，遊戲畫布維持1920×1200。以下是同一受控場景的繁中EGA／HD縮圖，已納入本版。
-
-| 重製中文 EGA | 手繪 HD |
-|---|---|
-| ![第三城街區EGA](docs/verification/hd-all-maps-runtime-20261017/town3-23-29-ega.png) | ![第三城連續手繪街區HD](docs/verification/hd-all-maps-runtime-20261017/town3-23-29-hd.png) |
-| ![第六城木橋EGA](docs/verification/hd-all-maps-runtime-20261017/town6-11-53-ega.png) | ![第六城手繪木橋與河岸HD](docs/verification/hd-all-maps-runtime-20261017/town6-11-53-hd.png) |
-| ![世界山脈與河岸EGA](docs/verification/hd-all-maps-runtime-20261017/town0-23-29-ega.png) | ![世界手繪山脈與河岸HD](docs/verification/hd-all-maps-runtime-20261017/town0-23-29-hd.png) |
-
-[六組比較頁](docs/verification/hd-all-maps-runtime-20261017/review.html)另含城堡、高地與霍布城。遊戲內F10可在同一位置切換；中文、全部地圖格、鍵鼠及狀態保持見[驗收範圍](docs/verification/hd-all-maps-runtime-20261017.md)。這批歷史截圖的天候與城鎮頭盔沿當時圖形；本版已補齊HD，見上方完整HD對比。
-
-### 事件畫面：原版與 HD
-
-七段結局已納入本版，沿用手繪、紅黑銅框與原生 HD 中文。下方保留正式接入時的同主題比較與來源。
-下方包含結局內容。原版由 dosgolem 受控執行擷取；HD 來自正式重製程式的受控場景入口。
-原版以320×200像素圖搭配英文敘事；HD將相同事件重繪為手繪場景，改用繁中與1920×1200版面。保留段號與敘事順序，畫面配色、材質與文字排版會不同。
-
-<details>
-<summary>展開七段結局的原版／HD 截圖</summary>
-
-| 原版 DOS，320×200 | 重製 HD，1920×1200 | HD重繪重點 |
-|---|---|---|
-| ![原版第0段：巨石門](docs/verification/hd-completion-20261014/original-ending-0.png) | ![HD第0段：巨石門](docs/verification/hd-ending-runtime-20261014/ending-0-hd.png) | 保留石門與人物構圖，補足岩壁、披風及金屬材質，英文改繁中。 |
-| ![原版第1段：火炬洞窟](docs/verification/hd-completion-20261014/original-ending-1.png) | ![HD第1段：火炬洞窟](docs/verification/hd-ending-runtime-20261014/ending-1-hd.png) | 相同洞窟事件改為手繪，敘事使用HD中文字型。 |
-| ![原版第2段：牢門](docs/verification/hd-completion-20261014/original-ending-2.png) | ![HD第2段：牢門](docs/verification/hd-ending-runtime-20261014/ending-2-hd.png) | 相同牢門場景改為手繪，圖文維持該段敘事順序。 |
-| ![原版第3段：受囚的騎士](docs/verification/hd-completion-20261014/original-ending-3.png) | ![HD第3段：受囚的騎士](docs/verification/hd-ending-runtime-20261014/ending-3-hd.png) | 像素人物改為手繪，補足表情、鎖鏈與石牆細節。 |
-| ![原版第4段：獲救](docs/verification/hd-completion-20261014/original-ending-4.png) | ![HD第4段：獲救](docs/verification/hd-ending-runtime-20261014/ending-4-hd.png) | 相同獲救事件重繪，英文對話改為原生繁中排版。 |
-| ![原版第5段：陰影](docs/verification/hd-completion-20261014/original-ending-5.png) | ![HD第5段：陰影](docs/verification/hd-ending-runtime-20261014/ending-5-hd.png) | 相同陰影事件改為手繪，沿用統一紅黑銅框。 |
-| ![原版第6段：離開牢房](docs/verification/hd-completion-20261014/original-ending-6.png) | ![HD第6段：離開牢房](docs/verification/hd-ending-runtime-20261014/ending-6-hd.png) | 重繪人物、手持鐐銬與門外暗處，段號及結尾敘事保持。 |
-
-</details>
-
-[完整比較頁](docs/verification/hd-ending-runtime-20261014/review.html)另附各段繁中 EGA。
-七段中文、兩種視窗及48個實際 F10 設定事件通過，切換保留段號與狀態，HD往返完整畫格最多一色階。
-正常住宿保存與新程序重載通過。本批不代表正常通關或整頁原版一致；
-來源、畫格、權利、雜湊與限制見[結局驗收](docs/verification/hd-ending-runtime-20261014.md)。
-
-### 早期中文 EGA 畫面
-
-以下保留中文化收尾時的畫格，由當時鎖定的Docker工具鏈擷取。繁中畫面為960×600，使用16×18字模格。
-圖片來源、輸入、畫格編號、SHA-256 與權利分類見[截圖清冊](docs/verification/cjk-closeout-20261011/manifest.json)。
-城鎮及戰鬥來自正常標題、六人組隊與自然遭遇；建角畫面為展示入口。
-
-| 中文目錄 | 建立角色 |
-|---|---|
-| ![中文目錄](docs/verification/cjk-closeout-20261011/zh-contents.png) | ![建立角色](docs/verification/cjk-closeout-20261011/zh-newchar.png) |
-
-| 六人組隊 | 戰鬥規劃 |
-|---|---|
-| ![六人組隊](docs/verification/cjk-closeout-20261011/zh-party.png) | ![戰鬥規劃](docs/verification/cjk-closeout-20261011/zh-battle.png) |
-
-既有英中並排畫廊與各自驗收範圍見[畫面索引](docs/screenshots/GALLERY.md)。
-原版沒有繁中畫面，中文排版驗收與英文原版像素比較分開記錄。
+目前截圖的程式、操作、狀態及檔案雜湊見[截圖清冊](docs/screenshots/current-manifest.json)。
+各批素材驗收及原版 DOS 對照見[歷史截圖索引](docs/screenshots/README.md#歷史比較與驗收)。
 
 ## HD 範圍與驗收
 

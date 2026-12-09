@@ -106,6 +106,9 @@ func (s *hdInterface) fittedLabelSize(text string, r image.Rectangle, size float
 }
 
 func (s *hdInterface) labelExact(dst *ebiten.Image, text string, r image.Rectangle, size float64, c color.RGBA, center bool) {
+	if font.DrawObserver != nil {
+		font.DrawObserver("hd-interface", text)
+	}
 	rs := []rune(text)
 	truncated := false
 	for len(rs) > 0 && s.measure(string(rs), size) > float64(r.Dx()) {

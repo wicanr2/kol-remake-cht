@@ -426,8 +426,14 @@ var SpellListBox = SheetBox
 // `sub_1AAE8(3, 4, 11h, 可見列數, 總筆數, 2E3Ah, 0Dh)`，依 RE-115 的參數語意：
 // 第一列左緣在第 4 個 byte 欄、上緣在第 0x11 條掃描線，可見列數上限 7（`0x1F4D8`），
 // 行距 `6 + 2 × word_2DF18`，戰鬥裡是大字的 8（與戰利品清單相同）。
-var SpellListRows = struct{ Col, Row, LineStep, Visible int }{
-	Col: 4, Row: 0x11, LineStep: 8, Visible: 7,
+var SpellListRows = struct{ Col, Row, LineStep, Visible, ArrowCol int }{
+	Col: 4, Row: 0x11, LineStep: 8, Visible: 7, ArrowCol: 4 + 0x0D - 1,
+}
+
+// SpellListRange 回傳目前顯示的半開區間。count 也可取自呼叫端展開的效果文字。
+func (s *State) SpellListRange(count int) (first, end int) {
+	first = min(s.Plan.ListTop, max(0, count-SpellListRows.Visible))
+	return first, min(count, first+SpellListRows.Visible)
 }
 
 // SpellListRow 是第一列掃描線。效果清單從 0x19 起，與法術清單分開（RE-205）。
@@ -468,7 +474,7 @@ func AffectRecords() []int { return []int{PositiveRecord, NegativeRecord} }
 func (s *State) beginSpellList(i int) {
 	s.Plan.Prompt = PromptSpell
 	s.Plan.List = s.SpellNames(i)
-	s.Plan.ListPick = 0
+	s.Plan.ListPick, s.Plan.ListTop = 0, 0
 	s.Plan.Bar = []int{CmdYes, CmdCancel}
 	s.Plan.Selected = 0
 }
@@ -477,7 +483,7 @@ func (s *State) beginSpellList(i int) {
 // 那兩項是 KOLDATA 記錄，規則層不碰文字。
 func (s *State) chooseSpell(i int) bool {
 	if s.icon() == CmdCancel {
-		s.Plan.List, s.Plan.ListPick = nil, 0
+		s.Plan.List, s.Plan.ListPick, s.Plan.ListTop = nil, 0, 0
 		s.BeginTurn()
 		return false
 	}
@@ -490,7 +496,7 @@ func (s *State) chooseSpell(i int) bool {
 	s.Actors[i].SpellPick = s.Plan.ListPick
 	s.Plan.Prompt = PromptAffect
 	s.Plan.List = []string{"", ""}
-	s.Plan.ListPick = 0
+	s.Plan.ListPick, s.Plan.ListTop = 0, 0
 	s.Plan.Bar = []int{CmdYes, CmdCancel}
 	s.Plan.Selected = 0
 	return false
@@ -516,7 +522,7 @@ func (s *State) chooseAffect(i int) bool {
 			mode = CursorRanged
 		}
 	}
-	s.Plan.List, s.Plan.ListPick = nil, 0
+	s.Plan.List, s.Plan.ListPick, s.Plan.ListTop = nil, 0, 0
 	s.beginTarget(i, mode, PromptCommand)
 	return false
 }

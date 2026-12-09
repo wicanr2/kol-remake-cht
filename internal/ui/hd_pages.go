@@ -352,6 +352,10 @@ func drawHDUI(dst, src *ebiten.Image, x, y, scale int) bool {
 	return true
 }
 
+func hdGridTextScale(f *font.Font) float64 {
+	return float64(min(f.TextPercent(), 100)) / 100
+}
+
 func (n *hdNativeRender) DrawFont(dst *ebiten.Image, f *font.Font, x, y int, text string, foreground color.RGBA, background *color.RGBA) (int, bool) {
 	r, g, b := foreground.R, foreground.G, foreground.B
 	clipRect, clipped := n.clips[dst]
@@ -383,16 +387,13 @@ func (n *hdNativeRender) DrawFont(dst *ebiten.Image, f *font.Font, x, y int, tex
 	}
 	// 選圖頁姓名位於深色名牌，沿書頁深墨色會失去對比。
 	nameplate := n.book && x == book.CJKLayout.PortraitNameX && y == book.CJKLayout.PortraitNameY
-	textScale := 1.0
+	textScale := hdGridTextScale(f)
 	if nameplate {
 		ink = hdInk
 		width, _ := f.Measure(text)
 		if width*2 > 240 {
-			textScale = 240 / float64(width*2)
+			textScale *= 240 / float64(width*2)
 		}
-	}
-	if percent := f.TextPercent(); percent < 100 {
-		textScale *= float64(percent) / 100
 	}
 	pen, drawn := float64(x*2), 0
 	for _, ch := range text {

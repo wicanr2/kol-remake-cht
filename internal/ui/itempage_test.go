@@ -1,10 +1,24 @@
 package ui
 
 import (
+	"image"
 	"testing"
 
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 )
+
+func TestShopPreviewStaysInsideDialogAboveAttributes(t *testing.T) {
+	for _, scale := range []int{1, town.CJKInn.Scale} {
+		box := town.DialogBox
+		// The first detail attribute is drawn at y=118 in the 320×200 layout.
+		area := image.Rect((box.X+1)*scale, (box.Y+1)*scale,
+			(box.X+box.Width-1)*scale, 118*scale)
+		got := shopPreviewRect(scale)
+		if !got.In(area) || got.Dx() != 32*scale || got.Dy() != 32*scale || got.Max.X != area.Max.X {
+			t.Errorf("scale %d: shop preview %v does not fit the right side of %v", scale, got, area)
+		}
+	}
+}
 
 func TestItemPageInteractionBaseFollowsOriginalBranches(t *testing.T) {
 	cases := []struct {

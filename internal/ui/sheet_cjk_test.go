@@ -1,11 +1,15 @@
 package ui
 
 import (
+	"image"
+	"image/color"
 	"strings"
 	"testing"
 
+	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/wicanr2/kol-remake-cht/internal/book"
 	"github.com/wicanr2/kol-remake-cht/internal/font"
+	"github.com/wicanr2/kol-remake-cht/internal/i18n"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 )
 
@@ -111,5 +115,48 @@ func TestCJKSpellCellsFitTheGlyph(t *testing.T) {
 	}
 	if fits(2) {
 		t.Fatal("兩倍也放得下的話，這個測試分不出差別")
+	}
+}
+
+type steedNameDraw struct {
+	text string
+	box  image.Rectangle
+}
+
+func (d *steedNameDraw) DrawFont(_ *ebiten.Image, f *font.Font, x, y int, text string, _ color.RGBA, _ *color.RGBA) (int, bool) {
+	w, h := f.Measure(text)
+	d.text, d.box = text, image.Rect(x, y, x+w, y+h)
+	return 0, true
+}
+
+func TestModernEnglishSteedNamesFitThePlate(t *testing.T) {
+	f, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	buildings, err := town.LoadBuildings("../../assets/original-derived-data/town-buildings.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stock := buildings.Town(1).Doors[8].Goods
+	if len(stock) != 4 {
+		t.Fatalf("expected four stable mounts, got %d", len(stock))
+	}
+	dst := ebiten.NewImage(960, 600)
+	defer dst.Deallocate()
+	pic := ebiten.NewImage(40, 38)
+	defer pic.Deallocate()
+	plateText := image.Rect(786, 123, 918, 144)
+	for _, good := range stock {
+		var drawn steedNameDraw
+		steed := &town.SteedPic{Picture: good.Picture, FullName: good.Name}
+		if err := font.WithPainter(&drawn, func() error {
+			return drawSheetSteedCJK(dst, promptSprites{pic}, f, i18n.English(), steed)
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if drawn.text != good.Name || !drawn.box.In(plateText) {
+			t.Errorf("%q drawn as %q at %v, want full text inside %v", good.Name, drawn.text, drawn.box, plateText)
+		}
 	}
 }

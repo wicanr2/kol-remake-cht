@@ -1,6 +1,11 @@
 package world
 
-import "testing"
+import (
+	"encoding/json"
+	"testing"
+
+	"github.com/wicanr2/kol-remake-cht/internal/rng"
+)
 
 func TestQuestArrivalWaitsBeforeTimePart(t *testing.T) {
 	data := testData(t)
@@ -97,5 +102,44 @@ func TestQuestReturnCanWaitForFollowingAmbush(t *testing.T) {
 	s.ResumeAfterBattle(5)
 	if s.Screen.Clock.Ticks != 772 || len(random.log) != 2 {
 		t.Fatal("到達或後續遭遇被重複接續")
+	}
+}
+
+func TestBattleTravelRestoresPendingWeatherAndStep(t *testing.T) {
+	s, _ := questArrival(t)
+	busy := false
+	s.OnTimePartBusy = func() bool { return busy }
+	s.OnTimePart = func() { busy = true }
+	s.Rand = rng.New(1)
+	s.Accept()
+	if s.pendingTimePart == nil || s.pendingArrivalIndex != nil {
+		t.Fatal("expected a suspended time update")
+	}
+	raw, err := json.Marshal(s.BattleTravel())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var saved BattleTravel
+	if err := json.Unmarshal(raw, &saved); err != nil {
+		t.Fatal(err)
+	}
+	screen := *s.Screen
+	clock, travel := *screen.Clock, *screen.Travel
+	screen.Clock, screen.Travel = &clock, &travel
+	reloaded := &Session{Screen: &screen, Rand: rng.NewState(s.Rand.(*rng.LCG).State())}
+	if err := reloaded.RestoreBattleTravel(saved); err != nil {
+		t.Fatal(err)
+	}
+	busy = false
+	s.ResumeAfterBattle(5)
+	reloaded.ResumeAfterBattle(5)
+	if *s.Screen.Clock != *reloaded.Screen.Clock || reloaded.Screen.Clock.Ticks != 772 ||
+		s.Rand.(*rng.LCG).State() != reloaded.Rand.(*rng.LCG).State() {
+		t.Fatal("resumed world time or weather diverged")
+	}
+	state := reloaded.Rand.(*rng.LCG).State()
+	reloaded.ResumeAfterBattle(5)
+	if reloaded.Screen.Clock.Ticks != 772 || state != reloaded.Rand.(*rng.LCG).State() {
+		t.Fatal("world time was applied twice")
 	}
 }

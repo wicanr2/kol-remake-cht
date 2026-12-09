@@ -195,8 +195,9 @@ def check_schema(data: dict) -> list:
 # 「還沒解／還沒實作／…」時，未認領的來源裡命中 47 行，換成這一組是 242 行，
 # 中間那 195 行不是不存在，是**過濾器有洞**。寬了會抓到不是待辦的句子，
 # 那正是 `acknowledged` 存在的理由：寧可多寫幾條理由，也不要靜靜漏掉。
+# 「未接敵」是戰鬥快轉的條件。後面另有待驗說明時，仍由其他詞命中。
 ADMISSION = re.compile(
-    r"還沒|尚未|仍待|待驗|待查|待確認|待決定|未完成|未實作|未接|未驗|未解|TODO|FIXME|XXX|HACK")
+    r"還沒|尚未|仍待|待驗|待查|待確認|待決定|未完成|未實作|未接(?!敵)|未驗|未解|TODO|FIXME|XXX|HACK")
 
 # 掃描範圍：程式碼（產品碼與工具）與文件。測試檔不掃——它們提到還沒接的東西是
 # 正常的。掃得寬一點沒關係：掃到的每一行不是有條目綁著，就是要在 `acknowledged`
@@ -742,6 +743,10 @@ def cmd_selftest(_args) -> int:
     def expect(name, got, want):
         if got != want:
             failures.append(f"{name}：得到 {got}，預期 {want}")
+
+    expect("功能名稱", bool(ADMISSION.search("未接敵快轉從 F8 開啟")), False)
+    expect("功能名稱另有待辦", bool(ADMISSION.search("未接敵快轉仍待驗")), True)
+    expect("缺少接線", bool(ADMISSION.search("存檔按鈕未接線")), True)
 
     with tempfile.TemporaryDirectory() as tmp:
         sandbox = Path(tmp)

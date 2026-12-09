@@ -2,6 +2,7 @@ package save
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -17,6 +18,48 @@ func sample() *Save {
 	s.Party = []Member{{Name: "Theodoric", Portrait: 47, Gold: 953,
 		Place: "HALFWAY HO", TownCode: "MIN", BuildingID: 0x56, Speaker: true}}
 	return s
+}
+
+func TestWriteNewPreservesFirstSave(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "slot1.json")
+	type result struct {
+		gold int
+		err  error
+	}
+	results := make(chan result, 2)
+	start := make(chan struct{})
+	for _, gold := range []int{953, 1234} {
+		go func(gold int) {
+			s := sample()
+			s.Party[0].Gold = gold
+			<-start
+			results <- result{gold, WriteNew(path, s)}
+		}(gold)
+	}
+	close(start)
+	var winner int
+	var conflicts int
+	for range 2 {
+		got := <-results
+		switch {
+		case got.err == nil:
+			winner = got.gold
+		case errors.Is(got.err, os.ErrExist):
+			conflicts++
+		default:
+			t.Fatalf("建立存檔：%v", got.err)
+		}
+	}
+	if winner == 0 || conflicts != 1 {
+		t.Fatalf("需要一個成功寫入和一個衝突：gold=%d conflicts=%d", winner, conflicts)
+	}
+	got, err := Read(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Party[0].Gold != winner {
+		t.Fatalf("讀回 %d 金冠，成功寫入的是 %d", got.Party[0].Gold, winner)
+	}
 }
 
 // 寫出去再讀回來，內容一模一樣。

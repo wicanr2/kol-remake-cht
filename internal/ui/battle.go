@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"image"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/hajimehoshi/ebiten/v2"
 
@@ -148,7 +149,7 @@ func BattleField(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	// 欄 3（像素 24）、掃描列 0xA8 起、行高 6（RE-087）。
 	// 逃走那一問（RE-103）與撿那一問（RE-113）走同一條路：原版問句也是印在
 	// 執行段那張卷軸上，沒有另外開框。
-	if s.Plan.Prompt == battle.PromptExecuting ||
+	if s.Spoil.SwapPending || s.Plan.Prompt == battle.PromptExecuting ||
 		s.Plan.Prompt == battle.PromptFlee ||
 		s.Plan.Prompt == battle.PromptPickUp ||
 		s.Plan.Prompt == battle.PromptArea {
@@ -256,24 +257,38 @@ func clampField(v int) int {
 	return v
 }
 
-// BattleSpoils 是打贏之後那張戰利品清單（RE-096）。清單疊在戰場畫面上，
-// 原版沒有把底下重畫掉。
+// LegacySpoilsWidth 是繪圖與滑鼠共用的 320×200 清單寬度。收件姓名使用固定 8 像素字距。
+func LegacySpoilsWidth(phase battle.SpoilPhase, rows []string) int {
+	box := battle.SpoilBox
+	if phase == battle.SpoilPickTaker {
+		left := battle.SpoilList.Col*town.CellWidth - box.X
+		for _, name := range rows {
+			width := utf8.RuneCountInString(name) * town.CellWidth
+			box.Width = max(box.Width, left+width+4)
+		}
+	}
+	return box.Width
+}
+
+// BattleSpoils 是打贏之後那張戰利品清單（RE-096）。清單疊在勝利圖左側。
 //
 // title 是標題那一筆記錄拆好的幾段：那一筆自己帶著 `~H02~V09` 兩個座標，
 // 所以不能走會剝掉版面碼的 UIRaw（見 `town.UISegments`）。
 func BattleSpoils(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
-	f *font.Font, s *battle.State, title []town.Segment, body *BattleBody, sheet *BattleSheet) error {
-	if err := BattleField(dst, sprites, tiles, f, s, body, sheet); err != nil {
+	small, large *font.Font, s *battle.State, title []town.Segment, body *BattleBody, sheet *BattleSheet) error {
+	if err := BattleField(dst, sprites, tiles, small, s, body, sheet); err != nil {
 		return err
 	}
+	rows := s.SpoilLines()
 	b := battle.SpoilBox
+	b.Width = LegacySpoilsWidth(s.Spoil.Phase, rows)
 	shadow(dst, b.X, b.Y, b.Width, b.Height)
 	fill(dst, b.X, b.Y, b.Width, b.Height, town.ColourBoxEdge)
 	fill(dst, b.X+1, b.Y+1, b.Width-2, b.Height-2, town.ColourBoxFill)
 
 	ink := town.ColourText
 	for _, seg := range title {
-		f.Draw(dst, seg.Col*8, seg.Row, strings.ToUpper(seg.Text),
+		large.Draw(dst, seg.Col*8, seg.Row, strings.ToUpper(seg.Text),
 			ink[0], ink[1], ink[2])
 	}
 
@@ -281,22 +296,23 @@ func BattleSpoils(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	// 重畫一次，選中傳顏色 0x0F、其餘傳 3（RE-115）。與招募、商店那兩張清單同一
 	// 套語意——它們本來就走同一支 `sub_1AAE8`。
 	l := battle.SpoilList
-	for i, line := range s.SpoilLines() {
+	for i, line := range rows {
 		y := l.Row + i*l.LineStep
 		c := town.ColourListIdle
 		if i == s.Spoil.Cursor {
 			c = town.ColourText
 		}
-		f.Draw(dst, l.Col*8, y, strings.ToUpper(line), c[0], c[1], c[2])
+		large.Draw(dst, l.Col*town.CellWidth, y, line, c[0], c[1], c[2])
 	}
-	// 背包塞不下、手上那件被換下來的那一句（記錄 0x183）由訊息區顯示，
+	// 背包已滿時，保留訊息卷軸直到玩家確認交換。
+	if s.Spoil.SwapPending {
+		return nil
+	}
 	if s.Spoil.Phase == battle.SpoilPickItem {
-		rows := s.SpoilLines()
 		if i := s.Spoil.Cursor; i >= 0 && i < len(rows) {
 			drawItemIcon(dst, sprites, rows[i], image.Rect(258, 112, 290, 144))
 		}
 	}
-	// 這裡不重複。
 
 	// 圖示列換成兩格：原版開清單之前先 `sub_1449C()` 把整條清掉，再放 YES 與
 	// U-TURN 並把白框擺在第 0 格（RE-115）。
@@ -338,8 +354,8 @@ func drawSpoilIcons(dst *ebiten.Image, sprites Sprites, s *battle.State) error {
 //
 // title 是標題那一筆記錄拆好的幾段（它自己帶 `~H03~V07`）；rows 是清單的內容。
 func BattleSpellList(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
-	f *font.Font, s *battle.State, title []town.Segment, rows []string, body *BattleBody, sheet *BattleSheet) error {
-	if err := BattleField(dst, sprites, tiles, f, s, body, sheet); err != nil {
+	small, large *font.Font, s *battle.State, title []town.Segment, rows []string, body *BattleBody, sheet *BattleSheet) error {
+	if err := BattleField(dst, sprites, tiles, small, s, body, sheet); err != nil {
 		return err
 	}
 	b := battle.SpellListBox
@@ -349,21 +365,25 @@ func BattleSpellList(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 
 	ink := town.ColourText
 	for _, seg := range title {
-		f.Draw(dst, seg.Col*8, seg.Row, strings.ToUpper(seg.Text),
+		large.Draw(dst, seg.Col*8, seg.Row, seg.Text,
 			ink[0], ink[1], ink[2])
 	}
 	l := battle.SpellListRows
 	l.Row = s.SpellListRow()
-	for i, row := range rows {
-		if i >= l.Visible {
-			break
-		}
+	first, end := s.SpellListRange(len(rows))
+	for i, row := range rows[first:end] {
 		y := l.Row + i*l.LineStep
 		ink := town.ColourListIdle
-		if i == s.Plan.ListPick {
+		if first+i == s.Plan.ListPick {
 			ink = town.ColourSelected
 		}
-		f.Draw(dst, l.Col*8, y, strings.ToUpper(row), ink[0], ink[1], ink[2])
+		large.Draw(dst, l.Col*8, y, row, ink[0], ink[1], ink[2])
+	}
+	if len(rows) > l.Visible {
+		x := l.ArrowCol * town.CellWidth
+		a := town.ColourListArrow
+		large.Draw(dst, x, l.Row, string(rune(town.ListArrowUp)), a[0], a[1], a[2])
+		large.Draw(dst, x, l.Row+(l.Visible-1)*l.LineStep, string(rune(town.ListArrowDown)), a[0], a[1], a[2])
 	}
 	return nil
 }

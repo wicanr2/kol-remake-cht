@@ -76,6 +76,27 @@ def main() -> int:
 
     layout_doc = json.loads(pathlib.Path(args.layout).read_text())
     layout, box = layout_doc["layout"], layout_doc["text_box"]
+    world_labels = layout_doc.get("world_labels")
+    if world_labels is None and (world := layout_doc.get("world")):
+        # 舊版匯出只有野外版面表，仍以框的內緣與行距推算兩列。
+        left, right = world["LabelX"] + 1, world["LabelX"] + world["LabelW"] - 1
+        top, second = world["LabelTextY"], world["LabelTextY"] + world["LabelStep"]
+        bottom = world["LabelY"] + world["LabelH"] - 1
+        world_labels = {
+            "bounds": [
+                {"Min": {"X": left, "Y": y0}, "Max": {"X": right, "Y": y1}}
+                for y0, y1 in ((top, second), (second, bottom))
+            ],
+            "time_base": 0xD5, "time_count": 5,
+            "terrain_base": 0xDA, "terrain_count": 8, "camp": 0xE2,
+        }
+    world_rows = {}
+    if world_labels:
+        for prefix, row in (("time", 0), ("terrain", 1)):
+            base = world_labels[f"{prefix}_base"]
+            for index in range(base, base + world_labels[f"{prefix}_count"]):
+                world_rows[index] = row
+        world_rows[world_labels["camp"]] = 0
     font = json.loads(pathlib.Path(args.font).read_text())["fonts"][0]
     advance = {chr(g["codepoint"]): g["advance"] for g in font["glyphs"]}
     default = font["advance"]
@@ -110,9 +131,14 @@ def main() -> int:
     if args.display_names:
         # 這些寬度分別對應現行 CJK 交易清單、戰利品框、角色資料頁武器欄、
         # 戰鬥裝備欄和物品頁選中小框。逐名量寬，不以字數推測比例字寬。
+        equipment_width = (17 + 119 - 48) * 3
+        equipment = layout_doc.get("battle", {}).get("equipment_values")
+        if equipment is not None:
+            bounds = equipment["bounds"]
+            equipment_width = bounds["Max"]["X"] - bounds["Min"]["X"]
         name_limits = {"shop-list": 585 - 32, "battle-spoils": (4 + 125 - 4 - 8) * 3,
                        "sheet-weapon": (30 - 16) * 8 * 3,
-                       "battle-equipment": (17 + 119 - 48) * 3,
+                       "battle-equipment": equipment_width,
                        "item-mark": 99 * 3 - 12}
         with pathlib.Path(args.display_names).open(encoding="utf-8", newline="") as handle:
             rows = csv.DictReader(handle, delimiter="\t")
@@ -287,7 +313,7 @@ def main() -> int:
     #
     # 三種記錄排除在外：**索引 ≥ 0x100** 是戰鬥那一段（畫在戰鬥的訊息框，
     # 中文版面還沒定）、**含 `~Vxx` 的**自己跳到畫面別處（例如資料頁的標籤表 0x73）、
-    # 以及野外標籤那一段（0xD5–0xE1，另有自己的框，下面單獨檢查）。
+    # 以及野外時段、地形與紮營標籤（另有自己的框，下面單獨檢查）。
     ui_records = {}
     if args.ui_i18n:
         doc = json.loads(pathlib.Path(args.ui_i18n).read_text())
@@ -297,7 +323,7 @@ def main() -> int:
         dialog_right = inn["DialogX"] + inn["DialogW"] - 1
         for index in sorted(ui_records):
             text = ui_records[index]
-            if index >= 0x100 or 0xD5 <= index <= 0xE1 or not text:
+            if index >= 0x100 or index in world_rows or 0xD5 <= index <= 0xE1 or not text:
                 continue
             if re.search(r"~[Vv][0-9A-Fa-f]{2}", text):
                 continue
@@ -337,32 +363,22 @@ def main() -> int:
                        "overflow": max(0, bottom - limit_y), "missing_glyphs": [],
                        "pass": bottom <= limit_y})
 
-    # 野外畫面的時段／地形標籤：中文模式在框內置中，安全矩形是框的內緣。
-    world = layout_doc.get("world")
-    for path in args.town_i18n:
-        doc = json.loads(pathlib.Path(path).read_text())
-        if not world:
-            break
-        ui = doc.get("ui") or {}
-        for index in range(0xD5, 0xE2):
-            text = ui.get(str(index))
-            if not text:
-                continue
+    # WorldCJK 從 KOLDATA 取單行文字，依正式渲染器共用的矩形置中。
+    if world_labels and args.ui_i18n:
+        for index, row in world_rows.items():
+            text = MARKUP.sub("", ui_records.get(index, "")).strip()
+            bounds = world_labels["bounds"][row]
+            left, top = bounds["Min"]["X"], bounds["Min"]["Y"]
+            right, bottom = bounds["Max"]["X"], bounds["Max"]["Y"]
             w, missing = width(text)
-            x = world["LabelX"] + (world["LabelW"] - w) // 2
-            limit = world["LabelX"] + world["LabelW"] - 1
-            checks.append({"kind": "world-label", "en": f"{path} 記錄 {index:#x}",
-                           "zh": text, "x": x, "width": w, "right_limit": limit,
-                           "overflow": max(0, x + w - limit),
+            x = left + (right - left - w) // 2
+            y_end = top + font["cell"]["height"]
+            overflow = max(0, left - x, x + w - right, y_end - bottom)
+            checks.append({"kind": "world-label", "en": f"{args.ui_i18n} 記錄 {index:#x}",
+                           "zh": text, "row": row, "bounds": bounds,
+                           "x": x, "width": w, "right_limit": right, "overflow": overflow,
                            "missing_glyphs": missing,
-                           "pass": x >= world["LabelX"] + 1 and x + w <= limit
-                                   and not missing})
-        bottom = world["LabelTextY"] + world["LabelStep"] + font["cell"]["height"]
-        limit_y = world["LabelY"] + world["LabelH"] - 1
-        checks.append({"kind": "vertical", "en": f"{path} 野外標籤兩行", "zh": "",
-                       "x": 0, "width": bottom, "right_limit": limit_y,
-                       "overflow": max(0, bottom - limit_y), "missing_glyphs": [],
-                       "pass": bottom <= limit_y})
+                           "pass": bool(text) and "@" not in text and not missing and overflow == 0})
 
     # 刪除確認視窗是覆蓋在書頁上的獨立視窗，安全矩形就是視窗自己的內緣。
     confirm = layout_doc.get("confirm")
@@ -384,6 +400,19 @@ def main() -> int:
                    "overflow": max(0, layout["FieldX"] + name_width - left_right),
                    "missing_glyphs": [],
                    "pass": layout["FieldX"] + name_width <= left_right})
+
+    if "portrait_name_padding" in layout_doc:
+        padding = layout_doc["portrait_name_padding"]
+        plate_width = name_width + 2 * padding
+        center = layout["PortraitFrameX"] + layout["PortraitFrameW"] // 2
+        plate_left = center - plate_width // 2
+        overflow_x = max(0, box["RightX"] - plate_left, plate_left + plate_width - right_right)
+        overflow_y = max(0, layout["PortraitNameY"] + font["cell"]["height"]
+                         - (layout["PortraitFrameY"] + layout["PortraitFrameH"] - 2))
+        checks.append({"kind": "portrait-nameplate", "en": "portrait name capacity 16",
+                       "zh": "", "x": plate_left, "width": plate_width, "right_limit": right_right,
+                       "overflow": max(overflow_x, overflow_y), "missing_glyphs": [],
+                       "pass": overflow_x == 0 and overflow_y == 0})
 
     # 最後一列的底緣要留在文字安全矩形內。
     limit = box["LeftY"] + box["LeftH"]

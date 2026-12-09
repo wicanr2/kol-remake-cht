@@ -9,7 +9,8 @@
 判準三條，任何一條不過就是失敗：
 
 - 代換碼的**集合**要一致。位置可以改（中文語序不同），但不得憑空多出或消失。
-- `~Vxx`（掃描列）的**集合**要一致。那是原版量出來的縱向座標，少一個就有一段畫錯位置。
+- `~Vxx`（掃描列）的**集合**要一致。SPEC-040 為繁中結局第 7、12 筆各增加一個
+  定位碼，將末段移到圖片下方，驗證時也必須保留這兩個定位碼。
 - `~Hxx`／`~Cxx`（欄、置中）**可以少**但不得多。中文比英文短，兩行常併成一行，
   併掉的那一行不再需要把游標移回左緣；但憑空多一個欄座標會把文字推到別的地方。
   唯一例外：原文在同一段裡靠空白把幾個字對齊到欄位（`~H12RANGE DUR  DMG`），
@@ -38,6 +39,9 @@ ROW = re.compile(r"~V[0-9A-Fa-f]{2}")
 COLUMN = re.compile(r"~[HC][0-9A-Fa-f]{2}")
 LAYOUT_ANY = re.compile(r"~[VHC][0-9A-Fa-f]{2}|\|[A-Z]")
 
+# SPEC-040 結局排版，索引為 ENDTXT 記錄號。
+ENDING_ROWS = {("ENDTXT", "7"): "~V96", ("ENDTXT", "12"): "~V98"}
+
 
 def word_columns(en: str) -> set[str]:
     """原文每個 `~Hxx` 段落裡，各個字實際落在第幾欄（段落起點 ＋ 字在段內的位移）。"""
@@ -60,6 +64,8 @@ def check(bank: str, index: str, row: dict) -> list[str]:
                                     ("掃描列", ROW, False),
                                     ("欄", COLUMN, True)):
         a, b = set(pattern.findall(en)), set(pattern.findall(zh))
+        if pattern is ROW and (override := ENDING_ROWS.get((bank, index))):
+            a.add(override)
         lost, extra = sorted(a - b), sorted(b - a)
         if name == "欄":
             aligned = word_columns(en)

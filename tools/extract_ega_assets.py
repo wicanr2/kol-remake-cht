@@ -26,6 +26,7 @@ import shutil
 import struct
 import sys
 import zipfile
+from collections.abc import Iterable
 import zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -40,23 +41,26 @@ ALLOWED_OUTPUT_PARENT = pathlib.PurePosixPath("assets/original-derived-png")
 
 def direct(archive: str, count: int, probe: str, *, index_key: str = "image_index",
            packed: bool = False, width: int | None = None, height: int | None = None,
-           record_bytes: int | None = None, trailing: int = 0) -> dict:
+           record_bytes: int | None = None, trailing: int = 0,
+           excluded_payloads: tuple[int, ...] = ()) -> dict:
     return {
         "archive": archive, "root": f"Knights-of-legend/{archive}",
         "payload_count": count, "kind": "direct_packed" if packed else "direct_rle",
         "probe": probe, "records": "records", "index_key": index_key,
         "fixed_size": (width, height) if width else None,
         "record_bytes": record_bytes, "trailing_bytes": trailing,
+        "excluded_payloads": excluded_payloads,
     }
 
 
 def mask_pair(archive: str, count: int, probe: str, index_key: str,
-              records_selector: dict | None = None) -> dict:
+              records_selector: dict | None = None, *, split_color_and_mask: bool = False) -> dict:
     return {
         "archive": archive, "root": f"Knights-of-legend/{archive}",
         "payload_count": count, "kind": "mask_pair",
         "probe": probe, "records": "records", "index_key": index_key,
         "records_selector": records_selector,
+        "split_color_and_mask": split_color_and_mask,
     }
 
 
@@ -67,7 +71,7 @@ FAMILIES: list[dict] = [
     direct("ENDPICS", 7, "koltown-endpics-ega-visual-probe.json"),
     direct("COMBPICS", 7, "combpics-all-ega-visual-probe.json"),
     direct("AWD1PICS", 24, "awd1pics-ega-visual-probe.json"),
-    direct("MISCPICS", 6, "miscpics-ega-visual-probe.json"),
+    direct("MISCPICS", 6, "miscpics-ega-visual-probe.json", excluded_payloads=(2,)),
     # 固定 40×38 packed nibbles，每筆末 1 byte 不進像素
     direct("CHARPICS", 80, "charpics-archive-ega-visual-probe.json",
            packed=True, width=40, height=38, record_bytes=760, trailing=1),
@@ -77,7 +81,7 @@ FAMILIES: list[dict] = [
            packed=True, width=40, height=38, record_bytes=760, trailing=1),
     # 彩圖＋AND-mask 配對
     mask_pair("MONPICS", 64, "monpics-ega-visual-probe.json", "monster_index"),
-    mask_pair("PERPICS", 12, "perpics-ega-visual-probe.json", "portrait_index"),
+    mask_pair("PERPICS", 12, "perpics-ega-visual-probe.json", "portrait_index", split_color_and_mask=True),
     mask_pair("WEAPPICS", 56, "weappics-ega-visual-probe.json", "group"),
     mask_pair("HANDPICS", 24, "handpics-ega-visual-probe.json", "group"),
     mask_pair("SHLDPICS", 8, "shldpics-ega-visual-probe.json", "group"),
@@ -216,6 +220,30 @@ def payload(files: dict[str, bytes], item: dict) -> bytes:
     return lzw_decode(source[item["offset"]:item["offset"] + item["compressed_bytes"]])
 
 
+def require_archive(root: str, files: dict[str, bytes]) -> dict:
+    contract = logical_archive_contract(root, files)
+    if contract is None or not contract["all_payload_bounds_valid"]:
+        raise SystemExit(f"{root} archive contract 不符")
+    return contract
+
+
+def require_plan_indexes(label: str, indexes: Iterable[int], expected: set[int]) -> None:
+    seen: set[int] = set()
+    for index in indexes:
+        if type(index) is not int or index not in expected:
+            raise SystemExit(f"{label} 的計畫索引不符：{index!r}")
+        if index in seen:
+            raise SystemExit(f"{label} 的計畫索引重複：{index}")
+        seen.add(index)
+    if missing := expected - seen:
+        raise SystemExit(f"{label} 的計畫缺少索引：{sorted(missing)}")
+
+
+def require_placeholder(archive: str, files: dict[str, bytes], item: dict) -> None:
+    if payload(files, item) != b"\x66":
+        raise SystemExit(f"{archive}[{item['index']}] 並非已證實的 0x66 placeholder")
+
+
 def unpack_and_mask(data: bytes, width: int, height: int) -> bytes:
     """AND-mask：bit 1 保留背景（透明），PNG alpha 取 1-mask；末 1 byte 不進遮罩。"""
     if width % 8:
@@ -247,34 +275,50 @@ def decode_planar(source: bytes, pixel_count: int) -> bytes:
 
 def kolmpics_shared_mask(files: dict[str, bytes]) -> bytes:
     """TWN 各城圖號 0 共用 KOLMPICS 圖號 28 的 56×57 AND-mask。"""
-    contract = logical_archive_contract("Knights-of-legend/KOLMPICS", files)
-    if contract is None:
-        raise SystemExit("KOLMPICS archive contract 不符")
+    contract = require_archive("Knights-of-legend/KOLMPICS", files)
     return unpack_and_mask(payload(files, contract["items"][28]), 56, 57)
 
 
 def extract_family(family: dict, files: dict[str, bytes], repo: pathlib.Path,
                    staging: pathlib.Path, shared: dict) -> dict:
-    contract = logical_archive_contract(family["root"], files)
-    if contract is None:
-        raise SystemExit(f"{family['archive']} archive contract 不符")
+    contract = require_archive(family["root"], files)
     if family["payload_count"] and contract["count"] != family["payload_count"]:
         raise SystemExit(f"{family['archive']} archive contract 不符")
     items = contract["items"]
     records, provenance = load_probe(repo, family)
+    archive, kind, key = family["archive"], family["kind"], family["index_key"]
+    if kind == "mask_pair":
+        groups = len(items) // 2
+        require_plan_indexes(f"{archive} 圖組", (row[key] for row in records), set(range(groups)))
+        sources = (row[field] for row in records for field in ("color_image_index", "mask_image_index"))
+        require_plan_indexes(f"{archive} 素材", sources, set(range(len(items))))
+        for row in records:
+            group = row[key]
+            if family["split_color_and_mask"]:
+                expected = (group, group + groups)
+            else:
+                expected = (2 * group, 2 * group + 1)
+            if (row["color_image_index"], row["mask_image_index"]) != expected:
+                raise SystemExit(f"{archive}[{group}] 彩圖／遮罩配對索引不符")
+    else:
+        excluded = family.get("excluded_payloads", ())
+        require_plan_indexes(archive, (row[key] for row in records), set(range(len(items))) - set(excluded))
+        for index in excluded:
+            require_placeholder(archive, files, items[index])
 
-    outdir = staging / family["archive"]
+    outdir = staging / archive
     outdir.mkdir(parents=True, exist_ok=True)
     slug = family["archive"].lower()
     images = []
 
     skipped = []
     for record in records:
-        index = record[family["index_key"]]
-        if family["kind"] == "kolmpics":
-            if record["kind"] == "placeholder":
-                skipped.append({"unit_index": index, "reason": "一-byte placeholder"})
-                continue
+        index = record[key]
+        if kind in ("kolmpics", "kolpics") and record["kind"] == "placeholder":
+            require_placeholder(archive, files, items[index])
+            skipped.append({"unit_index": index, "reason": "一-byte placeholder"})
+            continue
+        if kind == "kolmpics":
             width, height = record["width_pixels"], record["height_pixels"]
             stage1 = payload(files, items[index])
             if record["kind"] == "and-mask":
@@ -284,17 +328,14 @@ def extract_family(family: dict, files: dict[str, bytes], repo: pathlib.Path,
                 pixels = decode_nibbles(stage1)
                 opaque = bytes([1]) * len(pixels)
             sources = [{"image_index": index, "role": record["kind"]}]
-        elif family["kind"] == "kolpics":
-            if record["kind"] == "placeholder":
-                skipped.append({"unit_index": index, "reason": "一-byte placeholder"})
-                continue
+        elif kind == "kolpics":
             width, height = record["width_pixels"], record["height_pixels"]
             stage1 = payload(files, items[index])
             pixels = (decode_planar(stage1, width * height)
                       if record["kind"] == "raw-planar" else decode_nibbles(stage1))
             opaque = bytes([1]) * len(pixels)
             sources = [{"image_index": index, "role": record["kind"]}]
-        elif family["kind"] == "weatpics":
+        elif kind == "weatpics":
             width, height = record["width_pixels"], record["height_pixels"]
             stage1 = payload(files, items[index])
             if record["role"] == "and_mask_1bit":
@@ -306,8 +347,11 @@ def extract_family(family: dict, files: dict[str, bytes], repo: pathlib.Path,
                 pixels = decode_nibbles(stage1)
             opaque = bytes([1]) * len(pixels)
             sources = [{"image_index": index, "role": record["role"]}]
-        elif family["kind"] == "twn":
+        elif kind == "twn":
             if record["disposition"] != "png":
+                if record["disposition"] != "excluded_non_image_placeholder":
+                    raise SystemExit(f"{archive}[{index}] 的處置類型不符：{record['disposition']!r}")
+                require_placeholder(archive, files, items[index])
                 skipped.append({"unit_index": index, "reason": record["disposition"]})
                 continue
             width, height = record["width_pixels"], record["height_pixels"]
@@ -320,7 +364,7 @@ def extract_family(family: dict, files: dict[str, bytes], repo: pathlib.Path,
                 sources = [{"image_index": index, "role": "color"},
                            {"archive": "KOLMPICS", "image_index": 28,
                             "role": "shared_and_mask"}]
-        elif family["kind"] == "mask_pair":
+        elif kind == "mask_pair":
             width = record["width_pixels"]
             height = record["height_pixels"]
             color = payload(files, items[record["color_image_index"]])
@@ -401,6 +445,8 @@ def extract_town_maps(files: dict[str, bytes], repo: pathlib.Path,
 
     probe_path = repo / "docs/re/town-map-ega-visual-probe.json"
     probe = json.loads(probe_path.read_text(encoding="utf-8"))
+    records = probe["records"]
+    require_plan_indexes("城鎮地圖", (record["town_index"] for record in records), set(range(8)))
     provenance = {
         "visual_probe": probe_path.name,
         "visual_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
@@ -408,7 +454,7 @@ def extract_town_maps(files: dict[str, bytes], repo: pathlib.Path,
         "status": probe["status"],
     }
     out = []
-    for record in probe["records"]:
+    for record in records:
         town = record["town_index"]
         root = f"TOWN{town}"
         volumes = {name.split("/")[-1]: body for name, body in files.items()
@@ -473,9 +519,7 @@ def extract_party_markers(files: dict[str, bytes], repo: pathlib.Path,
 
     probe_path = repo / "docs/re/party-marker-ega-visual-probe.json"
     probe = json.loads(probe_path.read_text(encoding="utf-8"))
-    contract = logical_archive_contract(ARCHIVE_ROOT, files)
-    if contract is None:
-        raise SystemExit("KOLPICS archive contract 不符")
+    contract = require_archive(ARCHIVE_ROOT, files)
     data = payload(files, contract["items"][PAYLOAD_INDEX])
     if hashlib.sha256(data).hexdigest() != probe["source"]["decoded_sha256"]:
         raise SystemExit("KOLPICS payload 0 解碼雜湊與 visual probe 不符")

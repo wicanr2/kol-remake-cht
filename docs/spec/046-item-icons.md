@@ -73,3 +73,22 @@ runtime只讀正式PNG、manifest與catalog，不讀source.json或生成原稿�
 `python3 tools/build_item_icons.py`。原稿及提示沿[來源清單](../../assets/item-icons/source.json)，本機原稿留在
 `docs/verification/local/item-icons-source-20261029/`，不加入Git。來源裁格、尺寸與色盤要求保持，缺完整間隔時拒絕輸出。
 首版跨格與修圖歷程保留於[前批記錄](../verification/forge-icons-readme-20261029.json)。
+
+## 2026-12-02 英文 320×200 物品明細的小圖
+
+狀態 CONFORMED，範圍為英文 320×200 的物品明細小圖。使用者選定方案 A。過期麵包的
+營養文字格遮住原小圖 28 個不透明像素。
+七城 483 筆非坐騎商品的明細有 504 個文字矩形碰到原小圖區。核准的明細框內右上角
+為 `(233,59)–(256,82)`，23×23 像素，右、下界不含。固定商品資料的文字矩形均避開此區。
+英文 320×200 明細使用這個區域，現代原貌及 HD 依各自的安全區繪製。
+正式畫格與核准原型逐像素一致。雙語、原貌與 HD 共 152 筆重播狀態一致，送禮真窗也通過。
+[選定的比較圖](../verification/local/issue-34-40-20261202/item-detail-layout/review.png)
+[定版收據](../verification/local/issue-34-40-20261202/item-detail-layout/final-a/receipt.json)
+
+## 商店確認框的小圖
+
+買賣明細的小圖放在確認框右上方。32×32 的區域從上框線內側開始，右側留一像素，
+下緣在第一列物品屬性之前。320×200、現代原貌及 HD 共用這個位置，依畫面倍率繪製。
+
+Linux 原貌及 HD 的中英文確認畫格通過。以前後遊戲區比對，小圖以外的像素相同。
+[本機驗收收據](../verification/local/issue-34-40-stock-20261207/receipt.json)

@@ -12,6 +12,13 @@ type itemIconSprites interface {
 	ItemIcon(string, bool) (*ebiten.Image, bool)
 }
 
+func shopPreviewRect(scale int) image.Rectangle {
+	box := town.DialogBox
+	const size = 32
+	right, top := box.X+box.Width-1, box.Y+1
+	return image.Rect((right-size)*scale, top*scale, right*scale, (top+size)*scale)
+}
+
 func drawItemIcon(dst *ebiten.Image, sprites Sprites, name string, rect image.Rectangle) {
 	if name == "" {
 		return
@@ -54,14 +61,14 @@ func drawServicePage(dst *ebiten.Image, sprites Sprites, f *font.Font, in *town.
 			return err
 		}
 	}
-	x, y, w, h := 12*scale, 60*scale, 296*scale, 108*scale
+	l := town.ServiceLayout
+	b := l.Panel
+	x, y, w, h := b.X*scale, b.Y*scale, b.Width*scale, b.Height*scale
 	fill(dst, x, y, w, h, town.ColourBoxFill)
 	frame(dst, x, y, w, h, town.ColourSheetHeader)
-	f.Draw(dst, 20*scale, 64*scale, in.Service.Title, 255, 255, 255)
-	line := 0
-	for _, text := range in.Service.Lines {
-		f.Draw(dst, 20*scale, (78+line*10)*scale, text, 255, 255, 255)
-		line++
+	f.Draw(dst, b.TextX*scale, l.TitleY*scale, in.Service.Title, 255, 255, 255)
+	for i, text := range in.Service.Lines {
+		f.Draw(dst, b.TextX*scale, (b.TextY+i*b.LineStep)*scale, text, 255, 255, 255)
 	}
 	if in.List != nil {
 		for i, text := range in.List.Rows {
@@ -69,11 +76,13 @@ func drawServicePage(dst *ebiten.Image, sprites Sprites, f *font.Font, in *town.
 			if i == in.List.Selected {
 				c = town.ColourText
 			}
-			f.Draw(dst, 20*scale, (78+(line+i)*10)*scale, text, c[0], c[1], c[2])
+			row := len(in.Service.Lines) + i
+			f.Draw(dst, b.TextX*scale, (b.TextY+row*b.LineStep)*scale, text, c[0], c[1], c[2])
 		}
 	}
 	if good := in.Service.Preview; good != nil {
-		drawItemIcon(dst, sprites, good.Name, image.Rect(258*scale, 100*scale, 298*scale, 140*scale))
+		r := l.Preview
+		drawItemIcon(dst, sprites, good.Name, image.Rect(r.X0*scale, r.Y0*scale, (r.X1+1)*scale, (r.Y1+1)*scale))
 	}
 	if scale == 1 {
 		return drawIconBar(dst, sprites, in)

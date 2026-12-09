@@ -3,6 +3,7 @@ package main
 import (
 	"image"
 	"reflect"
+	"slices"
 	"testing"
 
 	"github.com/wicanr2/kol-remake-cht/internal/battle"
@@ -41,6 +42,31 @@ func TestSpellMenuClickUsesDrawGeometry(t *testing.T) {
 		if !reflect.DeepEqual(got, []string{"D", "<", "RET"}) {
 			t.Fatalf("cjk=%v %v", cjk, got)
 		}
+	}
+}
+
+func TestListArrowClickScrollsWithoutConfirming(t *testing.T) {
+	list := &town.InnList{Rows: make([]string, town.ListRows), Selected: 2, Total: 12}
+	menu := &town.SpellEditPage{Menu: list, Fields: []town.SpellFieldCell{{Col: 7}}}
+	for _, c := range []struct {
+		name     string
+		in       town.Inn
+		cjk      bool
+		up, down image.Point
+	}{
+		{"legacy town", town.Inn{List: list}, false, image.Pt(291, 90), image.Pt(291, 146)},
+		{"modern town", town.Inn{List: list}, true, image.Pt(879, 266), image.Pt(879, 378)},
+		{"modern spell", town.Inn{SpellEdit: menu}, true, image.Pt(782, 206), image.Pt(782, 332)},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			targets := insideTargets(&c.in, c.cjk)
+			if got := input.Hit(targets, c.up.X, c.up.Y, "RET"); !slices.Equal(got, slices.Repeat([]string{"U"}, 3)) {
+				t.Errorf("up arrow sent %v", got)
+			}
+			if got := input.Hit(targets, c.down.X, c.down.Y, "RET"); !slices.Equal(got, slices.Repeat([]string{"D"}, 6)) {
+				t.Errorf("down arrow sent %v", got)
+			}
+		})
 	}
 }
 

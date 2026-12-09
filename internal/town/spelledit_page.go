@@ -1,6 +1,9 @@
 package town
 
-import "fmt"
+import (
+	"fmt"
+	"image"
+)
 
 // 法術編輯器那一頁的版面（`sub_18350` 邊算邊畫，RE-128）。x 是 byte 欄、y 是像素。
 const (
@@ -116,6 +119,13 @@ func SpellMenuGeometry(p *SpellEditPage, cjk bool) (x, y, width, step int) {
 		x = 162
 	}
 	return x, 198, 256, 18
+}
+
+// SpellMenuArrows 回傳現代法術欄位選單的兩個可見箭頭。
+func (p *SpellEditPage) SpellMenuArrows() (up, down image.Rectangle) {
+	x, y, width, step := SpellMenuGeometry(p, true)
+	x += width - 12
+	return p.Menu.arrows(image.Rect(x, y, x+16, y+step), step)
 }
 
 // spellRules 是 `sub_1874E` 畫的六條線：標題底下兩段、下半部四段。

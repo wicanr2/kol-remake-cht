@@ -1,6 +1,9 @@
 package town
 
-import "strings"
+import (
+	"image"
+	"strings"
+)
 
 // COMPANION 的招募流程（RE-072）。原版按下 COMPANION 之後先問
 // `Look for characters on hard disk?`（圖示列換成大拇指朝上與朝下），
@@ -10,6 +13,9 @@ import "strings"
 
 // ListRows 是對話框放得下的列數：框內 68 px、行距 8。
 const ListRows = 8
+
+// CJKListRowStep 保留現代城鎮清單的八列。
+const CJKListRowStep = 16
 
 // ListColumn 是捲動箭頭所在的字格欄。
 const ListColumn = 23
@@ -198,6 +204,26 @@ type InnList struct {
 
 // Scrolls 回報這份清單捲不捲得動——捲不動就沒有箭頭。
 func (l *InnList) Scrolls() bool { return l.Total > len(l.Rows) }
+
+// DialogArrows 回傳城鎮對話清單的兩個可見箭頭。
+func (l *InnList) DialogArrows(cjk bool) (up, down image.Rectangle) {
+	if cjk {
+		box := CJKInn
+		x, y := box.DialogX+box.DialogW-20, box.DialogTextY
+		return l.arrows(image.Rect(x, y, x+16, y+18), CJKListRowStep)
+	}
+	box := DialogBox
+	x, y := box.TextX+ListColumn*CellWidth, box.TextY
+	return l.arrows(image.Rect(x, y, x+CellWidth, y+box.LineStep), box.LineStep)
+}
+
+func (l *InnList) arrows(first image.Rectangle, step int) (up, down image.Rectangle) {
+	if l == nil || len(l.Rows) == 0 || !l.Scrolls() {
+		return image.Rectangle{}, image.Rectangle{}
+	}
+	last := min(ListRows, len(l.Rows)) - 1
+	return first, first.Add(image.Pt(0, last*step))
+}
 
 // Recruit 是招募的狀態：候選人、反白位置與視窗第一列。
 type Recruit struct {

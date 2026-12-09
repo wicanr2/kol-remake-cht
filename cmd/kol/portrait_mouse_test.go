@@ -56,11 +56,11 @@ func TestTargetLayerIconBarClicks(t *testing.T) {
 		s.Plan.Selected = 0
 		targets := battleTargets(s, cjk)
 		hit := func(x, y int) []string { return input.Hit(targets, x*scale, y*scale, "RET") }
-		// 圖示列在畫面下緣：第 0 格確認，第 1 格（U-TURN）把白框移過去再確認。
+		// 圖示列在畫面下緣：第 0 格確認，第 1 格（U-TURN）只移動白框。
 		if got := hit(40, 175); !reflect.DeepEqual(got, []string{"RET"}) {
 			t.Errorf("中文=%v 第 0 格：%v", cjk, got)
 		}
-		if got := hit(72, 175); !reflect.DeepEqual(got, []string{">", "RET"}) {
+		if got := hit(72, 175); !reflect.DeepEqual(got, []string{">"}) {
 			t.Errorf("中文=%v 第 1 格：%v", cjk, got)
 		}
 		// 戰場中間是格，token 是 CELL:列,欄。

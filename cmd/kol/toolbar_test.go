@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -51,6 +52,92 @@ func TestToolbarTextFitsButtons(t *testing.T) {
 	}
 }
 
+func TestRepeatShotToolbarTextFits(t *testing.T) {
+	root, err := fs.Sub(toolbarFonts, "toolbarfont")
+	if err != nil {
+		t.Fatal(err)
+	}
+	face, err := font.LoadFS(root, "toolbar")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cjk, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := &game{cjk: cjk}
+	g.toolbar.face = face
+	for _, c := range []struct {
+		text string
+		max  int
+	}{
+		{"重複射擊：關", 212}, {"Repeat shot: Off", 212},
+		{"彈藥用完，請重新選擇指令。", 506}, {"請先裝填，或重新選擇指令。", 506},
+		{"武器無法使用，請重新選擇指令。", 506}, {"原目標已失效，請重新選擇指令。", 506},
+		{"Target lost. Choose another command.", 506},
+	} {
+		f := g.toolbarTextFont(c.text)
+		w, h := f.Measure(c.text)
+		if w > c.max || h > 24 {
+			t.Fatalf("文字超框：%q %dx%d", c.text, w, h)
+		}
+		for _, ch := range c.text {
+			if ch != ' ' && !f.HasRune(ch) {
+				t.Fatalf("文字缺字：%q 的 %q", c.text, ch)
+			}
+		}
+	}
+}
+
+func TestToolbarHelpTextFitsBothLanguages(t *testing.T) {
+	root, err := fs.Sub(toolbarFonts, "toolbarfont")
+	if err != nil {
+		t.Fatal(err)
+	}
+	face, err := font.LoadFS(root, "toolbar")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cjk, err := font.Load("../../assets/ui-font", "zh-hant-16")
+	if err != nil {
+		t.Fatal(err)
+	}
+	labels := &i18n.Table{}
+	if err := labels.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	g := &game{cjk: cjk, interfaceStrings: labels}
+	g.toolbar.face = face
+	for _, language := range []string{"en", "zh-Hant"} {
+		labels.Language = language
+		for _, speed := range []string{"1", "1.5", "2"} {
+			label := fmt.Sprintf(g.interfaceText("remake.assist.marker_speed"), speed)
+			font := g.toolbarTextFont(label)
+			box := toolbarQuick[battleMarkerSpeedButton]
+			if w, h := font.Measure(label); w > box.Dx()-12 || h > box.Dy()-8 {
+				t.Errorf("%s 圓環速度超框：%q %dx%d", language, label, w, h)
+			}
+			for _, r := range label {
+				if r != ' ' && !font.HasRune(r) {
+					t.Errorf("%s 圓環速度缺字：%q", language, r)
+				}
+			}
+		}
+		for _, entry := range []string{"live", "controls", "pause", "navigate", "numbers", "assists", "release"} {
+			text := g.interfaceText("remake.help." + entry)
+			font := g.toolbarTextFont(text)
+			if w, h := font.Measure(text); w > 656 || h > 40 {
+				t.Errorf("%s/%s 說明超框：%dx%d", language, entry, w, h)
+			}
+			for _, r := range text {
+				if r != ' ' && !font.HasRune(r) {
+					t.Errorf("%s/%s 缺字：%q", language, entry, r)
+				}
+			}
+		}
+	}
+}
+
 func TestToolbarPreferencesColdStartAndCorruption(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "prefs", "toolbar.json")
 	p, e := loadToolbarPreferences(path)
@@ -70,6 +157,15 @@ func TestToolbarPreferencesColdStartAndCorruption(t *testing.T) {
 	cold.prefs = got
 	if cold.assist.NoFatigue || cold.assist.FearImmune || cold.assist.Multiplier() != 1 {
 		t.Fatal("重開自動啟用輔助")
+	}
+	for _, raw := range []string{`{"repeat_shot":true}`, `{"repeat_shot":true,"battle_marker_speed_percent":900}`} {
+		if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
+			t.Fatal(err)
+		}
+		got, e = loadToolbarPreferences(path)
+		if e != nil || got.BattleMarkerSpeedPercent != normalBattleMarkerSpeed || !got.RepeatShot {
+			t.Fatalf("舊設定或無效倍率讀回錯誤：%v，%+v", e, got)
+		}
 	}
 	for _, raw := range []string{"{", `{"enemy_multiplier":99}`, `{"enemy_multiplier":6,"stats_floor":"999"}`} {
 		os.WriteFile(path, []byte(raw), 0600)
@@ -103,6 +199,27 @@ func TestToolbarActionsReachBattleAndHiddenControlsReturn(t *testing.T) {
 	g.toolbarAction(2)
 	if g.toolbar.hidden || !g.toolbar.quick {
 		t.Fatal("F8無法找回設定")
+	}
+	g.toolbarAction(13)
+	path, err := toolbarPreferencesPath()
+	if err != nil {
+		t.Fatal(err)
+	}
+	prefs, err := loadToolbarPreferences(path)
+	if err != nil || !prefs.RepeatShot {
+		t.Fatalf("重複射擊開關未保存：%v", err)
+	}
+	g.toolbarAction(13)
+	prefs, err = loadToolbarPreferences(path)
+	if err != nil || prefs.RepeatShot {
+		t.Fatalf("關閉重複射擊未保存：%v", err)
+	}
+	for _, want := range []int{150, 200, normalBattleMarkerSpeed} {
+		g.toolbarAction(8 + battleMarkerSpeedButton)
+		prefs, err = loadToolbarPreferences(path)
+		if err != nil || prefs.BattleMarkerSpeedPercent != want {
+			t.Fatalf("圓環速度保存為 %d，應為 %d：%v", prefs.BattleMarkerSpeedPercent, want, err)
+		}
 	}
 }
 
@@ -147,7 +264,7 @@ func TestAssistanceFullSaveAndBattleWriteGuard(t *testing.T) {
 	g.strengthenFromToolbar("gold", "9000")
 	for language, want := range map[string]string{"en": "Finish the battle first.", "zh-Hant": "戰鬥結束後才能修改角色"} {
 		g.strings.Language = language
-		if s.Party[0].Gold != 100 || g.interfaceText(g.toolbar.message) != want {
+		if s.Party[0].Gold != 100 || g.toolbarStatusText(g.toolbar.message) != want {
 			t.Fatal("戰鬥中改寫角色或錯誤訊息未隨語言更新", language)
 		}
 	}
@@ -188,5 +305,63 @@ func TestAssistanceFullSaveAndBattleWriteGuard(t *testing.T) {
 	json.Unmarshal(raw, &fields)
 	if loaded.Schema != save.CompleteSchema || fields["assistance"] != nil {
 		t.Fatal("擴張了遊戲存檔格式")
+	}
+}
+
+func TestToolbarStatusFollowsLanguage(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	root, err := fs.Sub(toolbarFonts, "toolbarfont")
+	if err != nil {
+		t.Fatal(err)
+	}
+	face, err := font.LoadFS(root, "toolbar")
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := i18n.English()
+	if err := table.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	member := town.Member{ID: "PLAYER", Name: "PLAYER", Gold: 100, Sheet: &town.Sheet{}}
+	g := &game{
+		strings: table, localeApply: func(string) {},
+		play: &town.Session{Party: []town.Member{member}, Outdoor: &town.Outdoor{}},
+	}
+	g.toolbar.prefs = defaultToolbarPreferences()
+	g.strengthenFromToolbar("gold", "9000")
+
+	for _, check := range []struct{ language, want string }{
+		{"en", "Characters updated (1). Stay at an inn to save."},
+		{"zh-Hant", "已套用1名角色；住宿時保存"},
+		{"en", "Characters updated (1). Stay at an inn to save."},
+	} {
+		if err := g.setLanguage(check.language); err != nil {
+			t.Fatal(err)
+		}
+		if got := g.toolbarStatusText(g.toolbar.message); got != check.want || g.play.Party[0].Gold != 9000 {
+			t.Fatalf("%s: %q, gold=%d", check.language, got, g.play.Party[0].Gold)
+		}
+		if got := fitToolbarText(face, check.want, 656); got != check.want {
+			t.Fatalf("%s: 結果文字遭截斷 %q", check.language, got)
+		}
+	}
+}
+
+func TestLiveGraphicsNoticeSurvivesLanguageChoice(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	table := i18n.English()
+	if err := table.LoadInterface("../../docs/i18n/interface.tsv"); err != nil {
+		t.Fatal(err)
+	}
+	g := &game{strings: table, hdDir: t.TempDir(), hdLanguage: "en", localeApply: func(string) {}}
+	g.toolbar.prefs = defaultToolbarPreferences()
+	g.toggleLiveGraphics()
+	if !g.toolbar.help || g.toolbar.message.key != "remake.error.hd.missing" || g.hd != nil || g.toolbar.prefs.Graphics != "ega" {
+		t.Fatalf("缺少 HD 時應保留原貌並顯示提示：%+v", g.toolbar.message)
+	}
+	g.openLiveMenu(1)
+	g.applyLiveChoice(0)
+	if !g.toolbar.help || g.toolbar.menu != 0 || g.toolbarStatusText(g.toolbar.message) != "此版本沒有可用的HD素材" {
+		t.Fatalf("語言切換後未保留提示：%+v", g.toolbar.message)
 	}
 }

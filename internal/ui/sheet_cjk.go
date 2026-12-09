@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -53,8 +54,14 @@ func drawSheetSteedCJK(dst *ebiten.Image, sprites Sprites, f *font.Font,
 		name = steed.Name
 	}
 	name = displayName(t, name)
-	name = clip(f, name, plateRect.X1-l.NameCol*town.CellWidth*sc)
-	cellCJK(dst, f, sc, l.NameCol, l.NameRow, name)
+	x, right := l.NameCol*town.CellWidth*sc, plateRect.X1
+	if englishText(t) {
+		// 英文全名可使用左側留白，名牌兩端保留一個原版像素。
+		w, _ := f.Measure(name)
+		right = plateRect.X1 + 1 - sc
+		x = max(plateRect.X0+sc, min(x, right-w))
+	}
+	cellCJKAt(dst, f, x, l.NameRow*sc, clip(f, name, right-x))
 	return nil
 }
 
@@ -140,7 +147,7 @@ func drawSheetBodyCJK(dst *ebiten.Image, f *font.Font, t Translator, labels []to
 	}
 	// 移動率照原版印等級字母，再補括號數值（使用者 2026-09-25 決定）；右緣對齊
 	// 原本那一個字母的右緣，不超出金幣框。
-	rightCJK(dst, f, s, l.MovementCol+1, l.MovementRow, movementCJK(p.Movement))
+	rightCJK(dst, f, s, l.MovementCol+1, l.MovementRow, sheetMovementText(t, p.Movement))
 	if p.Order != "" {
 		cellCJK(dst, f, s, l.OrderCol, l.EquipRow, displayName(t, p.Order))
 	}
@@ -222,9 +229,22 @@ func cellCJKAt(dst *ebiten.Image, f *font.Font, x, y int, text string) {
 		return
 	}
 	w, h := f.Measure(text)
-	fill(dst, x, y, w, h, town.ColourBoxFill)
+	drawCJKCell(dst, f, x, y, w, h, text)
+}
+
+func drawCJKCell(dst *ebiten.Image, f *font.Font, x, y, width, height int, text string) {
+	fill(dst, x, y, width, height, town.ColourBoxFill)
 	f.Draw(dst, x, y, text,
 		town.ColourText[0], town.ColourText[1], town.ColourText[2])
+}
+
+func fixedGridCellSize(dst *ebiten.Image, f *font.Font, text string) (int, int) {
+	w, h := f.Measure(text)
+	if activeHDUI != nil && activeHDUI.dst == dst {
+		// HD 會縮短字距，原貌仍沿用固定的字格位置。
+		w = int(math.Ceil(float64(w) * hdGridTextScale(f)))
+	}
+	return w, h
 }
 
 // centredCJK 把一段文字放在某個框的水平中線上。
@@ -232,16 +252,20 @@ func centredCJK(dst *ebiten.Image, f *font.Font, r town.Rect, y int, text string
 	if text == "" {
 		return
 	}
-	w, _ := f.Measure(text)
-	cellCJKAt(dst, f, r.X0+(r.Width()-w)/2, y, text)
+	w, h := fixedGridCellSize(dst, f, text)
+	drawCJKCell(dst, f, r.X0+(r.Width()-w)/2, y, w, h, text)
 }
 
-// movementCJK 是中文資料頁的移動率：原版字母 `chr(0x41 + 移動率)` 後接括號數值。
-func movementCJK(letter string) string {
+// sheetMovementText 在現代資料頁以當前語系的括號補充原版移動率字母。
+func sheetMovementText(t Translator, letter string) string {
 	if len(letter) != 1 || letter[0] < 'A' || letter[0] > 'Z' {
 		return letter
 	}
-	return fmt.Sprintf("%s（%d）", letter, int(letter[0]-'A'))
+	rate := int(letter[0] - 'A')
+	if englishText(t) {
+		return fmt.Sprintf("%s (%d)", letter, rate)
+	}
+	return fmt.Sprintf("%s（%d）", letter, rate)
 }
 
 // rightCJK 把一段文字的右緣靠到某一欄。
@@ -249,8 +273,8 @@ func rightCJK(dst *ebiten.Image, f *font.Font, s, col, row int, text string) {
 	if text == "" {
 		return
 	}
-	w, _ := f.Measure(text)
-	cellCJKAt(dst, f, col*town.CellWidth*s-w, row*s, text)
+	w, h := fixedGridCellSize(dst, f, text)
+	drawCJKCell(dst, f, col*town.CellWidth*s-w, row*s, w, h, text)
 }
 
 // barCJK 與 `bar` 同樣是「青底鋪滿、紅色從左緣蓋上 n 格」，格寬與內縮跟著倍率走。

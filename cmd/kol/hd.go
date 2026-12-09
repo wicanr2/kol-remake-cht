@@ -252,7 +252,7 @@ func (g *game) presentHD() error {
 		if s.Mode == town.ModeInside {
 			return g.hd.Inn(dst, g.sprites, s.Inside)
 		}
-		return g.hd.Outdoor(dst, g.sprites, s.Outdoor)
+		return g.hd.Outdoor(dst, g.sprites, g.townOutdoorForDisplay(s.Outdoor))
 	}
 	switch g.scene {
 	case sceneInn, sceneBuilding:

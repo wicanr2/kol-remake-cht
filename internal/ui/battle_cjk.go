@@ -14,6 +14,54 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 )
 
+// BattleCJKTextArea 是 960×600 畫布上的文字安全矩形及行距。
+type BattleCJKTextArea struct {
+	Bounds image.Rectangle `json:"bounds"`
+	Step   int             `json:"step"`
+}
+
+// BattleCJKTextLayout 匯出戰鬥畫面的文字安全矩形，供版面驗收。
+func BattleCJKTextLayout() map[string]BattleCJKTextArea {
+	return map[string]BattleCJKTextArea{
+		"encounter":        battleCJKEncounterArea(),
+		"message":          battleCJKMessageArea(),
+		"equipment_name":   battleCJKSheetText.name,
+		"equipment_labels": battleCJKSheetText.labels,
+		"equipment_values": battleCJKSheetText.values,
+		"equipment_ammo":   battleCJKSheetText.ammunition,
+	}
+}
+
+const battleCJKSheetLine = 6 * book.CJKScale
+
+var battleCJKSheetText = struct {
+	name, labels, values, ammunition BattleCJKTextArea
+}{
+	name:       BattleCJKTextArea{Bounds: image.Rect(72, 21, 408, 39), Step: battleCJKSheetLine},
+	labels:     BattleCJKTextArea{Bounds: image.Rect(72, 72, 144, 180), Step: battleCJKSheetLine},
+	values:     BattleCJKTextArea{Bounds: image.Rect(144, 72, 408, 180), Step: battleCJKSheetLine},
+	ammunition: BattleCJKTextArea{Bounds: image.Rect(72, 180, 408, 198), Step: battleCJKSheetLine},
+}
+
+func battleCJKEncounterArea() BattleCJKTextArea {
+	box, text := battle.EncounterBox, battle.EncounterText
+	const scale = book.CJKScale
+	return BattleCJKTextArea{
+		Bounds: image.Rect(text.X*scale, text.Y*scale, (box.X+box.Width)*scale, (box.Y+box.Height)*scale),
+		Step:   text.Step * scale,
+	}
+}
+
+func battleCJKMessageArea() BattleCJKTextArea {
+	box, text := battle.MessageBox, battle.MessageArea
+	const scale = book.CJKScale
+	return BattleCJKTextArea{
+		Bounds: image.Rect(text.Col*town.CellWidth*scale, text.Y*scale,
+			(box.X+box.Width-town.CellWidth)*scale, (box.Y+box.Height-3)*scale),
+		Step: text.LineHeight * scale,
+	}
+}
+
 // BattleFieldCJK 畫中文模式的戰場那一頁。
 //
 // 與 `BattleField` 用**同一份版面**，每一個座標乘上 `book.CJKScale`。三倍之後
@@ -94,7 +142,7 @@ func BattleFieldCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	}
 
 	// 執行段：整條訊息區換成一張卷軸，圖示列被蓋掉（RE-089、RE-090）。
-	if s.Plan.Prompt == battle.PromptExecuting ||
+	if s.Spoil.SwapPending || s.Plan.Prompt == battle.PromptExecuting ||
 		s.Plan.Prompt == battle.PromptFlee ||
 		s.Plan.Prompt == battle.PromptPickUp ||
 		s.Plan.Prompt == battle.PromptArea {
@@ -104,29 +152,30 @@ func BattleFieldCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 			return err
 		}
 		drawScaled(dst, scroll, box.X*sc, box.Y*sc, sc)
-		area := battle.MessageArea
-		x0 := area.Col * town.CellWidth * sc
-		width := (box.X+box.Width)*sc - x0 - town.CellWidth*sc
-		ink := battle.MessageInk
-		if drawReadingSizedInk(dst, f, t, s.Exec.Text, image.Rect(x0, area.Y*sc, x0+width, (box.Y+box.Height-3)*sc), color.RGBA{ink[0], ink[1], ink[2], 255}) {
-			return nil
-		}
-		for i, line := range rewrapCJK(f, s.Exec.Text, t, width) {
-			y := (area.Y + i*area.LineHeight) * sc
-			// 中文不轉大寫——原版轉大寫是因為它的小字模只有大寫好看，
-			// 中文沒有大小寫，轉了只會讓夾在句子裡的英文名字變形。
-			drawBattleMessageText(dst, f, x0, y, line)
-		}
+		drawBattleMessageCJK(dst, f, t, s.Exec.Text)
 		return nil
 	}
 	return drawBattleIconsCJK(dst, sprites, s, sc)
+}
+
+func drawBattleMessageCJK(dst *ebiten.Image, f *font.Font, t Translator, lines []string) {
+	area := battleCJKMessageArea()
+	paragraph := joinCJKLines(lines, t)
+	ink := battle.MessageInk
+	if drawReadingSizedInk(dst, f, t, []string{paragraph}, area.Bounds, color.RGBA{ink[0], ink[1], ink[2], 255}) {
+		return
+	}
+	for i, line := range wrapCJKParagraph(f, paragraph, area.Bounds.Dx()) {
+		y := area.Bounds.Min.Y + i*area.Step
+		drawBattleMessageText(dst, f, area.Bounds.Min.X, y, line)
+	}
 }
 
 // BattleEncounterCJK 是中文模式的遭遇那一頁：同一份版面乘上倍率，訊息改用
 // 中文字模。`lines` 已經是繪製端取出的譯文（任務遭遇走 KOLDATA 記錄 0xE9），
 // 所以這裡不再查表。
 func BattleEncounterCJK(dst *ebiten.Image, sprites Sprites, f *font.Font,
-	s *battle.State, lines []string) error {
+	t Translator, s *battle.State, lines []string) error {
 	sc := book.CJKScale
 	bg, err := sprites.Get(town.Background.Archive, town.Background.Index)
 	if err != nil {
@@ -151,9 +200,11 @@ func BattleEncounterCJK(dst *ebiten.Image, sprites Sprites, f *font.Font,
 	fill(dst, box.X*sc, box.Y*sc, box.Width*sc, box.Height*sc, town.ColourBoxFill)
 	fr := battle.EncounterFrame
 	frame(dst, fr.X*sc, fr.Y*sc, fr.Width*sc, fr.Height*sc, town.ColourBoxEdge)
-	tx := battle.EncounterText
-	for i, line := range lines {
-		cellInAt(dst, f, tx.X*sc, (tx.Y+i*tx.Step)*sc, line, town.ColourText)
+	area := battleCJKEncounterArea()
+	if !drawReadingSized(dst, f, t, lines, area.Bounds) {
+		for i, line := range lines {
+			cellInAt(dst, f, area.Bounds.Min.X, area.Bounds.Min.Y+i*area.Step, line, town.ColourText)
+		}
 	}
 
 	icon, err := sprites.Get("KOLMPICS", town.IconSprite(town.IconSpacebar))
@@ -193,6 +244,9 @@ func BattleSpoilsCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 		}
 		drawBattleListTextCJK(dst, f, textX*sc, y*sc, line, safe, ink)
 	}
+	if s.Spoil.SwapPending {
+		return nil
+	}
 	if s.Spoil.Phase == battle.SpoilPickItem {
 		rows := s.SpoilLines()
 		if i := s.Spoil.Cursor; i >= 0 && i < len(rows) {
@@ -219,33 +273,69 @@ func BattleSpellListCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	l.Row = s.SpellListRow()
 	textX := l.Col * town.CellWidth
 	safe := battleCJKListSafeWidth(b.X, b.Width, textX, sc)
-	for i, row := range rows {
-		if i >= l.Visible {
-			break
-		}
+	first, end := s.SpellListRange(len(rows))
+	arrowX := l.ArrowCol * town.CellWidth
+	if len(rows) > l.Visible {
+		safe = min(safe, (arrowX-textX)*sc)
+	}
+	for i, row := range rows[first:end] {
 		y := l.Row + i*l.LineStep
 		ink := town.ColourListIdle
-		if i == s.Plan.ListPick {
+		if first+i == s.Plan.ListPick {
 			ink = town.ColourSelected
 		}
 		drawBattleListTextCJK(dst, f, textX*sc, y*sc, row, safe, ink)
 	}
-	// 選中的法術名若是精靈語音節串，底部訊息區畫卷軸與中文注解（SPEC-034）。
-	// 規劃段這一區原本是空的；正負效果那一頁的列解析不出來，不會畫。
-	if p := s.Plan.ListPick; p >= 0 && p < len(rows) {
+	if len(rows) > l.Visible {
+		a := town.ColourListArrow
+		f.Draw(dst, arrowX*sc, l.Row*sc, "▲", a[0], a[1], a[2])
+		f.Draw(dst, arrowX*sc, (l.Row+(l.Visible-1)*l.LineStep)*sc, "▼", a[0], a[1], a[2])
+	}
+	// SPEC-034：法術注解放在確認與返回右側。
+	if p := s.Plan.ListPick; s.Plan.Prompt == battle.PromptSpell && p >= 0 && p < len(rows) {
 		if gloss := spellGloss(t, rows[p]); gloss != "" {
-			box := battle.MessageBox
 			scroll, err := sprites.Get(battle.MessageScroll.Archive, battle.MessageScroll.Index)
 			if err != nil {
 				return err
 			}
-			drawScaled(dst, scroll, box.X*sc, box.Y*sc, sc)
-			area := battle.MessageArea
-			scrollTextCJK(dst, f, area.Col*town.CellWidth*sc, area.Y*sc, rows[p]+"：")
-			scrollTextCJK(dst, f, area.Col*town.CellWidth*sc, (area.Y+area.LineHeight)*sc, gloss)
+			paper, text := battleSpellGlossRects(sc)
+			drawBattleSpellGlossScroll(dst, scroll, paper)
+			clipped := ClipNativeText(dst, text)
+			scrollTextCJK(clipped, f, text.Min.X, text.Min.Y, clip(f, rows[p]+"：", text.Dx()))
+			scrollTextCJK(clipped, f, text.Min.X, text.Min.Y+battle.MessageArea.LineHeight*sc, clip(f, gloss, text.Dx()))
 		}
 	}
 	return nil
+}
+
+func battleSpellGlossRects(scale int) (paper, text image.Rectangle) {
+	bar, box, area := town.IconBar, battle.MessageBox, battle.MessageArea
+	left := bar.X + bar.Step + bar.Width + town.CellWidth
+	right := box.X + box.Width
+	const textInset = 12
+	paper = image.Rect(left*scale, box.Y*scale, right*scale, (box.Y+box.Height)*scale)
+	text = image.Rect((left+textInset)*scale, area.Y*scale,
+		(right-textInset)*scale, (area.Y+2*area.LineHeight)*scale)
+	return paper, text
+}
+
+func drawBattleSpellGlossScroll(dst, scroll *ebiten.Image, rect image.Rectangle) {
+	if n := activeHDUI; n != nil && dst == n.dst {
+		h := n.h
+		if h.sceneEvents != nil {
+			if art, ok := h.sceneEvents.byRGB[h.fingerprint(scroll)]; ok && art.paper {
+				scroll = art.paint
+			}
+		}
+		rect = image.Rectangle{Min: rect.Min.Mul(2), Max: rect.Max.Mul(2)}
+		n.paper, n.paperRect = true, rect
+		h.drawHD(dst, scroll, rect)
+		return
+	}
+	var op ebiten.DrawImageOptions
+	op.GeoM.Scale(float64(rect.Dx())/float64(scroll.Bounds().Dx()), float64(rect.Dy())/float64(scroll.Bounds().Dy()))
+	op.GeoM.Translate(float64(rect.Min.X), float64(rect.Min.Y))
+	dst.DrawImage(scroll, &op)
 }
 
 // rewrapCJK 把一頁已依原版字元數斷好的訊息接回整句，再依中文字模的實際寬度
@@ -253,6 +343,10 @@ func BattleSpellListCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 // 讓每行只剩十個字、卷軸右側大半空著。斷點若落在兩個英文字母之間，接回時補一
 // 個空白；英文模式的軟換行也補空白，避免句尾標點黏住下一句。中文之間不補。
 func rewrapCJK(f *font.Font, lines []string, t Translator, width int) []string {
+	return wrapCJKParagraph(f, joinCJKLines(lines, t), width)
+}
+
+func joinCJKLines(lines []string, t Translator) string {
 	joined := ""
 	for _, line := range lines {
 		line = t.T(line)
@@ -268,8 +362,12 @@ func rewrapCJK(f *font.Font, lines []string, t Translator, width int) []string {
 			joined = strings.TrimSuffix(joined, suffix) + strings.TrimPrefix(suffix, " ")
 		}
 	}
+	return joined
+}
+
+func wrapCJKParagraph(f *font.Font, paragraph string, width int) []string {
 	var out []string
-	rest := []rune(joined)
+	rest := []rune(paragraph)
 	for len(rest) > 0 {
 		n := len(rest)
 		for n > 1 {
@@ -285,6 +383,19 @@ func rewrapCJK(f *font.Font, lines []string, t Translator, width int) []string {
 					n = k
 					break
 				}
+			}
+		}
+		// 行首遇到句尾標點時，將前一字或拉丁單字一併移到下一行。
+		if n < len(rest) && strings.ContainsRune(readingClosingPunctuation, rest[n]) {
+			k := n - 1
+			for k > 0 && strings.ContainsRune(readingClosingPunctuation, rest[k]) {
+				k--
+			}
+			for k > 0 && isASCIIWord(rest[k]) && isASCIIWord(rest[k-1]) {
+				k--
+			}
+			if k > 0 {
+				n = k
 			}
 		}
 		out = append(out, strings.TrimRight(string(rest[:n]), " "))
@@ -386,27 +497,20 @@ func drawBattleSheetCJK(dst *ebiten.Image, sprites Sprites, f *font.Font,
 	if !show {
 		return nil
 	}
-	// 英文版把整塊畫進 119×73 的離屏再貼上去，座標因此帶著 −17／−3 的位移。
-	// 這裡直接算絕對位置：離屏的原點是 (17, 3)，所以 x、y 就是原版的座標。
-	at := func(x, y int, value string, up bool) {
-		if value == "" {
-			return
-		}
-		if up {
-			value = strings.ToUpper(value)
-		}
-		cellInAt(dst, f, x*sc, y*sc, value, [3]uint8{255, 255, 255})
+	at := func(area BattleCJKTextArea, row int, value string) {
+		x, y := area.Bounds.Min.X, area.Bounds.Min.Y+row*area.Step
+		cellInAt(dst, f, x, y, value, town.ColourText)
 	}
 	if !d.Monster {
-		at(24, 7, d.Name, false)
+		at(battleCJKSheetText.name, 0, d.Name)
 	}
 	if d.Equipment {
 		for i := 0; i < d.Count; i++ {
-			at(24, 24+6*i, t.T(battle.EquipmentLabels[i]), false)
-			at(48, 24+6*i, displayName(t, d.Rows[i]), false)
+			at(battleCJKSheetText.labels, i, t.T(battle.EquipmentLabels[i]))
+			at(battleCJKSheetText.values, i, displayName(t, d.Rows[i]))
 		}
 		if d.AmmunitionLabel != "" {
-			at(24, 60, fmt.Sprintf("%s%d", t.T(d.AmmunitionLabel), d.Ammunition), false)
+			at(battleCJKSheetText.ammunition, 0, fmt.Sprintf("%s%d", t.T(d.AmmunitionLabel), d.Ammunition))
 		}
 		return nil
 	}

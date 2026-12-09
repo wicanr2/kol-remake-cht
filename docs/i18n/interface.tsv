@@ -1,5 +1,5 @@
 key	en	zh-Hant	status	source
-remake.error.stay.save	Could not save. You have not been charged for this stay.	存檔失敗，這一晚不算錢。	暫譯	繁中沿既有SaveFailedZh；英文為新增重製介面暫稿
+remake.error.stay.save	Save failed. No charge.	存檔失敗，這一晚不算錢。	暫譯	SPEC-006 住宿寫檔失敗；英文符合 24 字格
 remake.locale.chinese	繁體中文	繁體中文	核准	語言自稱
 remake.locale.english	English	English	核准	語言自稱
 remake.locale.system	Follow system	跟隨系統	暫譯	使用者要求系統自動偵測
@@ -20,13 +20,21 @@ remake.toolbar.assist	Assist F8	輔助 F8	暫譯	SPEC-042
 remake.toolbar.music	Music F9	配樂 F9	暫譯	SPEC-042
 remake.toolbar.display	View F10	畫面 F10	暫譯	SPEC-042
 remake.toolbar.pause	Pause	暫停	暫譯	SPEC-042
-remake.toolbar.help	Help	快捷鍵	暫譯	SPEC-042
+remake.toolbar.help	Help	說明	暫譯	SPEC-042
 remake.toolbar.hide	Hide F12	收起 F12	暫譯	SPEC-042
 remake.assist.fatigue	No fatigue: %s	玩家不疲勞：%s	暫譯	SPEC-042
 remake.assist.enemy	Enemy fatigue: %dx	敵疲勞：%d倍	暫譯	SPEC-042
 remake.assist.fear	No flinch: %s	免怯戰：%s	暫譯	SPEC-042
 remake.assist.permanent	Boost characters	角色強化（永久）	暫譯	SPEC-042
 remake.assist.reset	Reset assists	戰鬥輔助歸零	暫譯	SPEC-042
+remake.assist.repeat_shot	Repeat shot: %s	重複射擊：%s	暫譯	SPEC-028
+remake.assist.fast_battle	Fast out of contact: %s	未接敵快轉：%s	暫譯	SPEC-028
+remake.assist.marker_speed	Target ring: %sx	選敵圓環：%sx	暫譯	SPEC-028
+remake.battle.save	F5 Save battle	F5 戰鬥存檔	暫譯	SPEC-023
+remake.repeat_shot.ammo	Out of ammunition. Choose another command.	彈藥用完，請重新選擇指令。	暫譯	SPEC-028
+remake.repeat_shot.load	Load the weapon or choose another command.	請先裝填，或重新選擇指令。	暫譯	SPEC-028
+remake.repeat_shot.weapon	Weapon unavailable. Choose another command.	武器無法使用，請重新選擇指令。	暫譯	SPEC-028
+remake.repeat_shot.target	Target lost. Choose another command.	原目標已失效，請重新選擇指令。	暫譯	SPEC-028
 remake.assist.target	Apply to	套用目標	暫譯	SPEC-042
 remake.assist.speaker	Speaker	目前發言者	暫譯	SPEC-042
 remake.assist.party	Whole party	全隊	暫譯	SPEC-042
@@ -36,7 +44,7 @@ remake.assist.stats	Stats 1~170	屬性下限 1~170	暫譯	SPEC-042
 remake.assist.skills	Skills 1~200	已學技能 1~200	暫譯	SPEC-042
 remake.assist.gold	Gold floor	金幣下限	暫譯	SPEC-042
 remake.assist.warning	Boosts are permanent. Stay at an inn to save.	關閉輔助不還原角色變更；住宿時保存。	暫譯	SPEC-042
-remake.assist.done	Applied to %d characters; stay at an inn to save.	已套用%d名角色；住宿時保存	暫譯	SPEC-042
+remake.assist.done	Characters updated (%d). Stay at an inn to save.	已套用%d名角色；住宿時保存	暫譯	SPEC-042
 remake.state.on	On	開	暫譯	SPEC-042
 remake.state.off	Off	關	暫譯	SPEC-042
 remake.back	Back Esc	返回 Esc	暫譯	SPEC-042
@@ -44,16 +52,17 @@ remake.help.title	Shortcuts and toolbar	快捷鍵與工具列	暫譯	SPEC-042
 remake.help.paused	Game paused	遊戲已暫停	暫譯	SPEC-042
 remake.help.live	F1 Help  F2 Language  F3 Font  F4 Size	F1 說明　F2 語言　F3 字型　F4 字級	暫譯	SPEC-044
 remake.help.controls	F8 Assist  F9 Music  F10 View  F11 Art	F8 輔助　F9 配樂　F10 設定　F11 美術	暫譯	SPEC-044
-remake.help.pause	F7 Pause  F12 Hide toolbar	F7 暫停　F12 收合工具列	暫譯	SPEC-042
+remake.help.pause	F5 Save battle  F7 Pause  F12 Hide toolbar	F5 戰鬥存檔　F7 暫停　F12 收合工具列	暫譯	SPEC-023／SPEC-042
 remake.help.navigate	Arrows/Tab: focus. Enter: apply. Esc: back.	方向鍵或Tab移焦，Enter執行，Esc返回	暫譯	SPEC-042
 remake.help.numbers	Character fields: digits. Ctrl+A: clear.	角色欄位：數字輸入，Ctrl+A清空	暫譯	SPEC-042
-remake.help.assists	Assists start off. Character boosts stay saved.	輔助每次啟動關閉，角色強化永久保存	暫譯	SPEC-042
+remake.help.assists	Combat assists reset at launch. Speed options are saved.	啟動時重設戰鬥開關，保留重複射擊、快轉與圓環。	暫譯	SPEC-042／SPEC-028
 remake.help.release	Settings pause play. Release keys to resume.	設定期間遊戲暫停，返回後先放開按鍵	暫譯	SPEC-042
-remake.error.preferences.save	Could not save preferences: 	偏好保存失敗：	暫譯	SPEC-042
+remake.error.preferences.save	Could not save preferences.	偏好保存失敗。	暫譯	SPEC-042
 remake.error.preferences.load	Preferences unreadable; defaults restored.	偏好無法讀取，已回預設	暫譯	SPEC-042
 remake.error.hd.missing	HD artwork is unavailable in this edition.	此版本沒有可用的HD素材	暫譯	SPEC-039
 remake.error.hd.load	Could not load HD; current display retained.	HD無法載入，保留目前畫面。	暫譯	SPEC-039
 remake.error.display	Display switch failed.	畫面切換失敗	暫譯	SPEC-039
+remake.error.language	Could not switch language.	無法切換語言。	暫譯	SPEC-044
 remake.error.party	No party is available.	目前沒有隊伍	暫譯	SPEC-042
 remake.error.number	Enter a whole number within the range.	請輸入範圍內的整數	暫譯	SPEC-042
 remake.error.assist.unknown	Unknown character boost.	未知強化項目	暫譯	SPEC-044
@@ -73,6 +82,10 @@ remake.notice.party	PARTY MEMBERS CANNOT BE DELETED.	角色在隊伍中時不能
 remake.notice.full	ROSTER FULL: MAXIMUM 16 CHARACTERS.	角色已滿，最多十六人。	暫譯	原有通知
 remake.notice.music	Background music is unavailable.	配樂無法使用，已保留目前畫面。	暫譯	原有通知
 remake.notice.art	HD artwork failed; classic display restored.	手繪圖片讀取失敗，已回到經典畫面。	暫譯	原有中文通知
+remake.notice.round_start	Save with the first party member at the start of a round.	請在回合開始、第一位隊員的主指令列存檔。	暫譯	SPEC-023
+remake.notice.round_saved	Battle saved.	戰鬥已存檔。	暫譯	SPEC-023
+remake.notice.round_error	Could not save the battle.	戰鬥存檔失敗。	暫譯	SPEC-023
+remake.notice.round_read_error	Battle save unreadable. Opened the regular game.	戰鬥續玩檔無法讀取，已進入一般遊戲。	暫譯	SPEC-023
 remake.error.font	Could not load glyphs; current font retained.	字模無法載入，保留目前字型。	暫譯	SPEC-043
 remake.display.title	Display settings	畫面設定	暫譯	SPEC-043
 remake.display.art	Artwork	美術	暫譯	SPEC-043
@@ -90,7 +103,7 @@ remake.display.spacing	Keep character spacing and controls.	保留原有字距�
 remake.display.preview	Preview changes immediately.	切換後立即預覽。	暫譯	SPEC-043
 remake.display.party	Keep your party and current position.	保留隊伍與操作位置。	暫譯	SPEC-043
 remake.display.keys	Left/right: tabs. Up/down: choices.	左右鍵切分頁，上下鍵選擇。	暫譯	SPEC-043
-remake.display.englishfont	Both font choices support English.	英文也支援兩種字型。	暫譯	SPEC-044
+remake.display.englishfont	English font settings are saved separately.	英文的字型設定會分開保存。	暫譯	SPEC-044
 remake.display.back	Back to game Esc	返回遊戲 Esc	暫譯	SPEC-043
 remake.command.confirm	Confirm	確認	暫譯	HD動作標籤
 remake.command.weapon	Attack	武器攻擊	暫譯	HD動作標籤
@@ -120,10 +133,13 @@ remake.sign.first	KEEP OFF	請勿	暫譯	TWN5PICS第19圖原版告示
 remake.sign.second	THE GRASS	踐踏草坪	暫譯	TWN5PICS第19圖原版告示
 remake.forge.title	Smithing	鐵匠打造	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.choose_crafter	Choose a crafter.	選擇打造者。	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.crafter_balance	%s  GC:%d	%s  金冠：%d	暫譯	SPEC-045 打造者清單；金冠沿 KOLDATA 0xAF
 remake.forge.crafter	Crafter: %s	打造者：%s	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.gold	Gold: %d	金冠：%d	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.material	Ingot: %s	材料：%s	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.fee	Fee: %d GC	工錢：%d 金冠	暫譯	SPEC-045已核准規則；新增介面文字
+remake.forge.damage_stats	DMG: %s  ENC:%d	傷害：%s  負重：%d	暫譯	SPEC-045 武器預覽；詞彙沿 KOLDATA 0xAC 及 0xAE
+remake.forge.protection_stats	PRT: %s  ENC:%d	防護：%s  負重：%d	暫譯	SPEC-045 護甲預覽；詞彙沿 KOLDATA 0xAD 及 0xAE
 remake.forge.done	Item crafted.	打造完成。	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.reward_title	Arena reward	競技場獎品	暫譯	SPEC-045已核准規則；新增介面文字
 remake.forge.reward	Reward: %s	獎品：%s	暫譯	SPEC-045已核准規則；新增介面文字

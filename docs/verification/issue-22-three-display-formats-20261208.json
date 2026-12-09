@@ -1,0 +1,1083 @@
+{
+  "schema": "kol-issue-22-three-display-formats-v1",
+  "date": "2026-12-08",
+  "issue": 22,
+  "status": "verified",
+  "dosgolem_revision": "d14149309fa4159a2986040e817090e364c47713",
+  "zip_sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46",
+  "makemode_sha256": "3051cc981e2cbf62237c1cbb788f4d10b84c8dea4dcd6c2aad67171cd2196c56",
+  "kol_sha256": "4f798b078db889b6166b92c0f0bae1febe3efb3535ad67800b2e0aaed94d7b71",
+  "title_sha256": "8a2879d924d9a9cb01e000bd548c348022c0f922288565015f7560ab8fc6fad6",
+  "makemode_ida_summary_sha256": "a5ca5e133ea861a59d41961ad54d5cc53443460a2b55e342fa3a88572987e0a7",
+  "ega": {
+    "archive_groups": 31,
+    "payloads": 1026,
+    "zip_entries": 75
+  },
+  "conversion": {
+    "runs": {
+      "pcga": {
+        "keys": "1y",
+        "instructions": 653561474,
+        "dos_exit": 0
+      },
+      "herc": {
+        "keys": "2y",
+        "instructions": 653561474,
+        "dos_exit": 0
+      }
+    },
+    "count_per_mode": {
+      "archives": 28,
+      "volumes": 29,
+      "payloads": 918
+    },
+    "by_role_per_mode": {
+      "packed_2bit": 640,
+      "mask_1bit": 249,
+      "raw_planar": 3,
+      "placeholder": 26
+    },
+    "equivalent_bytes_per_mode": 703924,
+    "palette_lookup": [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      3,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "archives": [
+      {
+        "base": "BOOK",
+        "count": 14,
+        "call_ea": "0x101a9",
+        "transform_case": 7,
+        "by_role": {
+          "packed_2bit": 14
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 17993,
+            "sha256": "397f90db760949c1b7c622c78d34b4d5977a7a51519184aa1d6a1d4e58d997c0",
+            "first_index": 0,
+            "count": 14,
+            "first_offset": 200,
+            "last_length": 710,
+            "indexed_end": 17993
+          }
+        ]
+      },
+      {
+        "base": "HAND",
+        "count": 24,
+        "call_ea": "0x101bb",
+        "transform_case": 16,
+        "by_role": {
+          "packed_2bit": 12,
+          "mask_1bit": 12
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 756,
+            "sha256": "f7cba7101aab531dbe4ea94b32b1ef6354b8e3fa66e485a20961a687ca3fc680",
+            "first_index": 0,
+            "count": 24,
+            "first_offset": 240,
+            "last_length": 16,
+            "indexed_end": 756
+          }
+        ]
+      },
+      {
+        "base": "PER",
+        "count": 12,
+        "call_ea": "0x101cd",
+        "transform_case": 10,
+        "by_role": {
+          "packed_2bit": 6,
+          "mask_1bit": 6
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 9557,
+            "sha256": "3e1260da06dcd04b1ffd876632d07c864d2cf6f024e34c04422449e1d5753cea",
+            "first_index": 0,
+            "count": 12,
+            "first_offset": 240,
+            "last_length": 372,
+            "indexed_end": 9557
+          }
+        ]
+      },
+      {
+        "base": "HEAD",
+        "count": 108,
+        "call_ea": "0x101df",
+        "transform_case": 11,
+        "by_role": {
+          "packed_2bit": 54,
+          "mask_1bit": 54
+        },
+        "index_slots": 140,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 11748,
+            "sha256": "7bace55ce964cd17352d6d37d3c11cf25ab80d7f35ce429f582c95b7f2d99358",
+            "first_index": 0,
+            "count": 108,
+            "first_offset": 300,
+            "last_length": 75,
+            "indexed_end": 11748
+          }
+        ]
+      },
+      {
+        "base": "TOR",
+        "count": 108,
+        "call_ea": "0x101f1",
+        "transform_case": 12,
+        "by_role": {
+          "packed_2bit": 54,
+          "mask_1bit": 54
+        },
+        "index_slots": 140,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 39294,
+            "sha256": "6be7b34a52c421253d3e6717187cd6b81a32e22d07fbb3eb0898a1d851a8189f",
+            "first_index": 0,
+            "count": 108,
+            "first_offset": 300,
+            "last_length": 245,
+            "indexed_end": 39294
+          }
+        ]
+      },
+      {
+        "base": "LEGS",
+        "count": 108,
+        "call_ea": "0x10203",
+        "transform_case": 13,
+        "by_role": {
+          "packed_2bit": 54,
+          "mask_1bit": 54
+        },
+        "index_slots": 140,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 28043,
+            "sha256": "af0e83e93adff63f172a250800ab794fd0547c26cc7eb84a1d3d1bb160598fa4",
+            "first_index": 0,
+            "count": 108,
+            "first_offset": 300,
+            "last_length": 212,
+            "indexed_end": 28043
+          }
+        ]
+      },
+      {
+        "base": "WEAP",
+        "count": 56,
+        "call_ea": "0x10215",
+        "transform_case": 14,
+        "by_role": {
+          "packed_2bit": 28,
+          "mask_1bit": 28
+        },
+        "index_slots": 140,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 7033,
+            "sha256": "660072e70a3be9ac0d3b0b74c7925bdbe50cf5c431137d61b3ad07441c33f0ac",
+            "first_index": 0,
+            "count": 56,
+            "first_offset": 300,
+            "last_length": 218,
+            "indexed_end": 7033
+          }
+        ]
+      },
+      {
+        "base": "SHLD",
+        "count": 8,
+        "call_ea": "0x10227",
+        "transform_case": 15,
+        "by_role": {
+          "packed_2bit": 4,
+          "mask_1bit": 4
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 1848,
+            "sha256": "b40400e9f3dbdb6fa1d61c16ff84b978311a3dde9684d1e781d2a0be7a2f88ab",
+            "first_index": 0,
+            "count": 8,
+            "first_offset": 240,
+            "last_length": 121,
+            "indexed_end": 1848
+          }
+        ]
+      },
+      {
+        "base": "KOL",
+        "count": 14,
+        "call_ea": "0x10243",
+        "transform_case": 9,
+        "by_role": {
+          "raw_planar": 3,
+          "packed_2bit": 5,
+          "placeholder": 6
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 25644,
+            "sha256": "e5b39f412ba0265240f8f067e6ed8b8e0d1cf33a24f5ca81d669cbac25debbdd",
+            "first_index": 0,
+            "count": 14,
+            "first_offset": 200,
+            "last_length": 3031,
+            "indexed_end": 25644
+          }
+        ]
+      },
+      {
+        "base": "COMB",
+        "count": 7,
+        "call_ea": "0x10255",
+        "transform_case": 17,
+        "by_role": {
+          "packed_2bit": 7
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 29787,
+            "sha256": "6e726ddb5881e5480b9b919254a160e8e92a77eed83346c14c792b6c5053def2",
+            "first_index": 0,
+            "count": 7,
+            "first_offset": 200,
+            "last_length": 876,
+            "indexed_end": 29787
+          }
+        ]
+      },
+      {
+        "base": "TWN0",
+        "count": 25,
+        "call_ea": "0x10267",
+        "transform_case": 1,
+        "by_role": {
+          "packed_2bit": 25
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 60596,
+            "sha256": "ea8e5982d6a8483f1ded138b90be4da98c347001cb46563cd73ade62fb7caa9e",
+            "first_index": 0,
+            "count": 25,
+            "first_offset": 200,
+            "last_length": 2042,
+            "indexed_end": 60596
+          }
+        ]
+      },
+      {
+        "base": "MON",
+        "count": 64,
+        "call_ea": "0x10279",
+        "transform_case": 18,
+        "by_role": {
+          "packed_2bit": 32,
+          "mask_1bit": 32
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 24139,
+            "sha256": "fca2d062ade0b45d206fd7bf95393ce3ab7330574b78fae3554d8f153b0a16e7",
+            "first_index": 0,
+            "count": 64,
+            "first_offset": 200,
+            "last_length": 286,
+            "indexed_end": 24139
+          }
+        ]
+      },
+      {
+        "base": "WEAT",
+        "count": 18,
+        "call_ea": "0x1028b",
+        "transform_case": 19,
+        "by_role": {
+          "packed_2bit": 14,
+          "mask_1bit": 4
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 6003,
+            "sha256": "c6fc5efbb9ceb17fd6024a29f63e3feebd7246cdf4f13f7271b73fd77a217246",
+            "first_index": 0,
+            "count": 18,
+            "first_offset": 200,
+            "last_length": 152,
+            "indexed_end": 6003
+          }
+        ]
+      },
+      {
+        "base": "MISC",
+        "count": 6,
+        "call_ea": "0x1029d",
+        "transform_case": 22,
+        "by_role": {
+          "packed_2bit": 5,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 4747,
+            "sha256": "05b568004c8a1163f05d653a5fd9ecf7b772232085b2b53de1c77b598320fe3b",
+            "first_index": 0,
+            "count": 6,
+            "first_offset": 200,
+            "last_length": 485,
+            "indexed_end": 4747
+          }
+        ]
+      },
+      {
+        "base": "TWN1",
+        "count": 34,
+        "call_ea": "0x102b9",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 33,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 53660,
+            "sha256": "bc646768110580e30bb20f6d2f5a5ad64cc601ff93a9df584a9e61281fbb9051",
+            "first_index": 0,
+            "count": 34,
+            "first_offset": 200,
+            "last_length": 2578,
+            "indexed_end": 53660
+          }
+        ]
+      },
+      {
+        "base": "TWN2",
+        "count": 30,
+        "call_ea": "0x102cb",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 29,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 47813,
+            "sha256": "28581d7dbaf1fde0f534c82fea1edb3fd492b9b2d4598924c28ca683d98d92e0",
+            "first_index": 0,
+            "count": 30,
+            "first_offset": 200,
+            "last_length": 2141,
+            "indexed_end": 47813
+          }
+        ]
+      },
+      {
+        "base": "END",
+        "count": 7,
+        "call_ea": "0x102dd",
+        "transform_case": 21,
+        "by_role": {
+          "packed_2bit": 7
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 16752,
+            "sha256": "4dc1b0aa3016e240f0cfd1968a91f801ba9095bb18850317efe085669fbdc105",
+            "first_index": 0,
+            "count": 7,
+            "first_offset": 240,
+            "last_length": 1443,
+            "indexed_end": 16752
+          }
+        ]
+      },
+      {
+        "base": "TWN3",
+        "count": 26,
+        "call_ea": "0x102f9",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 25,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 41724,
+            "sha256": "2e31d5557add1ae622ef4fe0269bb79b9a1590ae035819a3cd700ba6365dd8f1",
+            "first_index": 0,
+            "count": 26,
+            "first_offset": 200,
+            "last_length": 2937,
+            "indexed_end": 41724
+          }
+        ]
+      },
+      {
+        "base": "TWN5",
+        "count": 30,
+        "call_ea": "0x1030b",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 29,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 45551,
+            "sha256": "f6f853877b26258f517a2d647a22e64dc26fe96603404dfc909fee79f32bbb1f",
+            "first_index": 0,
+            "count": 30,
+            "first_offset": 200,
+            "last_length": 2302,
+            "indexed_end": 45551
+          }
+        ]
+      },
+      {
+        "base": "KOLM",
+        "count": 83,
+        "call_ea": "0x10327",
+        "transform_case": 8,
+        "by_role": {
+          "packed_2bit": 70,
+          "placeholder": 12,
+          "mask_1bit": 1
+        },
+        "index_slots": 140,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 25,
+        "volumes": [
+          {
+            "size": 7973,
+            "sha256": "814760b791354d674faaef225f93fe9e2ad64d5442bf863abaa74472108a2180",
+            "first_index": 0,
+            "count": 83,
+            "first_offset": 300,
+            "last_length": 1,
+            "indexed_end": 7973
+          }
+        ]
+      },
+      {
+        "base": "TWN7",
+        "count": 46,
+        "call_ea": "0x10339",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 45,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          41,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 64303,
+            "sha256": "32b47c062587dfb1e06a8758167616c874ff1b8d844a411e58140dea670678c7",
+            "first_index": 0,
+            "count": 41,
+            "first_offset": 200,
+            "last_length": 902,
+            "indexed_end": 64303
+          },
+          {
+            "size": 10007,
+            "sha256": "9ae1c86900a75bba9db9d9445a6821cbc0833a0d554de7dea473359613aac68a",
+            "first_index": 41,
+            "count": 5,
+            "first_offset": 0,
+            "last_length": 2389,
+            "indexed_end": 10007
+          }
+        ]
+      },
+      {
+        "base": "TWN4",
+        "count": 26,
+        "call_ea": "0x10355",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 25,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 38771,
+            "sha256": "54ee38c56ed6e2d758ce84bf648dc0fbf8f93ce578ac6f98d2807e031bc9d49f",
+            "first_index": 0,
+            "count": 26,
+            "first_offset": 200,
+            "last_length": 2383,
+            "indexed_end": 38771
+          }
+        ]
+      },
+      {
+        "base": "TWN6",
+        "count": 26,
+        "call_ea": "0x10367",
+        "transform_case": 0,
+        "by_role": {
+          "packed_2bit": 25,
+          "placeholder": 1
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 41009,
+            "sha256": "6a86a6dc600d48289a34a62a6c5bfa31219c4cba8ff9ff67b701a06b3adbf01f",
+            "first_index": 0,
+            "count": 26,
+            "first_offset": 200,
+            "last_length": 2563,
+            "indexed_end": 41009
+          }
+        ]
+      },
+      {
+        "base": "BACK",
+        "count": 14,
+        "call_ea": "0x10379",
+        "transform_case": 2,
+        "by_role": {
+          "packed_2bit": 14
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 49669,
+            "sha256": "41658f6617218188508f9d83a928ed3a17effb393632c205386a3489aa3996be",
+            "first_index": 0,
+            "count": 14,
+            "first_offset": 240,
+            "last_length": 2082,
+            "indexed_end": 49669
+          }
+        ]
+      },
+      {
+        "base": "SET0",
+        "count": 6,
+        "call_ea": "0x1038b",
+        "transform_case": 3,
+        "by_role": {
+          "packed_2bit": 6
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 20,
+        "volumes": [
+          {
+            "size": 2882,
+            "sha256": "cd0bb974285744ad26953678f6b7206b4b76970663ac2538d0862eb699bdaede",
+            "first_index": 0,
+            "count": 6,
+            "first_offset": 200,
+            "last_length": 837,
+            "indexed_end": 2882
+          }
+        ]
+      },
+      {
+        "base": "SET1",
+        "count": 6,
+        "call_ea": "0x1039d",
+        "transform_case": 4,
+        "by_role": {
+          "packed_2bit": 6
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 3793,
+            "sha256": "a6475d97dd442b53757e482e370eb345a98fe96f06434f405502aee7edd93d3c",
+            "first_index": 0,
+            "count": 6,
+            "first_offset": 240,
+            "last_length": 1201,
+            "indexed_end": 3793
+          }
+        ]
+      },
+      {
+        "base": "SET2",
+        "count": 6,
+        "call_ea": "0x103af",
+        "transform_case": 5,
+        "by_role": {
+          "packed_2bit": 6
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 7132,
+            "sha256": "8bb74418e0d68e3b93781541bb45fec39e810e90f36d06a89550d5d4c044b5df",
+            "first_index": 0,
+            "count": 6,
+            "first_offset": 240,
+            "last_length": 2320,
+            "indexed_end": 7132
+          }
+        ]
+      },
+      {
+        "base": "FACE",
+        "count": 6,
+        "call_ea": "0x103c1",
+        "transform_case": 6,
+        "by_role": {
+          "packed_2bit": 6
+        },
+        "index_slots": 110,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 39,
+        "volumes": [
+          {
+            "size": 5697,
+            "sha256": "2c56521b5df8422266d5eb41638f77a9d3d9e3546759cebd6b2de2096cc86e48",
+            "first_index": 0,
+            "count": 6,
+            "first_offset": 240,
+            "last_length": 889,
+            "indexed_end": 5697
+          }
+        ]
+      }
+    ]
+  },
+  "editor": {
+    "archives": {
+      "pcga": {
+        "file": "AWD1PCGA.0",
+        "tail_bytes": 1714,
+        "observed_ega_colors": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "by_role": {
+          "packed_2bit": 24
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 4000,
+            "sha256": "3196cd7bdf3daa7530ee97b53ec8cd28cd9e99a31c1c3fb102ab723976854b0d",
+            "first_index": 0,
+            "count": 24,
+            "first_offset": 200,
+            "last_length": 80,
+            "indexed_end": 2286
+          }
+        ]
+      },
+      "herc": {
+        "file": "AWD1HERC.0",
+        "tail_bytes": 1714,
+        "observed_ega_colors": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "by_role": {
+          "packed_2bit": 24
+        },
+        "index_slots": 90,
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonzero_unused_slots": 0,
+        "volumes": [
+          {
+            "size": 4000,
+            "sha256": "9c6b05c11cf7efaac7a701c761c7bdcd82abdeba99172e431049741f90ba4977",
+            "first_index": 0,
+            "count": 24,
+            "first_offset": 200,
+            "last_length": 80,
+            "indexed_end": 2286
+          }
+        ]
+      }
+    },
+    "indexed_bytes_identical": true
+  },
+  "title_probe": {
+    "instructions_after_startup": 15000000,
+    "hardware_observations": {
+      "0x100DA": "CX=FFFF (non-EGA BIOS)",
+      "0x1011D": "AX=0007 (Hercules result only)"
+    },
+    "modes": {
+      "pcga": {
+        "indices_sha256": "ed08de8c821ab5b2cb06fc08ccb9e17c22ce69fd7b60071911a3f2c5275dd2b9",
+        "mode": 4,
+        "opened": [
+          "DISKA5",
+          "TITLE.EXE",
+          "set0pcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0",
+          "backpcga.0"
+        ],
+        "palette": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            85,
+            255,
+            255
+          ],
+          [
+            255,
+            85,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "pixel_dimensions": [
+          320,
+          200
+        ],
+        "pixel_histogram": [
+          11220,
+          26890,
+          17465,
+          8425
+        ]
+      },
+      "herc": {
+        "indices_sha256": "56a0e7c49f3c480f7d5323dd8e8d2c8bfff9d3908ccfaa78de339f82a049c985",
+        "mode": 7,
+        "nonzero_vram_bytes": 14760,
+        "opened": [
+          "DISKA5",
+          "TITLE.EXE",
+          "set0herc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0",
+          "backherc.0"
+        ],
+        "pixel_dimensions": [
+          720,
+          348
+        ],
+        "stride": 90
+      }
+    }
+  }
+}

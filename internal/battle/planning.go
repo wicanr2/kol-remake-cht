@@ -1,5 +1,7 @@
 package battle
 
+import "slices"
+
 // 規劃段的選單（SPEC-010）。輪到一名隊員時，`sub_228B7` 組出主指令列，玩家選中
 // 之後依圖號走到選目標格與子選單，最後把指令碼、攻擊選項與防禦選項寫回那一名。
 // 整輪決定完才問記錄 0x108「Begin next round?」。
@@ -65,16 +67,40 @@ type Planning struct {
 	GroundTile int
 	// Memo 是每一名上次記住的射擊目標（`[0x1A74 + 2i]`／`[0x1B36 + 2i]`）。
 	Memo map[int]Cell
+	// ValidateRepeatShot 只作用於重製版的選用確認流程。
+	ValidateRepeatShot bool
+	RepeatShotError    RepeatShotError
+	previousShots      map[int]plannedShot
 	// List 是文字清單那兩張（PromptSpell／PromptAffect）要顯示的內容；
-	// ListPick 是游標。法術那一張放名字、正負那一張放兩筆記錄展開的文字。
+	// ListPick 是絕對選取索引，ListTop 是第一個可見索引。
 	List     []string
 	ListPick int
+	ListTop  int
 	// Unimplemented 記下按了但還沒實作的圖示，照 town.Session 的做法不默默吞掉。
 	Unimplemented []int
 	// Summary 是主指令列重畫時標在地圖上的那一格（視窗座標，`0x1F16A`…`0x1F38D`）；
 	// SummaryShown 為假就不標。
 	Summary      Cell
 	SummaryShown bool
+}
+
+// RepeatShotError 是重新確認上一輪射擊時的失效原因。
+type RepeatShotError int
+
+const (
+	RepeatShotValid RepeatShotError = iota
+	RepeatShotNoAmmo
+	RepeatShotNotLoaded
+	RepeatShotWeaponChanged
+	RepeatShotInvalidTarget
+)
+
+type plannedShot struct {
+	round        int
+	cell         Cell
+	target       int
+	weapon       Weapon
+	style, guard int
 }
 
 // BeginTurn 為現在輪到的那一名組出主指令列。不是隊員就什麼都不做。
@@ -181,13 +207,9 @@ func (s *State) MoveCursor(dRow, dCol int, mouse bool) {
 		if mouse || dCol != 0 || len(s.Plan.List) == 0 {
 			return
 		}
-		s.Plan.ListPick += dRow
-		if s.Plan.ListPick < 0 {
-			s.Plan.ListPick = 0
-		}
-		if s.Plan.ListPick >= len(s.Plan.List) {
-			s.Plan.ListPick = len(s.Plan.List) - 1
-		}
+		pick := min(max(s.Plan.ListPick+dRow, 0), len(s.Plan.List)-1)
+		s.Plan.ListPick = pick
+		s.Plan.ListTop = min(max(s.Plan.ListTop, pick-SpellListRows.Visible+1), pick)
 		return
 	}
 	if s.Plan.Prompt != PromptTarget {
@@ -208,6 +230,7 @@ func (s *State) Choose() bool {
 	if i < 0 || s.Actors[i].Side != SideParty {
 		return false
 	}
+	s.Plan.RepeatShotError = RepeatShotValid
 	switch s.Plan.Prompt {
 	case PromptCommand:
 		return s.chooseCommand(i)
@@ -232,12 +255,15 @@ func (s *State) Choose() bool {
 // chooseCommand 是主指令列的分派表（`0x1FA02`）。
 func (s *State) chooseCommand(i int) bool {
 	icon := s.icon()
+	if icon != CmdYes {
+		s.Round.choseCommand = true
+	}
 	switch icon {
 	case CmdYes:
 		// 大姆指是確認（`0x1F39E`：`sub_228B7` 回 7 跳 `0x1FAC4`）：立起「規劃過了」、
 		// 換下一名。記錄裡的指令碼與兩個選項原樣留著，所以新回合直接按 YES 就是
 		// 重複上一回合那一手（RE-158）。
-		return s.confirm()
+		return s.confirmCommand(i)
 	case CmdWeapon:
 		s.Plan.Command = icon
 		s.beginTarget(i, CursorAdjacent, PromptWeaponForm)
@@ -421,9 +447,74 @@ func (s *State) commit(i, command, style, guard int) bool {
 	s.Actors[i].Command = command
 	s.Actors[i].Style = style
 	s.Actors[i].Guard = guard
+	if command == CmdMissile {
+		cell := s.Plan.Memo[i]
+		if s.Plan.previousShots == nil {
+			s.Plan.previousShots = make(map[int]plannedShot)
+		}
+		s.Plan.previousShots[i] = plannedShot{
+			round: s.Round.Number, cell: cell, style: style, guard: guard,
+			target: s.enemyAt(cell.Row, cell.Col), weapon: s.Actors[i].Weapon,
+		}
+	} else {
+		delete(s.Plan.previousShots, i)
+	}
 	s.LastCommand = command
 	s.BeginTurn()
 	return false
+}
+
+func (s *State) confirmCommand(i int) bool {
+	shot, exists := s.Plan.previousShots[i]
+	if !exists || shot.round == s.Round.Number {
+		return s.confirm()
+	}
+	a := &s.Actors[i]
+	if s.Plan.ValidateRepeatShot && shot.round+1 == s.Round.Number {
+		s.Plan.RepeatShotError = s.validateRepeatShot(a, shot)
+		if s.Plan.RepeatShotError != RepeatShotValid {
+			return false
+		}
+		a.Command, a.Style, a.Guard = CmdMissile, shot.style, shot.guard
+		s.Plan.Memo[i] = shot.cell
+	}
+	if a.Command == CmdMissile {
+		shot.round = s.Round.Number
+		s.Plan.previousShots[i] = shot
+	} else {
+		delete(s.Plan.previousShots, i)
+	}
+	return s.confirm()
+}
+
+func (s *State) validateRepeatShot(a *Actor, shot plannedShot) RepeatShotError {
+	if a.Kind == 0xFF {
+		return RepeatShotNoAmmo
+	}
+	if a.Weapon != shot.weapon {
+		return RepeatShotWeaponChanged
+	}
+	if slices.Contains(s.Plan.Bar, CmdLoad) {
+		return RepeatShotNotLoaded
+	}
+	if !slices.Contains(s.Plan.Bar, CmdMissile) {
+		return RepeatShotWeaponChanged
+	}
+	cursorActor := *a
+	cursorActor.Command = CmdMissile
+	cursor := NewRangedCursor(&cursorActor, shot.cell)
+	if !cursor.Memo || cursor.Row >= 3 && cursor.Row <= 5 && cursor.Col >= 3 && cursor.Col <= 5 ||
+		shot.target < 0 || s.enemyAt(shot.cell.Row, shot.cell.Col) != shot.target {
+		return RepeatShotInvalidTarget
+	}
+	foot := s.Field.At(a.X, a.Y)
+	if a.Flag1E != 0 {
+		foot = MountedSight
+	}
+	if !s.Field.LineOfSight(a.X, a.Y, shot.cell.Row, shot.cell.Col, foot) {
+		return RepeatShotInvalidTarget
+	}
+	return RepeatShotValid
 }
 
 // confirm 是指令列按下 YES：這一名規劃完，換下一名；整輪決定完回報真。

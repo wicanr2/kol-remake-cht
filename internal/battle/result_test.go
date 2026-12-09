@@ -27,7 +27,7 @@ func TestResultPicture(t *testing.T) {
 	}
 }
 
-// 還沒分勝負不畫；進了戰利品畫面之後也不再畫。
+// 戰利品及領取人清單覆蓋左側，右側保留勝利圖直到收尾結束。
 func TestResultPictureOnlyWhileClosing(t *testing.T) {
 	s := fleeState()
 	s.Verdict = VerdictWon
@@ -40,6 +40,13 @@ func TestResultPictureOnlyWhileClosing(t *testing.T) {
 	}
 	s.resultOver = true
 	if s.ResultPicture() != ResultNone {
-		t.Fatal("戰利品畫面之後不該再畫")
+		t.Fatal("收尾完成後不該再畫")
+	}
+	s.Stage = StageSpoils
+	for _, phase := range []SpoilPhase{SpoilPickItem, SpoilPickTaker} {
+		s.Spoil.Phase = phase
+		if s.ResultPicture() != ResultWon {
+			t.Fatalf("戰利品階段 %d 應保留勝利圖", phase)
+		}
 	}
 }

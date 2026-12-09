@@ -5,10 +5,12 @@
   "reject": "建置時超出即失敗；執行期照譯文原樣繪製，不截斷、不換行",
   "reject+runtime-clip": "建置時超出即失敗；執行期另依實際字寬截斷，只作安全網",
   "reject-rows": "行數檢查：譯文行數超過欄位可放的列數即失敗",
+  "expand": "固定字級。長姓名按實際寬度加寬，最大欄位須留在書頁安全範圍內",
   "wrap+reject": "顯示層依實際字模重排；建置檢查全部 catalog，執行期超出行數或安全矩形則回傳顯示錯誤，不以裁切吞字"
  },
  "kinds": {
   "world-prompt": {"policy": "wrap+reject", "renderer": "internal/ui/world.go worldPromptCJKLines；原 PromptBox／PromptText 乘倍率，Go 真實 catalog 測試與 tools/verify_world_prompts.py 共同驗證"},
+  "world-label": {"policy": "reject", "renderer": "internal/ui/world.go WorldCJK；時段、紮營及地形各在匯出的野外標籤安全矩形內置中"},
   "town-message": {"policy": "reject", "renderer": "internal/ui/town.go InnCJK 對話框；譯文自帶斷行"},
   "town-entry": {"policy": "reject", "renderer": "InnCJK 進門敘述；譯文自帶斷行"},
   "town-dialog": {"policy": "reject", "renderer": "InnCJK 對話框"},
@@ -30,6 +32,7 @@
   "confirm": {"policy": "reject", "renderer": "確認框"},
   "actions": {"policy": "reject", "renderer": "建角頁動作列"},
   "name": {"policy": "reject", "renderer": "名字欄"},
+  "portrait-nameplate": {"policy": "expand", "renderer": "NewCharacterCJK 按字寬往左右加寬名牌"},
   "message": {"policy": "reject", "renderer": "書本頁訊息"}
  }
 }

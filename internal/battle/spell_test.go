@@ -414,6 +414,34 @@ func TestPlanningSpellFlow(t *testing.T) {
 	}
 }
 
+func TestPlanningSpellListScroll(t *testing.T) {
+	s := &State{
+		Party:  []Member{{Spells: make([]Spell, 16)}},
+		Actors: []Actor{{Side: SideParty, Member: 0}},
+	}
+	s.beginSpellList(0)
+	for _, step := range []struct{ move, pick, first int }{
+		{-1, 0, 0}, {6, 6, 0}, {1, 7, 1}, {2, 9, 3}, {-1, 8, 3},
+		{-6, 2, 2}, {-3, 0, 0}, {20, 15, 9}, {1, 15, 9}, {-1, 14, 9},
+	} {
+		s.MoveCursor(step.move, 0, false)
+		first, end := s.SpellListRange(len(s.Plan.List))
+		if s.Plan.ListPick != step.pick || first != step.first || end != step.first+7 {
+			t.Fatalf("移動 %d 後得到選取 %d、範圍 [%d, %d)，預期選取 %d、從 %d 開始",
+				step.move, s.Plan.ListPick, first, end, step.pick, step.first)
+		}
+	}
+	s.chooseSpell(0)
+	if s.Actors[0].SpellPick != 14 || s.Plan.Prompt != PromptAffect || s.Plan.ListPick != 0 || s.Plan.ListTop != 0 {
+		t.Fatalf("確認後的法術索引 %d、介面 %v", s.Actors[0].SpellPick, s.Plan)
+	}
+	s.Plan.Selected = 1
+	s.chooseAffect(0)
+	if first, end := s.SpellListRange(len(s.Plan.List)); first != 0 || end != 7 || s.Plan.ListPick != 0 {
+		t.Fatalf("返回後的選取 %d、範圍 [%d, %d)", s.Plan.ListPick, first, end)
+	}
+}
+
 // 休息一手把疲勞減成七成，而且這一手挨過打就不算（`0x20AE0`）。
 func TestRestRecoversFatigue(t *testing.T) {
 	s := &State{Actors: []Actor{

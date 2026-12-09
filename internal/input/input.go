@@ -44,9 +44,12 @@ func Row(x, y, w, step, index, cursor int, up, down string) Target {
 	}
 }
 
-// Cell 是圖示列那種橫向排列的可點區域，語意與 Row 相同，只是白框走的是 `<` `>`。
+// Cell 是圖示列的可點區域。白框先移到點選的圖示，點擊白框所在格才確認（RE-167）。
 func Cell(x, y, w, h, step, index, cursor int) Target {
 	tokens := make([]string, 0, 8)
+	if index == cursor {
+		tokens = append(tokens, "RET")
+	}
 	for i := cursor; i > index; i-- {
 		tokens = append(tokens, "<")
 	}
@@ -55,7 +58,7 @@ func Cell(x, y, w, h, step, index, cursor int) Target {
 	}
 	return Target{
 		Rect:   image.Rect(x+index*step, y, x+index*step+w, y+h),
-		Tokens: append(tokens, "RET"),
+		Tokens: tokens,
 	}
 }
 

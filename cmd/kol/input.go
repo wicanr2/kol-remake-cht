@@ -5,6 +5,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 	"image"
+	"slices"
 	"strconv"
 
 	"github.com/wicanr2/kol-remake-cht/internal/battle"
@@ -12,6 +13,7 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/flow"
 	"github.com/wicanr2/kol-remake-cht/internal/input"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
+	"github.com/wicanr2/kol-remake-cht/internal/ui"
 	"github.com/wicanr2/kol-remake-cht/internal/world"
 )
 
@@ -106,10 +108,12 @@ func keyboardTokens(typingName, typingSpell, repeatMovement bool) []string {
 }
 
 // mouseTokens 讀這一幀的滑鼠。左鍵點中可點區域就送那一格的 token，點在別處
-// 送 fallback；右鍵是 ESC，滾輪是上下。全部翻成既有的鍵盤 token，所以滑鼠與
+// 送 fallback；遊戲畫面的右鍵是空白鍵（RE-167），滾輪是上下。全部翻成既有的鍵盤 token，所以滑鼠與
 // 鍵盤走的是同一條路徑。
 func (g *game) mouseTokens(targets []input.Target, fallback string) []string {
 	var out []string
+	x, y := g.cursorPosition()
+	mapClick := g.updateMapMouseDirection(x, y)
 	if _, dy := ebiten.Wheel(); dy != 0 && g.wheelAllowed() {
 		if dy > 0 {
 			out = append(out, "U")
@@ -118,14 +122,52 @@ func (g *game) mouseTokens(targets []input.Target, fallback string) []string {
 		}
 	}
 	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
-		out = append(out, "ESC")
+		out = append(out, "SPACE")
 	}
 	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
-		// 視窗縮放由Ebitengine處理；HD呈現的二倍座標換回既有文字畫布。
-		x, y := g.cursorPosition()
-		out = append(out, input.Hit(targets, x, y, fallback)...)
+		if mapClick {
+			if g.walkMouseDirection != "" {
+				out = append(out, g.walkMouseDirection)
+			}
+		} else {
+			out = append(out, input.Hit(targets, x, y, fallback)...)
+		}
 	}
 	return out
+}
+
+func (g *game) updateMapMouseDirection(x, y int) bool {
+	if !g.walkingInput() {
+		g.walkMouseDirection = ""
+		return false
+	}
+	scale := 1
+	if g.strings != nil {
+		scale = book.CJKScale
+	}
+	// INT 33h 原版以 640 為橫向座標寬度。HD 已由 cursorPosition 轉回文字畫布。
+	mouseX, mouseY := x*2/scale, y/scale
+	var col, row, step int
+	if g.leftTown() {
+		if g.worldSession.Screen == nil || g.worldSession.Screen.Travel == nil {
+			g.walkMouseDirection = ""
+			return false
+		}
+		travel := g.worldSession.Screen.Travel
+		col, row, step = travel.SubX, travel.SubY, world.SubPixels
+	} else {
+		out := g.play.Outdoor
+		if out == nil {
+			g.walkMouseDirection = ""
+			return false
+		}
+		col, row, step = out.Marker.Col, out.Marker.Row, town.Viewport.Tile
+	}
+	direction, hit := input.MapDirection(mouseX, mouseY, col, row, step)
+	if !hit || direction != "" {
+		g.walkMouseDirection = direction
+	}
+	return hit
 }
 
 // flowTargets 是目前畫面上可以點的地方。座標取自各畫面既有的版面常數，
@@ -222,11 +264,8 @@ func portraitTargets(count int, cjk bool) []input.Target {
 	return out
 }
 
-// worldTargets 是野外那一層的圖示列。白框走 `<`／`>`、確認是 RET，與城鎮同一套，
-// 所以直接沿用 `iconTargets`——圖示列的位置本來就是同一組版面常數。
-//
-// 野外的移動是方向鍵，不在這裡：點地圖要另外決定「點某一格等於往哪走幾步」，
-// 那是一條有語意的規則，不是版面換算，沒有原版依據之前不補。
+// worldTargets 是野外圖示列。直接移到點選的圖示，讓被經過的格子保有原框色。
+// 地圖點擊另由 updateMapMouseDirection 轉成一步的移動 token。
 func worldTargets(s *world.Session, cjk bool) []input.Target {
 	if s == nil || s.Screen == nil || len(s.Screen.Icons) == 0 {
 		return nil
@@ -235,7 +274,13 @@ func worldTargets(s *world.Session, cjk bool) []input.Target {
 	if s.Camping || s.Prompt != nil && s.Prompt.Kind == world.PromptNotice {
 		return nil
 	}
-	return iconTargets(len(s.Screen.Icons), s.Screen.Selected, cjk)
+	targets := iconTargets(len(s.Screen.Icons), s.Screen.Selected, cjk)
+	for i := range targets {
+		if i != s.Screen.Selected {
+			targets[i].Tokens = []string{"ICON:" + strconv.Itoa(i)}
+		}
+	}
+	return targets
 }
 
 // wheelAllowed 只在可捲清單與地圖收滾輪。等待頁不把動量當成確認。
@@ -289,11 +334,19 @@ func insideTargets(in *town.Inn, cjk bool) []input.Target {
 	}
 	out := iconTargets(len(in.Icons), in.Selected, cjk)
 	if in.List != nil {
+		if in.Service == nil {
+			up, down := in.List.DialogArrows(cjk)
+			out = appendListArrows(out, in.List, up, down)
+		}
 		out = append(out, recruitTargets(in, cjk)...)
 	}
 	if p := in.SpellEdit; p != nil && p.Typing == nil {
 		if p.Menu != nil {
 			x, y, w, step := town.SpellMenuGeometry(p, cjk)
+			if cjk {
+				up, down := p.SpellMenuArrows()
+				out = appendListArrows(out, p.Menu, up, down)
+			}
 			for i := range p.Menu.Rows {
 				row := input.Row(x, y, w, step, i, p.Menu.Selected, "U", "D")
 				out = append(out, confirmRow(row, in.Selected))
@@ -348,17 +401,25 @@ func battleTargets(s *battle.State, cjk bool) []input.Target {
 	}
 	switch s.Stage {
 	case battle.StageSpoils:
+		if s.Spoil.SwapPending {
+			return nil
+		}
 		// 清單與圖示列都可點。清單是「Items Found:」或「Characters:」那一張，
 		// 座標與 `ui.BattleSpoils` 畫的是同一組常數。
 		var out []input.Target
 		l := battle.SpoilList
-		x, y, w, step := l.Col*town.CellWidth, l.Row,
-			battle.SpoilBox.Width-(l.Col*town.CellWidth-battle.SpoilBox.X)-4, l.LineStep
+		rows := s.SpoilLines()
+		boxWidth := battle.SpoilBox.Width
+		if !cjk {
+			boxWidth = ui.LegacySpoilsWidth(s.Spoil.Phase, rows)
+		}
+		x, y, step := l.Col*town.CellWidth, l.Row, l.LineStep
+		w := boxWidth - (x - battle.SpoilBox.X) - 4
 		if cjk {
 			x, y, w, step = x*book.CJKScale, y*book.CJKScale,
 				w*book.CJKScale, step*book.CJKScale
 		}
-		for i := range s.SpoilLines() {
+		for i := range rows {
 			row := input.Row(x, y, w, step, i, s.Spoil.Cursor, "U", "D")
 			// 白框可能停在 U-TURN，點某一列仍應確認那一列。
 			row.Tokens = row.Tokens[:len(row.Tokens)-1]
@@ -382,27 +443,37 @@ func battleTargets(s *battle.State, cjk bool) []input.Target {
 			if count == 0 && s.Plan.Prompt == battle.PromptAffect {
 				count = len(battle.AffectRecords())
 			}
-			if count > battle.SpellListRows.Visible {
-				count = battle.SpellListRows.Visible
-			}
 			l := battle.SpellListRows
 			l.Row = s.SpellListRow()
+			first, end := s.SpellListRange(count)
+			cursor := s.Plan.ListPick - first
 			x, y, w, step := l.Col*town.CellWidth, l.Row,
 				battle.SpellListBox.Width-(l.Col*town.CellWidth-battle.SpellListBox.X)-4,
 				l.LineStep
+			arrowX, arrowW := l.ArrowCol*town.CellWidth, town.CellWidth
+			if count > l.Visible {
+				w = min(w, arrowX-x)
+			}
 			if cjk {
 				x, y, w, step = x*book.CJKScale, y*book.CJKScale,
 					w*book.CJKScale, step*book.CJKScale
+				arrowX, arrowW = arrowX*book.CJKScale, arrowW*book.CJKScale
 			}
-			out := make([]input.Target, 0, count)
-			for i := 0; i < count; i++ {
-				row := input.Row(x, y, w, step, i, s.Plan.ListPick, "U", "D")
+			out := make([]input.Target, 0, end-first)
+			for i := 0; i < end-first; i++ {
+				row := input.Row(x, y, w, step, i, cursor, "U", "D")
 				row.Tokens = row.Tokens[:len(row.Tokens)-1]
 				for n := 0; n < s.Plan.Selected; n++ {
 					row.Tokens = append(row.Tokens, "<")
 				}
 				row.Tokens = append(row.Tokens, "RET")
 				out = append(out, row)
+			}
+			if count > l.Visible {
+				out = append(out,
+					input.Target{Rect: image.Rect(arrowX, y, arrowX+arrowW, y+step), Tokens: slices.Repeat([]string{"U"}, cursor+1)},
+					input.Target{Rect: image.Rect(arrowX, y+(l.Visible-1)*step, arrowX+arrowW, y+l.Visible*step), Tokens: slices.Repeat([]string{"D"}, l.Visible-cursor)},
+				)
 			}
 			return append(out, iconTargets(len(s.Plan.Bar), s.Plan.Selected, cjk)...)
 		}
@@ -422,14 +493,17 @@ func recruitTargets(in *town.Inn, cjk bool) []input.Target {
 	x, y, w, step := b.TextX, b.TextY, b.Width-12, b.LineStep
 	if cjk {
 		l := town.CJKInn
-		x, y, w, step = l.DialogTextX, l.DialogTextY, l.DialogW-32, 16
+		x, y, w, step = l.DialogTextX, l.DialogTextY, l.DialogW-32, town.CJKListRowStep
 	}
 	if in.Service != nil {
 		scale := 1
 		if cjk {
 			scale = book.CJKScale
 		}
-		x, y, w, step = 20*scale, (78+len(in.Service.Lines)*10)*scale, 224*scale, 10*scale
+		l := town.ServiceLayout
+		b := l.Panel
+		x, y, w, step = b.TextX*scale, (b.TextY+len(in.Service.Lines)*b.LineStep)*scale,
+			l.ListWidth*scale, b.LineStep*scale
 	}
 	var targets []input.Target
 	for i := range in.List.Rows {
@@ -438,14 +512,20 @@ func recruitTargets(in *town.Inn, cjk bool) []input.Target {
 		}
 		row := input.Row(x, y, w, step, i, in.List.Selected, "U", "D")
 		// 游標可能停在取消圖示，點列仍應確認所點的角色。
-		row.Tokens = row.Tokens[:len(row.Tokens)-1]
-		for n := 0; n < in.Selected; n++ {
-			row.Tokens = append(row.Tokens, "<")
-		}
-		row.Tokens = append(row.Tokens, "RET")
-		targets = append(targets, row)
+		targets = append(targets, confirmRow(row, in.Selected))
 	}
 	return targets
+}
+
+// appendListArrows 只移動反白至視窗外相鄰一列。清單自己處理起訖界線。
+func appendListArrows(targets []input.Target, list *town.InnList, up, down image.Rectangle) []input.Target {
+	if up.Empty() {
+		return targets
+	}
+	return append(targets,
+		input.Target{Rect: up, Tokens: slices.Repeat([]string{"U"}, list.Selected+1)},
+		input.Target{Rect: down, Tokens: slices.Repeat([]string{"D"}, min(len(list.Rows), town.ListRows)-list.Selected)},
+	)
 }
 
 // iconTargets 是畫面底部那一列圖示的可點區域。旅店、建築內與戶外共用同一組

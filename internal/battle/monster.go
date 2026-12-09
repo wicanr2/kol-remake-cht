@@ -99,6 +99,7 @@ func (m Monster) AIWeights() AIWeights {
 
 // Item 是一格裝備，欄位名與商店的商品記錄相同（RE-075）。
 type Item struct {
+	Index       int    `json:"index,omitempty"`
 	Price       int    `json:"price"`
 	Kind        int    `json:"kind"`
 	Damage      bool   `json:"damage"`

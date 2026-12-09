@@ -94,13 +94,18 @@ func TestWorldPromptCJKRealCatalogFitsAndPreservesOriginal(t *testing.T) {
 	for _, row := range rows[1:] {
 		q := &world.Prompt{Lines: strings.Split(row[1], " "), Ask: "Will you partake?"}
 		original := append([]string(nil), q.Lines...)
-		lines, width, err := worldPromptCJKLines(f, tab, q)
+		lines, width, err := worldPromptCJKLines(f, worldPromptParagraphs(tab, q))
 		if err != nil {
 			t.Fatalf("%s：%v", row[0], err)
 		}
 		body := lines[:len(lines)-2]
 		if strings.Join(body, "") != row[2] {
 			t.Fatalf("%s：內容丟失 %q", row[0], lines)
+		}
+		for _, line := range body[1:] {
+			if strings.ContainsRune(readingClosingPunctuation, firstRune(line)) {
+				t.Errorf("%s：標點留在行首 %q", row[0], line)
+			}
 		}
 		if width != (world.PromptBox.X+world.PromptBox.Width-8-world.PromptText.X)*world.CJK.Scale {
 			t.Fatal("安全矩形沒有由原框推導")
@@ -118,11 +123,11 @@ func TestWorldPromptCJKRealCatalogFitsAndPreservesOriginal(t *testing.T) {
 		}
 	}
 	q := &world.Prompt{Lines: []string{strings.Repeat("長", 1000)}}
-	if _, _, err := worldPromptCJKLines(f, tab, q); err == nil {
+	if _, _, err := worldPromptCJKLines(f, worldPromptParagraphs(tab, q)); err == nil {
 		t.Fatal("溢出敘述未拒絕")
 	}
 	q = &world.Prompt{Ask: strings.Repeat("長", 1000)}
-	if _, _, err := worldPromptCJKLines(f, tab, q); err == nil {
+	if _, _, err := worldPromptCJKLines(f, worldPromptParagraphs(tab, q)); err == nil {
 		t.Fatal("溢出問句未拒絕")
 	}
 }
@@ -152,6 +157,7 @@ func TestWorldPromptBothLanguagesAndReadingSizesPreserveFullCatalog(t *testing.T
 		t.Fatal(err)
 	}
 	compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+	normalized := func(s string) string { return strings.Join(strings.Fields(s), " ") }
 	sc := world.CJK.Scale
 	width := float64((world.PromptBox.X + world.PromptBox.Width - 4 - world.PromptText.X) * sc)
 	height := float64((world.PromptBox.Y + world.PromptBox.Height - 4 - world.PromptText.Y) * sc)
@@ -163,7 +169,8 @@ func TestWorldPromptBothLanguagesAndReadingSizesPreserveFullCatalog(t *testing.T
 		tab.Language = language
 		for _, row := range rows[1:] {
 			prompt := &world.Prompt{Lines: []string{row[1]}, Ask: "Will you partake?"}
-			lines, _, err := worldPromptCJKLines(f, tab, prompt)
+			paragraphs := worldPromptParagraphs(tab, prompt)
+			lines, _, err := worldPromptCJKLines(f, paragraphs)
 			if err != nil {
 				t.Fatalf("%s/%s: %v", language, row[0], err)
 			}
@@ -175,12 +182,17 @@ func TestWorldPromptBothLanguagesAndReadingSizesPreserveFullCatalog(t *testing.T
 				t.Fatal("原文或譯文遺失", language, row[0], lines)
 			}
 			for _, percent := range []int{80, 90, 100, 110, 125, 150} {
-				wrapped, size, step := fitReading(lines, language == "en", float64(f.Height()*percent)/100, width, height, measure)
+				wrapped, size, step := fitReading(paragraphs, language == "en", float64(f.Height()*percent)/100, width, height, measure)
 				if size == 0 || float64(len(wrapped)*step) > height {
 					t.Fatal("無法完整容納", language, row[0], percent)
 				}
 				if compact(strings.Join(wrapped, "")) != compact(want) {
 					t.Fatal("重排文字遺失", language, row[0], percent)
+				}
+				if language == "en" {
+					if got, want := normalized(strings.Join(wrapped, " ")), normalized(row[1]+" Will you partake?"); got != want {
+						t.Fatalf("%s at %d%%: got %q, want %q", row[0], percent, got, want)
+					}
 				}
 				for _, line := range wrapped {
 					if measure(line, size) > width {

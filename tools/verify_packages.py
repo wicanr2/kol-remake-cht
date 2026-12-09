@@ -12,14 +12,47 @@ release 那一份是不是真的不含原作衍生位元組。
 import hashlib
 import json
 import os
+import plistlib
 import re
+import stat
 import sys
 import zipfile
+
+from make_macos_icon import verify_bundle_icon
 
 # release 不得含原作衍生位元組。圖示是 remake 自己畫的純幾何圖形，是唯一的例外。
 DERIVED_SUFFIXES = (".png", ".ogg", ".exe.bak", ".pdf", ".jpg", ".jpeg", ".icns")
 ICON_NAMES = ("kol.png", ".DirIcon", "kol.icns")
 VERSION_PATTERN = r"v\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]{8}"
+
+
+def verify_macos_app(archive: zipfile.ZipFile, package_stem: str) -> dict:
+    """核對玩家從 ZIP 解開後，由 Finder 啟動的應用程式。"""
+    contents = f"{package_stem}/武士傳說.app/Contents"
+    executable = f"{contents}/MacOS/kol"
+    plist_path = f"{contents}/Info.plist"
+    icon = f"{contents}/Resources/kol.icns"
+    names = archive.namelist()
+    for name in (executable, plist_path, icon):
+        if names.count(name) != 1:
+            raise ValueError(f"必須有唯一的 {name}")
+        entry = archive.getinfo(name)
+        mode = entry.external_attr >> 16
+        if entry.file_size == 0 or stat.S_IFMT(mode) not in (0, stat.S_IFREG):
+            raise ValueError(f"{name} 須為非空的一般檔案")
+    entry = archive.getinfo(executable)
+    if entry.create_system != 3 or not (entry.external_attr >> 16) & 0o111:
+        raise ValueError(f"{executable} 缺少 Unix 執行權限")
+
+    plist = plistlib.loads(archive.read(plist_path))
+    if not isinstance(plist, dict):
+        raise ValueError("Info.plist 根節點須為字典")
+    for key, expected in (("CFBundleExecutable", "kol"), ("CFBundlePackageType", "APPL"),
+                          ("LSMinimumSystemVersion", "11.0")):
+        if plist.get(key) != expected:
+            raise ValueError(f"Info.plist 的 {key} 須為 {expected}")
+    verify_bundle_icon(plist, archive.read(icon))
+    return plist
 
 
 def fail(msg: str) -> None:
@@ -42,20 +75,14 @@ def check_zip(path: str, want_exec: str, bundle: str) -> None:
     before = globals()["FAILURES"]
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
-        infos = {i.filename: i for i in z.infolist()}
-    hit = [n for n in names if n.endswith(want_exec)]
-    if not hit:
-        fail(f"{name}：找不到 {want_exec}")
-        return
-    exe = hit[0]
-    mode = (infos[exe].external_attr >> 16) & 0o777
-    # Windows 不看執行位元，macOS 的 .app 沒有它就會被 Finder 判成損毀。
-    if want_exec == "Contents/MacOS/kol" and not mode & 0o111:
-        fail(f"{name}：{exe} 沒有執行位元（{oct(mode)}），Finder 會說檔案損毀")
-    if want_exec == "Contents/MacOS/kol" and not any(
-        n.endswith("Contents/Info.plist") for n in names
-    ):
-        fail(f"{name}：.app 少了 Info.plist")
+        if want_exec == "Contents/MacOS/kol":
+            try:
+                verify_macos_app(z, os.path.splitext(name)[0])
+            except (ValueError, plistlib.InvalidFileException) as err:
+                fail(f"{name}：.app 驗證失敗：{err}")
+        elif not any(entry.endswith(want_exec) for entry in names):
+            fail(f"{name}：找不到 {want_exec}")
+            return
     assets = [n for n in names if "/assets/" in n]
     if bundle == "full" and not assets:
         fail(f"{name}：full 應該帶素材，一個都沒有")

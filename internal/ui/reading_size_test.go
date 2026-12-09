@@ -38,6 +38,49 @@ func TestReadingSizeKeepsLongEnglishAndChineseInsidePanel(t *testing.T) {
 	}
 }
 
+func TestReadingWrapKeepsChineseClosingPunctuationWithItsText(t *testing.T) {
+	measure := func(s string, size float64) float64 { return float64(utf8.RuneCountInString(s)) * size }
+	lines := wrapReading([]string{"抱著一線希望，走近石牆。」"}, false, 1, 6, measure)
+	if got := strings.Join(lines, "|"); got != "抱著一線希|望，走近石|牆。」" {
+		t.Fatalf("繁中段落斷行錯誤：%q", got)
+	}
+}
+
+func TestReadingWrapKeepsLatinWordsInMixedDialogue(t *testing.T) {
+	measure := func(s string, size float64) float64 { return float64(utf8.RuneCountInString(s)) * size }
+	lines := wrapReading([]string{"找那戰士之魂，說 Scalfeth。」"}, false, 1, 13, measure)
+	if got := strings.Join(lines, "|"); got != "找那戰士之魂，說 |Scalfeth。」" {
+		t.Fatalf("繁中對話的英文暗語被切開：%q", got)
+	}
+}
+
+func TestNoticeLayoutKeepsWordsParagraphsAndMargins(t *testing.T) {
+	bounds := image.Rect(24, 32, 264, 260)
+	measure := func(text string, size float64) float64 {
+		return float64(utf8.RuneCountInString(text)) * size / 2
+	}
+	source := []string{"Save with the first party member at the start of a round.", "Press any key to continue."}
+	rows, size, height := fitNotice(source, true, bounds, 24, 16, 22, 8, measure)
+	if size != 24 || height != 33 || len(rows) < 4 {
+		t.Fatalf("notice layout = %+v, %v, %v", rows, size, height)
+	}
+	var got []string
+	gaps := 0
+	for i, row := range rows {
+		got = append(got, strings.Fields(row.text)...)
+		if row.y < bounds.Min.Y || row.y+height > bounds.Max.Y ||
+			measure(row.text, size) > float64(bounds.Dx()) {
+			t.Fatal("notice left its safe area", row)
+		}
+		if i > 0 && row.y-rows[i-1].y == height+8 {
+			gaps++
+		}
+	}
+	if strings.Join(got, " ") != strings.Join(source, " ") || gaps != 1 {
+		t.Fatalf("notice split a word or lost the paragraph gap: %+v", rows)
+	}
+}
+
 type readingInkObserver struct{ inks []color.RGBA }
 
 func (p *readingInkObserver) DrawFont(_ *ebiten.Image, _ *font.Font, _, _ int, text string, ink color.RGBA, _ *color.RGBA) (int, bool) {

@@ -1,7 +1,13 @@
 package main
 
 import (
+	"encoding/hex"
 	"errors"
+	"image"
+	"path/filepath"
+	"reflect"
+	"testing"
+
 	"github.com/wicanr2/kol-remake-cht/internal/charcreate"
 	"github.com/wicanr2/kol-remake-cht/internal/chardata"
 	"github.com/wicanr2/kol-remake-cht/internal/flow"
@@ -9,11 +15,35 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/save"
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 	"github.com/wicanr2/kol-remake-cht/internal/world"
-	"image"
-	"path/filepath"
-	"reflect"
-	"testing"
 )
+
+func TestLegacyInventoryOverlaysSavedSlots(t *testing.T) {
+	var sword [town.CarriedStride]byte
+	sword[0], sword[1], sword[11], sword[12] = 0x10, 0x80, 91, 1 // 名稱 A、耐久 91。
+	var dagger [town.CarriedStride]byte
+	dagger[0], dagger[12] = 0x11, 1 // 名稱 B。
+	var empty [town.CarriedStride]byte
+	empty[1] = 0x34 // 空槽內的殘留應原樣保留。
+	member := town.Member{Name: "LEGACY", InHand: &town.Good{Name: "Original"}, Backpack: []town.Good{{Name: "Original"}}}
+	member.Worn[2] = &town.Good{Name: "Retained", Record: hex.EncodeToString(dagger[:])}
+	legacy := []string{hex.EncodeToString(sword[:]), hex.EncodeToString(empty[:]), hex.EncodeToString(dagger[:])}
+	if err := overlayLegacyInventory(&member, nil, legacy); err != nil {
+		t.Fatal(err)
+	}
+	if member.InHand.Name != "A" || member.InHand.Condition != 91 || member.InHand.Record != legacy[0] {
+		t.Fatalf("未還原手持物品：%+v", member.InHand)
+	}
+	if len(member.Backpack) != 2 || member.Backpack[0].Name != "" || member.Backpack[1].Name != "B" || member.Worn[2].Name != "Retained" {
+		t.Fatalf("未保留背包格或舊檔未保存的裝備：%+v %+v", member.Backpack, member.Worn[2])
+	}
+	if got := encodeCarried(member.Carried); !reflect.DeepEqual(got[:3], legacy) {
+		t.Fatalf("保存物品記錄有變：%v", got[:3])
+	}
+	original := member
+	if err := overlayLegacyInventory(&member, nil, []string{"", "ab"}); err == nil || !reflect.DeepEqual(original, member) {
+		t.Fatal("壞檔必須拒絕，並保留原有裝備")
+	}
+}
 
 func TestReloadWorldDoesNotReplayTownExitFromArena(t *testing.T) {
 	data, err := world.LoadData("../../assets/original-derived-data/world-map.json")
@@ -40,6 +70,23 @@ func TestReloadWorldDoesNotReplayTownExitFromArena(t *testing.T) {
 	if s.LeftTown || s.WorldEntered {
 		t.Fatal("城鎮存檔保留野外旗標")
 	}
+}
+
+func TestTownOutdoorDateFollowsRestoredClock(t *testing.T) {
+	outdoor := &town.Outdoor{Date: []string{" Apr 1", "AD  1100"}, DateZh: []string{"四月一日", "西元 1100"}}
+	g := &game{worldState: &world.Screen{Clock: &world.Clock{Month: 11, Day: 30}}}
+	check := func(en, zh []string) {
+		t.Helper()
+		view := g.townOutdoorForDisplay(outdoor)
+		if !reflect.DeepEqual(view.Date, en) || !reflect.DeepEqual(view.DateZh, zh) {
+			t.Fatalf("城鎮日期顯示 %q／%q，預期 %q／%q", view.Date, view.DateZh, en, zh)
+		}
+	}
+	check([]string{" Dec 31", "AD  1100"}, []string{"十二月三十一日", "西元 1100"})
+	g.worldState.Clock.NextDay()
+	check([]string{" Jan 1", "AD  1101"}, []string{"一月一日", "西元 1101"})
+	g.worldState = nil
+	check([]string{" Apr 1", "AD  1100"}, []string{"四月一日", "西元 1100"})
 }
 
 func TestNormalCreationCommitFullSaveReloadAndRetry(t *testing.T) {
@@ -134,6 +181,7 @@ func TestCompleteSaveKeepsPendingWorldPart(t *testing.T) {
 	r.Slots[0] = roster.Slot{Slot: 0, ID: m.ID, Name: m.Name, Occupied: true}
 	w := &world.Screen{Travel: &world.Travel{}, Clock: world.NewClock()}
 	w.Clock.Ticks = 3420
+	w.Clock.Day, w.Clock.Month, w.Clock.Year, w.Clock.Weather = 28, 11, 3, 4
 	if w.Clock.Spend(60) || w.Clock.Ticks != 3360 || w.Clock.Part != 0 {
 		t.Fatal("未重現RE-151合法延後時段")
 	}
@@ -149,9 +197,14 @@ func TestCompleteSaveKeepsPendingWorldPart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c := loaded.Clock
-	restored := world.Clock{Ticks: c.Ticks, Part: c.Part, Day: c.Day, Month: c.Month, Year: c.Year, Weather: c.Weather}
-	if !reflect.DeepEqual(restored, *w.Clock) {
+	grid, err := world.LoadGrid(image.NewGray(image.Rect(0, 0, world.GridSide, world.GridSide)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	reloaded := &world.Screen{Travel: &world.Travel{Data: &world.Data{}, Grid: grid}, Clock: world.NewClock()}
+	restoreWorld(loaded, reloaded, &town.Session{})
+	restored := reloaded.Clock
+	if *restored != *w.Clock || reloaded.TimeIndex != w.Clock.Part || reloaded.Group != w.Clock.Weather {
 		t.Fatal("保存或重載提早更新了世界時段")
 	}
 	if !restored.UpdatePart() || restored.Part != 1 || restored.Ticks != 3360 || restored.Weather != w.Clock.Weather {

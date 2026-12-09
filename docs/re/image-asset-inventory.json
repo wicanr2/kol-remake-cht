@@ -2,10 +2,10 @@
   "schema": "kol-image-asset-inventory-v2",
   "input_name": "Knights-of-legend.zip",
   "input_sha256": "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46",
-  "candidate_rule": "basename contains PIC (case-insensitive), plus exact legacy names, plus AWD PCGA/HERC variants",
-  "candidate_count": 44,
-  "logical_archive_count": 30,
-  "logical_image_count": 1022,
+  "candidate_rule": "basename contains PIC (case-insensitive), plus STEEDS.0, fixed legacy records, and AWD PCGA/HERC variants",
+  "candidate_count": 45,
+  "logical_archive_count": 31,
+  "logical_image_count": 1026,
   "logical_archives": [
     {
       "root_name": "Knights-of-legend/AWD1PICS",
@@ -5023,6 +5023,78 @@
       ]
     },
     {
+      "root_name": "Knights-of-legend/STEEDS",
+      "count": 4,
+      "volume_count": 1,
+      "fixed_header_bytes": 20,
+      "index_entry_bytes": 2,
+      "index_table_slots": 90,
+      "cumulative_volume_thresholds": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_payload_lengths": [
+        516,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_payload_bounds_valid": true,
+      "volumes": [
+        {
+          "name": "Knights-of-legend/STEEDS.0",
+          "size": 2101,
+          "sha256": "a4df9f866323a7661312f735bf4e01b86a3723a6a18a7a8857d20589f0d60206",
+          "volume_index": 0,
+          "first_image_index": 0,
+          "image_count": 4,
+          "first_payload_offset": 200,
+          "last_payload_length": 516,
+          "payload_end": 2101,
+          "trailing_bytes_after_indexed_payloads": 0,
+          "strictly_increasing_local_offsets": true,
+          "starts_at_expected_offset": true,
+          "payload_end_equals_file_size": true,
+          "payload_end_within_file": true,
+          "all_payload_bounds_valid": true
+        }
+      ],
+      "items": [
+        {
+          "index": 0,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "offset": 200,
+          "compressed_bytes": 460
+        },
+        {
+          "index": 1,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "offset": 660,
+          "compressed_bytes": 461
+        },
+        {
+          "index": 2,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "offset": 1121,
+          "compressed_bytes": 464
+        },
+        {
+          "index": 3,
+          "volume_index": 0,
+          "volume_name": "Knights-of-legend/STEEDS.0",
+          "offset": 1585,
+          "compressed_bytes": 516
+        }
+      ]
+    },
+    {
       "root_name": "Knights-of-legend/TORPICS",
       "count": 108,
       "volume_count": 1,
@@ -9283,6 +9355,34 @@
       "logical_archive_root": null,
       "logical_volume_index": null,
       "archive_contract_scope": null
+    },
+    {
+      "name": "Knights-of-legend/STEEDS.0",
+      "size": 2101,
+      "sha256": "a4df9f866323a7661312f735bf4e01b86a3723a6a18a7a8857d20589f0d60206",
+      "archive_contract": {
+        "count": 4,
+        "fixed_header_bytes": 20,
+        "index_entry_bytes": 2,
+        "index_start": 20,
+        "index_end": 28,
+        "first_payload_offset": 200,
+        "last_payload_offset": 1585,
+        "last_payload_length": 516,
+        "payload_end": 2101,
+        "trailing_bytes_after_indexed_payloads": 0,
+        "strictly_increasing_offsets": true,
+        "first_payload_after_index": true,
+        "payload_end_equals_file_size": true,
+        "payload_end_within_file": true,
+        "all_payload_bounds_valid": true,
+        "minimum_compressed_payload_bytes": 460,
+        "maximum_compressed_payload_bytes": 516
+      },
+      "fixed_record_contract": null,
+      "logical_archive_root": "Knights-of-legend/STEEDS",
+      "logical_volume_index": 0,
+      "archive_contract_scope": "complete_single_volume"
     },
     {
       "name": "Knights-of-legend/TORPICS.0",

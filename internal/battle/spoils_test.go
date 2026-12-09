@@ -174,6 +174,36 @@ func TestSpoilConfirmWithASingleTaker(t *testing.T) {
 	}
 }
 
+func TestSpoilSwapWaitsBeforeMovingItems(t *testing.T) {
+	for _, multiple := range []bool{false, true} {
+		s := spoilState()
+		m := &s.Party[1]
+		old := &Item{Name: "MACE", Record: "0102030405060708090a0b0c0d0e0f10"}
+		found := &Item{Name: "Dagger", Record: "1102030405060708090a0b0c0d0e0f10"}
+		m.HandItem = old
+		for i := range m.Pack {
+			m.Pack[i] = "Rope"
+		}
+		s.Ground[0] = GroundItem{Name: found.Name, Item: found}
+		if !multiple {
+			s.Actors[0].Chest = 0
+		}
+		s.BeginSpoils()
+		if multiple {
+			s.SpoilAccept()
+			s.SpoilMove(1)
+		}
+		if name, record, done := s.SpoilAccept(); name != "" || record != EmptyHandsRecord || done ||
+			!s.Spoil.SwapPending || m.HandItem != old || s.Ground[0].Item != found {
+			t.Fatalf("多名候選=%t：提示出現前不可移動武器", multiple)
+		}
+		if name, record, done := s.SpoilAccept(); name != found.Name || record != 0 || done ||
+			s.Spoil.SwapPending || m.HandItem != found || s.Ground[0].Item != old {
+			t.Fatalf("多名候選=%t：確認後應交換完整記錄並回清單", multiple)
+		}
+	}
+}
+
 // 兩位以上收得下就出第二張清單；那一關取消只是退回第一張，不結束。
 func TestSpoilTakerListAndCancel(t *testing.T) {
 	s := spoilState()

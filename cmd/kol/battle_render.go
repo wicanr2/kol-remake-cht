@@ -17,7 +17,11 @@ func (g *game) advanceBattleMarker() {
 		return
 	}
 	if _, shown := g.quest.state.TargetMarker(); shown {
-		g.quest.tiles.AdvanceTargetMarker(title.TickHz / 60)
+		ticks := title.TickHz / 60
+		if g.interactive && g.toolbar.ready {
+			ticks *= float64(g.toolbar.prefs.BattleMarkerSpeedPercent) / normalBattleMarkerSpeed
+		}
+		g.quest.tiles.AdvanceTargetMarker(ticks)
 	}
 }
 
@@ -31,7 +35,7 @@ func (g *game) renderBattle() error {
 		s := g.quest.state
 		switch {
 		case s.Stage == battle.StageEncounter:
-			return ui.BattleEncounterCJK(dst, g.sprites, g.cjk, s, g.battleEncounterLines())
+			return ui.BattleEncounterCJK(dst, g.sprites, g.cjk, g.strings, s, g.battleEncounterLines())
 		case s.Stage == battle.StageSpoils:
 			return ui.BattleSpoilsCJK(dst, g.sprites, g.quest.tiles, g.cjk, g.strings,
 				s, town.UISegments(g.quest.bank, g.quest.trans, town.BankUI, s.SpoilTitle()),
@@ -62,10 +66,10 @@ func (g *game) renderBattle() error {
 	case s.Stage == battle.StageEncounter:
 		err = ui.BattleEncounter(dst, g.sprites, g.small, s, g.quest.lines)
 	case s.Plan.Prompt == battle.PromptSpell || s.Plan.Prompt == battle.PromptAffect:
-		err = ui.BattleSpellList(dst, g.sprites, g.quest.tiles, g.small, s,
+		err = ui.BattleSpellList(dst, g.sprites, g.quest.tiles, g.small, g.large, s,
 			town.UISegments(g.quest.bank, g.quest.trans, town.BankUI, s.SpellListTitle()), g.battleSpellRows(), &g.battleBody, &g.battleSheet)
 	case s.Stage == battle.StageSpoils:
-		err = ui.BattleSpoils(dst, g.sprites, g.quest.tiles, g.small, s,
+		err = ui.BattleSpoils(dst, g.sprites, g.quest.tiles, g.small, g.large, s,
 			town.UISegments(g.quest.bank, g.quest.trans, town.BankUI, s.SpoilTitle()), &g.battleBody, &g.battleSheet)
 	default:
 		err = ui.BattleField(dst, g.sprites, g.quest.tiles, g.small, s, &g.battleBody, &g.battleSheet)
@@ -128,10 +132,14 @@ func (g *game) drawNextRoundQuestion(dst *ebiten.Image, f *font.Font, scale int)
 		if !image.Rect(x, y, x+w, y+h).In(safe) {
 			return fmt.Errorf("下一回合問句超出左上文字安全區")
 		}
-		ink := town.ColourText
-		if drawn := f.Draw(clip, x, y, seg.Text, ink[0], ink[1], ink[2]); drawn != len([]rune(seg.Text)) {
-			return fmt.Errorf("下一回合問句含字型未涵蓋的字元")
+		// 空格只前進字距，現代點陣字模可以省略空白的墨點。
+		for _, ch := range seg.Text {
+			if ch != ' ' && !f.HasRune(ch) {
+				return fmt.Errorf("下一回合問句含字型未涵蓋的字元 %q", ch)
+			}
 		}
+		ink := town.ColourText
+		f.Draw(clip, x, y, seg.Text, ink[0], ink[1], ink[2])
 	}
 	return nil
 }

@@ -1,12 +1,31 @@
 # remake 目前的畫面
 
-## 現行 HD 總覽
+## 現行首頁截圖
 
-首頁的[HD總覽圖](hd-overview.png)使用12張完整遊戲畫格，涵蓋書本、旅店、商店、裝備、城鎮、世界、戰場、傷勢、怪物、天候、事件及F10設定。來源為v.1.0.3-20261017實際AppImage與各批已驗證HD畫格；縮圖保持原比例，不裁掉操作介面。
+繁體中文與英文 HD 總覽、工具列與同場景比較都由目前開發版擷取。逐張輸入、場景狀態、操作、程式與 PNG 雜湊見[現行截圖清冊](current-manifest.json)。可在專案的 `hr-go-ebiten:1.26.7-2.9.9-r1` 容器，使用同版 Linux 執行檔、清冊列出的本機驗收存檔以及[截圖工具](../../tools/capture_readme_screenshots.py)重跑。工作樹唯讀掛載，另給工具一個目前使用者可寫的輸出目錄。
 
-圖為768×768。逐格來源、畫格與證據清冊SHA-256、拼版工具、字模及輸出SHA-256見[總覽清冊](hd-overview.json)。重現入口為[總覽工具](../../tools/build_readme_overview.py)：在`kol-package:1.26.7-ebiten2.9.9-20261011-r1`容器內，專案唯讀掛`/src`，本目錄可寫掛`/out`，執行`python3 /src/tools/build_readme_overview.py --output /out`。使用UID/GID1000:1000、無網路及有界時間、記憶體、CPU與程序數。
+```sh
+python3 tools/capture_readme_screenshots.py --binary /out/kol \
+  --fixtures docs/verification/local/issue-34-40-20261202 --output /out/screens
+```
 
-README的EGA／HD比較來自重製程式；原版DOS畫面另標出來源。總覽只展示畫面，不宣稱自然全程通關或原版parity。儲存庫現依使用者決定公開，圖像來源及第三方權利保持；[現行公開化審查](../RELEASE-RIGHTS-REVIEW.md#儲存庫公開化與hd全量收錄)記錄新決定，舊清冊的private文字保留驗收時分類。
+## 歷史比較與驗收
+
+歷史畫格對應各批驗收時的程式與輸入。代表性原版對照和各項 HD 素材的細部比較可由此回查。
+
+| 當時的驗收內容 | 截圖與收據 |
+|---|---|
+| 完整 HD、片頭與翻頁、傷勢、天候 | [完整 HD 比較頁](../verification/hd-full-runtime-20261017/review.html) |
+| 舊版 AppImage 與跨批次 HD 總覽 | [總覽圖](hd-overview.png)、[清冊](hd-overview.json)、[封包截圖](../verification/release-v1.0.3-20261017/screenshots.json) |
+| 旅店、工具列與舊版英文對話 | [HD 介面](../verification/hd-interface-runtime-20261012.md)、[工具列操作](../verification/assist-toolbar-20261024.md)、[英文介面](../verification/english-support-20261027.md) |
+| 野營、戰鬥勝負與競技場 | [事件驗收](../verification/hd-scene-events-runtime-20261017.md) |
+| 角色選項、商店、法術與八十張角色頭像 | [子頁比較](../verification/hd-native-ui-runtime-20261014/review.html)、[角色頭像](../verification/hd-character-templates-20261014/review.html) |
+| 動作圖示、物品欄、隊伍頁、NPC、坐騎與怪物 | [動作圖示](../verification/hd-actions-runtime-20261015/review.html)、[物品與隊伍](../verification/hd-equipment-runtime-20261015/review.html)、[NPC 與坐騎](../verification/hd-npc-mounts-runtime-20261015/review.html)、[怪物](../verification/hd-monsters-runtime-20261015/review.html) |
+| 七城門面、徽章與連續地圖 | [門面](../verification/hd-town-facades-runtime-20261015/review.html)、[徽章](../verification/hd-town-crests-runtime-20261015/review.html)、[七城與世界地圖](../verification/hd-all-maps-runtime-20261017/review.html) |
+| 七段結局，含原版 DOS 與劇情內容 | [結局對照](../verification/hd-ending-runtime-20261014/review.html) |
+| 早期繁中 EGA 驗收 | [收尾截圖清冊](../verification/cjk-closeout-20261011/manifest.json)、[早期雙語畫廊](GALLERY.md) |
+
+畫格來源與各批驗收範圍由對應收據記錄。[公開化審查](../RELEASE-RIGHTS-REVIEW.md#儲存庫公開化與hd全量收錄)
 
 ## 早期 EGA 畫廊與產生流程
 

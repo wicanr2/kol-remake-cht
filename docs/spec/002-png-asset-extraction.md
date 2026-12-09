@@ -67,9 +67,9 @@ IDA 證據匯出與可丟棄解碼探針，不得建立 production importer 或 
 
 ## 已有證據
 
-- [x] 44 個圖片候選的大小與 SHA-256 已固定；新增涵蓋 AWD 的 PCGA／HERC 變體。
+- [x] 45 個圖片候選的大小與 SHA-256 已固定，包含 AWD 的 PCGA／HERC 變體及馬廄的 `STEEDS.0`。
 - [x] 30 個容器的 20-byte 固定區、2-byte offset table、count、payload bounds 已盤點。
-- [x] 30 個邏輯 archive 共 1,022 個 payload 通過一次性 LZW 機械解碼；`.1/.2` 已依
+- [x] 31 個邏輯 archive 共 1,026 個 payload 通過 LZW 機械解碼；`.1/.2` 已依
   KOLTOWN 分卷 consumer 納入，不再被誤列為未知獨立格式。
 - [x] IDA 已定位索引 reader、LZW core、bit reader、檔名 consumer 與 blitter 候選。
 - [x] `COMBPICS.0` 全七筆已證實：0..4 是 296×144、5..6 是 88×64；全部使用 mode
@@ -125,8 +125,8 @@ IDA 證據匯出與可丟棄解碼探針，不得建立 production importer 或 
   `0x00` 不進下游 consumer。80 張 PNG／接觸表方向一致；逐張語意仍只記圖號。
 - [x] 兩張 COMBPICS 測試 PNG 已對上魔旅士原版文章中的同場景截圖；量化摘要保留正配
   與交叉錯配矩陣，圖片本身不入 Git。
-- [x] EGA extraction set 已逐列覆蓋 30 個邏輯 archive、1,022 個 payload：996 筆來源
-  已證實、0 筆待證實、26 筆明確為非圖片；目前可形成 752 個已證實 PNG 單位。
+- [x] EGA extraction set 已逐列覆蓋 31 個邏輯 archive、1,026 個 payload。1,000 筆來源
+  已證實，26 筆明確為非圖片，合成 756 個已證實 PNG 單位。
   PCGA／HERC 的尺寸、位平面、palette 與轉換規則尚未證實。
 
 ## READY gate
@@ -175,7 +175,8 @@ Docker 內的重生命令為
 ### 正式 PNG 抽取器
 
 `tools/extract_ega_assets.py` 是本 spec 的 production 抽取器，輸出
-`assets/original-derived-png/ega/`：30 個邏輯 archive、752 張 PNG，逐張重讀驗證並與
+`assets/original-derived-png/ega/`。專用圖片容器產出 756 張 PNG，另外輸出 16 張城鎮地圖與
+磚塊圖集及一張隊伍標記圖集。40 個 manifest 群組共 773 張 PNG，逐張重讀驗證並與
 已版控 visual probe 紀錄的 SHA-256 核對，任何一項不符即整批失敗、不留半套輸出；
 輸出以暫存目錄建置後整批替換，且輸出根目錄被限制在 `assets/original-derived-png/`。
 抽取計畫直接取自 `docs/re/*-visual-probe.json` 的逐張紀錄，manifest 記錄各 archive 的
@@ -215,5 +216,7 @@ AND-mask bit 當 alpha，與已證實的 `sub_1BD17` 極性契約衝突；已改
 角色外觀不等於已證實職業、裝備或姿勢名稱，production manifest 在另有資料證據前只用圖號。
 `tools/probe_extract_twn_archives_png.py` 只關閉八個 TWN archive；它依 IDA 幾何契約排除
 七筆圖號 1 placeholder，且不得把接觸表上的人物、建築或場景外觀轉成未證實語意名稱。
-官方 `MAKEMODE.EXE` 已證實可由 PICS 生成 PCGA／HERC archive，但完整轉換規則尚未關閉，
-且產品 theme 範圍待使用者決策，故不得先接入正式抽取流程。
+官方 `MAKEMODE.EXE` 的 PCGA、HERC 各完成 28 組 archive、29 卷及 918 筆索引的轉換驗證。
+兩種模式的歸檔資料相同，CGA 彩色與 Hercules 單色顯示由原版各自處理。格式與證據見
+[三種圖片格式的全量驗證](../re/image-formats.md#三種圖片格式的全量驗證)。
+兩種顯示模式依 2026-09-01 決策列為後續選項。

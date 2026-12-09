@@ -2,10 +2,12 @@ package ui
 
 import (
 	"fmt"
+	"strings"
+	"unicode/utf8"
+
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/wicanr2/kol-remake-cht/internal/battle"
 	"github.com/wicanr2/kol-remake-cht/internal/font"
-	"strings"
 )
 
 // BattleSheet 使用固定大小的文字安全區，保留外框與相鄰戰場。
@@ -33,16 +35,8 @@ func (p *BattleSheet) Draw(dst *ebiten.Image, sprites Sprites, f *font.Font, s *
 	p.canvas.Clear()
 	text := func(x, y int, value string) { f.Draw(p.canvas, x-17, y-3, strings.ToUpper(value), 255, 255, 255) }
 	if !d.Monster {
-
-		if p.NameFont == nil {
-			return fmt.Errorf("戰鬥人物名稱缺少大字型")
-		}
-		w, h := p.NameFont.Measure(d.Name)
-		if w > 112 || h > 8 {
-			return fmt.Errorf("戰鬥人物名稱超出文字安全區")
-		}
-		if p.NameFont.Draw(p.canvas, 24-17, 7-3, d.Name, 255, 255, 255) != len([]rune(d.Name)) {
-			return fmt.Errorf("戰鬥人物名稱含未涵蓋的字元")
+		if err := p.drawName(d.Name); err != nil {
+			return err
 		}
 	}
 	if d.Equipment {
@@ -85,4 +79,46 @@ func (p *BattleSheet) Draw(dst *ebiten.Image, sprites Sprites, f *font.Font, s *
 	}
 	draw(dst, p.canvas, 17, 3)
 	return nil
+}
+
+func (p *BattleSheet) drawName(name string) error {
+	const width, lineHeight = 112, 8
+	f := p.NameFont
+	if f == nil {
+		return fmt.Errorf("戰鬥人物名稱缺少大字型")
+	}
+	rows := [2]string{name}
+	if w, _ := f.Measure(name); w > width && f.Advance() > 0 {
+		rows = splitBattleName(name, width/f.Advance())
+	}
+	for _, row := range rows {
+		if w, h := f.Measure(row); w > width || h > lineHeight {
+			return fmt.Errorf("戰鬥人物名稱超出文字安全區")
+		}
+	}
+	for i, row := range rows {
+		if row == "" {
+			continue
+		}
+		if f.Draw(p.canvas, 24-17, 7-3+i*lineHeight, row, 255, 255, 255) != utf8.RuneCountInString(row) {
+			return fmt.Errorf("戰鬥人物名稱含未涵蓋的字元")
+		}
+	}
+	return nil
+}
+
+// splitBattleName 優先取兩列都放得下、且最靠近中點的詞間空格。
+func splitBattleName(name string, cells int) [2]string {
+	runes := []rune(name)
+	mid := len(runes) / 2
+	best := len(runes)
+	left, right := mid, mid
+	for i := max(1, len(runes)-cells-1); i <= min(cells, len(runes)-2); i++ {
+		distance := max(i-mid, mid-i)
+		if runes[i] == ' ' && distance < best {
+			best = distance
+			left, right = i, i+1
+		}
+	}
+	return [2]string{string(runes[:left]), string(runes[right:])}
 }

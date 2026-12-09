@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 EXPECTED_ZIP_SHA256 = "2b455e3c13ec7ecb727c918eefbe261fe741a460285bdd0e638a6aeb6ec49f46"
-EXACT_NAMES = {"CHARPICS", "SHLDPICS", "STEEDPIC"}
+FIXED_RECORD_NAMES = {"CHARPICS", "SHLDPICS", "STEEDPIC"}
 AWD_VARIANT_MARKERS = ("PICS", "PCGA", "HERC")
 
 
@@ -23,14 +23,15 @@ def is_candidate(name: str) -> bool:
     base = Path(name).name.upper()
     return (
         "PIC" in base
-        or base in EXACT_NAMES
+        or base in FIXED_RECORD_NAMES
+        or base == "STEEDS.0"
         or (base.startswith("AWD") and any(marker in base for marker in AWD_VARIANT_MARKERS))
     )
 
 
 def fixed_record_contract(name: str, data: bytes) -> dict | None:
     base = Path(name).name.upper()
-    if base not in EXACT_NAMES or len(data) != 0x2F80:
+    if base not in FIXED_RECORD_NAMES or len(data) != 0x2F80:
         return None
     record_bytes = 0x2F8
     return {
@@ -152,18 +153,14 @@ def logical_archive_contract(root_name: str, files: dict[str, bytes]) -> dict | 
         final_length = last_lengths[volume_index]
         lengths.append(final_length)
         payload_end = local_offsets[-1] + final_length if local_offsets else 0
-        if volume_index == len(volume_names) - 1 and len(volume_names) > 1:
-            sentinel_matches_end = offsets[total_count] == len(data)
-        elif len(volume_names) == 1:
-            sentinel_matches_end = payload_end <= len(data)
-        else:
-            sentinel_matches_end = payload_end == len(data)
+        # 多卷的末端索引辨識圖數，逐卷最後一筆仍須驗證實際長度。
+        # 單卷工作區可以在索引資料後保留額外資料。
+        valid_end = payload_end <= len(data) if len(volume_names) == 1 else payload_end == len(data)
         bounds_valid = (
             monotonic
             and starts_at_expected_offset
             and all(length > 0 for length in lengths)
-            and payload_end <= len(data)
-            and sentinel_matches_end
+            and valid_end
         )
         all_bounds_valid = all_bounds_valid and bounds_valid
         volume_records.append(
@@ -262,7 +259,7 @@ def main() -> None:
         "input_name": args.zip_path.name,
         "input_sha256": digest,
         "candidate_rule": (
-            "basename contains PIC (case-insensitive), plus exact legacy names, plus AWD PCGA/HERC variants"
+            "basename contains PIC (case-insensitive), plus STEEDS.0, fixed legacy records, and AWD PCGA/HERC variants"
         ),
         "candidate_count": len(records),
         "logical_archive_count": len(logical_archives),

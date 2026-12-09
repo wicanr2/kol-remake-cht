@@ -11,8 +11,8 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/world"
 )
 
-// 野外的圖示列：點第 n 格等於把白框搬過去再確認，與城鎮同一套 token。
-func TestWorldIconsClickMovesFrameAndConfirms(t *testing.T) {
+// 野外的圖示列：點其他格只移動白框，點目前格才確認。
+func TestWorldIconsClickSelectsOrConfirms(t *testing.T) {
 	for _, cjk := range []bool{false, true} {
 		s := &world.Session{Screen: &world.Screen{Icons: []int{1, 2, 3, 4}, Selected: 2}}
 		targets := worldTargets(s, cjk)
@@ -20,7 +20,7 @@ func TestWorldIconsClickMovesFrameAndConfirms(t *testing.T) {
 			t.Fatalf("中文=%v 可點格數 %d，圖示有 4 格", cjk, len(targets))
 		}
 		for i, want := range [][]string{
-			{"<", "<", "RET"}, {"<", "RET"}, {"RET"}, {">", "RET"},
+			{"ICON:0"}, {"ICON:1"}, {"RET"}, {"ICON:3"},
 		} {
 			if !reflect.DeepEqual(targets[i].Tokens, want) {
 				t.Fatalf("中文=%v 第 %d 格：%v，要 %v", cjk, i, targets[i].Tokens, want)
@@ -32,6 +32,18 @@ func TestWorldIconsClickMovesFrameAndConfirms(t *testing.T) {
 		if !cjk && targets[0].Rect.Min.X != town.IconBar.X {
 			t.Fatalf("英文版第 0 格起點 %d，圖示列是 %d", targets[0].Rect.Min.X, town.IconBar.X)
 		}
+	}
+}
+
+func TestWorldIconClickLeavesOnlyPreviousSlot(t *testing.T) {
+	s := &world.Session{Screen: &world.Screen{Icons: []int{1, 2, 3}, Vacated: make([]bool, 3)}}
+	for _, token := range worldTargets(s, false)[2].Tokens {
+		if err := applyWorldToken(s, token); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if s.Screen.Selected != 2 || !reflect.DeepEqual(s.Screen.Vacated, []bool{true, false, false}) {
+		t.Fatalf("selected=%d, visited=%v", s.Screen.Selected, s.Screen.Vacated)
 	}
 }
 
@@ -55,7 +67,7 @@ func TestWorldIconsSilentWhileCampingOrAsking(t *testing.T) {
 	}
 }
 
-// 戰鬥規劃段的指令列：點第 n 格等於把白框搬過去再確認。
+// 戰鬥規劃段的指令列：點其他格只移動白框，點目前格才確認。
 func TestBattleCommandBarClick(t *testing.T) {
 	s := &battle.State{Stage: battle.StageField}
 	s.Plan.Prompt = battle.PromptCommand
@@ -65,7 +77,7 @@ func TestBattleCommandBarClick(t *testing.T) {
 	if len(targets) != 4 {
 		t.Fatalf("可點格數 %d，指令列有 4 格", len(targets))
 	}
-	for i, want := range [][]string{{"<", "RET"}, {"RET"}, {">", "RET"}, {">", ">", "RET"}} {
+	for i, want := range [][]string{{"<"}, {"RET"}, {">"}, {">", ">"}} {
 		if !reflect.DeepEqual(targets[i].Tokens, want) {
 			t.Fatalf("第 %d 格：%v，要 %v", i, targets[i].Tokens, want)
 		}
@@ -136,6 +148,65 @@ func TestBattleSpoilsClick(t *testing.T) {
 		moved := battleTargets(s, cjk)
 		if want := []string{"<", "RET"}; !reflect.DeepEqual(moved[0].Tokens, want) {
 			t.Fatalf("中文=%v 白框在取消格時第 0 列：%v，要 %v", cjk, moved[0].Tokens, want)
+		}
+	}
+}
+
+func TestBattleSpoilsLongRecipientClick(t *testing.T) {
+	s := &battle.State{
+		Stage:  battle.StageSpoils,
+		Actors: []battle.Actor{{Member: 0}, {Member: 1}},
+		Party:  []battle.Member{{Name: "Olear"}, {Name: "Anne Marie Woods"}},
+	}
+	s.Spoil.Phase = battle.SpoilPickTaker
+	s.Spoil.Takers = []int{0, 1}
+
+	x, y := 135, battle.SpoilList.Row+battle.SpoilList.LineStep
+	if got, want := input.Hit(battleTargets(s, false), x, y, ""), []string{"D", "RET"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("長姓名末字點擊得到 %q，要 %q", got, want)
+	}
+	if got := input.Hit(battleTargets(s, false), x+1, y, ""); len(got) != 0 {
+		t.Fatalf("清單留白可點：%q", got)
+	}
+	if got := input.Hit(battleTargets(s, true), x*book.CJKScale, y*book.CJKScale, ""); len(got) != 0 {
+		t.Fatalf("現代清單命中範圍加寬：%q", got)
+	}
+
+	s.Party[1].Name = "Theodoric"
+	if got := input.Hit(battleTargets(s, false), x, y, ""); len(got) != 0 {
+		t.Fatalf("短姓名清單加寬：%q", got)
+	}
+}
+
+func TestBattleScrolledSpellListClick(t *testing.T) {
+	for _, scale := range []int{1, book.CJKScale} {
+		s := &battle.State{Stage: battle.StageField}
+		s.Plan.Prompt = battle.PromptSpell
+		s.Plan.Bar = []int{battle.CmdYes, battle.CmdCancel}
+		s.Plan.List = make([]string, 10)
+		s.MoveCursor(9, 0, false)
+		if first, end := s.SpellListRange(len(s.Plan.List)); first != 3 || end != 10 {
+			t.Fatalf("末列可見範圍 (%d, %d)，預期 (3, 10)", first, end)
+		}
+		s.MoveCursor(-1, 0, false)
+		if s.Plan.ListTop != 3 {
+			t.Fatalf("可見範圍內往上移動，清單捲到 %d", s.Plan.ListTop)
+		}
+		s.Plan.Selected = 1
+		l := battle.SpellListRows
+		for _, tc := range []struct {
+			col, row int
+			want     []string
+		}{
+			{l.Col, 0, []string{"U", "U", "U", "U", "U", "<", "RET"}},
+			{l.Col, 6, []string{"D", "<", "RET"}},
+			{l.ArrowCol, 0, []string{"U", "U", "U", "U", "U", "U"}},
+			{l.ArrowCol, 6, []string{"D", "D"}},
+		} {
+			x, y := (tc.col*town.CellWidth+1)*scale, (l.Row+tc.row*l.LineStep+1)*scale
+			if got := input.Hit(battleTargets(s, scale != 1), x, y, ""); !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("倍率 %d，點 (%d, %d) 得到 %q，預期 %q", scale, x, y, got, tc.want)
+			}
 		}
 	}
 }
