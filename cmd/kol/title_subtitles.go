@@ -61,6 +61,7 @@ func plate(dst *ebiten.Image, f *font.Font, cx, cy int, text string, framed bool
 		return
 	}
 	glyphs := ebiten.NewImage(w, h)
+	defer glyphs.Deallocate() // 每幀暫時紋理，等 GC 回收會累積 GPU 記憶體。
 	f.Draw(glyphs, 0, 0, text, subtitleInk[0], subtitleInk[1], subtitleInk[2])
 	sw, sh := w*subtitleScale, h*subtitleScale
 	pad := 8 * subtitleScale
@@ -114,6 +115,7 @@ func fillRect(dst *ebiten.Image, x, y, w, h int, c [3]uint8) {
 	}
 	img := ebiten.NewImage(w, h)
 	img.Fill(color.RGBA{c[0], c[1], c[2], 0xFF})
+	defer img.Deallocate()
 	op := &ebiten.DrawImageOptions{}
 	op.GeoM.Translate(float64(x), float64(y))
 	dst.DrawImage(img, op)

@@ -265,6 +265,7 @@ func (g *game) drawDesktopDisplay(dst *ebiten.Image) {
 	toolbarRect(dst, desktopDisplay.panel, color.RGBA{17, 29, 39, 255})
 	vector.StrokeRect(dst, 400, 182, 542, 418, 2, color.RGBA{158, 148, 120, 255}, false)
 	title := ebiten.NewImage(400, 24)
+	defer title.Deallocate() // 每幀暫時紋理，見 toolbarButton。
 	g.toolbar.face.Draw(title, 0, 0, g.interfaceText("remake.display.title"), 230, 235, 245)
 	var titleOp ebiten.DrawImageOptions
 	titleOp.GeoM.Scale(1.2, 1.2)

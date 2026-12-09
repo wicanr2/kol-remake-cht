@@ -192,6 +192,8 @@ func drawReadingSizedInk(dst *ebiten.Image, f *font.Font, t Translator, lines []
 func drawScaledReadingLine(dst *ebiten.Image, f *font.Font, line string, x, y int, size float64, ink color.RGBA) {
 	w, h := f.Measure(line)
 	label := ebiten.NewImage(w, h)
+	// 每幀暫時紋理：Ebiten 要等 Go GC 才回收，不立即釋放會累積 GPU 記憶體。
+	defer label.Deallocate()
 	f.DrawBase(label, 0, 0, line, ink.R, ink.G, ink.B)
 	var op ebiten.DrawImageOptions
 	scale := size / float64(h)

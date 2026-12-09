@@ -613,6 +613,8 @@ func (g *game) toolbarButton(dst *ebiten.Image, r image.Rectangle, s string, on,
 		g.toolbarText(dst, r.Min.X+6, r.Min.Y+6, s)
 	} else if w > 0 {
 		label := ebiten.NewImage(w, h)
+		// 每幀暫時紋理：Ebiten 要等 Go GC 才回收，不立即釋放會累積 GPU 記憶體。
+		defer label.Deallocate()
 		g.toolbarText(label, 0, 0, s)
 		scale := float64(r.Dx()-12) / float64(w)
 		if fit := float64(r.Dy()-8) / float64(h); fit < scale {

@@ -202,6 +202,7 @@ func (f *Font) DrawOpaque(dst *ebiten.Image, x, y int, text string,
 				op.GeoM.Translate(float64(pen), float64(y))
 				op.Filter = ebiten.FilterNearest
 				dst.DrawImage(cell, op)
+				cell.Deallocate() // 每幀暫時紋理，等 GC 回收會累積 GPU 記憶體。
 				drawn++
 			}
 		}
