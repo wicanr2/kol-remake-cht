@@ -1,10 +1,15 @@
-# 2026-10-07：缺失 eob-remake-go audio 映像的本專案驗證 revision。
+# 本專案的 Go 驗證映像，2026-10-07 起取代缺失的 eob-remake-go audio 映像。
 # 固定 Go／module；不取代正式包或改遊戲規則。
+# 2026-12-09 加入 numpy、Pillow、xdotool 與 ImageMagick，tools/ 的 Python 圖像工具與
+# 真窗 GUI 驗證（xdotool 送鍵、import -window 擷取）都在本映像內執行。
+# 建置上下文只放本檔、go.mod、go.sum：
+#   docker build -f Dockerfile.verify -t kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2 <context>
 FROM golang:1.26.7-bookworm@sha256:e8c859f5632dcfde7b32d2012b4351728f6437930887c2f6a91ea242459e5514
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc libc6-dev libgl1-mesa-dev libasound2-dev libx11-dev libxcursor-dev \
     libxi-dev libxinerama-dev libxrandr-dev libxxf86vm-dev libgl1-mesa-dri \
-    pkg-config xvfb xauth python3 ca-certificates \
+    pkg-config xvfb xauth python3 python3-numpy python3-pil xdotool imagemagick \
+    x11-utils ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY go.mod go.sum ./

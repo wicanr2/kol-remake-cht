@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_GO_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_GO_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 RECEIPTS="${1:-workplace/battle-planning-20260911}"
 FIXTURE="${KOL_PARTY_FIXTURE:-workplace/planning-parity-20260911/party-fixture.json}"
 # 多回合執行段收據（#9）：`tools/oracle/book_startup_test.go` 的 KOL_BOOK_EXECUTE 模式產出。

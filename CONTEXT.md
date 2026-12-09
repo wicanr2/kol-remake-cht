@@ -63,7 +63,7 @@
 | 限制 | 固定seed正式GUI自然戰鬥有落敗；未驗自然勝利領料再回城住宿的連續旅程、全部配方GUI、全量物品外觀、整段經濟、Windows／macOS真機或原版parity |
 | 本機交付 | v.1.0.7-20261024六包及影片保持，公開引擎仍v.1.0.5。沒有重建封包、提交、推送、分享、聯絡或發布；Logan版本與範圍未約定 |
 | V2.0 交付條件 | 剩餘 issue 皆為人工驗收時，重錄繁中、英文推廣片並重打包 Linux、Windows、macOS 完整版。GitHub 目前有 10 筆開放，#5 尚有加速規格與實作，Windows／macOS 原生驗收待完成。#22、#47、#106 已結案。[最近覆驗](docs/verification/local/issue-47-106-closeout-20261208/receipt.json) |
-| 建置映像 | 本機的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 交叉編譯映像於 2026-12-09 已不在。以 `docker/Dockerfile.verify` 重建 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r1`，含 Go 1.26.7、gcc 12.2、Xvfb 與 Python 3.11；`tools/go_docker.sh` 等工具以 `KOL_GO_IMAGE` 指向它。打包、Wine 與 macOS 映像待重建 |
+| 建置映像 | 舊的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 映像及其上游於 2026-12-09 已不在，改由 `docker/` 的本專案 Dockerfile 重建，工具預設值已指向新標籤。驗證 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Xvfb、xdotool、ImageMagick、numpy、Pillow）；打包 `kol-package:1.26.7-ebiten2.9.9-20261209-r1`（以驗證映像為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9 與原雜湊的 AppImage runtime）；Wine `kol-wine-verify:ubuntu-noble-20261209-r1`（Wine 9.0）；macOS `kol-osxcross-go:1.26.7-sdk15.5-r3`（trixie、預編 osxcross SDK 15.5，只留本機）。三平台冒煙通過：AppImage 連建兩次雜湊相同，Wine 與 AppImage 截圖相同，macOS 靜態四道全過 |
 | 工作區 | 完整工作區、失敗、候選執行檔及來源由[本機保存入口](docs/verification/retained-evidence.md)保存；清理與雜湊見收據及WORKLOG。使用者未提交內容保持 |
 
 本輪影片為實際鍵鼠剪輯，準備資料的場景明示標記。原始素材、原始輸入及歷史收據保持。

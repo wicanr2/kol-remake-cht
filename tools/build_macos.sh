@@ -22,7 +22,7 @@ if [ -n "${KOL_BUILD_VERSION:-}" ] && \
   exit 2
 fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r2}"
+IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r3}"
 CPUS="${KOL_GO_CPUS:-2}"
 MIN="${KOL_MACOS_MIN:-11.0}"
 

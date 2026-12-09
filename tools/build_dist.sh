@@ -130,7 +130,7 @@ run_stage() {
     --log-opt max-size=10m --log-opt max-file=3 \
     -u "$(id -u):$(id -g)" -e HOME=/tmp \
     -v "$REPO_ROOT:/src:ro" -v "$OUT:/out" -w /src \
-    "${KOL_PACKAGE_IMAGE:-kol-package:20260907}" \
+    "${KOL_PACKAGE_IMAGE:-kol-package:1.26.7-ebiten2.9.9-20261209-r1}" \
     bash /src/tools/build_dist.sh --stage-in-container "$VERSION" "$1"
 }
 run_stage prepare

@@ -13030,3 +13030,33 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
 - 收據 55 個附件雜湊核對通過。刪除工作區 21,321,674 位元組，`workplace/` 已空。
   容器均以 `--rm` 執行，無殘留；無 root 擁有檔。分析過程曾誤在主機啟動一次空輸入的 `python3 -`，
   未執行任何內容。
+
+## 2026-12-09 打包、Wine 與 macOS 映像重建
+
+- 使用者同意後開網路重建三類映像。舊基底 `hr-appimage:runtime-recovery-r1`、`eob-remake-release`、
+  `eob-ui-review`、`san1-macos` 都不在本機，`docker/` 改成只依賴本專案映像與公開上游。
+
+| 映像 | 映像 ID | 內容 |
+|---|---|---|
+| `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2` | `sha256:46595db25ad383308364c210d956932580259ed165558314e292da44a499df8e` | r1 加 numpy 1.24.2、Pillow 9.4.0、xdotool 3.20160805、ImageMagick 6.9.11-60，供 Python 圖像工具與真窗 GUI 驗證 |
+| `kol-package:1.26.7-ebiten2.9.9-20261209-r1` | `sha256:3c4be6cef3f2b603f1cad5d8bdd437f9887e637f0d1dc9e1483ec4e6fe1982fc` | 以 r2 為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9、zip、xz；AppImage runtime 取自 v.1.0.7-20261024 純 EGA AppImage 前 944632 bytes，雜湊 `1cc49bcf…` 與舊映像相同 |
+| `kol-wine-verify:ubuntu-noble-20261209-r1` | `sha256:1fe4d0643c638e8c1be40eca830b2ae82252f9454129ae8775e3cb7f60532073` | `docker/Dockerfile.verify-wine` 原樣建置，Wine 9.0；`wine64` 在 `/usr/lib/wine/` |
+| `kol-osxcross-go:1.26.7-sdk15.5-r3` | `sha256:fa215e5f36f72e9f7e11c6052bc1935978cc6b065f39400e3ba15218ee5567c3` | `debian:trixie-slim@sha256:8aa5a7bf…` 加 `crazymax/osxcross:15.5-debian@sha256:c38b73a6…` 的 `/osxcross`，Go 與 module cache 取自 r2；`darwin24.5` |
+
+- 工具預設映像：`KOL_GO_IMAGE`、`KOL_PY_IMAGE` 指向驗證 r2，`KOL_PACKAGE_IMAGE` 指向打包 r1，
+  `KOL_MAC_IMAGE` 指向 macOS r3。歷史收據記錄的映像名不改。
+- Go 測試：r1 上 `./cmd/... ./internal/...` 有 18 個套件通過；`cmd/kol`、`internal/font`、`internal/ui`
+  需要 X 顯示，`go_docker.sh` 沒包 Xvfb 而 GLFW 初始化失敗。改以 `xvfb-run` 跑這三個也通過，共 21 個。
+- 冒煙測試（版號 `v.2.0.0-20261209` 只作測試，產物已刪）：
+  - Linux：`build_dist.sh --local-linux-in-container` 連建兩次，AppImage 都是
+    `2bbcb45927ffde8fd0b04be3d5887fbaeaf41b490710e3ec0e657f59659a10f1`，`build-inputs.json` 與 manifest
+    逐位元組相同。`--appimage-extract-and-run -version` 與 `-shot` 正常。
+  - Windows：`CGO_ENABLED=0` 交叉編出 `kol.exe`，Wine 9.0 下 `-version` 與 `-shot` 正常；封面截圖與
+    AppImage 的截圖雜湊同為 `2f312639…`。缺 wine32 的 `syswow64\rundll32.exe` 錯誤不影響 64 位元程式。
+  - macOS：`tools/build_macos.sh` 編出 x86_64＋arm64 universal，`tools/verify_macos.sh` 四道全過，
+    最低系統 11.0。只驗結構，不代表真機功能。
+- `tools/go_docker.sh` 在沒掛 dosgolem 時設 `GOFLAGS=-mod=mod`，跑測試會把 `go.mod` 的
+  `oggvorbis` 改成直接依賴。這次測試後以手動編輯還原，未提交；要整理 `go.mod` 另行決定。
+- 本輪在主機誤啟動兩次空內容的 Python（`python3 -c pass` 與空 heredoc 的 `python3 -`），未執行任何內容。
+- 舊 `kol-platform-verify:…-r1` 已由 r2 取代，依規則不刪映像，留給使用者決定。
+- 刪除工作區 113,717,147 位元組，`workplace/` 已空。容器均以 `--rm` 執行，無殘留；無 root 擁有檔。

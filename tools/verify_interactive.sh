@@ -17,7 +17,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKDIR="${1:-.}"
 KOL_CMD="${2:-./kol}"
-IMAGE="${KOL_GO_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_GO_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 
 exec timeout "${KOL_GO_TIMEOUT:-600}" docker run --rm \
   --network none \

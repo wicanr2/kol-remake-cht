@@ -17,7 +17,7 @@ set -euo pipefail
 
 BIN="${1:?用法：verify_macos.sh <binary>}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r2}"
+IMAGE="${KOL_MAC_IMAGE:-kol-osxcross-go:1.26.7-sdk15.5-r3}"
 case "$BIN" in /*) ABS="$BIN" ;; *) ABS="$REPO_ROOT/$BIN" ;; esac
 if [ ! -f "$ABS" ]; then
   echo "找不到 macOS 執行檔：$ABS" >&2

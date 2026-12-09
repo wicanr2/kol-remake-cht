@@ -79,7 +79,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # 儲存庫可見度閘門：不符合目前public決定或查不到就停（docs/RELEASE-RIGHTS-REVIEW.md）。
 "$REPO_ROOT/tools/check_repo_visibility.sh" || exit $?
 DIST="dist-all/$VERSION"
-IMAGE="${KOL_GO_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_GO_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 
 [ -d "$REPO_ROOT/$DIST" ] || {
   echo "沒有 $DIST" >&2; exit 2; }
@@ -87,7 +87,7 @@ timeout "${KOL_GO_TIMEOUT:-900}" docker run --rm \
   --network none --memory 1g --cpus "${KOL_GO_CPUS:-2}" --pids-limit 64 \
   -u "$(id -u):$(id -g)" -e PYTHONDONTWRITEBYTECODE=1 \
   -v "$REPO_ROOT:/src:ro" -w /src \
-  "${KOL_PACKAGE_IMAGE:-kol-package:20260907}" \
+  "${KOL_PACKAGE_IMAGE:-kol-package:1.26.7-ebiten2.9.9-20261209-r1}" \
   bash /src/tools/verify_dist.sh --content-in-container "$VERSION"
 
 # macOS 那一份走 `verify_macos.sh` 的四道（雙弧、arm64 的 ad-hoc 簽章、最低系統

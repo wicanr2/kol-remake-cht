@@ -1,12 +1,24 @@
-# macOS 交叉編譯，Go 1.26.7／SDK 15.5。r2 取代 kol-osxcross-go:20260907。
-# 從兩個既有映像離線重建。僅供本機使用，不上傳含 Apple SDK 的映像。
+# macOS 交叉編譯，Go 1.26.7／SDK 15.5。r3 取代 r2：
+# r2 的基底 eob-ui-review 與 san1-macos 已不在本機，無法重建。
+# 預編工具鏈 crazymax/osxcross:15.5-debian 以 trixie 建置，需要 glibc 2.38，所以底層用 trixie；
+# Go 與 module cache 從本專案的 Go 驗證映像複製，與 Linux／Windows 建置同一份。
+# Apple SDK 只在本機映像內使用；映像不推送、不匯出，也不隨任何交付物散布。
 #
-# docker build --network none --pull=false -t kol-osxcross-go:1.26.7-sdk15.5-r2 \
-#   - < docker/Dockerfile.osxcross-go
-ARG KOL_GO_BASE=eob-ui-review:20261029-r1
-ARG KOL_OSXCROSS_BASE=san1-macos:1.26.7-sdk15.5-r1
-FROM ${KOL_GO_BASE} AS modules
-FROM ${KOL_OSXCROSS_BASE}
-
-# 補齊音訊相依套件。實際使用的版本與雜湊仍由 go.mod／go.sum 核對。
-COPY --from=modules /go/pkg/mod /go/pkg/mod
+#   docker build -t kol-osxcross-go:1.26.7-sdk15.5-r3 - < docker/Dockerfile.osxcross-go
+ARG KOL_GO_BASE=kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2
+FROM crazymax/osxcross:15.5-debian AS osxcross
+FROM ${KOL_GO_BASE} AS go
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    clang lld llvm libssl-dev liblzma-dev libxml2-dev zlib1g-dev \
+    python3 python3-pil file zip ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && dpkg-query -W > /opt/kol-osxcross-packages.tsv
+COPY --from=go /usr/local/go /usr/local/go
+COPY --from=go /go/pkg/mod /go/pkg/mod
+COPY --from=osxcross /osxcross /osxcross
+# ld64 依賴 /osxcross/lib 的 libxar；少了這行連結時只報 unable to execute command。
+RUN echo /osxcross/lib > /etc/ld.so.conf.d/osxcross.conf && ldconfig
+ENV PATH=/osxcross/bin:/usr/local/go/bin:$PATH GOPATH=/go GOTOOLCHAIN=local
+RUN go version && osxcross-conf
+WORKDIR /src

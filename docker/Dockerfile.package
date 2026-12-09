@@ -1,13 +1,19 @@
-# 取代已缺失的 kol-package:20260907。建置、影片及封裝工具全在 image 內。
-# docker build --network none -f docker/Dockerfile.package \
-#   -t kol-package:1.26.7-ebiten2.9.9-20261011-r1 .
-# 兩個來源均為 Debian12；不搬運主機 runtime 或函式庫。
-ARG KOL_RUNTIME_IMAGE=hr-appimage:runtime-recovery-r1@sha256:e961c807e7810d5fca6b2e880e9ebed49207074e9871683de926f646c28d41fa
-FROM ${KOL_RUNTIME_IMAGE} AS runtime
-FROM eob-remake-release:1.26.7-ebiten2.9.9-20261008-r2@sha256:a7c1001218f195867205b5f87d49d79c4cf4f183a465dcee89db6c96a260ea4e
-COPY --from=runtime /usr/bin/mksquashfs /usr/bin/unsquashfs /usr/local/bin/
-COPY --from=runtime /lib/x86_64-linux-gnu/liblzo2.so.2.0.0 /lib/x86_64-linux-gnu/liblzo2.so.2
-COPY --from=runtime /opt/runtime-x86_64 /opt/runtime-x86_64
+# 本專案的打包映像。2026-12-09 起取代 kol-package:1.26.7-ebiten2.9.9-20261011-r1：
+# 原基底 hr-appimage:runtime-recovery-r1 與 eob-remake-release 已不在本機，無法重建。
+# 改以本專案的 Go 驗證映像為底（已含 ImageMagick、numpy、Pillow），補 Debian 12 的
+# squashfs-tools、FFmpeg 與壓縮工具。
+# AppImage runtime 取自 v.1.0.7-20261024 純 EGA AppImage 的前 944632 bytes，雜湊與舊映像相同。
+# 建置上下文只放本檔與 runtime-x86_64，不含原版輸入或素材：
+#   docker build -f Dockerfile.package -t kol-package:1.26.7-ebiten2.9.9-20261209-r1 <context>
+ARG KOL_BASE=kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2
+FROM ${KOL_BASE}
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    squashfs-tools ffmpeg zip unzip file xz-utils \
+    && rm -rf /var/lib/apt/lists/* \
+    && dpkg-query -W > /opt/kol-package-packages.tsv
+COPY runtime-x86_64 /opt/runtime-x86_64
 RUN echo '1cc49bcf1e2ccd593c379adb17c9f85a36d619088296504de95b1d06215aebbf  /opt/runtime-x86_64' | sha256sum -c - \
- && ! ldd /usr/local/bin/mksquashfs | grep 'not found' \
- && mksquashfs -version && ffmpeg -version && convert -version
+ && chmod 755 /opt/runtime-x86_64 \
+ && test "$(/opt/runtime-x86_64 --appimage-offset)" = 944632 \
+ && mksquashfs -version && ffmpeg -version && convert -version \
+ && python3 -c 'import numpy, PIL'

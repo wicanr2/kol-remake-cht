@@ -13,7 +13,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_GO_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_GO_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 BIN="${KOL_BIN:-workplace/tmp/kol}"
 
 if [ ! -x "$REPO_ROOT/$BIN" ]; then

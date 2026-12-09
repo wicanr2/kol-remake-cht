@@ -4,13 +4,13 @@
 #   tools/go_docker.sh build ./...
 #   tools/go_docker.sh test ./...
 #
-# 映像 `eob-remake-go:1.26.7-ebiten2.9.9-audio`（Go 1.26.7、Ebitengine v2.9.9）是既有的
-# 共用映像，本專案只讀不改。映像內的 module cache 屬 root，因此每次執行先複製到容器
+# 映像 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Ebitengine v2.9.9）
+# 由 `docker/Dockerfile.verify` 建置。映像內的 module cache 屬 root，因此每次執行先複製到容器
 # tmpfs（約 55 MB）再指向該副本，避免以 root 執行而在專案裡留下 root-owned 檔案。
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_GO_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_GO_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 CPUS="${KOL_GO_CPUS:-2}"
 
 # dosgolem 是對拍用的無頭 DOS 執行器。旁邊有一份就唯讀掛進去，`go.work` 才接得起來

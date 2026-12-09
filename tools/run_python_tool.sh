@@ -9,7 +9,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${KOL_PY_IMAGE:-eob-remake-go:1.26.7-ebiten2.9.9-audio}"
+IMAGE="${KOL_PY_IMAGE:-kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2}"
 ZIP="${KOL_ORIGINAL_ZIP:-$REPO_ROOT/Knights-of-legend.zip}"
 
 ZIP_MOUNT=()
