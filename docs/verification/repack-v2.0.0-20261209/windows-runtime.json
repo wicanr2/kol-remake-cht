@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "version": "v.2.0.0-20261209",
+  "runs": [
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-windows-amd64.zip",
+      "bundle": "full",
+      "sha256": "28692404de7b81e18c5e8a0b562fa4274e3a059b1063da7af642e82170243ccb",
+      "graphics": "ega",
+      "version": "v.2.0.0-20261209",
+      "exit_code": 0,
+      "normal_intro": true,
+      "party_inn": true,
+      "create_menu_enter_cancel": true,
+      "f9": true,
+      "f10_state_unchanged": true,
+      "hd_disabled": true,
+      "assistance_toolbar": true,
+      "assistance_startup_off": true,
+      "assistance_toggles_and_reset": true,
+      "hd_release_reload": false,
+      "no_save_written": true,
+      "flow_frames": 6,
+      "automatic_resume_no_load": true,
+      "resume_party": [
+        "aBcD",
+        "ZyX"
+      ],
+      "resume_gold": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip",
+      "bundle": "full",
+      "sha256": "c9052ca3bfcdac1660506c07944d4b8aca6d6e31f62c9fc41b04da2d560f9e64",
+      "graphics": "ega-hd",
+      "version": "v.2.0.0-20261209",
+      "exit_code": 0,
+      "normal_intro": true,
+      "party_inn": true,
+      "create_menu_enter_cancel": true,
+      "f9": true,
+      "f10_state_unchanged": true,
+      "hd_disabled": false,
+      "assistance_toolbar": true,
+      "assistance_startup_off": true,
+      "assistance_toggles_and_reset": true,
+      "hd_release_reload": true,
+      "no_save_written": true,
+      "flow_frames": 6,
+      "automatic_resume_no_load": true,
+      "resume_party": [
+        "aBcD",
+        "ZyX"
+      ],
+      "resume_gold": [
+        1440,
+        1440
+      ]
+    }
+  ],
+  "memory_limit": "4294967296",
+  "memory_peak": 4294975488,
+  "memory_events": "low 0\nhigh 0\nmax 4584\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "real_windows_machine": false,
+  "host_fuse": false
+}

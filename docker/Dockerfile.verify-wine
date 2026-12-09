@@ -1,8 +1,10 @@
 # 恢復舊 coab-wine-smoke 的 Ubuntu Noble／Wine9 驗證環境。
+# 2026-12-09 r2 加 xdotool 與 x11-utils，tools/verify_full_variants_runtime.py 以真窗送鍵。
+#   docker build -t kol-wine-verify:ubuntu-noble-20261209-r2 - < docker/Dockerfile.verify-wine
 FROM ubuntu:24.04
 RUN apt-get update && apt-get install -y --no-install-recommends \
     wine64 wine xvfb xauth python3 libgl1-mesa-dri mesa-vulkan-drivers \
-    ca-certificates fonts-liberation \
+    xdotool x11-utils ca-certificates fonts-liberation \
     && rm -rf /var/lib/apt/lists/* \
     && (getent passwd 1000 >/dev/null || useradd --uid 1000 --create-home kolverify) \
     && dpkg-query -W > /opt/kol-verification-packages.tsv

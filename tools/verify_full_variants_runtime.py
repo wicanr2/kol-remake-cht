@@ -162,7 +162,10 @@ def main():
                     wait(lambda: text().count('display-frame hd=true open=true cursor=1') > count, log, 90)
                 states = re.findall(r'display action=\S+ hd=\S+ state=([0-9a-f]+)', text())
                 assert states and len(set(states)) == 1, 'F10 改變正式狀態'
+                # 關閉設定頁後，遊戲等所有按鍵放開才重新收輸入；先等就緒再按，負載高時才不會按住 Down 擋住閘門。
+                ready = text().count('toolbar-input-ready')
                 key(window, 'Escape')
+                wait(lambda: text().count('toolbar-input-ready') > ready, log)
                 inputkey(window, 'Down', 'menu', log)
                 inputkey(window, 'Return', 'menu', log)
                 inputkey(window, 'Escape', 'newchar', log)

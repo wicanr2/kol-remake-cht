@@ -1,5 +1,10 @@
 # 完成比較後的證據保存與清理
 
+新增[V2.0 六包與雙語推廣片驗收](repack-v2.0.0-20261209.md)及[本機清冊](local/release-v2.0.0-20261209/retention.json)。
+保存驗收與封包執行檔、三趟執行驗證輸出、記憶體診斷、兩份錄影原檔及合成中間檔。
+依本頁的 `retain_workspace.py` 還原 `v2.0.0-20261209`。本批 497 項，原 409933901 bytes、封存 114761600 bytes，SHA-256 為
+`e098e9227d4c7731001eccf9aed978a5a532c51e2339c06cf165a7d1343e9087`；獨立唯讀容器逐檔核對後，再比對來源清理，workplace 為空。
+
 新增[正式材料／打造／物品小圖抽驗](arena-smith-runtime-20261029.json)與
 [本機清冊](local/arena-smith-runtime-20261029/retention.json)。保存正式及sceneverify候選、舊／新v3、
 所有鍵鼠與受控腳本、失敗、堆疊、畫面、相關測試及來源副本。依本頁retain_workspace.py還原arena-smith-runtime-20261029。

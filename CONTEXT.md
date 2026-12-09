@@ -61,14 +61,14 @@
 | 驗證 | 八相關套件通過，素材套件限新增載入器測試；正式鍵鼠打造、裝備、住宿與冷重載通過。勝利／戰利品／滿背包整理／一次領料採SPEC-040鎖血及傷害20倍、seed1；中英與兩主題抽驗通過 |
 | 資源與存檔 | 197款／394小圖／26圖集、370原名映射；缺名稱有布袋與一次記錄，損壞圖集拒絕載入。v3格式未改，舊v3與新成品保存重載通過；v1／v2沿既有測試 |
 | 限制 | 固定seed正式GUI自然戰鬥有落敗；未驗自然勝利領料再回城住宿的連續旅程、全部配方GUI、全量物品外觀、整段經濟、Windows／macOS真機或原版parity |
-| 本機交付 | v.1.0.7-20261024六包及影片保持，公開引擎仍v.1.0.5。沒有重建封包、提交、推送、分享、聯絡或發布；Logan版本與範圍未約定 |
-| V2.0 交付條件 | 剩餘 issue 皆為人工驗收時，重錄繁中、英文推廣片並重打包 Linux、Windows、macOS 完整版。GitHub 目前有 10 筆開放，#5 尚有加速規格與實作，Windows／macOS 原生驗收待完成。#22、#47、#106 已結案。[最近覆驗](docs/verification/local/issue-47-106-closeout-20261208/receipt.json) |
-| 建置映像 | 舊的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 映像及其上游於 2026-12-09 已不在，改由 `docker/` 的本專案 Dockerfile 重建，工具預設值已指向新標籤。驗證 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Xvfb、xdotool、ImageMagick、numpy、Pillow）；打包 `kol-package:1.26.7-ebiten2.9.9-20261209-r1`（以驗證映像為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9 與原雜湊的 AppImage runtime）；Wine `kol-wine-verify:ubuntu-noble-20261209-r1`（Wine 9.0）；macOS `kol-osxcross-go:1.26.7-sdk15.5-r3`（trixie、預編 osxcross SDK 15.5，只留本機）。三平台冒煙通過：AppImage 連建兩次雜湊相同，Wine 與 AppImage 截圖相同，macOS 靜態四道全過 |
+| 本機交付 | `v.2.0.0-20261209` 六包及繁中、英文推廣片已在本機完成，見 [V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。`v.1.0.7-20261024` 六包及影片仍在，依「只留最新版」刪除前待使用者確認。公開引擎仍 v.1.0.5；完整版與影片沒有上傳、分享或發布，Logan 版本與範圍未約定 |
+| V2.0 交付 | 依使用者 2026-12-09 指示打包，來源 `4c10480e`。打包前修正每幀暫時紋理未釋放造成的 HD 往返記憶體上漲，Wine 五次往返由 4.22 GB 降為 2.46 GB（v1.0.7 為 2.59 GB）。Linux 與 Wine 實際封包在 4 GiB 上限內通過，`/tmp` 改綁磁碟，原因與量測見交付文件。開放 issue 未在本輪重新盤點；Windows／macOS 真機仍待驗。[交付文件](docs/verification/repack-v2.0.0-20261209.md) |
+| 建置映像 | 舊的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 映像及其上游於 2026-12-09 已不在，改由 `docker/` 的本專案 Dockerfile 重建，工具預設值已指向新標籤。驗證 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Xvfb、xdotool、ImageMagick、numpy、Pillow）；打包 `kol-package:1.26.7-ebiten2.9.9-20261209-r1`（以驗證映像為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9 與原雜湊的 AppImage runtime）；Wine `kol-wine-verify:ubuntu-noble-20261209-r2`（Wine 9.0，加 xdotool、x11-utils 供真窗驗證）；錄影與音訊 `kol-media:1.26.7-ebiten2.9.9-20261209-r1`（以打包映像為底，加 PulseAudio）；macOS `kol-osxcross-go:1.26.7-sdk15.5-r3`（trixie、預編 osxcross SDK 15.5，只留本機）。三平台冒煙通過：AppImage 連建兩次雜湊相同，Wine 與 AppImage 截圖相同，macOS 靜態四道全過 |
 | 工作區 | 完整工作區、失敗、候選執行檔及來源由[本機保存入口](docs/verification/retained-evidence.md)保存；清理與雜湊見收據及WORKLOG。使用者未提交內容保持 |
 
-本輪影片為實際鍵鼠剪輯，準備資料的場景明示標記。原始素材、原始輸入及歷史收據保持。
-新版交付根目錄為`dist-all/v.1.0.7-20261024/`；歷程只寫[WORKLOG](WORKLOG.md)。
-使用者於2026-10-24明確要求只留最新版；舊版本機交付已刪除，歷史清冊及遠端Release／tag保留。
+V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件與快轉倍率。原始素材、原始輸入及歷史收據保持。
+新版交付根目錄為`dist-all/v.2.0.0-20261209/`；歷程只寫[WORKLOG](WORKLOG.md)。
+使用者於2026-10-24明確要求只留最新版；v1.0.6 已刪除，v1.0.7 的刪除待使用者確認。歷史清冊及遠端Release／tag保留。
 
 ## 目前作業方向
 

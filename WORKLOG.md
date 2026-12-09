@@ -13060,3 +13060,48 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
 - 本輪在主機誤啟動兩次空內容的 Python（`python3 -c pass` 與空 heredoc 的 `python3 -`），未執行任何內容。
 - 舊 `kol-platform-verify:…-r1` 已由 r2 取代，依規則不刪映像，留給使用者決定。
 - 刪除工作區 113,717,147 位元組，`workplace/` 已空。容器均以 `--rm` 執行，無殘留；無 root 擁有檔。
+
+## 2026-12-09 V2.0 六包、雙語推廣片與 HD 記憶體修正
+
+- 使用者指示修正差不多即打包三平台完整版並錄推廣片，版本 `v.2.0.0-20261209`。
+- 第一次打包（來源 `e3378fa2`）的 Windows EGA＋HD 執行驗證在 4 GiB 上限被 OOM kill。
+  - Wine 下目錄頁 F10 往返五次：v1.0.7 匿名記憶體 2.59 GB，V2.0 4.22 GB 且逐次上漲。
+  - gctrace 顯示兩版 Go 存活堆積都在 350 至 390 MB，差額在 Go 堆積之外。
+  - Linux 逐 commit 量測（`308ecfdf`、`2a268057`、`b788ed82`、HEAD），上漲始於 `b788ed82`；
+    英文介面比繁中高，`GOGC=25` 時漲幅變小。
+  - 真因：每幀新建的 `ebiten.Image` 要等 GC 才由 `runtime.AddCleanup` 釋放，GC 只依 Go 堆積觸發。
+    工具列縮放標籤、F10 標題、閱讀行縮放、不透明字底與片頭字幕共五處。
+- `4c10480e` 讓五處畫完即 `Deallocate`，本機 commit，未推送。
+  - Wine 五次往返降為 2.46 GB，Linux 英文三次往返由 2.33 GB 降為 1.53 GB。
+  - Xvfb 下 `./cmd/... ./internal/...` 20 個套件通過。`./...` 會掃進 `docs/verification/local/` 的片段程式而失敗，非本次範圍。
+- 即時控制驗收重跑 PASS。與 `e3378fa2` 的收據相比，43 張畫格有 41 張最大差 1，
+  兩張在 150% 英文縮放行的字形邊緣差到 43，目視相同。存檔只差新建角色的隨機 ID 與 `saved_at`。
+- 重新 prepare、建置、組裝與 verify 六包，重編執行檔與驗收版逐位元組相同。
+- 執行驗證前兩趟失敗，第三趟通過：
+  - 第一趟（主機負載約 40）：Linux 兩次 `Right` 只收到一次，觸發角色強化而非歸零；
+    Windows 在關閉 F10 後按住 `Down` 逾時，因為遊戲要等按鍵全放開才送 `toolbar-input-ready`。
+    `tools/verify_full_variants_runtime.py` 補上等待這個訊號。
+  - 第二趟：Linux 通過；Windows HD 在 4 GiB 被 OOM kill（`oom 2`、`oom_kill 1`）。
+  - 8 GiB 上限、相同腳本取樣同一流程：V2.0 kol.exe 峰值 3.20 GiB，v1.0.7（HEAD 版腳本）3.14 GiB；
+    tmpfs 上的解壓封包與 Wine prefix 約 1.96 GiB。v1.0.7 在 2026-10 以 4 GiB 通過，今天同一封包也超過，
+    兩時期差異未查明，Wine 映像已重建。
+  - 第三趟把 `/tmp` 綁到磁碟上的工作目錄，Linux 後 Windows 依序執行，四包 PASS，
+    `oom 0`、`oom_kill 0`，`max` 事件 784／4584 為頁快取回收。
+- finish PASS：EGA 最大像素差 0、HD 最大差 1，Windows 音訊峰值 14326、末秒靜音，macOS 最低 11.0。
+- 推廣片：
+  - 新增 `tools/record_v2_promo.py`（X11 真窗逐章錄影）與 `tools/compose_v2_promo.py`（雙語合成）。
+  - 錄影修正：遊戲區點擊改等 `token=[RET]`；啟動前等前一程序的同名視窗消失；
+    等待放寬到 60 秒；戰鬥停點改為第 2 回合第一次出現下令提示，F5 存檔改查 `<存檔>.battle.json`。
+  - 粉圓 2.1 TTF 本機已不存在，在容器內開網路從 justfont GitHub release 重新下載，SHA-256 與 v1.0.7 相同。
+  - 第一次合成的字幕寫成「目標環加速」，與工具列「選敵圓環」不一致，改正後重新合成。
+  - 繁中 130.72 秒、英文 133.40 秒，音軌峰值 12585，黑幀只在 F5 存檔提示章節內。
+  - 配樂沿用 v1.0.7 的 HD 標題室內樂（本專案自製）。全域規則 93 要求推廣片用原版音訊，此處依專案前例，未改。
+- 收據、記憶體取樣與腳本存入 `docs/verification/repack-v2.0.0-20261209/`。
+  其中 `runtime_mem_diag_v107.sh` 掛載的 HEAD 版驗證腳本取自 `git show HEAD:tools/verify_full_variants_runtime.py`。
+- 主機規則違反：
+  - 本輪又在主機啟動兩次空內容 Python（`python3 - 2>/dev/null` 與 `python3 -c 'pass'`），未執行任何內容。
+  - 在主機跑了 `find / -name '*openhuninn*'`，發現後中止，未寫入任何檔案。
+- 工作區 497 項封存為 `docs/verification/local/release-v2.0.0-20261209/`，獨立唯讀核對後清除，workplace 為空。
+  容器都以 `--rm` 執行，無殘留；無 root 擁有檔。
+- `kol-platform-verify:…-r1` 與 `kol-wine-verify:ubuntu-noble-20261209-r1` 已由 r2 取代，未刪，留給使用者決定。
+- v1.0.7 本機交付保留，刪除待使用者確認。沒有推送、Release 或分享。

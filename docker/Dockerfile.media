@@ -1,0 +1,11 @@
+# 本專案的音訊與錄影映像。2026-12-09 起取代已不在本機的 eob-remake-audio:20260901。
+# 以打包映像為底（FFmpeg 5.1.9 含 pulse 與 x11grab、xdotool、Xvfb、numpy、Pillow），
+# 補 PulseAudio 伺服器與 pactl，供 tools/capture_wine_audio.sh 的隔離錄音及推廣片錄影使用。
+#   docker build -t kol-media:1.26.7-ebiten2.9.9-20261209-r1 - < docker/Dockerfile.media
+ARG KOL_BASE=kol-package:1.26.7-ebiten2.9.9-20261209-r1
+FROM ${KOL_BASE}
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    pulseaudio pulseaudio-utils \
+    && rm -rf /var/lib/apt/lists/* \
+    && dpkg-query -W > /opt/kol-media-packages.tsv
+RUN pulseaudio --version && pactl --version && ffmpeg -hide_banner -devices | grep -E 'pulse|x11grab'

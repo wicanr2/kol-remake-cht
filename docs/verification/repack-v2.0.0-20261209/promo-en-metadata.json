@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "language": "en",
+  "version": "v.2.0.0-20261209",
+  "video": "kol-v.2.0.0-20261209-promo-en-1080p.mp4",
+  "video_sha256": "20142865f16dcb3aaae905242f4099e99c7a1d5cd172318943c82cf5d5d0c94c",
+  "seconds": 133.4,
+  "fps": 25,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "binary_sha256": "ead50d93227d7f51ed5ed9ba33be9d7eb197fa4e6d4502a455c67d433bf6f55a",
+  "recording": {
+    "receipt_sha256": "73365641b18484041bbbd277cbdfdc7684efcfef784214ab11b868c5e38a45eb",
+    "chapters_sha256": "1ba67a72bdc94861515845f8eefa11b005ba2184c1181b3834c2017a1a5c38a1",
+    "recorder_sha256": "d13d8c78fefb2ed4642063efdf42b8010a97a1f45461f94930fbdcd4f45584d8",
+    "seed": 1,
+    "replay_check": "戰鬥錄影趟的狀態與不錄影試走趟相同；F5 保存後新程序不帶 -load 回到同一回合開頭"
+  },
+  "audio": {
+    "source": "assets/audio/hd/title-chamber.ogg",
+    "sha256": "45f84293d4fb2d81a73a2f2da6e1bb3578e2279085b7592ebbcd5fea64e462ec",
+    "rights": "Project-authored MIDI/rendered OGG: RRSAL-1.0; FluidR3 GM MIT attribution in soundfont-LICENSE.txt. No original game music sampled.",
+    "peak": 12585,
+    "rms": 1557.1414466378587,
+    "human_listening": "已驗收：2026-10-13 使用者：這樣ok 那就繼續",
+    "relistened_this_run": false
+  },
+  "font": {
+    "source": "jf-openhuninn-2.1",
+    "sha256": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
+    "license": "OFL-1.1"
+  },
+  "speed": {
+    "battle-round": 2.5
+  },
+  "static_chapters": [
+    "battle-resume"
+  ],
+  "black_allowed_chapters": [
+    "battle-save"
+  ],
+  "original_parity_claimed": false,
+  "remake_capture": true,
+  "subtitle_bounds_checked": true,
+  "limits": "受控夾具與固定種子；字卡、暫停與閱讀頁會觸發凍結偵測。平台真機範圍未擴大。"
+}

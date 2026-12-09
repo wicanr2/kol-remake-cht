@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "version": "v.2.0.0-20261209",
+  "package_index_sha256": "9fe5f2ba99ca539a69a291a659cf5e947bfea8ef6bca5400f047547f1d4c7640",
+  "packages": [
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-windows-amd64.zip",
+      "status": "PASS",
+      "manifest_files": 989,
+      "resource_files": 941,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage",
+      "status": "PASS",
+      "manifest_files": 993,
+      "resource_files": 941,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-macos-universal.zip",
+      "status": "PASS",
+      "manifest_files": 995,
+      "resource_files": 941,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip",
+      "status": "PASS",
+      "manifest_files": 1821,
+      "resource_files": 1773,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage",
+      "status": "PASS",
+      "manifest_files": 1825,
+      "resource_files": 1773,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    },
+    {
+      "package": "kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip",
+      "status": "PASS",
+      "manifest_files": 1827,
+      "resource_files": 1773,
+      "hashes_checked": true,
+      "binary_hash_verified": true
+    }
+  ]
+}

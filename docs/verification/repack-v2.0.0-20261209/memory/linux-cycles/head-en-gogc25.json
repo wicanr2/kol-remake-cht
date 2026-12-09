@@ -1,0 +1,43 @@
+{
+  "label": "head-en-gogc25",
+  "binary_sha256": "6ab5bb114f5f10108a69419a9023a9f95b4a3b60cf311f2656060a975f2f35b2",
+  "ok": true,
+  "alive": true,
+  "rows": [
+    {
+      "stage": "contents-ega",
+      "peak": 667508736,
+      "settled": 666939392
+    },
+    {
+      "stage": "hd-1",
+      "peak": 1617080320,
+      "settled": 1520660480
+    },
+    {
+      "stage": "ega-1",
+      "peak": 1879711744,
+      "settled": 1879580672
+    },
+    {
+      "stage": "hd-2",
+      "peak": 1860890624,
+      "settled": 1850552320
+    },
+    {
+      "stage": "ega-2",
+      "peak": 1875681280,
+      "settled": 1873793024
+    },
+    {
+      "stage": "hd-3",
+      "peak": 2000977920,
+      "settled": 2000560128
+    },
+    {
+      "stage": "ega-3",
+      "peak": 2004234240,
+      "settled": 2004234240
+    }
+  ]
+}

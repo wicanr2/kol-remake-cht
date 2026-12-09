@@ -1,0 +1,43 @@
+{
+  "label": "fix-zh",
+  "binary_sha256": "e0b9873a7c221a8c34255e52eb937c3c73e381a4fd90f4dd91604eb3444cb130",
+  "ok": true,
+  "alive": true,
+  "rows": [
+    {
+      "stage": "contents-ega",
+      "peak": 250421248,
+      "settled": 238051328
+    },
+    {
+      "stage": "hd-1",
+      "peak": 1433739264,
+      "settled": 1371410432
+    },
+    {
+      "stage": "ega-1",
+      "peak": 1375608832,
+      "settled": 1371422720
+    },
+    {
+      "stage": "hd-2",
+      "peak": 1333596160,
+      "settled": 1333452800
+    },
+    {
+      "stage": "ega-2",
+      "peak": 1338204160,
+      "settled": 1334235136
+    },
+    {
+      "stage": "hd-3",
+      "peak": 1636061184,
+      "settled": 1635008512
+    },
+    {
+      "stage": "ega-3",
+      "peak": 1639268352,
+      "settled": 1635069952
+    }
+  ]
+}

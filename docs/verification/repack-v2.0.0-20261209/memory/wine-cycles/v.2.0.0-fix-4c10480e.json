@@ -1,0 +1,62 @@
+{
+  "label": "fix",
+  "alive": true,
+  "rows": [
+    {
+      "stage": "contents-ega",
+      "peak": 622481408,
+      "settled": 618631168
+    },
+    {
+      "stage": "hd-1",
+      "peak": 2031902720,
+      "settled": 1764429824
+    },
+    {
+      "stage": "ega-1",
+      "peak": 1776619520,
+      "settled": 1776619520
+    },
+    {
+      "stage": "hd-2",
+      "peak": 2408042496,
+      "settled": 2334646272
+    },
+    {
+      "stage": "ega-2",
+      "peak": 2340597760,
+      "settled": 2340597760
+    },
+    {
+      "stage": "hd-3",
+      "peak": 2345254912,
+      "settled": 2343342080
+    },
+    {
+      "stage": "ega-3",
+      "peak": 2348253184,
+      "settled": 2348253184
+    },
+    {
+      "stage": "hd-4",
+      "peak": 2585116672,
+      "settled": 2539200512
+    },
+    {
+      "stage": "ega-4",
+      "peak": 2539233280,
+      "settled": 2539233280
+    },
+    {
+      "stage": "hd-5",
+      "peak": 2642972672,
+      "settled": 2636251136
+    },
+    {
+      "stage": "ega-5",
+      "peak": 2644652032,
+      "settled": 2644652032
+    }
+  ],
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+}

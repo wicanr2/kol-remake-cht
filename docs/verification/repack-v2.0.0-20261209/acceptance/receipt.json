@@ -1,0 +1,1752 @@
+{
+  "status": "PASS",
+  "spec": "docs/spec/044-english-support.md",
+  "binary_sha256": "ead50d93227d7f51ed5ed9ba33be9d7eb197fa4e6d4502a455c67d433bf6f55a",
+  "verifier_sha256": "5c3a422312425d7b4ebe50f75fc8718ef8702834f6ce9e1db7497c4b9a119466",
+  "program_inputs": {
+    "cmd/kol/adapter_regression_test.go": "68e3d5c35246e7626b1bc54d340f14beb634690ebba35eedf0bf9b59e6e73706",
+    "cmd/kol/arena_field_test.go": "0fc8d523c2a4d4d9c43f9cc36f0f776587327dd098e02ec193438ee02418b382",
+    "cmd/kol/arena_material_test.go": "fc0739b0eb62fecd8b176facf546d5f392b5b591b205bad30116f9c2a4b38c7b",
+    "cmd/kol/battle_area_prompt_test.go": "b9c81ad6f1610e05f0bb87c7ce39c40e9ab25428b9d42186919fc9db038c91cf",
+    "cmd/kol/battle_checkpoint.go": "cb5fe4c4074fcf76bf7d317afd847af623553bfec33f597ee74441f65ceb02ad",
+    "cmd/kol/battle_checkpoint_test.go": "9251e3dbaf7c4174b4f6d32b5ad07922ecb37241a275a23f393231407448cffe",
+    "cmd/kol/battle_encounter_lines_test.go": "00543db5792e924f7ee3fe90198b58445588c24361d0a3e0bf7ca141af341c86",
+    "cmd/kol/battle_inventory.go": "afe64d19e7244eeed2b6e79fffd3b9df5b760573267bba3fd30b4cc7dd964e22",
+    "cmd/kol/battle_locale.go": "e43aa4cf755f7d38e6a16cd537c5e8b626fb7ee024107ba927fae08e005a9e60",
+    "cmd/kol/battle_locale_test.go": "65cde8e55a62aa7077fbd8dcaf72d016b86615b6b98470e478d9860b18283058",
+    "cmd/kol/battle_loot_original_test.go": "11455d0023625758d1af28962597f6e8d944ac451e7033e69842dd47ee6f77cd",
+    "cmd/kol/battle_loot_save_test.go": "2872258974e61c701503d0eb048d49605726acd24b515694c6c8a424963d18f7",
+    "cmd/kol/battle_quest_return_test.go": "6fd78e38bc9d2cc95a1ce20a5f7814952f674ed0059ff63c3984ba9e3a62c3ca",
+    "cmd/kol/battle_render.go": "83be8a0de59b6ac00917efbd06a72c421007f1e5459c2364869ecec3f2c604a1",
+    "cmd/kol/battle_save_chain_test.go": "06002a959cb40811c0fc0f12594a104f083410d7430188cee734798bacdb06a5",
+    "cmd/kol/battle_speed.go": "df15e20560c43fd0365619429fbe2063130775b05cd080323eda7d0d65b6d232",
+    "cmd/kol/battle_speed_test.go": "c877df3d28db5d2af14b3afa1f9c908653f10d611925e159c5ed85c85fa63c46",
+    "cmd/kol/battle_spell_damage_test.go": "ebf106bcaef6e2f97ebc3e7e92f61439b1a67d7b0bd2970abd3f7fab6ba1050b",
+    "cmd/kol/battle_spell_lifecycle_test.go": "afd35b395cdef9df1a5f92ca53fd7c547d7c7207b9bae3100f344ee089da1ad3",
+    "cmd/kol/battle_spell_reaction_test.go": "41887097cb75e6a4cc9821f76e5b86df6f0ef1f49d5de1c18e12794933daab3f",
+    "cmd/kol/battle_world_return_test.go": "84d9c092a2a8128e96453e788ee11993fe77d43520adcef005c33f7fb3cc8366",
+    "cmd/kol/battle_world_time_test.go": "63cd5f03bb64d718c6181fd5fd2598691fcd668fa06df66080edd7f51b289beb",
+    "cmd/kol/bitmap_edit.go": "1185bfce5cf9d421d93917b1f3a3325c9744c79978902dbdcc419d2f9b7a150f",
+    "cmd/kol/bitmap_edit_test.go": "2bdda8822c7bdfe3e45901988dc8376be811901215aca7040e29b2970783ebd4",
+    "cmd/kol/complete_save.go": "03cff95a3e139639ff81db335017ece61ce17fb6607a60ff614a758b146dabed",
+    "cmd/kol/complete_save_test.go": "962c98020c10db4149b57a91132eac1ffbc50bba369278953c171a2d70cad48e",
+    "cmd/kol/creation_commit.go": "2fd6ca6da6738896be13790a01ea2eb368e429376e49dbf30e8a687966708a6a",
+    "cmd/kol/death_line_test.go": "9e59565429cf8309689bd48af2ab3a13b12800ff847afb69e8c68df7f17bd6ef",
+    "cmd/kol/display_diagnostics.go": "8f162b17a59ccec4df354c61142378ed90e9ef8d002492725663423fe492c6f1",
+    "cmd/kol/display_diagnostics_test.go": "75edb8963ee8a67890861ddd90ae1660c000a51f7e0713ae0e18f4a439c9bc19",
+    "cmd/kol/display_settings.go": "8a34a656d4fac6e2c9b50a07cad435c1b18e74c0cf8661fbe274e272032731ae",
+    "cmd/kol/feedback_input_test.go": "a010cee06752139626b033730e688410c0bee97b9088a8c7856aa4d2c2227bd8",
+    "cmd/kol/game_font.go": "7b10f5f21522981a6923656dbe132e7916633e70f3ebcb4555cba6e7dd240351",
+    "cmd/kol/game_font_test.go": "04a32f4100a000b47e736fdf9b4d17fe286569b5bb4a4693b536308b15794bd6",
+    "cmd/kol/hd.go": "a5334be84babb1cb443594aef1d181dffdecac6bd9e9bbe1f6a7f5588847f8cc",
+    "cmd/kol/hd_equipment.go": "cdb55e89170893dc31169395ac781f7b3412d2c99e6f591bb55cb10dd1e597d5",
+    "cmd/kol/hd_equipment_test.go": "06fbb64338c0ba681b06aaee38dda3a6dfd05b104428a223a53f41552826b829",
+    "cmd/kol/hd_monsters.go": "68796abef6354a49ed72c56c85ed78ade09fa7567c3625d85c70f71b8b1586a2",
+    "cmd/kol/hd_monsters_test.go": "43fa2577f3debbef75b13a586ded07c5524803d3f732e79d5705c7905e441e11",
+    "cmd/kol/hd_motion.go": "ba5e2898c11a681568a3142a8f51a2343441a76e93dd6f13b2b7c3c539114181",
+    "cmd/kol/hd_pages.go": "5f3d8f75f30ae72a483d2a640c5429701caf8c96ef4f02165278a8b825e0da61",
+    "cmd/kol/hd_pages_test.go": "9141eb92bd56626ce39be2a0d6d30467afd6c49efb3505926edfb87ad7c2540a",
+    "cmd/kol/hd_scene_events.go": "4c56011af6bc359634c4f1b98d95c182ec690f0e661947c0e81b61590cbaf7ed",
+    "cmd/kol/hd_test.go": "9dd937759383d11200bc5465308d32646ae64adf0dfe467fed483073e7116bb0",
+    "cmd/kol/hd_title_book.go": "3efd0cf160f1b2f0b7939c535e655fc5108e27ab3e8ad1a43c6538552c1d2a5a",
+    "cmd/kol/hd_town_crests_test.go": "3337a210da6c87d73f456749dc7483dc77315bb8de6aceca79abb5f77c421299",
+    "cmd/kol/hd_town_facades_test.go": "a720dfde5ce39610537e145f18b790321639bd724d3032c835ab3173cfb48f87",
+    "cmd/kol/hd_town_maps.go": "c2d836337208de3323d11a779586c3458295bd98b6ab85b58f72587d83889ae0",
+    "cmd/kol/input.go": "82d136ac07764f664d3c53bccd4ebc642b295aedaad2de6d845197ba2e453b57",
+    "cmd/kol/item_icons.go": "9d7845ebbe3a07e7ab9fd50b6f08ce6e7aa3a1db67ae8576e6fd2db3f1545d9a",
+    "cmd/kol/live_controls.go": "7b9711808f3a220653bb3227425c51c206502f88b3b9ebca4398f9d736d9cc07",
+    "cmd/kol/main.go": "c0ac9482368e4154311c38f5f57b1b904aafb088db20fdb27046678194e54f1f",
+    "cmd/kol/monster_v2_test.go": "6d39ae5b5b3f07a0052d0510ae25206e156ff010b6825327ce1bc8f9c33d4a29",
+    "cmd/kol/music.go": "87a01d152b23a0c9fec05cea3d234e52a92d2039c7480a89c953ffcc74b52233",
+    "cmd/kol/music_test.go": "a3bd7f784ad0767a65e060954e54728b65ccd4ba30968296de087799eff1a30c",
+    "cmd/kol/original_ai_fuzz_test.go": "dfbba043b4b05285adb6b840786611bfad7eb4a36af9f0e50bb0ca47b64240b9",
+    "cmd/kol/original_battle_terrain_test.go": "d1ca1a85d266d2189eae15d72fd1718fd0dcfab9f8886647e5855622211c5967",
+    "cmd/kol/original_monster_equipment_test.go": "b98ea839581b6c4bd4ce82e77f00d9c1f6162bd7e4f2e54b753501f5d398a2b8",
+    "cmd/kol/original_panels_test.go": "c8bbdc78e8a9cc1b79cf3f3023272407001f7ded8b164c2d4d8a2b4ff9b0955c",
+    "cmd/kol/original_party_state_test.go": "f50799fc87b6ed10d4847fd33a4a4749f72630fda6be60d844b6e0e2e72abf4d",
+    "cmd/kol/original_planning_cells_test.go": "9fddf74d8827883c5e052d11495c08c86f071da0c3acb15a760a959c0fde5927",
+    "cmd/kol/original_planning_test.go": "0e18495c474c613566d034ff480598af57f2d7ea1051736c696c641b8326ab94",
+    "cmd/kol/original_rounds_test.go": "a4f2677dd1332bf5a307532cf7f853cbd146e89179bfdba1444902437a82c9a8",
+    "cmd/kol/portrait_mouse_test.go": "910a1ab11a96744ecad764ef5997f99a5ce98592fa60736ae51d90d783f0c72e",
+    "cmd/kol/recruit_mouse_test.go": "93497e11d8ff7cbd2c28ba2a2c9a73671ff66bf76d5a231cfcff703d139defcc",
+    "cmd/kol/runtime_format_guard_test.go": "b853e548a4c244f5f90df5929e22693ff16c2f1e3bab658edb137db90090c5ea",
+    "cmd/kol/runtime_log.go": "6699ee9a7ff8dab93d708f5f2d9e489d96b6a58171d51c0e7ee35187d83a0906",
+    "cmd/kol/save_notice.go": "34700e2791b722de04c4ce9333f1f7512299def056c96ae4abc966d18254bdec",
+    "cmd/kol/save_notice_test.go": "422fe611447ac33a124752c3232e326daf4cc068a94fd7c9c19f3d51668ea872",
+    "cmd/kol/scene_verification_disabled.go": "5da763ecdbce418753730cc82ad7dbb3e99dfe4f5f21b685169dbff2ac56212a",
+    "cmd/kol/scene_verification_enabled.go": "810038ae675dea55b3abf30620f5fe90a25415bbca025a7943b51d9dc61e8c72",
+    "cmd/kol/scripted_rolls.go": "b08279b7ac7b23db41c0f732516a659c71bd7b871e6a155e5b26fa28978671e1",
+    "cmd/kol/scripted_rolls_test.go": "d71a200f335440bba4a092569e3f3389ca7e1f72d618caaec2660b4d37c60886",
+    "cmd/kol/startup_save.go": "3530bc8477715f9cd44795a86d5cf74d6061f1a2a82c2b24df4123a5604974ad",
+    "cmd/kol/startup_save_test.go": "9ad49180dfffa0d3d48390500100034a4d4bfc14ab2639f1cfc04f0414679157",
+    "cmd/kol/system_language.go": "876ad1fef37353a126776d8f67f2d1b4c1db9bc61f4f90a9dc937d31a2c31c91",
+    "cmd/kol/system_language_darwin.go": "93743b6218ae3a94fd889e6f6a27cdced3999ec78b15094487afdd408534abd8",
+    "cmd/kol/system_language_other.go": "4dbdf34af3f5a0899cb4bba4f11c5d1b6dad0f393338863311d8db9f10da1928",
+    "cmd/kol/system_language_test.go": "7b0bf219e6b636abe15bd442265f9d305ac6724457ec3fa2e827d725cd1e2624",
+    "cmd/kol/system_language_windows.go": "47f0d2c20cfecd5dddad837cc1877b07b093b498fbf593a5fd392c6f8c9fdc0b",
+    "cmd/kol/title_audio.go": "aa347f9669d9167fa53e05947d87aac326f8eacb54f7d2532ddaac2bc1658df9",
+    "cmd/kol/title_audio_test.go": "2818d08dfbcb4277e920f2600734d0d0fcd54bc34296b16172789df3dd51df89",
+    "cmd/kol/title_subtitles.go": "9319bafc9662ac29fb5b3c8f277e9d34ac05a957dc642556b5bd8cecc86d5a29",
+    "cmd/kol/toolbar.go": "c95ac66f5418b9e76b43f30b2b76203a291718b646764e919472ae5477977303",
+    "cmd/kol/toolbar_test.go": "a19429c8ca27c4a66352d18da21de86caa3dbbc365a4002c63a734dadbc52392",
+    "cmd/kol/world_battle_mouse_test.go": "1314717b517d910fc246343c32eee83b7935b960fb789d5ca11643a7751d9226",
+    "internal/assets/assets.go": "c688ecad99fca6ae69bca106b74ab091eaeccade4044dff10c33492351169873",
+    "internal/assets/assets_test.go": "41ab6ac8027209df04f99d1349b0dd5b48cf7aaa1a3f61930e7476d0cac21ab4",
+    "internal/assets/hd.go": "4ec1ddcb89e156ed78fa06329740676ac3fe2fc4f10fb9e7f401f9ccaa6aa0bb",
+    "internal/assets/hd_actions.go": "bb4a00e1791b7166717058231bf441a4fbf73aea423d8987aacbf77e34ee7a8b",
+    "internal/assets/hd_actions_test.go": "f5f6dc6e735127da3f7885cc08814bcebcac107d63daa2a781581e35c556eda9",
+    "internal/assets/hd_deferred.go": "3097bad2da50110e8c682b3b266656493ef1b9be67f485ddefc39bdbccbeed05",
+    "internal/assets/hd_deferred_test.go": "8e1491537116c3b0038d6979c0b1e3cc6f7c22e9a0f4240dc8601890bd61d2b1",
+    "internal/assets/hd_ending.go": "eb2ace3244fffe0d6114e9a9b3b087d89aa14bbb7e765ab217bc418c0934eaa6",
+    "internal/assets/hd_ending_test.go": "83e678e49e6c8132e2edb57cc4b8aa394fedf5cf9219cdfde2c05d628853e75f",
+    "internal/assets/hd_equipment.go": "084736e673da06e9f3bf0ae497a5c82644d812780650b49063d18e0e6778e57c",
+    "internal/assets/hd_equipment_test.go": "72e4cf2d1b8e3223f1448d74fbda215d65f74803d5ce2e50984bd2b90a75e16e",
+    "internal/assets/hd_interface.go": "5e9c57e65504aca687da4502bb3df8cf1444e15d97f257356c7acd0366f36f81",
+    "internal/assets/hd_interface_test.go": "77343ab2e496f0b012ccc34960ee0fa8b4c801c1f34914a46c690b66bbd657df",
+    "internal/assets/hd_monsters.go": "02e6943a4137d824fe7d85f6d2178fa7437c686b58464e6a0b3448870c152583",
+    "internal/assets/hd_monsters_test.go": "acb968224b9db973b1a1db085cbb8e5e5e530df6b44a74b840b7a8c575346a32",
+    "internal/assets/hd_motion.go": "396cf0f74bd9ebe57587952a16907cfd821d3c6b5db1364e718eba566ef60ea0",
+    "internal/assets/hd_motion_test.go": "ef0345d0a86d4082c2b72ff65866668a91d16ccafdfeeeaf70276c1364123817",
+    "internal/assets/hd_npc_mounts.go": "0fd029c4c64db2310bafe05d2bc6a916571a73ecd78e74b50723cb8394af123a",
+    "internal/assets/hd_npc_mounts_test.go": "488f800aa5bef50372f77696288a4f762bc64f7ec37d5f5ddbcab6c78b87a9d5",
+    "internal/assets/hd_pages.go": "c54b5d10dd217da14ed9aa56fbc99ae8330ea1987a3405a576d30d87a6777c6a",
+    "internal/assets/hd_pages_test.go": "b6e35272126e08afeeb7d6100779b6dfc8cfe01ccbbaea9abecb29f9814eee37",
+    "internal/assets/hd_scene_events.go": "9799091ea4f0372149c4737394fb53892ae3e2db20fa8f43e96a720d4e59809f",
+    "internal/assets/hd_scene_events_test.go": "99c11c733b519bf9f9026efcfc197265c0c1385b300b71d1a3bda3407fd9f2b3",
+    "internal/assets/hd_scroll.go": "5a193d12a14e1f6aa1723043f62a6a5d824e57d595c7fcdbbe926ee6c252ff9c",
+    "internal/assets/hd_scroll_test.go": "b647b6a81b96fbb6fca187f5e178ea86aa6f8a714df5d40f35b9530da902bf3c",
+    "internal/assets/hd_templates.go": "2b72a897fc2f90385f28623a72bc933bf9a2d12eba26a1d9c63dfd470c626892",
+    "internal/assets/hd_templates_test.go": "f8643fb03caadabd4470522d246caf845ba495064ff44e98b6f769a86264b2ab",
+    "internal/assets/hd_test.go": "acceb112b96ac91beac3f5d4f8b6d62a167279787d1a5cd9f606a444df6fd7de",
+    "internal/assets/hd_town_crests.go": "00fc02213884a62b6525d55e63869ef0ba2a8176e440780c4c28693cd109aaaf",
+    "internal/assets/hd_town_crests_test.go": "15352ffa574ddb7b13da38a8850720f21beb116b5eb3318d792fc43a1001d651",
+    "internal/assets/hd_town_facades.go": "05726775c450892a82be3a46b6647eaf8367646e9cc1e5fdb8b80e81ae2ab2ab",
+    "internal/assets/hd_town_facades_test.go": "c975a7ef88f8d01faa6610e7d40b5ce475cc0e325334e012cb6948e09053d369",
+    "internal/assets/hd_town_maps.go": "8850f38675eb8b1d584613260a25a7ab15e28b23db9360779b5b20adf7f1a513",
+    "internal/assets/hd_town_maps_test.go": "285a00ce05a8d5c899358df418c732fe8b84694d7476ec7ea750bc23567443dc",
+    "internal/assets/item_icons.go": "43bff14f831e88477ea5c10a2b5bdd03dc955a07973c2d4aebd2953603a0026d",
+    "internal/assets/item_icons_test.go": "79ffbd89be285a22198c9e676929f24554cbe33347f9c05a4e4fde6411bede41",
+    "internal/battle/ai.go": "3067eb1cae19ad45ab6fd5719bc9f095f82a5e961d6fcc1a958d0b5f27cd0c83",
+    "internal/battle/ai_ring_test.go": "89e7ff974e7bb07838f438a5d02bf579adc9099b7c6490a7712765c4be59391c",
+    "internal/battle/ai_test.go": "1b87d4bb249bdb38b964b3b599f13725e9f9772bfb89eecc7673aad58436e76f",
+    "internal/battle/ambush.go": "28c190076bc8e1ffe764c04d1370465fd1163c5dbb103238733e75552290bfc4",
+    "internal/battle/ambush_test.go": "3d4cbe97969263465589c199ccb3c1a05a5b69297c4d2a12abcb003dc72924bd",
+    "internal/battle/ammunition_test.go": "a9f61f3072b7b9544b2b117aabbd75c87360753825195ebb91dfb065e97ad0b9",
+    "internal/battle/arena.go": "0ca52ce8fc80b9fdcbb52ef11f5452479a5c65ad9ba2cbca1d04abb72c85e171",
+    "internal/battle/arena_test.go": "150989bdb0b28b6747b90595188c0c97e16a3a0b90642b568a949b2b83129836",
+    "internal/battle/armour.go": "00c84bae5d96783b8f0a6f5af8df18dddc9f48cfa3f3eee04c45a27e5aa70952",
+    "internal/battle/armour_test.go": "c7581b3e18be4617df8ba84ec4863eaeb3d172be3d2c52e68b8139c64e39ecd1",
+    "internal/battle/assistance.go": "f9d2ccee3efc3b54e48db7c355d4fc4523c3908803da613cb339486339c81a92",
+    "internal/battle/assistance_test.go": "dd3e986a010c2a3cf9e4bc03551a6b113f537da829dca508df6784a530ddd619",
+    "internal/battle/attack.go": "38a619921c8610ba08171a96981f5b0be2014aa69208fe32d648d4c170ba73bd",
+    "internal/battle/attack_area_test.go": "021f518291f9f66fc2008080fcf7f667d4a102c254f816b9283557ff78c76042",
+    "internal/battle/attack_test.go": "8f4be03121ccacaafe43d98045fa27a3bd4fcfb4208a1135ef33f006cf3012d9",
+    "internal/battle/battle.go": "050a6e3e3523e09d0012a5cf0b30dc2c423e0b6c3952b406d8e131bc63badd33",
+    "internal/battle/battle_test.go": "91df6f4425289786adf4cd42be9245701703e1082180bc5e5f7d43560b7d181f",
+    "internal/battle/belt_regression_test.go": "8a518fd07dfdd63ec73f9dde43543a170f2e771c4237ee1b829b05ff375c7e6a",
+    "internal/battle/body_panel.go": "ed0e5490a30c33c2f190aa82ef62ecb1a1913cef7e7e73227ee8247399a3d681",
+    "internal/battle/body_panel_test.go": "21e20583fc93cf5c3ad54b76169e392af44cd219ac8afc3f11422204cffdb49b",
+    "internal/battle/charms_test.go": "883dc4cbfce5f734ded089f8e790b21c4841f9c5ff6cfe030f12c30fe66984da",
+    "internal/battle/checkpoint.go": "95773111c1f885821a524b765087e9e7619bf49f04fd92a73c13368e49083f6b",
+    "internal/battle/checkpoint_test.go": "cabb8f732a9060bb77d488a3d32fe713c0045f0c0d7ce9b4ae9fb8e1b24e3bea",
+    "internal/battle/command_panel.go": "2f037138a07c9cb9f42fcc8e8768cbe7d43b9a56c13f3473eca568c537489d05",
+    "internal/battle/command_panel_test.go": "80d4b3513de0ac1f355f311c51be29d69809b538f1f7acdf2543629366de0371",
+    "internal/battle/commands.go": "270babd4e9cfaabd7f35abe69fc26f4adc62478d0d837324e4425aefe91c2e00",
+    "internal/battle/commands_test.go": "23c6bf45bbb070103aa1da60af7044b6acd4cfa0c6887a937835e451573b62b1",
+    "internal/battle/counter_start_test.go": "f55a429c3b429beca89454e9a2a3a47fe7d551359f4e418273de16b2f744392e",
+    "internal/battle/cursor.go": "ac24436607c413b2c171613c02aa85823821baca283a12435c4c8220001f3a1a",
+    "internal/battle/cursor_test.go": "19387a4b6b4336544cbf48eff6ff1708589e28e446713b01db94f852b6c9e79a",
+    "internal/battle/equipment_panel.go": "5aec7f129e1814466ade9bfbf6bdfb5a1447bfc35d98b14be891652cf70d627f",
+    "internal/battle/equipment_panel_test.go": "4c44f75863a164304d6c3985ee9955720a8ef167f2e63e68c2acabdcd3ba10c3",
+    "internal/battle/execution.go": "f5f23eba428f79b65daa6e0631520a2b95af970f0bbd52005f8592bd57a6380a",
+    "internal/battle/execution_test.go": "9470c837958d0b13f5657a812d88b1ef879b9269e0aa86cd2db1e58a33a26baa",
+    "internal/battle/exit.go": "578b48d496e5fc89759d766baa8c00a0331eecfe6922298388a65921802856b9",
+    "internal/battle/fatigue.go": "232bb1e0ab22cbe8afe0d9a636e44f30a4c9f9942428959ecc7188cddb921661",
+    "internal/battle/fatigue_test.go": "dc3cd13eb0ecaa0854236e55be3a43146e5e1e235388d4797469019afe97152f",
+    "internal/battle/field.go": "79b11b5195609d7b678b8f8e42be0330be8c8d085d5ded03b6172dcfdf7d6f56",
+    "internal/battle/first_monster_reload_test.go": "995f494010d834341fdbfbf8cfe1a367de1f8d88ef5946ecd0f1ba746b5f0a81",
+    "internal/battle/flee.go": "c8cd588fefea86456e4f2aecab094e71403e79d355401055926f791dd5070032",
+    "internal/battle/flee_test.go": "f97fce873c20bc12d4f9d7eb086fd387ab58ae4d88b05e506c595bdf2f2707b2",
+    "internal/battle/forced_drop_test.go": "f26e5411f47c37fbf833cab3a9d0223419ffdd5fd5257954973fc56c7ed9a83b",
+    "internal/battle/intellect_initialization_test.go": "3e6345543305fa1d37f1e74552b688569d39e4fec1fff4b8d4a1f27ebdb5a5ea",
+    "internal/battle/items.go": "1abe22d36e74935d0447e2b563afda31e894ddea54552a67397180177894c06d",
+    "internal/battle/items_test.go": "7f223eba3a42afde340decba5c4482d62aa1bff2af5668c1c84903a49be09993",
+    "internal/battle/knockback.go": "faaedcd38db9b7d5a75c156c6606262f2f1c3f7ed3de6ed110617650d4bc0f3f",
+    "internal/battle/knockback_test.go": "7d681420c43928f2db8656e8358d0c950b214e72ea193ae0b81edc1c6d70606d",
+    "internal/battle/loot.go": "b4fdb69f7e2b00a00893eb0279d43aea512dfa5e3d877923d9f51abe9ea75a95",
+    "internal/battle/message.go": "77ebb5f7a2ef3a5c2d0eda6cdf2ce5dbb0dda0600dd2814756b813e506c7d726",
+    "internal/battle/message_test.go": "3dfcecad3f151abce1bac709b9042c643f154730ccd96dd5f1f38794ca72154a",
+    "internal/battle/missile.go": "9a875fbb548e0b29791d068fe7c23565a3804ec3a50332a9842930822bcd9da5",
+    "internal/battle/missile_damage_original_test.go": "45c01fd948e8fb3f1e9b4024fe7bd280cd6b32c8fcc717c20fa8f660727164c5",
+    "internal/battle/missile_stacked_target_test.go": "710a825524331f5be58ab89c3adcd0948b7702f0df6249a6dcb352ae6b3c4384",
+    "internal/battle/missile_test.go": "1e9e9de5738253ab3f14d5cba6e3d73b7ccbac95668e2017793c59c496075157",
+    "internal/battle/monster.go": "26096192faf979decfb0117130f7cc5695b17972cf974d2429916a44c7a53ae2",
+    "internal/battle/monster_counter_test.go": "c64089f5136770b83c655f9443af836244d1f60cdda60a2d25bf082165cf050f",
+    "internal/battle/monster_equipment.go": "39e7b651e841ed66b024ba4e2df2466d30100b840a3efc16cfe954fce2b1cf4b",
+    "internal/battle/monster_equipment_test.go": "79d6769f3c1bfe6118e255ba2e6c651578da16308cf44b86317d929b99a48952",
+    "internal/battle/monster_load_test.go": "592f55329557d3896f75802f5b0a5879488eff74a4222a23e35636e85489f0a4",
+    "internal/battle/monster_portrait_test.go": "fed21e4441fdff7f26faaa282930c6467eb0ada59d37be1b900eb185ae16159d",
+    "internal/battle/monster_ranged.go": "2b5d219aebddf461d8bdd57e5a8aacec1182168a37ae2aa0a1f29fb7101d82d7",
+    "internal/battle/monster_ranged_test.go": "7e8a8e8ec259cb4b8978f6d6cb867b353ef236facfbb669bf1e0af2696080f76",
+    "internal/battle/monster_reload_memory.go": "4936ce6672e1259ba2fd1be5c5bc0afcf111bc8fae977ba787c47ed14c0481b2",
+    "internal/battle/monster_reload_memory_test.go": "aa70b59f6b82ad50b697cb9e87c89fb4dfdbbf4c195a3858bcb9275bb3682c58",
+    "internal/battle/monster_test.go": "fa5673a93160ceaa9c52649de598777619471b24dd7442ffdd98e7e22d227e32",
+    "internal/battle/monster_v2_test.go": "a0b3ebaf6e19194d3139918eb5d87207da348e77e2646ab0476f56ec85f9b454",
+    "internal/battle/move_ability_test.go": "abe87b7d5ccffa0ec6173b7cf71668ff324c24b6491315a1b9e2a755dd43c185",
+    "internal/battle/original_alignment_test.go": "bdaa04b2cbc217653275d8fb3593823c636ceba45f1791cf80a68f44e6d66c6f",
+    "internal/battle/overcap_test.go": "96204899cf304cc0db6f24d5e4218b0fce90491958ec7e40b8319c13f5343073",
+    "internal/battle/planning.go": "6d9ee33ab7518656fd2fac64e490232cfda5b3ae992029daab5bcf4de42ce352",
+    "internal/battle/planning_inspection_test.go": "5d67eab40e46460a5dad71b97e4a7b8b26f3b0cd245e0160014a3b1d94029a8f",
+    "internal/battle/planning_test.go": "749700e12fd9d289e3c36ef6486ec409bda8517d5966726113c7bf78d455f9e4",
+    "internal/battle/quest_item.go": "a3085bc6518feb585d51faac12fd071adc1fb889fc4b79d812caf15037908773",
+    "internal/battle/quest_item_test.go": "6d74ecc19e595a7022989dc323e717a498642d479bb42bc800756a6a94767703",
+    "internal/battle/ranged_weapon_test.go": "eb890cb55d30ee76c6699f293dbcd6dbdc14591c32815afd1063f028ad95096f",
+    "internal/battle/result.go": "8e562223f79dcfba4ff6e32a02998732e19d8cb9c15aad0425f18813472f8449",
+    "internal/battle/result_test.go": "1f386a17db16c48dcaa8fd924e636fb2fa5edac2c9f6950337942f703d1f58d5",
+    "internal/battle/retreat_test.go": "f2f2cc1f73b8c2014a0786d4a5e0668687ae18e9d6e4dea95e891f6951a52417",
+    "internal/battle/return_scratch.go": "9f1201f51b089948813aa8de9f289640dc9afb0b662a725db11776e403b93c18",
+    "internal/battle/return_scratch_test.go": "dfcd53c0e61bcbf3bd85e1bfa0f6dcbbbdfd34d35cbf73ff6c91e2eda8f0365c",
+    "internal/battle/rings.go": "dc0d412c99b415ab81362c3e7af36b7072230ddfa7ff0940b2f8a507e9fa16bc",
+    "internal/battle/rings_test.go": "08d764254c7bcfda510b18ac269007c04cad7d688c79c3c262210b33d61dae02",
+    "internal/battle/round.go": "e51f6fa01ba85339d11902e8915a98f46037d83b3e1fec1771c1b1807448407f",
+    "internal/battle/round_test.go": "e1262a811737fd9e7ef90519b0e77aedeb78f8ea8be21304b5377581218d9238",
+    "internal/battle/scene_verification_disabled.go": "00525b627a68975fdb3b1fdab6e0457bf27c20790ba5cc09e3a8a5e70b9b17e2",
+    "internal/battle/scene_verification_enabled.go": "d61ea620948801bd9a3ed2f1a8241c7f6e868f75aa4b0dcef44c74be8e01a41e",
+    "internal/battle/scene_verification_test.go": "12b517765977b9ef26d8c855bf2c7e63be4eb55bbc0aea7cb4c77dfb079d10d0",
+    "internal/battle/scenes.go": "762d5834a84348f8cd3888f797ccc0df4b899e034f946fcf56074815c28e7c0c",
+    "internal/battle/sight.go": "e0a4ccf51e2864dfed36b4403e9deb0346c9b283e24193abca8c4364990d2b24",
+    "internal/battle/sight_test.go": "e4bfe5785a0424090fbaf15de8780fa8c5e1e022393ab2b85280fb609a0bcc43",
+    "internal/battle/spell.go": "6b2004e911caa342670ccb725f49bfb9d78b1c2628ec2d08edea9f0a4af08cbb",
+    "internal/battle/spell_lifecycle_test.go": "60b8430f2f184551f7229dde57bebf18b3af3faf5a075189287e38dacc1f98ed",
+    "internal/battle/spell_reactions_test.go": "f4095d854abdd1ed3e567c2d07cc2ac8531463603b0d26a479f7dd900cd7472a",
+    "internal/battle/spell_test.go": "ed24846d0a91291ae7be9c9bf5449f83c66f5ce29bd52fa0b97d8089c1d192ae",
+    "internal/battle/spoils.go": "50e70b7b7a339759f2eacdbfca54f5088598b009ca05691983d20936c55d0936",
+    "internal/battle/spoils_test.go": "593112c0a79010fe582fcb64cbbd73b6046cde01e10bfa71ad374d065cdb959e",
+    "internal/battle/state.go": "b7273bc495be508c1600517270656d7a8588cdaa4cb01da0fd5258ddf1d68216",
+    "internal/battle/victory.go": "a8c7982b4501f5f4b9227a6d44472c01c8d15d9698d789aeaa0e50fd4929554f",
+    "internal/battle/victory_test.go": "ebd5430c573306a1f66809553aa3aedf440ffb70da69c513d23210566f07b37d",
+    "internal/battle/weapon_sync_test.go": "20ef12590da8e58f911468a61f5dd1894dbbd3b3244204ee0652a6559b8aa1a1",
+    "internal/bitmapedit/bitmapedit.go": "67b10633195d234a6d298359acaa95bfe4ae95b870e385f61848e7b2743cd92b",
+    "internal/bitmapedit/bitmapedit_test.go": "907a98ec7d2cf4dbe9afb87e0d725a1fa9f803bfb331f263cdea315acee6f0e9",
+    "internal/bitmapedit/original_test.go": "6c34917491dd5dc1eca34aa9364d51299f75f5bb044928144cf82f77e107199a",
+    "internal/book/animation.go": "308b61b4a4fd7d4d73ef15d2059350a578f7fbdfc0d318e4d595623e119bf41b",
+    "internal/book/book.go": "33d29ef9c167f27d70375cfea3d879932bda9d6cf7bd4826c5481c54a016a48a",
+    "internal/book/layout.go": "1c7061f26b306a4b4007c149b46b1fb8923bb025a7d625759ea19ea26a84103c",
+    "internal/book/layout_cjk.go": "bb083604f92814408a4065a3fd03ef308e71b941c4e7167726757c1ace21bb5e",
+    "internal/charcreate/charcreate.go": "e25834ff6f18d1ac12571994acabd5518bb6d829319d7978c6d600c02028e313",
+    "internal/chardata/chardata.go": "740df7a665035a64d47586fd12732070c0c89e934784e8243995526c6af23ab1",
+    "internal/chardata/delete.go": "3d8718f91ae33881916d9907523ee7a14293c2ad904d06a4032a312832a23ae6",
+    "internal/chardata/delete_test.go": "13ddc0be072eac440b1d870a0bcf60b21aa03cb8c3131ba8c900d188b5a42bcb",
+    "internal/chardata/writer.go": "d8b294c97f1f94d00b5389ec49e8d2ebe4502f1ea86223c95da8971ab54ec081",
+    "internal/chardata/writer_test.go": "e5d2d5a74e9ac49ea546be7dee6ca9ad098fe1ae60b036dfdd9c774c36beb89a",
+    "internal/ending/ending.go": "b6b989d82796fc6ca23f061fd9d50bd78aed5cfb2f1a818f0b12f7df513aaa83",
+    "internal/ending/ending_test.go": "b18df2f10f6217f3c93223282258f482cc35e68ae63abf6c8d1812fa463f0a60",
+    "internal/flow/creation_regression_test.go": "a9958f73c2ba99652a83dce401e56211ca12f70cc24d566547976d9f02bb9de1",
+    "internal/flow/flow.go": "0c6a294b67e100169ec64fa92c5751de485d32817cbf9664748f2fe38ff5fb9a",
+    "internal/flow/flow_test.go": "1235fa4e62c7b3d106e101ae78e25ae19b3fc39909af020141488216186dcfc3",
+    "internal/font/alternative.go": "dbf1722377df0916d8f898f06b40827b0470f3e5a8c4a58a35b8ca7972c790df",
+    "internal/font/alternative_test.go": "4914303d2e972cc2a7597a5dab3083e035554b9c06019d59ca05adf4adf10142",
+    "internal/font/font.go": "4894a0cc42317b54737c689e3b387c4511e69e9550a6d1ff3d28fa9ed250672d",
+    "internal/font/latin_typeface.go": "5b00834be4001abbf806332fab2e45e995cf45615053c0e94195c12b7367788c",
+    "internal/font/presentation.go": "960ddc9ff0d48e7e59ae9b2cfd2480bceec2ee555365d6c686d53e64fbf91937",
+    "internal/font/presentation_test.go": "0e292a15a4322250ccff4d8efa91d38d8fb9974c2905976ce142d251d686b4d2",
+    "internal/font/text_percent.go": "2c5d70d0c174eb861ea3de5de72f7b9d8073b73b23f5e5922cb5506924cd779e",
+    "internal/hdart/equipment.go": "ba48d72af9504ed7e50ffb562a34c3b16d06c1dfc7859482505b4bbfc76a1577",
+    "internal/i18n/i18n.go": "df19dd70382ba350056227008ea58ed226e08dd6337c766a8f0d859ad9f78eb9",
+    "internal/i18n/i18n_test.go": "fc368b84c304217f78cd5e70acdbfc6313a61bd5b87680d76c5b95ccb3f6975b",
+    "internal/i18n/interface.go": "786cc7a3959ff0a1249647658272ba719110c5ee475e427f2b1979083a6e9175",
+    "internal/i18n/interface_test.go": "0eb2439103205d394b3e882b43c3e74d5fc0f95ae2f69b8f76f0b3c7e2de0a53",
+    "internal/i18n/paragraphs.go": "e8d6db1ec62962f15c024f381b13a4b96bdb4a8e84702596683b7341e4b29dfc",
+    "internal/i18n/paragraphs_test.go": "8002d2883e51ead9ad22ef5e6631fff690c38578543c03e9043b5cc71e4055c2",
+    "internal/input/input.go": "a094a4e3dbe7887a35de4247e429e9fe0cc86ec2bf5702e49899003906ec6112",
+    "internal/input/input_test.go": "2ad993406af2638d045e39ccf55c76e7a164d5757e726f3926109d393b428aea",
+    "internal/input/movement.go": "b59416c7e5c21e97a4661bbdd339c049d150db783d4596d0be96a758e315e203",
+    "internal/input/movement_test.go": "312f8e807a77b3df8639cc619d137dad4841009853391c28b01c4196b85fd05d",
+    "internal/layers/layers_test.go": "683cbdbff014c5a08993e912088e61b00b5aa25ec5cd7095616ce60bcbfeeb9d",
+    "internal/magic/magic.go": "1b3e37ca2f6aaa070397ac0b0ab7b063f95c631137021cf635c04ac6cf1b64b2",
+    "internal/magic/magic_test.go": "18ad996a93913a1fe898bae2f2c9146cbe5753261e52148e92e5cca322e9fb85",
+    "internal/magic/word.go": "5fc5a32d15e4de0529680f6bee08cbc0bd92023c6df7dea61735c5df24579726",
+    "internal/magic/word_test.go": "7b48f8100fc43053de67a4f6a216f973362a99b251e22770fd5915ccfc1fe4da",
+    "internal/oracle/ammunition_test.go": "edcbfdaf9f3d143c5974c8aca2440a45f878063052c2157cbf03ffcd664310e6",
+    "internal/oracle/armour_reduction_test.go": "b12fe9060309e7c6e7091855b47c5fe44b11c5a628ab565207cc45f86b5524b3",
+    "internal/oracle/battle_exit_test.go": "3f84b126e8230f66ae04203e19003109eab460a602d1681d14302ea24d65a049",
+    "internal/oracle/battle_panel_test.go": "508b9209198f5b96c504bc90c194daad15eb1261b4a8e1d742480d325ab720a8",
+    "internal/oracle/battle_test.go": "7a4302682e29afd65e30ab4b92348c78ff18fd946ae34348444c5bbb3c67cb2a",
+    "internal/oracle/belt_ward_abbey_test.go": "c774d9753676b0fa1ca943cebfe158a34d2378ec3df30a0d7d336df21478d33d",
+    "internal/oracle/boot_test.go": "29146aeda3537f18f3e8c67fa268815beb71f840a0d6b2ef61d2e4b0f56d2efb",
+    "internal/oracle/command_panel_test.go": "452d01531619833ce9a452a2e684d77a6ae70eeb95e077ee45782122125a1567",
+    "internal/oracle/counter_scan_test.go": "99921de7ad1b429647b523103b44980df0999aeceefcd26c3b606d83b84e3c8c",
+    "internal/oracle/doc.go": "f71c15d5a6a1342af288e1fafc517caff21b67561e46584850e34b44c91b10ee",
+    "internal/oracle/drive_test.go": "0c1d836eaeca5aa442938377d7f568d3b4badab8a8eb87dc9b0e3795e5b8685b",
+    "internal/oracle/durability_test.go": "625d108ae2af9da9ab5909c401dbc6d61594fcaa46055ccaf40fed8b64cd4e3e",
+    "internal/oracle/equipment_panel_test.go": "a866d4f407232c87ea526ba72e8eb8cd8ff97d531d9861e42362299ab4393e4b",
+    "internal/oracle/equipment_pointer_test.go": "9d8eb8cfadf0fb657c4c8f99c4c6cd2f383e629a39e70e9258ac345be21ef0ad",
+    "internal/oracle/field_generation_test.go": "d7adb66e0fcb982c0d881f8800b17882a2f73261d219be5cc6176a7414bcff90",
+    "internal/oracle/greet_test.go": "14c8d683d7676ca29a47a3dcb71bed955a42e7b11e5fb1bf1b06707bdd8e033c",
+    "internal/oracle/hook_test.go": "509cdc381d9ac67fcabe28f9736193627bfc586a2fe4d6feaaa2c33196ed888c",
+    "internal/oracle/item_bonus_test.go": "47e4c2916476e2275f5016d651c06ec8a5359819b9de9d3801bd440f62633d24",
+    "internal/oracle/map_test.go": "4ac356bf8cb0d868f8f6dbd23d4f499e6e3a1b3fe2c128099d99dcef84f62d4e",
+    "internal/oracle/monster_ranged_init_test.go": "ddff8bc0eece1af80f70292a60fc56e90bcb0a5fe5eb5206813dea0594da4a47",
+    "internal/oracle/monster_unarmed_probe_test.go": "cf5396fe6f6ecf805204a763815c95d86b6872fb473a1b0e5aaa09b6d23d8eb6",
+    "internal/oracle/player_gaps_test.go": "81fcdf5ced48e69c44f9bf07feadb8e5d02b9787b9c69c46c6147a24c8dcb30e",
+    "internal/oracle/quest_chain_test.go": "6aadf7f43f51d963c3ba0e3d5100f80b308bf49429721013f3be8dbbcf0e8eda",
+    "internal/oracle/quest_item_test.go": "feed0e2daa59b132f861715ac49bbe066c093ad2c5095a492df63b4fab6acb3e",
+    "internal/oracle/rand_test.go": "73e56274b5f1264ba48dd7dd19a0c9c85e309d1f155c756605e477ed56e93951",
+    "internal/oracle/ring_search_test.go": "4834e9eb82c93cc7bdf77327f746c363eeaec5c09acbd542d81cf210b2bd36bc",
+    "internal/oracle/terrain.go": "37783f94a480256244bc55d866ee6ee4149c132b01d4bd05dfdb6a908b003c84",
+    "internal/oracle/terrain_test.go": "5966a6f996917dfc300406bb87fe7e10ebf521f9d308734a9df602dd098f7fa4",
+    "internal/oracle/weather_phase_test.go": "ceb78bc8fb5c10ec0d860bd5191c3be631ed0d5a2ec4a068caac3b25b5cf4419",
+    "internal/oracle/zz_dump_test.go": "dfa6975084b1b81e7e32e235f13012a154127d665d54f81d4428f323be5d124b",
+    "internal/portrait/layout.go": "dcae1c3939cd70c9688aba08f5e878714194f2d1c2d6507b3164cd8230508e8e",
+    "internal/portrait/portrait.go": "732917d3917d2325c2058773f7d8c8bd4901db97af7da325e28a11d7fca620d0",
+    "internal/portrait/portrait_test.go": "03c8e3dca4d935e34d66a937b95a3fcafa8e5aa63f7bbc2441b006a49c357b32",
+    "internal/rng/rng.go": "166467cb268924581ab00f181cbdefa40c8f66084764c5328a0a94bf9846b7c6",
+    "internal/roster/delete.go": "fe1a74171c6bdfa3d3db1d78300eeddaaaca135f4fbee6d4737143baf750c8b4",
+    "internal/roster/delete_test.go": "bf9678c1327f7da87c97270040ac0f6acfcce21db65979e0c1b169514ee4f47c",
+    "internal/roster/roster.go": "a143f13efa0de2e5761a3bd87ba90b6de7b726c8d0d32606b338cd6f004431c4",
+    "internal/save/characters.go": "7e3ca10531f11219f3c1fe526d0ae9a68560bf7144325c93e5a29af632441db7",
+    "internal/save/characters_test.go": "4286d0d761063d52e95a9546f366e482872d1f8523eda2c476dd0f3ac8fe9696",
+    "internal/save/complete.go": "3e09684270d293b4521a150b591d20b163c293064734080782989ed27f1c3b0d",
+    "internal/save/complete_test.go": "ad92c6d41bc64ca5893a8e2014ecf983e251fbecb7e55d8a9e373d105a4fe7b9",
+    "internal/save/save.go": "0f7c9170ceee591b480db57969f6df4d0c9234140ee0f1f516a9260c502fdf16",
+    "internal/save/save_test.go": "fea838a2c217b278515f836376d89f08037c12f1d1d1e41482a8b021db672b53",
+    "internal/save/settings_regression_test.go": "052eb83206cecc72917c2c8750cd1c3d07b150e5c92761ef6b841108253c56ba",
+    "internal/screen/screen.go": "1f9a68e58e798c07567b2edb549168dea7caafab8a19ea3e58521b92bef62f20",
+    "internal/title/title.go": "59c66025a806f63a22f1d582458239be9d530f74501528283c5339a93e9e9395",
+    "internal/title/title_test.go": "6cdbf2bf724486cb3ed338188f2205e956f3ced23fb2a1aa607ecd0118fd9c83",
+    "internal/town/arena.go": "4291ad56ed6e5f1a3f7840ee13e9003e0d62ca5bccb8d6fb320a912fb914ee08",
+    "internal/town/arena_material.go": "47fa8d0ffa96f497bc6393f2ceb3d0711e67dd9086ea625bfc2df489a0e19a7c",
+    "internal/town/arena_material_test.go": "7abd76d2ae10f39b7e08a1fd00f212e0626e2caa019cfa7e243ac1dca46c5725",
+    "internal/town/arena_test.go": "9e9f8c064d62fb1aca6f29f5da3f467e1b629e4a7e3f3f6386cba67245effda8",
+    "internal/town/assistance.go": "5ea7cf7561e72d884e913b04de5b33670072ee88c910b470c8431a850ee257c5",
+    "internal/town/assistance_test.go": "109931acc5d2a74052004433c18c056b7acc2cf9a6a082111aafbdcbf1eab2fd",
+    "internal/town/buildings.go": "f593af1ecf5d45c64a3ccf51a74ecd50ee9bfdc64fb108725d6e960ca6f9581b",
+    "internal/town/enter.go": "9cbea9b45893d1efae0f742e957694fc0fe6ff37b392faebcd76b416f1af2ead",
+    "internal/town/fitting_record_test.go": "99df0021df3151015540cb4471e8894efa124388bf4cb72a716eff7730859e99",
+    "internal/town/forge.go": "fdf0873fdb05288d6a399f5c8c6a4878f37f129785fcb8663c370fd062bc7693",
+    "internal/town/forge_flow.go": "b1d88d49365bcd0ed5c69d8cfaa5f5ef4734706b79f2cda69d2152c07b4cd21c",
+    "internal/town/forge_flow_test.go": "22f1cd10428e3a944f7bb658af9ddc46000726ed2c9bbea5392c8a26366b2a6e",
+    "internal/town/forge_test.go": "8c6b6770c21c3a9ebc2999ee2d6eac348aea66c36cb873725b6631142d3e3bbe",
+    "internal/town/goodbye_all_test.go": "4ae4650d4aac606aad37d7f14b5f0413419a799bc953d1259a78927014e6b381",
+    "internal/town/goodbye_test.go": "a104125057dea2c2889f30abc58ef2bade6a83d4fa78eefe7a2022453c3753a4",
+    "internal/town/greet.go": "7e51bb0b1ccdc5df3372ec5a8e67b94c1f03fc5a2b96190f897212fb871417f2",
+    "internal/town/greet_test.go": "457d9a74ddbe850a4dfe08dca64c4df1d571ab0292972338a3f69b8e0ba244b6",
+    "internal/town/heal_regression_test.go": "8ebff55589c348b8d0db6bfe66f8a3e795d7a10c485e2d843a02c79aa714a3c9",
+    "internal/town/healing.go": "410e927607d5c8dfff953a9eff9db440dc545b2c266bd8326e928d974881042e",
+    "internal/town/healing_test.go": "16f9882d50ff47a60d5b9caf6c84539cd82470a110e7837c49fa37830a71aeeb",
+    "internal/town/i18n.go": "306d22daa8d6bf612622f1c94f4e9f0f626bf83cf3c9d4a4123af79564fd52c2",
+    "internal/town/inn.go": "d657172e18b44f3d33160d583ca58bc6876f8d78b0da4409770c54a792d54d15",
+    "internal/town/inn_test.go": "719c8f9d95ffbc1423c16d280b0e7e970422e7e8b0a667cdf73a242ac3f41801",
+    "internal/town/interior.go": "2032a14690483607bf9d9f281831668e8add0d9c456ee98b9b500fe094f1a46f",
+    "internal/town/inventory.go": "68dcae3ad463f77be21435e0e705977e4105e4fb969624d1d7de504bba89e2fa",
+    "internal/town/inventory_holes_test.go": "2b39baa49dfa82f3ed07e8e70d03a31287837fe0aa9c9d9203e997cf42b7b4d6",
+    "internal/town/inventory_regression_test.go": "1b229d15b8a9add97f6c1018885ffbd477db8b70aab28c1de6e784e5c2d34788",
+    "internal/town/itempage.go": "e17ebaac27f173b261df7b1e8f1ec32cb96023fde42b221e340542a730fcb5a2",
+    "internal/town/itempage_test.go": "31074b06c836046dfcbe30cb7759f959a4558e708e1abfe95c3d83c6543de5eb",
+    "internal/town/keys.go": "41e0bf3b5919b445d920e78dbaef239955257bf036b8711df4d7cb2603f276ab",
+    "internal/town/layout.go": "a88c7db101521c71c7acb2a9960097d84de9ce3ffcd145d35ecd9b879da569f3",
+    "internal/town/marker.go": "7f649c431fb2bb62a0b3090e19186ce25614b3add684d8f086cb412488bbe558",
+    "internal/town/marker_test.go": "f692f012301c8924df9844ce354a9fbf0e53196bfb690e37338d2e373c2a69a7",
+    "internal/town/member_snapshot.go": "025e7b842deeb08b5f363ba7f97217ed52180aa520ba4f4a79bb7d1783bc43b1",
+    "internal/town/mouth.go": "acfce9a5365955b08344dfc2c8c43f73e3fbf1a856e9b8d6b235b7c57a1fbedc",
+    "internal/town/outdoor.go": "896058b46fa98880812d85c528e0a2f965066f8d12690138b3e6b6e4772a7ef3",
+    "internal/town/outdoor_test.go": "7a692de13844f901c44d68e1a94e9401dce8a34ded16a2c9196c0f8f7824164f",
+    "internal/town/portrait.go": "5d8cb964af8e793232b6c0e652b677352e4e8a4f0cfcef6216dc9f6c766b8341",
+    "internal/town/portrait_test.go": "ca32b171291c3759c0134d3f3811d0de8c1031782c0aecd9f53839de60f72b36",
+    "internal/town/presentation_locale.go": "4b8962ab4abcac6c3ece2906a63bc381079de65645f0d76cb6a0f9ec92ec2b78",
+    "internal/town/presentation_locale_test.go": "6a236d9f4ce4835c02e93978cb65901800bec8dca2f30eac565fdad28e5fac88",
+    "internal/town/quest.go": "ed0e766a58ae2c97ee1cdb92c9257495d3caa9b8a3e7a4b65af86871b480e2a1",
+    "internal/town/quest_offer.go": "f5ea1554a36bdd454191b1aae346c890eea83a81ae75ac9c493e06dd94cddec3",
+    "internal/town/quest_offer_test.go": "a2d4733c6b307934cfd844cacc535e6b2370c50526bae119794841d8299a55eb",
+    "internal/town/quest_reward_isolation_test.go": "54fa3a5c76745ca03e9ae420ada6b35a663aa20f820d6fc4069ecf2bf4bacd30",
+    "internal/town/quest_test.go": "b9e72a5381dbbd1c59df289ee8580c8a805a981ab01256a5b432fc99ba2a6699",
+    "internal/town/questlist.go": "acb3dc5b6fab437bd8c5ceffb5d5b8ad5d18035d72b1097c7fce5f4e9cf12274",
+    "internal/town/questlist_test.go": "b39d0eaeb9e7f9c0833a7c7a15b997ec7913ee457d2621f491b860017d23bed1",
+    "internal/town/recruit.go": "bdf2362960479a19c929e851818450cb58f96102b09be15dc79689826c42e14e",
+    "internal/town/recruit_isolation_test.go": "a2541ce559c3083898810d27200650aef957c1d36a27d90a5fa1b4e3bfe59b6a",
+    "internal/town/recruit_test.go": "d7870d7535e524402bc243e825512252ff09ef7a2cfa5dc08d1ad743f55e3a5f",
+    "internal/town/rest.go": "fd3d0face8dffb9e09d95470c29d6c0834907a890e3932cbc2fd7c4e4706f814",
+    "internal/town/rest_test.go": "739028bb3d6ec026f56882966d1d3d65db84df21dc61359ddd6bf1b98b8d5f34",
+    "internal/town/route.go": "0b0211c6df3519fed64155057f009e008c4891c9e0a4c537f66386f5a0e7a90c",
+    "internal/town/scroll.go": "722700b71c0a762657e80f1d60f307ff676bb30cd0f3829359d2b08491d4bbc4",
+    "internal/town/scroll_test.go": "ab50ed86f66d274b055f6aeda9d5f361f6e781e51794614415c01081ddce61ce",
+    "internal/town/sell.go": "b9f5e5552addfa46b47b51a1092e1274a4223e399554e57636f0256a42c5ff2a",
+    "internal/town/sell_test.go": "eadcbf72acf6c81049740b7ba133132139e93d1fce07e66dc74d7ce5eb36a175",
+    "internal/town/session.go": "37dc5aa78649d899eadf84d489a7b9c27fd330a727ccfb9f3e1cb1e39217d762",
+    "internal/town/session_test.go": "847c86cf92e2f895f702dd7670630eb4e8811d3d6c4f538b42c7c93b6261e436",
+    "internal/town/sheet.go": "096beb2af9c53814efd3af581c862658c58d635203f33d48df80f342eefcc312",
+    "internal/town/sheet_outside.go": "91ee36a55718457bbd5f29ad88710081f929436c53d554581d784bfb236db022",
+    "internal/town/sheet_outside_test.go": "23f44117b8056112ce55001926f8325e50330ee2c4cbfb7c51f2b7347e0dc9ef",
+    "internal/town/sheet_return_test.go": "5e93e95c85ee9e4e533c0880ee66ee939e69cf39175bc9dcf3cd941f58e9c1c8",
+    "internal/town/sheet_test.go": "5dd4b6c637c8ef98f08f96dfd238b8ce44d751129eb2f69a40893347df43e177",
+    "internal/town/shop.go": "8814a043fb5ca786bb548b90c3757f283312900461e434bf1b085f074f3c8a44",
+    "internal/town/shop_test.go": "760c3f049cd98f635cf107298af41d2a655a400dc3bc2ba8ea887e907515f699",
+    "internal/town/spelledit.go": "6f6eba4eb075b48d28a6dd5c6b670fb4b13461f96f70515755dc692aa540465e",
+    "internal/town/spelledit_flow.go": "c2a2e541e3b5cf15e987faef01634afdb499926c56c30ec85980dbcae1a101a9",
+    "internal/town/spelledit_keys_test.go": "921f98f06d4b9e469d8e5f250b7352c841c6b214f363e59f6bb2ea1c99392e41",
+    "internal/town/spelledit_menu_test.go": "2404825e544779cde2897749c69c2986369404add7aac56ef60c9d0682f13730",
+    "internal/town/spelledit_name_original_test.go": "a696f256253019bd949d0b07b417c693b71daad08fb9a610c6df5ec5855f3dbb",
+    "internal/town/spelledit_page.go": "71e4f58bf3de625883bbcaccc326a7090d48723205096d5f0745d544e28a0dd3",
+    "internal/town/spelledit_test.go": "7f38d5e9b3eeace054fccc6b4bfa0fd139a2540fb528fc552a431bc03488d1f6",
+    "internal/town/spelllist.go": "4cbbaf7f9af2996bf3985e116e4c41fa43184337a34b69f377f65b8025e55973",
+    "internal/town/start_leader_test.go": "66b3796f87c200ee1b8e8b091b6c32dedc329b5a9fd440d531b94231d865c19d",
+    "internal/town/stay_transaction_test.go": "c7306975c89c9ad48e1e14ea55036f0bc56bf5016aaf71ded708440895fc2f2a",
+    "internal/town/text.go": "5354a120fbc3d4331a0a4dc13950dca1ac2c11a7a2bf5be208602362fefe96bd",
+    "internal/town/text_test.go": "3687456aa6d44f7dd30fd6f9baa013a337d6fabb586c3de89636bdb077f93b04",
+    "internal/town/topics.go": "b7ac43fd31adec84d52fc724b0f5a5986772449a7e1299db6762a308e1001828",
+    "internal/town/topics_test.go": "c6d18692900e0f291006dd34276db8cd69cdb6f2babfa387bd727cd73eb9b82b",
+    "internal/town/train.go": "68a4a3f860a030c237848e0d69cd98f0cc778f57dacb563d14e686c76d06bd46",
+    "internal/town/train_test.go": "35c7bf8cae3f085a3a58d300a2f7b28b84882ceaac6d3a30637f5d7e989a4be7",
+    "internal/town/uitext.go": "439e3dd562716fd87b8a7545f3cdea00a35423d9e1d87b36e82d195896d68651",
+    "internal/town/uitext_blank_test.go": "e05e9597dd50bde18139a5138def487ecb9f4cba2f65c0fac4386517bbccb775",
+    "internal/ui/battle.go": "8ff6412fd9aa14898136bd7855135a809595f6d745093975330ff3ad0941c581",
+    "internal/ui/battle_body.go": "064fdfaa3d38c16359996e631bc8ffd10416679a0ae5fea0fffb692a15a4f625",
+    "internal/ui/battle_body_test.go": "bca5f49a9f8c02599f42788b2801ffb39a7a7694b3bc76ea772de9bc380954c1",
+    "internal/ui/battle_cjk.go": "be32dd562e2adaba5233c28dadbfa2441ffd1285430b3869f055d87bcfe328ca",
+    "internal/ui/battle_commands.go": "125b9512b50748031d2bf8d64f135d24081f8fb8d2f45a52c7281f7429f56874",
+    "internal/ui/battle_marker_test.go": "f35dac541c06ad9b89bcb0354b1e1f7073d09bef55fd7bfe685faf58361e429c",
+    "internal/ui/battle_message_cjk_test.go": "98d1dc50b3a3a3aa8d2d5a1a16efc9f0e4ad06602d0df5fa527060311cd644d1",
+    "internal/ui/battle_sheet.go": "7c23802a65891dd1d0cac1a5c9a7b5434a7a33fab62ecc194effe34a7ce469f7",
+    "internal/ui/battle_sheet_test.go": "bfbaa71c8d358672a7ec93368e9a36897bfa3215e2c0e1d514b72fa5163dfbad",
+    "internal/ui/battletiles.go": "0603e06c856398c96c5f9849e379ab24823cbf0b623e32aca8dde7856a26f358",
+    "internal/ui/bitmap_editor.go": "91b117e2d9a7a004e6c97f4da35c7a06686c58713d667560c14da6dfce409da5",
+    "internal/ui/confirmation_cjk_test.go": "efe1f361a745a1cc2d753a6622e676f660542fba9e88c9792f1f1996f2a4ca8c",
+    "internal/ui/custom_bitmap.go": "03981dab48277d888d4fe27d171a58a1fbaf42092e3d3fc7b444b77d3db66f10",
+    "internal/ui/delete.go": "38c3c9c8511fd97d73efff2ab88dd4718c149f07fdbe1bb816006cffca559fd2",
+    "internal/ui/display_name.go": "6578291be750111ff32fd8f96c8ab5b83510f683867e25a9925dc95768a0fac1",
+    "internal/ui/display_name_test.go": "946d6be14198fa2fffabbf80a4bae4c810e8ca8a406897258f13d6113298476d",
+    "internal/ui/display_settings.go": "b25c67b69e691e174e816b729191b5620a5521d440a86871367e29a446f58988",
+    "internal/ui/display_settings_test.go": "a9337783502b332dafc9915bae78a0c8d004f3623ccbaae7353df4a5f3e75b8d",
+    "internal/ui/ending.go": "22aca4ced7fcf789bb04b38b79bba70dfb1338a85c4092570c24e6f77d9b71fb",
+    "internal/ui/ending_cjk_test.go": "aa190b6a83619f555ed7933df86a34152344adcea7afc2f851d79c0776aa9d62",
+    "internal/ui/english_sheet_test.go": "1f7117ef05c1360ecea6b320b4eb99108fe3f56cae25dec048edfb5f694d24cf",
+    "internal/ui/harbor.go": "aa89e89d669ac94e80d35fb37d37c62e8c8a0c5753a7e7cf9a516e40c2118ec6",
+    "internal/ui/hd.go": "18af91d3785d75ca8e17e093c83d491126e5f5403c01292f391ff5f9846a191a",
+    "internal/ui/hd_actions.go": "4f62ce5b3f2d1634bde194939ecd3040c335961fb24c99d39c159e7a8ca8dee1",
+    "internal/ui/hd_actions_test.go": "d1fce420a293d2e114e55e5aeca33eaa350661ca7b046246953077f1d72717e2",
+    "internal/ui/hd_battle_field.go": "1b2133d10bcddbce6b3a75706b2dcf89f2b88887ad501bdee214c0200cd43ce6",
+    "internal/ui/hd_battle_sources.go": "49eeadac8afa35c08316f0965b710c40fcfd5cc42699b1d74b4fd15abf341632",
+    "internal/ui/hd_cache.go": "0ad8aae58dee120cd6e1f3723b66cd1b4d928c5f54b673ce22d00dbb10fe7d9c",
+    "internal/ui/hd_cache_test.go": "6b1d19e28bcfed97e56144dd7f059f6d7cf28a4cc98de6cb7d5421e3c8c72bcf",
+    "internal/ui/hd_ending.go": "a52b64bd5c0ab7df5c113785e1d4d09a08ba1fa43bbb3fc2cfbd6c7afd7a3ea4",
+    "internal/ui/hd_equipment.go": "52dd1da5bf9b5214185d119922917598131a367d4e03b64cffdc9d6cfe6100c4",
+    "internal/ui/hd_equipment_test.go": "d767777c3868de90d5ccb4f5b316e92f1d549e428c299eca533a836bc31bbda0",
+    "internal/ui/hd_interface.go": "65d4db5e36ac36279d5ebe0af54470d701c9f93a296074647b6a7529fbcb222d",
+    "internal/ui/hd_label_size_test.go": "8a518630cf8c3721b7297b74ab2a6e8aee15ef5be307f6912e30a061c7cee94d",
+    "internal/ui/hd_monsters.go": "d9ec586325abe608005616c45933ba541d66560fe2fe34ed058bd5b7ff2f6818",
+    "internal/ui/hd_monsters_test.go": "c692c613e1472f3e182d8f1fbafbc91d28e39f8136f317cc2280c7a81a047b5b",
+    "internal/ui/hd_motion.go": "c7771f56771df32a0d71c3e632361c2a0e1080d6769412d8fa6403683e622b66",
+    "internal/ui/hd_npc_mounts.go": "b56081cd142e39c3508012cafe1297602154f2b2b9874197f4d767f67fb63796",
+    "internal/ui/hd_npc_mounts_test.go": "8cceb4ad23b6ddd4a2300fb68b5a93e1bc07d23f1f37025d6dc31a28ec0e106d",
+    "internal/ui/hd_pages.go": "76758dae0adcbfa59d299f42a8c621d515d7f47aa1724fc81b05f041dce92e48",
+    "internal/ui/hd_sampling.go": "bb7aaf20ce01c506cea573338d8da6cab568d3981a3f31a84dfb334cae5efd2e",
+    "internal/ui/hd_sampling_test.go": "2ad7e9a0fafaffe347fb9ab55a31043537cd7012794d7b76ff85cb62c3205cd1",
+    "internal/ui/hd_scene_events.go": "edfc9fe5134069ec3007bb9c5f72e76552704457ebebc27a48ec95396bcd8bd8",
+    "internal/ui/hd_templates.go": "f160dcee6f920c44464d5dbb10940a2b7402975d6fa008eeffc6799bf4e0a3c1",
+    "internal/ui/hd_templates_test.go": "8e339a5f75e88dfd22e0765a2fb750ffe86589e44692ee9c61ce13c31a96aa5d",
+    "internal/ui/hd_title_cards.go": "27c4fcee9f60a436a558833c071fc895c3cde1717c5acfc457e06076a718bb07",
+    "internal/ui/hd_title_matte.go": "5713544d20fda4bfafbb328fd095e01a7c595c5847ca6a3bcbaf109aa7d72643",
+    "internal/ui/hd_town_crests.go": "d9163deea5502e00d704a987587894346d1687f7c7834ad62f0accc8ce903004",
+    "internal/ui/hd_town_crests_test.go": "cc521ef8bc0955f24c1675434a608e2d5a100ab0d2b1ffcddc4ac856b45ed123",
+    "internal/ui/hd_town_facades.go": "1e3b79bf3e3f8ce0c0274c44da3eb00b797cd43ab4d81c4309e9ed0ec720dad5",
+    "internal/ui/hd_town_facades_test.go": "240509452eb30876a00f2a91306b2f671b8efe5c6e5c69334ea03cac61a93248",
+    "internal/ui/hd_town_maps.go": "94a2aec9e187f04ad840bf2d49a069f3182a16e29d4a45af90611345544b8087",
+    "internal/ui/hd_town_maps_test.go": "7f6df96069ae0ac32e65b08226ac4ea70289a16d03e33e5abe9197868627df94",
+    "internal/ui/idle_party_test.go": "508d7dfbbb7c7e496b8f75f8c43ac3a9a1d0c8fba4d74c7c552713888473cf2c",
+    "internal/ui/item_icons.go": "65efabb32c58d4569cd4dfe8f4d26a45d418b9be882ffc672f9c72a5d736833c",
+    "internal/ui/item_icons_test.go": "dd0a9924edfa328dc89b6c4312718c606324ca2e5ace58e80749cfa7815ddc1e",
+    "internal/ui/itempage.go": "80a12d335dd1c4ae11e6413fb09c6b923e60aa4400b58d4e0741e9f96c3075a7",
+    "internal/ui/itempage_cjk.go": "c80ad13a8307d1b040bea49e167547c374949bab8283ac13aa2e3690cb6f2e01",
+    "internal/ui/itempage_edge.go": "e8cb033bb715cf82d7814441452435db34260bc943bd03552f4ad265aaf9b07d",
+    "internal/ui/itempage_test.go": "bf8731cfd51292dedf7a171b2aa07a92b98fc78a1440c6a0e5e98aafec91cf0b",
+    "internal/ui/menu.go": "83c2697f88d6792d5091b6d755094c86db960e489069117eb3891e1d65e31357",
+    "internal/ui/monster_geometry.go": "e8a0f80c76e227820a4c0b95af976702b87d7d530b538a044b119366f1ea6af3",
+    "internal/ui/newcharacter.go": "f167b813d0e6615a60e1bc16232d642f075cb4142e8b7fbfd395f866def7806f",
+    "internal/ui/newcharacter_cjk.go": "1792e25fcdec6abecfb5b83e05d446b9e8eb21111b33021f857cc80a7b5f0f2b",
+    "internal/ui/outdoor.go": "77265e460ee192cb1ad26e06020a010e2fe46de737f009ca796a42c86ea8e025",
+    "internal/ui/reading_size.go": "a7729e5eba1f4028bf32a0c286f1f9e55ebc02fe6170935de07f5c428b140738",
+    "internal/ui/reading_size_test.go": "ff413b47dc6e3a4ea9c6d479b33f5c5444768a770c255694851f7a1ed5474996",
+    "internal/ui/roster.go": "bccf50eba08000b5bf15b680eb2c2b498dc896577362edca2a6b8c25c05e4378",
+    "internal/ui/sheet.go": "905e8cdbd820c50b9f1170b831df531216d291c4b7035fde0ce99326cf7abade",
+    "internal/ui/sheet_cjk.go": "4758cca4becd2f10686f8c8bdf1c9cf1e4e3bd7dd1792a0f8a88b85401dfc0f4",
+    "internal/ui/sheet_cjk_test.go": "4b91906fadb41b9375e1f515771a996d479b3eb81d71e62362c3b812f9128c35",
+    "internal/ui/spelledit.go": "f5127968ca42a874eaffce8018c6ae160b8bb4a2322efb31c8a08151074b20a3",
+    "internal/ui/spelledit_cjk.go": "feffa530812d9cc6bf5daef1010b7de9afefb3f757e96ff65f95d8a4c91968ba",
+    "internal/ui/spelledit_cjk_test.go": "9ce017e73a9f5829d7a832006b33e4acc9939950bad59e008473119680ddfd52",
+    "internal/ui/town.go": "1a7cad5473a521201fae9b20f3a0c229a18aea07bf148d986e73dac279b0c9b9",
+    "internal/ui/world.go": "ea00fc6446012c3ff393370c348319dcd2ed6a13e97b837e9d48d95d43c69583",
+    "internal/ui/world_prompt_cjk_test.go": "bc3d58cf54bf5e0105daaaf7ff45fc4ebeaa251e2d2da1ac9176b6eb37968c3b",
+    "internal/world/checkpoint.go": "2991b40ba8d14a487f00fa8e9ce51fd716e4576065f58d4cc062a2dcd456694a",
+    "internal/world/cjk.go": "9fd64f1f799cafb61d8fb0629cd000afeeab1f0223754b3c28b1cb605afc5f95",
+    "internal/world/clock.go": "a41808edda2e42280833d2e23f7aa78462d9a5711b0977a9afd286f5af2ee8dd",
+    "internal/world/clock_test.go": "c8e27e854245ed7cb576c5d5a3c79084d73b4fc5459b6b0415c38df0ecf6a19b",
+    "internal/world/marker.go": "ffc8ad0bbc0fde960d58c5a660d9cd26ad8a4b3e31b6cd5182637fa7ae7c5a44",
+    "internal/world/names.go": "ffa1f6041c05acac032b96464d4c6b685f77288be1fef4815d90a483304adca8",
+    "internal/world/quest_arrival_test.go": "f15f439b4dc253b4446f667a32521ab3a83f319c67cf1d465fc26915b78e24fc",
+    "internal/world/return_cost.go": "985e9b124ad78b84b4de9652b6f7d1149a44e8e66dc7401f47e9d68741bae093",
+    "internal/world/return_cost_test.go": "2110c00450f6312d08e082d97f691fb04f080ac143e97f6c9ae8ce8c6fa02c8d",
+    "internal/world/road.go": "956369ff478f26fa80a5db2e47baaa3e7047a3fa753471c3710df5f5984fe780",
+    "internal/world/road_test.go": "fd7861f5cb2fec1c255ed5299ae413dbd11c78ac1d7ad40e8a6ca8b402c493e2",
+    "internal/world/screen.go": "e4a29c473ee5a84be7717cd07367640520603a6d284fe410391b497211a8ea70",
+    "internal/world/session.go": "0afa138319b8cd30f3e26b1e8b67ec0d316d99096f8e45de6a9269d113e5c960",
+    "internal/world/session_test.go": "5f72aa54906358615144dc880bc98a1606b56a7567bb51c44659b53939554bc0",
+    "internal/world/time_part_test.go": "dc63c220234e6173bdbc235dfa4e68b0555bf98a5f49082f2e6f8da262d0f77e",
+    "internal/world/town_code_test.go": "7b478d8e8cf7537f8abfca8ecb35d434386344fb34e4330291d854ed0cda20e2",
+    "internal/world/travel.go": "1add402c229f0ac5c44dfd324412508d7ab6af9a81cac35a3e83e16f4f42a79e",
+    "internal/world/travel_test.go": "4edf33ca63388e5023719b6c326bfd9fb460a6e878333daae2f44b4378f70d4b",
+    "internal/world/weather.go": "fcbf0ba2bffc06f61f2618abae0ff10e4e3bbbb8ba5c3cb3df04bdf8fc5729d2",
+    "internal/world/weather_animation_test.go": "c35becae4fafca32b9752cd361fbb4cb625f479a186f8b60a474a8cdc38f4f92",
+    "internal/world/world.go": "1b3fecff0b020db2ceca10cc627e7bbc4ad47fd5e6e576cd6600d99c0be03364",
+    "go.mod": "cc34c8b89a45654ece4d044a6c0885a2e253e47a59964f4f05518305ea6a8f2f",
+    "go.sum": "a41876a7ff74fb0563e9c778f91ed08b9c6e92746e0d8bc3ece9adbba4f82e89",
+    "cmd/kol/toolbarfont/OFL.txt": "5df6de36ba2fe26119ac161edbed97c62a9da3c1493f6930b9d9af7f5c93004b",
+    "cmd/kol/toolbarfont/manifest.json": "8df5ebb580c300bbf26ff42c6684334bb08d13c15ffa17b233e62ed386646b0c",
+    "cmd/kol/toolbarfont/source.json": "db5e94ded3a284f3a30afe39d88c139c7a099f1d5a0638732feb645decdda0e9",
+    "cmd/kol/toolbarfont/toolbar.png": "736327f1b03ca30fe34a3d10e56d2494eac0a63be96a7d6d5db8cb53aaa12b1d",
+    "cmd/kol/roundedfont/manifest.json": "3b2c4cd2e219b0389b57fb81ac1f188ff30770d4b3de4f7b712853fd0d6373b0",
+    "cmd/kol/roundedfont/rounded-16.png": "d5b2464d3820be6965c48d1ba0cbe0ce1c3d4a40a3659c20b2cddf63c9eca520",
+    "cmd/kol/roundedfont/rounded-32.png": "bfc0bb30861986826ab40d3cd946c8646131dec309f8f868dc8e765fafda330a",
+    "cmd/kol/roundedfont/source.json": "10ecd23a1e0c045050eef2e7cd415451b3a4ff6caa57790c09cae0b178bede9a",
+    "cmd/kol/englishfont/OFL-atkinsonhyperlegiblenext.txt": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+    "cmd/kol/englishfont/OFL-ibmplexmono.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+    "cmd/kol/englishfont/OFL-sourceserif4.txt": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+    "cmd/kol/englishfont/atkinsonhyperlegiblenext.png": "f11b53730300645df8b383ea688fa3563464c304451b764922bc3b596801b819",
+    "cmd/kol/englishfont/ibmplexmono.png": "dce4df62cbec8bdbc203fd192333ecda3b26077b6c062b592961655a5ea65a37",
+    "cmd/kol/englishfont/manifest.json": "2674363c7ab574ff57ddcb7b8c05a148cba3744323f9c1d84f54517c7bf15b5b",
+    "cmd/kol/englishfont/source.json": "3a704b801d9f93969d39bc854564e99dfd0fbedbb844ba06e3bab5616c746a8b",
+    "cmd/kol/englishfont/sourceserif4.png": "0c542bdf2a4bdf11d657ec249670b6642d894540d15b36e3519d9c507cc87f98"
+  },
+  "seed": 1,
+  "checks": [
+    "實際點開說明、角色輔助、暫停、配樂與設定；核對三組下拉與英文文案",
+    "正常建角、招募與客棧內中英即時往返；輸入隔離、同一段對話像素還原",
+    "雙語字型與80／100／150字級、工具列與快捷鍵、HD／原貌及收合後快捷鍵；保存不變",
+    "正常住宿只扣一次60、新程序無-load重載、實際開人物頁及雙語往返；四項偏好保存",
+    "命令列語言只套用本次啟動；調整字級保留已保存語言，F2 可改回跟隨系統"
+  ],
+  "actions": [
+    {
+      "key": "F10",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "start": "normal-player",
+      "command": [
+        "/work/accept-build/kol",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-text-log",
+        "/work/live-controls/normal-player-text.jsonl",
+        "-lang",
+        "en"
+      ]
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "5",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "a",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "shift+b",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "c",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "shift+d",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "shift+z",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "y",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "shift+x",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "6",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "space",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "less",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-inn.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        745,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-help.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F1",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F3",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F4",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        480,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        650,
+        72
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-character-assists.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        820,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "space",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        820,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        565,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        565,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        660,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Right",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-view-fonts.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "space",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "1",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-1-87.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "chinese-inn.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-1-92.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-inn-restored.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F3",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-2-96.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-rounded-inn.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-2-101.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        218,
+        67
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-current-restored.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F4",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-105.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-size-150.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-112.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-size-80.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F4",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-116.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-size-100.png",
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "english-size-restored.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F11",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-english-inn.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-1-125.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-chinese-inn.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-129.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        306,
+        277
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-chinese-size-150.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-2-133.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        218,
+        109
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-chinese-rounded.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-1-137.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Down",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-english-rounded.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-142.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        306,
+        67
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hd-english-size-80.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F12",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Up",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "hidden-chinese.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F12",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-1-152.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-155.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F11",
+      "game": false,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "less",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "less",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "menu-3-165.png",
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        306,
+        235
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "click": [
+        365,
+        24
+      ],
+      "width": 960,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "greater",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "key": "Return",
+      "game": true,
+      "log": "normal-player.log"
+    },
+    {
+      "screenshot": "saved-character-sheet.png",
+      "log": "normal-player.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "start": "cold-reload",
+      "command": [
+        "/work/accept-build/kol",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-text-log",
+        "/work/live-controls/cold-reload-text.jsonl"
+      ]
+    },
+    {
+      "screenshot": "reloaded-english-hd.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "1",
+      "game": true,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "reloaded-character-sheet.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "F2",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "menu-1-182.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        96,
+        67
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "reloaded-chinese-sheet.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "menu-1-186.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        96,
+        109
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "menu-3-189.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        306,
+        151
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        165,
+        24
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "screenshot": "menu-2-192.png",
+      "log": "cold-reload.log"
+    },
+    {
+      "click": [
+        218,
+        67
+      ],
+      "width": 960,
+      "log": "cold-reload.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "language-override.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "language-override.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "language-override.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "language-override.log"
+    },
+    {
+      "start": "language-override",
+      "command": [
+        "/work/accept-build/kol",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-text-log",
+        "/work/live-controls/language-override-text.jsonl",
+        "-lang",
+        "zh-Hant"
+      ]
+    },
+    {
+      "click": [
+        260,
+        24
+      ],
+      "width": 960,
+      "log": "language-override.log"
+    },
+    {
+      "click": [
+        306,
+        109
+      ],
+      "width": 960,
+      "log": "language-override.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "language-override-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "language-override-reload.log"
+    },
+    {
+      "key": "F10",
+      "game": false,
+      "log": "language-override-reload.log"
+    },
+    {
+      "key": "Escape",
+      "game": false,
+      "log": "language-override-reload.log"
+    },
+    {
+      "start": "language-override-reload",
+      "command": [
+        "/work/accept-build/kol",
+        "-scale",
+        "1",
+        "-seed",
+        "1",
+        "-music",
+        "off",
+        "-log-input",
+        "-text-log",
+        "/work/live-controls/language-override-reload-text.jsonl"
+      ]
+    },
+    {
+      "click": [
+        60,
+        24
+      ],
+      "width": 960,
+      "log": "language-override-reload.log"
+    },
+    {
+      "screenshot": "menu-1-207.png",
+      "log": "language-override-reload.log"
+    },
+    {
+      "click": [
+        96,
+        151
+      ],
+      "width": 960,
+      "log": "language-override-reload.log"
+    }
+  ],
+  "save_sha256": "380e25c470c03e0955bd2310647303f147b34624f37f88ae4454d32e61386616",
+  "screenshots": {
+    "menu-2-101.png": "d1e2d1bd374f53156abea17ff9bfaeffcb5aa65cb2335655d62889b8c063d7a3",
+    "hd-chinese-inn.png": "2f7c01c1189119ae3565da101e9a4ba8068fd9ed82b85126c5bf4aa83d200cd1",
+    "hidden-chinese.png": "80aa9a3686cd4cd37d3e7183014c9cc100128ef45a9c17a527b0915b81e7677c",
+    "menu-2-96.png": "d5caaf399f913de6c34dfb89531fcc5d12abf62bc5af582399adca0c5e6a56f7",
+    "menu-3-142.png": "1c53db2740ba996d980edf7d6097a3741a264b9e39d9a329d8c82a880b18fd9e",
+    "menu-1-207.png": "822e63422cf83570b45a6cb60dc8d71d4cd1fef14b115b39e1c8bd9ce2d0563a",
+    "english-inn-restored.png": "7f9511fa128e91fe1573b8fcc75cf468498da3970b6e0326fdfcb08126ee2565",
+    "menu-1-137.png": "2560b472d374f1d10dfae0b6a8598aed2132c75cced88c1046bc29adeec0e44e",
+    "chinese-inn.png": "1f86933cc6acb0e5713a15798eaae4685ddde001e95ba170299855308ba54553",
+    "menu-3-189.png": "e4625382353ec603fb92f89b4d41066ae93017b4da991f599f2be526fda8838d",
+    "english-size-80.png": "f4e7a7c6699a9309ad4fc129572a307a88709fa2b8235cd88a2df1c9f6c5ccb0",
+    "menu-1-186.png": "73ee2860349508285c2c8d73ea586c01e221572df6992c26e30e38a55b2ff378",
+    "reloaded-chinese-sheet.png": "8e09d217228b3bb875a149b3e6963bc6776d15bd991245e2a3678bc6ece8aa0b",
+    "menu-3-112.png": "71ab866bbc32acc49bba764ace8fc1088b54eb4d47bac22d3309d8b7eba72415",
+    "hd-chinese-rounded.png": "be58bd83a6ab74b4c3ab3081d0bfd182e763044afe1af4bee4153dec3b58a09e",
+    "menu-1-87.png": "2ffee7ea997764039f20e5e0aa366356fb2139387327feacf93c295f2a882b73",
+    "english-rounded-inn.png": "d6dae497d23e5aab88845909a2b184ea507c4f57b352983b9fc8195c296230b8",
+    "menu-2-192.png": "aae280dcc2c4c2845692bbae0add251111d0741e00c4bf76c177e46c9c374eac",
+    "english-view-fonts.png": "5f43925ea016c7ebdad24485d4b9806ace8ef94aba2bab9ee9a8a488f4734d32",
+    "reloaded-character-sheet.png": "0700aca7d1cc5d4be1497aadce4107e0caa07418acbb74b01b48a4b785ff9a55",
+    "hd-english-inn.png": "0de7088ccdc07a953b2bc5e1c0c18bc7033df3210a31f4b4552cec37d96e3f5a",
+    "hd-english-rounded.png": "db0b56dc0c9856c418decca4aaac734c11b05ba139dcb2960127790628159635",
+    "english-current-restored.png": "7f9511fa128e91fe1573b8fcc75cf468498da3970b6e0326fdfcb08126ee2565",
+    "english-help.png": "e8b9006af5db490e1b713d75d8144fbe96e15f5708b3a3150ce44cf20568b3f7",
+    "english-size-150.png": "a1919e3a6a476c5f27bc25d1eeacb1f17a781e861aa0091f7bc8d6116800a99c",
+    "menu-3-105.png": "bb2b9047a0b7fb5342a88a0175113a2982116dcbeae4d05ab1c2c1209852c671",
+    "menu-1-125.png": "3fb1266b6f91fdfe8d4d6f08749db10d6b924607c5ee1863d4285750714e009f",
+    "reloaded-english-hd.png": "ffb0f203f5dcf408c4823044917e574fd565794785234883b8fe66fab3179254",
+    "hd-chinese-size-150.png": "93a954640cd71b10d66c0f90d7e0f17662940e711edd25543fd976998f7bb5a2",
+    "menu-1-182.png": "822e7b1ca9d48bc22f34146f943b2fc6e70cd344442c57387f5a856ef9f3254b",
+    "saved-character-sheet.png": "bae2b8de6b5e815be217a07510db41b5a651053f507be00d630f006d4aacc9b2",
+    "english-size-100.png": "7f9511fa128e91fe1573b8fcc75cf468498da3970b6e0326fdfcb08126ee2565",
+    "menu-3-155.png": "e8f38f240ebd30877b9bf9f4a5ff61407526a537dc781f2e95e79af57930b513",
+    "english-inn.png": "7f9511fa128e91fe1573b8fcc75cf468498da3970b6e0326fdfcb08126ee2565",
+    "menu-3-129.png": "a6bdcc2314a5593d3be22ed199b47eb9d9b4b24932a6565aec86b991763b91fa",
+    "menu-3-116.png": "9ae0e63f1a597a20dd9c717b37081f406965aa09829e51ac64d347618f14f92c",
+    "english-character-assists.png": "e8566a2f66a599e5b794adc71b2e609c88692e1f53c9081359d589beb9b026e4",
+    "menu-1-92.png": "06e0e8b1a5f40a5eadc2066b65f44448f703ec6b02d3ce673e515acbcfd62b53",
+    "menu-2-133.png": "72c1fa6f25e879f5262206db9d57d05b9faaeb9db46c26f229b4debff64c01cf",
+    "hd-english-size-80.png": "e05bf6ded916bd1cc6abac65f09a649971a2581cdd1e05e706a690255c5db5e3",
+    "menu-3-165.png": "fface3b9d1c33e2fe28453eec965f386bd842085a09b6a1d1a60756be4a54e3e",
+    "english-size-restored.png": "7f9511fa128e91fe1573b8fcc75cf468498da3970b6e0326fdfcb08126ee2565",
+    "menu-1-152.png": "38a296f9e3c41d51f9c3826f4ae53d861788949c7b22e0f3f3051e18e1fad08c"
+  },
+  "platform": "Linux Docker/Xvfb",
+  "original_parity_claimed": false,
+  "limitations": [
+    "Windows／macOS真機未驗",
+    "本工具未涵蓋完整任務與全部戰鬥分支"
+  ],
+  "capture": "正式互動程式正常鍵鼠、建角、招募、住宿及重載；沒有場景注入",
+  "rights": "原作衍生遊戲畫面PNG，依2026-10-17公開化決定保存；原作權利未改變"
+}

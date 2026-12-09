@@ -1,0 +1,26 @@
+{
+  "f10": true,
+  "hd1": true,
+  "ega": true,
+  "hd2": true,
+  "alive": true,
+  "label": "v.1.0.7-20261024",
+  "anon_peak": 2885591040,
+  "shmem_peak": 4993024,
+  "anon_peak_by_stage": {
+    "start": 694960128,
+    "f10": 695631872,
+    "hd-1": 2125332480,
+    "ega": 1953357824,
+    "hd-2": 2885591040
+  },
+  "rss_peak_by_process": {
+    "kol.exe": 2912354304,
+    "rundll32.exe": 48054272,
+    "winedevice.exe": 27103232,
+    "Xvfb": 27054080,
+    "explorer.exe": 21741568
+  },
+  "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "cgroup_peak": 3172470784
+}

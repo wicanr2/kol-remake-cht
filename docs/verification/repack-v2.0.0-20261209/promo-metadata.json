@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "schema": "kol-v2-promo/1",
+  "version": "v.2.0.0-20261209",
+  "videos": [
+    {
+      "language": "zh-Hant",
+      "video": "kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4",
+      "sha256": "9ef04169e812e95c8827b9e42d8b55aa1a2dff44463c22a66686d1ce79de7ab8",
+      "seconds": 130.72
+    },
+    {
+      "language": "en",
+      "video": "kol-v.2.0.0-20261209-promo-en-1080p.mp4",
+      "sha256": "20142865f16dcb3aaae905242f4099e99c7a1d5cd172318943c82cf5d5d0c94c",
+      "seconds": 133.4
+    }
+  ],
+  "tool_sha256": "0c355fd2b4c40ebc0bf07038554953b0828be00e6aded18d369f7e8a0b3884b8",
+  "recorder_sha256": "d13d8c78fefb2ed4642063efdf42b8010a97a1f45461f94930fbdcd4f45584d8",
+  "original_parity_claimed": false,
+  "rights": "原作衍生遊戲畫面影片，僅本機保存；配樂為本專案自製 HD 主題曲，權利見 assets/audio/hd/manifest.json"
+}

@@ -1,0 +1,65 @@
+{
+  "version": "v.2.0.0-20261209",
+  "files": [
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip",
+      "bytes": 26927346,
+      "sha256": "28692404de7b81e18c5e8a0b562fa4274e3a059b1063da7af642e82170243ccb",
+      "graphics": "ega",
+      "platform": "windows-amd64",
+      "bundle": "full",
+      "resource_files": 941,
+      "local_only": true
+    },
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage",
+      "bytes": 27752952,
+      "sha256": "4b556b64419651991855916f36868e4510db5f025f46e5c2e74bee78aef8b2ec",
+      "graphics": "ega",
+      "platform": "linux-x86_64",
+      "bundle": "full",
+      "resource_files": 941,
+      "local_only": true
+    },
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip",
+      "bytes": 38354783,
+      "sha256": "18e5ce71bad047fe96332dafbb548b1406acdebbf15aceaaeee78c86f28e4ce1",
+      "graphics": "ega",
+      "platform": "macos-universal",
+      "bundle": "full",
+      "resource_files": 941,
+      "local_only": true
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip",
+      "bytes": 1301032789,
+      "sha256": "c9052ca3bfcdac1660506c07944d4b8aca6d6e31f62c9fc41b04da2d560f9e64",
+      "graphics": "ega-hd",
+      "platform": "windows-amd64",
+      "bundle": "full",
+      "resource_files": 1773,
+      "local_only": true
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage",
+      "bytes": 1278429688,
+      "sha256": "ffd48540b8229bc868a5c2a6c76f68368a2964d34e202976780c6c1084be7694",
+      "graphics": "ega-hd",
+      "platform": "linux-x86_64",
+      "bundle": "full",
+      "resource_files": 1773,
+      "local_only": true
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip",
+      "bytes": 1312523608,
+      "sha256": "57d4c9d01d773bc51ec98afaade736e2b3b8e5021f780d2de362651fcdba64fb",
+      "graphics": "ega-hd",
+      "platform": "macos-universal",
+      "bundle": "full",
+      "resource_files": 1773,
+      "local_only": true
+    }
+  ]
+}
