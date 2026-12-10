@@ -6,27 +6,40 @@
 Ebitengine，執行期只讀經可重現流程抽出的 PNG；正式音訊使用 Ogg Vorbis。標題雷聲已通過人耳驗收與[正常播放驗證](docs/verification/audio/README.md)。
 
 目前提供書本與建角、組隊、城鎮與世界探索、戰鬥、任務、結局及 kol-save-v3 保存。
-本機完整版為 `v.1.0.7-20261024`，Linux、Windows、macOS 各提供純 EGA 與 EGA＋HD，共六包。
+本機完整版為 `v.2.0.0-20261209`，Linux、Windows、macOS 各提供純 EGA 與 EGA＋HD，共六包。
 三平台引擎包與完整版均採按需讀圖及動態釋放；引擎包須自行匯入合法資料。
-本機新版已含[v1.0.6修正、v1.0.7工具列與可選輔助](docs/verification/repack-v1.0.7-20261024.md)，並重新錄製操作影片。
-開發版提供中英即時切換與獨立工具列：F2語言、F3字型、F4字級、F11原貌／HD。
+V2.0 包含[v1.0.6修正、v1.0.7工具列與可選輔助](docs/verification/repack-v1.0.7-20261024.md)及下列新功能，並錄製繁中與英文推廣影片，見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。
+工具列可即時切換：F2語言、F3字型、F4字級、F11原貌／HD。
 下拉選單可用滑鼠或方向鍵與Enter操作，Esc返回，偏好獨立保存。英文沿用原版文字；
 字級提供80至150%，長段落重排，密集原生格線限制到100%。
 沒有手動語言偏好時依系統偵測，F2可改選語言或「跟隨系統」。中文與英文字型分開保存。
-開發版英文與即時控制已完成代表性抽驗，已知限制及校對範圍見[英文支援](docs/spec/044-english-support.md)。
-開發版另加入競技場升階賽材料獎品、六種鐵匠配方，以及原貌／HD兩種主題的物品小圖。
-打造使用角色自己的材料與金錢，成品可裝備並沿既有格式保存；規則與驗證範圍見[競技場與鐵匠](docs/spec/045-arena-smith.md)及[物品小圖](docs/spec/046-item-icons.md)。以上功能尚未納入下載封包。
-既有發行包尚未包含這批英文功能，候選未分享。
+英文與即時控制已完成代表性抽驗，已知限制及校對範圍見[英文支援](docs/spec/044-english-support.md)。
+V2.0 另加入競技場升階賽材料獎品、六種鐵匠配方，以及原貌／HD兩種主題的物品小圖。
+打造使用角色自己的材料與金錢，成品可裝備並沿既有格式保存；規則與驗證範圍見[競技場與鐵匠](docs/spec/045-arena-smith.md)及[物品小圖](docs/spec/046-item-icons.md)。
+公開 v1.0.5 引擎包尚未包含這些功能。
 目前採[受控場景驗收](docs/spec/040-controlled-scene-acceptance.md)：允許鎖血與提高攻擊，
 抵達指定場景後確認中文與畫面。登記場景已通過，結果見[驗收收據](docs/verification/controlled-scenes-20261011.md)。
 本版包含住宅告示、中文目錄、結局排版修正、HD介面與頭像、四首原創室內樂，以及遊戲內F9配樂與F10畫面切換。
 建立隊伍與[商店購買](docs/verification/player-path/town-shop-receipt.json)已有操作收據；七段結局已通過受控展示，
 從新開局正常完成全部任務至結局仍未驗證。13類畫面與操作介面的HD已納入本版，見[完整HD驗收](docs/verification/hd-full-runtime-20261017.md)與[封包驗收](docs/verification/release-v1.0.3-20261017.md)。
 
-## v1.0.7 與 v1.0.6 更新重點
+## 更新重點
 
-v1.0.7 完整版包含以下兩版的修正與新增功能，純 EGA 與 EGA＋HD 均適用。
+V2.0 完整版包含以下三版的修正與新增功能，純 EGA 與 EGA＋HD 均適用。
 公開 v1.0.5 引擎包尚未包含這些更新；本機完整版入口見[開始遊玩](#開始遊玩)。
+
+### V2.0：英文介面、字型字級、鐵匠打造與戰鬥加速
+
+| 玩家需求 | 新增功能 |
+|---|---|
+| 用英文遊玩，或隨時切回中文 | F2 即時切換繁中、英文或「跟隨系統」，英文沿用原版文字。 |
+| 字太小或想換字型 | F3 依目前語言選字型，中文另有粉圓柔邊；F4 字級 80 至 150%，長段落重排。 |
+| 比較原貌與 HD | EGA＋HD 版可按 F11 在同一位置切換原貌 EGA 與 HD；純 EGA 版會提示缺少 HD 素材。 |
+| 取得新武器與護甲 | 競技場升階賽獎勵材料；鐵匠用角色自己的材料與金錢打造六種配方，成品可裝備並保存。 |
+| 戰鬥太慢 | F8 加入重複射擊、未接敵快轉，以及選敵圓環 1×、1.5×、2× 播放速度，三項跨重啟保存。 |
+| 長戰鬥中途離開 | 每輪開始按 F5 或點「戰鬥存檔」，重新啟動後回到同一回合。 |
+
+操作細節見[工具列與可選輔助](#工具列與可選輔助)與[遊戲字型設定](#遊戲字型設定)，六包與推廣影片的驗收見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。
 
 ### v1.0.7：工具列與可選輔助
 
@@ -96,25 +109,26 @@ HD圖片用到時才解碼與載入。快取有容量上限，久未使用的圖
 回到EGA時釋放HD快取，再切回時重新讀取目前場景。讀圖失敗會回到EGA並顯示中文提示。
 首次切HD需要等候讀圖，Windows真機時間尚未量測。
 Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；macOS只有結構驗證，真機仍待驗。
-記憶體修正見[原驗收](docs/verification/windows-memory-20261017.md)，完整版見[六包驗收](docs/verification/repack-v1.0.7-20261024.md)。
+記憶體修正見[原驗收](docs/verification/windows-memory-20261017.md)及[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md#打包前修正的記憶體上漲)。
 
 <details>
 <summary>本機完整版，已含遊戲與配樂資料</summary>
 
-完整版含原作衍生資料，只留本機。純EGA約19至26 MB，EGA＋HD約1.27至1.30 GB。
-兩類分別放在`full/ega/`與`full/ega-hd/`，各有三平台封包；[SHA-256清冊](dist-all/v.1.0.7-20261024/SHA256SUMS.json)可核對下載。
+完整版含原作衍生資料，只留本機。純EGA約27至38 MB，EGA＋HD約1.28至1.31 GB。
+兩類分別放在`full/ega/`與`full/ega-hd/`，各有三平台封包；[SHA-256清冊](dist-all/v.2.0.0-20261209/SHA256SUMS.json)可核對下載。
 
 | 平台 | 純 EGA | EGA＋HD | 開啟方式 |
 |---|---|---|---|
-| Linux x86_64 | [AppImage，約 20 MB](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-linux-x86_64.AppImage) | [AppImage，約 1.27 GB](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-linux-x86_64.AppImage) | `chmod +x` 後執行；沒有 FUSE 可加 `--appimage-extract-and-run` |
-| Windows AMD64 | [ZIP，約 19 MB](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-windows-amd64.zip) | [ZIP，約 1.29 GB](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-windows-amd64.zip) | 解壓後開啟 `kol.exe` |
-| macOS ARM64／Intel | [universal ZIP，約 26 MB](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-macos-universal.zip) | [universal ZIP，約 1.30 GB](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-macos-universal.zip) | 開啟 `武士傳說.app`；只有建置與結構驗收 |
+| Linux x86_64 | [AppImage，約 28 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage) | [AppImage，約 1.28 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage) | `chmod +x` 後執行；沒有 FUSE 可加 `--appimage-extract-and-run` |
+| Windows AMD64 | [ZIP，約 27 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip) | [ZIP，約 1.30 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip) | 解壓後開啟 `kol.exe` |
+| macOS ARM64／Intel | [universal ZIP，約 38 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip) | [universal ZIP，約 1.31 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip) | 開啟 `武士傳說.app`；只有建置與結構驗收 |
 
 </details>
 
-[124秒更新推廣影片](dist-all/v.1.0.7-20261024/promo/kol-v.1.0.7-20261024-updates-promo-1080p.mp4)
-重新錄製建角、住宿重啟、人物切換、販賣、鐵砧、法術修改、連走、騎馬選項與攻擊部位，
-再展示輔助工具列、永久角色強化、保存重載及快捷鍵，也只留本機。
+[繁中推廣影片，131秒](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4)與
+[英文版，133秒](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-en-1080p.mp4)
+實際操作城鎮與旅店、F2語言、F3字型與F4字級、F11畫面切換、鐵匠打造、任務遭遇、F8戰鬥輔助、
+戰鬥回合、F5回合存檔及重新啟動續玩，也只留本機。
 [既有Release](https://github.com/wicanr2/kol-remake-cht/releases)與tag保持；本機交付只保留本頁最新版。
 
 [HD圖像與配套檔案](assets/hd/)已完整加入GitHub，共832份，包含727張PNG；[HD配樂](assets/audio/hd/)另有4首OGG與2份清冊／授權文件。全數與本版封包輸入雜湊相符。[公開範圍與權利說明](docs/RELEASE-RIGHTS-REVIEW.md#儲存庫公開化與hd全量收錄)及[逐檔清冊](docs/verification/public-repository-20261017.json)保留來源、Git blob與SHA-256。既有素材manifest沿用驗收時文字，公開收錄不變更原作或第三方權利。
@@ -123,7 +137,7 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 
 ## 工具列與可選輔助
 
-`v.1.0.7-20261024`本機六包已包含上方工具列與可選輔助；公開v1.0.5引擎包尚未包含。
+`v.2.0.0-20261209`本機六包已包含上方工具列與可選輔助；公開v1.0.5引擎包尚未包含。
 規格見 [SPEC-042](docs/spec/042-assist-toolbar.md)。
 [操作與保存驗收](docs/verification/assist-toolbar-20261024.md)附正式程式截圖及測試範圍。
 
@@ -140,7 +154,7 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 | 收起 | F12 | 隱藏或顯示工具列，保留完整遊戲畫面 |
 
 設定頁開啟時遊戲暫停。方向鍵或Tab移動焦點，Enter執行，Esc返回。
-開發版的 F8 也提供重複射擊、未接敵快轉，以及選敵圓環的 1×、1.5×、2× 播放速度。
+V2.0 的 F8 另提供重複射擊、未接敵快轉，以及選敵圓環的 1×、1.5×、2× 播放速度。
 這三項會跨重啟保存。未接敵快轉只推進玩家已確認的回合，看見敵人就交回控制。[戰鬥加速規格](docs/spec/028-optional-battle-speed.md)
 戰鬥輔助每次啟動都關閉。敵疲勞可選1、2、3、6倍，只增加疲勞累積量，休息回復保持。
 免怯戰避免隊員因恐懼取消行動；不疲勞不會復活角色或免除傷害。「戰鬥輔助歸零」關閉這些效果。
@@ -161,10 +175,9 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 
 ### 遊戲字型設定
 
-開發版可由F3下拉或「畫面 F10 → 字型」依目前語言選字型。
+V2.0 可由F3下拉或「畫面 F10 → 字型」依目前語言選字型。
 中文提供「現有字型」與「粉圓柔邊」；英文另提供原版點陣、Source Serif 4、
 Atkinson Hyperlegible Next及IBM Plex Mono。中英分別記住選擇，預設維持現有字型。
-這項功能尚未納入上方的v.1.0.7六個完整版及影片。
 
 ![遊戲內繁中字型選單](docs/screenshots/current-fonts-zh.png)
 
@@ -182,7 +195,7 @@ Atkinson Hyperlegible Next及IBM Plex Mono。中英分別記住選擇，預設�
 [初版規格](docs/spec/043-rounded-game-font.md)與[初版驗收](docs/verification/rounded-font-20261024.md)另列。
 英文與字級的後續範圍見[英文支援規格](docs/spec/044-english-support.md)。
 
-遊戲操作與重製版快捷鍵如下。F1至F4、F11為開發版新增功能。
+遊戲操作與重製版快捷鍵如下。F1至F4、F11自V2.0起提供。
 
 | 鍵 | 作用 |
 |---|---|
@@ -204,16 +217,16 @@ Atkinson Hyperlegible Next及IBM Plex Mono。中英分別記住選擇，預設�
 送出的是對應鍵盤操作；本專案接受滑鼠替代，只要求玩家操作結果等價。
 不同畫面的滑鼠命中與正常玩家流程仍須逐項驗收，不以共用按鍵處理宣稱全部畫面已對拍。
 
-開發版互動模式沒有手動語言偏好時，自動偵測系統語言；中文使用繁中，其他未支援語言使用英文。
+互動模式沒有手動語言偏好時，自動偵測系統語言；中文使用繁中，其他未支援語言使用英文。
 F2可即時選繁中、英文或「跟隨系統」。手動偏好優先於系統，明確`-lang`優先於已保存偏好。
 原有320×200英文批次對拍入口保留。住宿存檔寫在使用者
 設定目錄（Linux `~/.config/kol-remake-cht/`、macOS
 `~/Library/Application Support/kol-remake-cht/`、Windows `%AppData%\kol-remake-cht\`），
 用 `-load <路徑>` 讀回來。
-v1.0.6起已加入自動讀回既有存檔，並修正試玩回報的選項、販賣與攻擊部位操作；目前v1.0.7完整版已包含，
+v1.0.6起已加入自動讀回既有存檔，並修正試玩回報的選項、販賣與攻擊部位操作；V2.0完整版已包含，
 見[驗證範圍](docs/verification/player-feedback-20261024.md)。目前下載的 v1.0.5 仍需明確 `-load`。
 
-開發版可在每輪開始、第一位可規劃隊員的主指令列按 F5，或點 F8 工具列的「戰鬥存檔」。
+V2.0 可在每輪開始、第一位可規劃隊員的主指令列按 F5，或點 F8 工具列的「戰鬥存檔」。
 續玩點存成相鄰的 `save.dat.battle.json`。一般啟動會接續有效的戰鬥存檔；可用
 `-load save.dat` 指定旅店存檔。住宿更新存檔後，後續啟動會以新的旅店存檔為準。
 [存讀檔規格](docs/spec/023-complete-save.md)

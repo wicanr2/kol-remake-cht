@@ -111,7 +111,10 @@ Windows／macOS 沒有本輪真機驗收，Linux 沒有主機 FUSE 驗收。
 
 ## 保留與清理
 
-完整版與影片不加入 Git 或 GitHub Release，已發布 tag／Release 保持。v1.0.7 本機交付仍在，是否依「只留最新版」刪除待使用者確認。
+完整版與影片不加入 Git 或 GitHub Release，已發布 tag／Release 保持。
+使用者 2026-12-10 確認只留最新版。刪除前重核 V2.0 六包雜湊、兩支推廣片雜湊與完整解碼，
+再刪除 `dist-all/v.1.0.7-20261024/`。[刪除清冊](repack-v2.0.0-20261209/prior-local-prune.json)記錄 123 個檔案、4,035,123,594 bytes 的路徑與 SHA-256，
+`dist-all/` 只剩本版。
 本輪 497 項工作資料完整封存並逐檔驗證後清除，
 [本機保存清冊](local/release-v2.0.0-20261209/retention.json)記錄原始 409933901 bytes、封存 114761600 bytes，
 SHA-256 為 `e098e9227d4c7731001eccf9aed978a5a532c51e2339c06cf165a7d1343e9087`，沒有省略檔案。

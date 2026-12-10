@@ -20,8 +20,8 @@
 | 跨平台建置重生 | #37 兩輪獨立來源及快取重建，Linux、Windows、macOS 兩架構及通用檔逐位元組一致。發行指令固定模組模式並停用自動 Git 中繼資料。Linux 或 Wine 的雙語真窗可開啟目錄並正常退出。Windows／macOS 原生待驗。[本機收據](docs/verification/local/issue-37-20261205/receipt.json) |
 | 三平台封包清冊 | #7、#37 補齊每種畫風的三平台封包檢查，拒絕漏包、重複包、未登記檔案及過期驗收。現行執行檔與精簡資源組裝六包，十個反例通過。Linux 免 FUSE 啟動與 Wine 英文目錄通過，macOS 雙架構結構通過。[本機收據](docs/verification/local/issue-7-37-package-matrix-20261207/receipt.json) |
 | macOS 封包圖示 | #37 修正四個打包入口將 PNG 寫成 `.icns` 的問題。兩種主題的隔離驗證均可解碼為 ICNS，圖示像素相符。結構驗證會拒絕偽裝及截斷檔案。Finder 顯示與原生啟動待驗。[本機收據](docs/verification/local/issue-37-macos-icon-20261206/receipt.json) |
-| macOS 封包啟動資料 | #7、#37 的完整版與引擎包共用應用程式路徑、執行權限、套件類型、最低版本及圖示檢查。用既有通用執行檔驗證兩種畫風共四個精簡包，拒絕四種重新計算清冊的錯誤封包。現存 v1.0.7 兩包仍使用舊圖示格式。原生啟動待驗。[本機收據](docs/verification/local/issue-37-macos-launch-20261207/receipt.json) |
-| macOS 執行檔部署目標 | #37 的獨立結構檢查與完整版收尾都要求 Intel、Apple Silicon 切片的部署目標為 macOS 11.0。既有 v1.0.7 ZIP 內的執行檔與目前候選的兩份載入指令紀錄通過。兩個架構各自拒絕 12.0 測試切片。[本機收據](docs/verification/local/issue-37-macos-minimum-20261208/receipt.json) |
+| macOS 封包啟動資料 | #7、#37 的完整版與引擎包共用應用程式路徑、執行權限、套件類型、最低版本及圖示檢查。用既有通用執行檔驗證兩種畫風共四個精簡包，拒絕四種重新計算清冊的錯誤封包。V2.0 兩個 macOS 包的 `kol.icns` 為 ICNS 格式；已刪除的 v1.0.7 曾以 PNG 填入。原生啟動待驗。[本機收據](docs/verification/local/issue-37-macos-launch-20261207/receipt.json) |
+| macOS 執行檔部署目標 | #37 的獨立結構檢查與完整版收尾都要求 Intel、Apple Silicon 切片的部署目標為 macOS 11.0。當時 v1.0.7 ZIP 內的執行檔與候選的兩份載入指令紀錄通過，V2.0 六包收尾兩架構亦為 11.0。兩個架構各自拒絕 12.0 測試切片。[本機收據](docs/verification/local/issue-37-macos-minimum-20261208/receipt.json) |
 | 封包存讀檔 | #37、#42 修正從外部目錄啟動時的相對存讀檔路徑。Wine 的 Windows 候選可用含中文與空格的路徑存讀檔，預設存檔及英文工具列偏好可在新程序載入。Linux AppImage 的兩種路徑畫面相同，macOS 雙架構交叉建置通過。Windows 與 macOS 原生執行待驗。[本機收據](docs/verification/local/issue-42-wine-paths-20261205/receipt.json) |
 | 封包診斷輸出 | #37、#42 修正外部工作目錄啟動時的相對截圖、文字紀錄、軌跡與版面輸出。Wine、Linux 直接啟動及唯讀 AppRun 均把輸出留在呼叫端。畫格與絕對路徑對照相同。[本機收據](docs/verification/local/issue-42-relative-output-20261206/receipt.json) |
 | 平台與戰後保存 | #37 三平台候選重建，Linux 與 Wine 雙語啟動畫面一致，Windows／macOS 原生啟動待驗。#44、#47 的受控勝利經 219 次實際按鍵，完成戰利品、返城住宿及新程序重載。已核對物品記錄、任務與世界時間。戰鬥中途續玩另見下列 #47。[本機驗收收據](docs/verification/local/issue-37-44-47-20261203/receipt.json) |
@@ -61,14 +61,14 @@
 | 驗證 | 八相關套件通過，素材套件限新增載入器測試；正式鍵鼠打造、裝備、住宿與冷重載通過。勝利／戰利品／滿背包整理／一次領料採SPEC-040鎖血及傷害20倍、seed1；中英與兩主題抽驗通過 |
 | 資源與存檔 | 197款／394小圖／26圖集、370原名映射；缺名稱有布袋與一次記錄，損壞圖集拒絕載入。v3格式未改，舊v3與新成品保存重載通過；v1／v2沿既有測試 |
 | 限制 | 固定seed正式GUI自然戰鬥有落敗；未驗自然勝利領料再回城住宿的連續旅程、全部配方GUI、全量物品外觀、整段經濟、Windows／macOS真機或原版parity |
-| 本機交付 | `v.2.0.0-20261209` 六包及繁中、英文推廣片已在本機完成，見 [V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。`v.1.0.7-20261024` 六包及影片仍在，依「只留最新版」刪除前待使用者確認。公開引擎仍 v.1.0.5；完整版與影片沒有上傳、分享或發布，Logan 版本與範圍未約定 |
+| 本機交付 | `v.2.0.0-20261209` 六包及繁中、英文推廣片已在本機完成，見 [V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。依使用者「只留最新版」的決定，`v.1.0.7-20261024` 本機交付已於 2026-12-10 刪除，[刪除清冊](docs/verification/repack-v2.0.0-20261209/prior-local-prune.json)保留 123 個檔案的雜湊。公開引擎仍 v.1.0.5；完整版與影片沒有上傳、分享或發布，Logan 版本與範圍未約定 |
 | V2.0 交付 | 依使用者 2026-12-09 指示打包，來源 `4c10480e`。打包前修正每幀暫時紋理未釋放造成的 HD 往返記憶體上漲，Wine 五次往返由 4.22 GB 降為 2.46 GB（v1.0.7 為 2.59 GB）。Linux 與 Wine 實際封包在 4 GiB 上限內通過，`/tmp` 改綁磁碟，原因與量測見交付文件。開放 issue 未在本輪重新盤點；Windows／macOS 真機仍待驗。[交付文件](docs/verification/repack-v2.0.0-20261209.md) |
 | 建置映像 | 舊的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 映像及其上游於 2026-12-09 已不在，改由 `docker/` 的本專案 Dockerfile 重建，工具預設值已指向新標籤。驗證 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Xvfb、xdotool、ImageMagick、numpy、Pillow）；打包 `kol-package:1.26.7-ebiten2.9.9-20261209-r1`（以驗證映像為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9 與原雜湊的 AppImage runtime）；Wine `kol-wine-verify:ubuntu-noble-20261209-r2`（Wine 9.0，加 xdotool、x11-utils 供真窗驗證）；錄影與音訊 `kol-media:1.26.7-ebiten2.9.9-20261209-r1`（以打包映像為底，加 PulseAudio）；macOS `kol-osxcross-go:1.26.7-sdk15.5-r3`（trixie、預編 osxcross SDK 15.5，只留本機）。三平台冒煙通過：AppImage 連建兩次雜湊相同，Wine 與 AppImage 截圖相同，macOS 靜態四道全過 |
 | 工作區 | 完整工作區、失敗、候選執行檔及來源由[本機保存入口](docs/verification/retained-evidence.md)保存；清理與雜湊見收據及WORKLOG。使用者未提交內容保持 |
 
 V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件與快轉倍率。原始素材、原始輸入及歷史收據保持。
 新版交付根目錄為`dist-all/v.2.0.0-20261209/`；歷程只寫[WORKLOG](WORKLOG.md)。
-使用者於2026-10-24明確要求只留最新版；v1.0.6 已刪除，v1.0.7 的刪除待使用者確認。歷史清冊及遠端Release／tag保留。
+使用者於2026-10-24明確要求只留最新版，2026-12-10 再次確認；v1.0.6、v1.0.7 本機交付已刪除，歷史清冊及遠端Release／tag保留。
 
 ## 目前作業方向
 
@@ -77,7 +77,7 @@ V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件
 回饋就當作原版事實。已有競技場、護甲調整、疲勞／免怯戰及永久角色輔助，避免重做。
 Hall已查實際`~/cht/eob_123_remake`的收藏與共用寶箱實作；是否移植另行決定。
 約一個月是估計，沒有對外發布日期。Logan測試範圍與版本未約定，沒有聯絡、分享、
-推送或發布授權。既有六包與影片保持，本輪原始碼異動尚未提交。
+推送或發布授權。V2.0 六包與雙語推廣片已在本機完成，原始碼與驗收文件已推送 origin/main。
 
 新增字型設定需求：使用者要求參考`~/cht/zeliard`的圓潤字型。
 已查證工具列本來使用粉圓2.1，遊戲中文使用現有Noto字模；Zeliard字級僅控制工具列及設定頁。
@@ -87,15 +87,12 @@ Hall已查實際`~/cht/eob_123_remake`的收藏與共用寶箱實作；是否移
 字型往返、英文畫面及人物姓名／數字抽樣均為像素差0；既有六包與影片保持。
 重生入口為[原型工具](tools/prototype_rounded_font.py)與[正式字模工具](tools/bake_rounded_game_font.py)。
 
-使用者已要求重新錄製同時介紹v1.0.6修正與v1.0.7新增功能的影片，並重建三平台純EGA／EGA＋HD六包。
-本輪交付版本為`v.1.0.7-20261024`，453份程式輸入及1744份素材已核對，六包及124秒新影片全部通過。
-[本輪入口](docs/verification/repack-v1.0.7-20261024.md)記錄建置、重新錄影與實際封包驗收。
-依使用者只留最新版的決定，v1.0.6本機交付已清除；381項本輪證據完整封存並核對，workspace已空。
-完整版與影片仍只留本機，沒有新增Release或移動tag。
+前一版 `v.1.0.7-20261024` 六包及124秒影片的建置、錄影與實際封包驗收見[v1.0.7 入口](docs/verification/repack-v1.0.7-20261024.md)。
+目前交付為 `v.2.0.0-20261209`，見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。完整版與影片只留本機，沒有新增Release或移動tag。
 
 已將使用者確認的工具列與永久強化原型接入正式遊戲，依[SPEC-042](docs/spec/042-assist-toolbar.md)實作並驗收。
 網友倉庫為空，使用者已同意依文字說明處理，沒有合併對方程式碼。
-工具列、戰鬥規則測試、正常角色修改與住宿重載、README正式截圖已通過；新v.1.0.7六包已含本次功能。
+工具列、戰鬥規則測試、正常角色修改與住宿重載、README正式截圖已通過；v.1.0.7 起的完整版均含本次功能。
 先前要求的修正、commit／push、操作影片及三平台雙版本完整版已完成。
 現行交付見本頁狀態表。公開引擎Release仍為v.1.0.5，沒有把本機完整版或影片上傳。
 目前不重開matching、原版未知分支或真機驗收。清理後需要舊研究時，依保存入口還原指定目錄。

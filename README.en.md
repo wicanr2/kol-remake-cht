@@ -6,17 +6,16 @@ A clean rewrite of Origin Systems' *Knights of Legend*, built with Go and Ebiten
 
 The remake includes character creation, party management, towns, world travel, tactical combat, quests, endings, and `kol-save-v3` saves. English text reuses the original English sources where available.
 
-**English support, modern font choices, and live language controls are available in the development build. The downloads below have not yet been rebuilt with these features.** Representative English player flows have passed validation; the [English support specification](docs/spec/044-english-support.md) records the scope and remaining limitations.
+**English support, modern font choices, live language controls, smithing, and faster combat options are included in the local V2.0 full packages. The public v1.0.5 engine downloads do not include them yet.** Representative English player flows have passed validation; the [English support specification](docs/spec/044-english-support.md) records the scope and remaining limitations.
 
 ## Versions and current status
 
 | Version | Availability | Contents |
 |---|---|---|
 | `v.1.0.5-20261018` | Public engine downloads | Requires legally obtained, extracted game data. Includes the earlier EGA/HD presentation and music controls. |
-| `v.1.0.7-20261024` | Local full packages | Six packages across Linux, Windows, and macOS, with EGA-only and EGA+HD variants. Includes the v1.0.6 player fixes, toolbar, and optional assists. |
-| Development build | Source working tree | Live language, font, text-size, and graphics controls; automatic system-language detection; separate font preferences for Chinese and English; arena material rewards, six smithing recipes, and item icons for both themes. |
+| `v.2.0.0-20261209` | Local full packages | Six packages across Linux, Windows, and macOS, with EGA-only and EGA+HD variants. Adds live language, font, text-size, and graphics controls; automatic system-language detection; arena material rewards, six smithing recipes, item icons for both themes; repeat shot, fast out of contact, target ring speed, and round-start battle saves. Also includes the v1.0.6 player fixes and the v1.0.7 toolbar and optional assists. |
 
-Arena promotion victories award ingots, and weapon smiths offer six fixed weapon and armour recipes using one character's materials and gold. Crafted equipment uses the existing save format. [SPEC-045](docs/spec/045-arena-smith.md) records the rules and validation limits. Item icons cover both Original/EGA and HD themes; equipment drawn on the character will be handled later. These features are in the development build and are not part of the listed release packages. See [CONTEXT.md](CONTEXT.md) for current status.
+Arena promotion victories award ingots, and weapon smiths offer six fixed weapon and armour recipes using one character's materials and gold. Crafted equipment uses the existing save format. [SPEC-045](docs/spec/045-arena-smith.md) records the rules and validation limits. Item icons cover both Original/EGA and HD themes; equipment drawn on the character will be handled later. These features are included in the local V2.0 packages. See [CONTEXT.md](CONTEXT.md) for current status.
 
 Native Windows and macOS acceptance remains incomplete. Linux and Wine package checks ran in Docker; macOS packages received build and structure checks. These checks do not establish native macOS gameplay support or full original-game parity.
 
@@ -40,13 +39,13 @@ Full packages contain game-derived data and remain local. They are not public re
 
 | Platform | EGA-only | EGA+HD | Launch |
 |---|---|---|---|
-| Linux x86_64 | [AppImage](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-linux-x86_64.AppImage) | [AppImage](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-linux-x86_64.AppImage) | Make executable with `chmod +x`, then run. Where FUSE is unavailable, use `--appimage-extract-and-run`. |
-| Windows AMD64 | [ZIP](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-windows-amd64.zip) | [ZIP](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-windows-amd64.zip) | Extract, then open `kol.exe`. |
-| macOS ARM64 / Intel | [Universal ZIP](dist-all/v.1.0.7-20261024/full/ega/kol-v.1.0.7-20261024-full-ega-macos-universal.zip) | [Universal ZIP](dist-all/v.1.0.7-20261024/full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-macos-universal.zip) | Open `武士傳說.app`. Native gameplay has not been validated. |
+| Linux x86_64 | [AppImage](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage) | [AppImage](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage) | Make executable with `chmod +x`, then run. Where FUSE is unavailable, use `--appimage-extract-and-run`. |
+| Windows AMD64 | [ZIP](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip) | [ZIP](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip) | Extract, then open `kol.exe`. |
+| macOS ARM64 / Intel | [Universal ZIP](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip) | [Universal ZIP](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip) | Open `武士傳說.app`. Native gameplay has not been validated. |
 
-The macOS application is unsigned. The Chinese installation notes describe first-launch handling under System Settings → Privacy & Security. Package manifests are in [SHA256SUMS.json](dist-all/v.1.0.7-20261024/SHA256SUMS.json); the [six-package validation](docs/verification/repack-v1.0.7-20261024.md) records the actual platform coverage.
+The macOS application is unsigned. The Chinese installation notes describe first-launch handling under System Settings → Privacy & Security. Package manifests are in [SHA256SUMS.json](dist-all/v.2.0.0-20261209/SHA256SUMS.json); the [V2.0 package validation](docs/verification/repack-v2.0.0-20261209.md) (in Chinese) records the actual platform coverage.
 
-The [124-second update video](dist-all/v.1.0.7-20261024/promo/kol-v.1.0.7-20261024-updates-promo-1080p.mp4) also remains local. It demonstrates the v1.0.6 fixes and v1.0.7 toolbar and assists. The existing GitHub releases and tags are unchanged.
+The [English promo video](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-en-1080p.mp4) (133 seconds) and [Traditional Chinese version](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4) (131 seconds) also remain local. They show real keyboard and mouse play: the town and inn, F2 language, F3 font and F4 text size, F11 graphics, smithing, a quest encounter, F8 combat assists, a combat round, an F5 round save, and resuming after a restart. The existing GitHub releases and tags are unchanged.
 
 ### Saving and loading
 
@@ -60,13 +59,13 @@ Progress is saved through inn stays. Save files and preferences live in the user
 
 From v1.0.6 onward, startup automatically resumes an existing `save.dat`. The public v1.0.5 engine still requires explicit `-load <path>`. Corrupt startup saves report an error rather than silently replacing the data.
 
-In the development build, press F5 at the first party member’s command bar when a round begins, or choose **Save battle** on the F8 toolbar. The game writes `save.dat.battle.json` beside your regular save. Normal startup resumes a valid battle save until you save again at an inn. Use `-load save.dat` to open the inn save directly. [Save specification](docs/spec/023-complete-save.md)
+In V2.0, press F5 at the first party member’s command bar when a round begins, or choose **Save battle** on the F8 toolbar. The game writes `save.dat.battle.json` beside your regular save. Normal startup resumes a valid battle save until you save again at an inn. Use `-load save.dat` to open the inn save directly. [Save specification](docs/spec/023-complete-save.md)
 
 Language, font, size, and graphics preferences are stored separately in `toolbar.json`. They do not alter character, quest, or item data and do not require an inn stay. Windows startup errors are logged to `kol.log`; the previous log is `kol-previous.log` in the same configuration directory.
 
 ## Language, fonts, and controls
 
-The following live display controls apply to the **development build**. They are not included in the v1.0.5 downloads or the local v1.0.7 packages above.
+The following live display controls are included in the local V2.0 packages. They are not included in the public v1.0.5 downloads.
 
 | Control | Shortcut | Behavior |
 |---|---|---|
@@ -83,7 +82,7 @@ The following live display controls apply to the **development build**. They are
 
 The toolbar dropdowns support mouse selection, arrow keys, and Enter. Esc closes a menu. Inputs are kept within the open settings or dropdown so they do not also trigger a game action.
 
-In the development build, F8 also offers repeat shot, fast out of contact, and target ring playback at 1×, 1.5×, or 2×. All three settings persist across restarts. Fast out of contact advances confirmed turns and returns control as soon as a party member sees an enemy. [Combat speed specification](docs/spec/028-optional-battle-speed.md)
+In V2.0, F8 also offers repeat shot, fast out of contact, and target ring playback at 1×, 1.5×, or 2×. All three settings persist across restarts. Fast out of contact advances confirmed turns and returns control as soon as a party member sees an enemy. [Combat speed specification](docs/spec/028-optional-battle-speed.md)
 
 With no manually saved language choice, interactive startup detects the system language. Chinese locales use Traditional Chinese; other unsupported languages fall back to English. A saved manual choice takes precedence over the system, and explicit `-lang` takes precedence over saved preferences. F2 can restore following the system.
 
@@ -103,17 +102,15 @@ General game inputs:
 | Mouse wheel | Move the cursor; it does not confirm an encounter. |
 | Ctrl+Q | Exit. |
 
-The released v1.0.7 toolbar uses F10 for display settings and graphics selection. Its music and optional-assist controls are available, but its toolbar does not yet have the development build's F2/F3/F4/F11 display controls.
-
 ## Optional assists and recent player fixes
 
-The local v1.0.7 packages include optional player no-fatigue, enemy fatigue multipliers of 1/2/3/6, fear immunity, and permanent character floors. Combat assists start disabled each session. Enemy rest recovery stays under the existing rules. No-fatigue does not revive a character or prevent damage.
+Since v1.0.7, the local packages include optional player no-fatigue, enemy fatigue multipliers of 1/2/3/6, fear immunity, and permanent character floors. Combat assists start disabled each session. Enemy rest recovery stays under the existing rules. No-fatigue does not revive a character or prevent damage.
 
 Permanent floors can target the current speaker or the whole party. They raise values only when below the chosen floor. The UI uses displayed attribute units from 1 to 170; weapon-skill and gold fields are prefilled with 200 and 9,000. These are optional assist inputs, not normal progression changes. Permanent changes are saved through an inn stay; disabling assists does not undo them. Permanent editing is unavailable during combat.
 
-See the [current toolbar screenshots](#screenshots) for the development build with live English controls.
+See the [current toolbar screenshots](#screenshots) for the live English controls.
 
-The v1.0.6 fixes, also included in v1.0.7, cover automatic save resume, arrow-key choices, character switching with 1–6, case-sensitive character naming, item selling, clickable training and spell lists, attack-location choices, and held-arrow movement. Held movement stops at doors, encounters, and prompts until the key is released and pressed again.
+The v1.0.6 fixes, also included in V2.0, cover automatic save resume, arrow-key choices, character switching with 1–6, case-sensitive character naming, item selling, clickable training and spell lists, attack-location choices, and held-arrow movement. Held movement stops at doors, encounters, and prompts until the key is released and pressed again.
 
 The existing armour fitting and weight-adjustment services have also been checked. They are separate from the newly approved weapon-forging expansion. See [player-fix validation](docs/verification/player-feedback-20261024.md) and [assist validation](docs/verification/assist-toolbar-20261024.md).
 

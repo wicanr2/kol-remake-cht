@@ -13105,3 +13105,24 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
   容器都以 `--rm` 執行，無殘留；無 root 擁有檔。
 - `kol-platform-verify:…-r1` 與 `kol-wine-verify:ubuntu-noble-20261209-r1` 已由 r2 取代，未刪，留給使用者決定。
 - v1.0.7 本機交付保留，刪除待使用者確認。沒有推送、Release 或分享。
+
+## 2026-12-10 推送 V2.0、只留最新版與推廣片核對
+
+- 使用者指示：commit + push，然後只留最新版，並確定有推廣影片。
+- 推送前核對：
+  - 待推送 commit 的作者與提交者都是 `wicanr2@gmail.com`，沒有 `Claude-Session`。
+  - 新增檔案沒有 ZIP、EXE、PDF、WAV、OGG、MP4、JPG 或 AppImage。43 張驗收 PNG 的雜湊全部登記在收據，並附權利分類。
+  - 新增文字沒有憑證或公司信箱。`tools/check_repo_visibility.sh` 回報 public，符合現行公開化決定。
+- 推廣片核對：兩支 MP4 的 SHA-256 與 metadata 相符。ffmpeg 完整解碼無錯誤，均為 h264 1920×1080 25 fps 加 AAC，長度為 130.72 秒與 133.40 秒。
+- 刪除 v1.0.7：
+  - 刪除前以 `sha256sum -c` 重核 V2.0 六包。兩版 `release/` 都是空目錄。
+  - 建立 [刪除清冊](docs/verification/repack-v2.0.0-20261209/prior-local-prune.json)，記錄 123 個檔案、4,035,123,594 bytes。
+  - 刪除 `dist-all/v.1.0.7-20261024/` 後，可用空間由 208,443,486,208 增至 212,314,685,440 bytes。`dist-all/` 只剩 V2.0。
+- README 中英版、CONTEXT 與 WORKLIST 的最新本機交付改為 V2.0；原寫成「開發版」、「尚未納入下載封包」的功能改寫為 V2.0 已包含。
+- 確認 V2.0 兩個 macOS 包的 `kol.icns` 開頭為 `icns`，CONTEXT 刪去「現存 v1.0.7 仍用舊圖示格式」。
+- `docs/worklist.json`：
+  - V02 補上推廣交付完成紀錄。FUSE 與原生平台仍待驗，本項不結案。
+  - `extraction-docker-image` 的回歸樣式原本寫死 `eob-remake-go:`。e3378fa2 改用重建的 `kol-platform-verify` 鎖版標籤後就對不上，改為比對新標籤。
+  - `record_v2_promo.py` 一句描述視窗時序的註解登記為非待辦。檔案未改，以維持錄影收據的 `recorder_sha256`。
+  - `worklist.py verify`：未完成 14 條，已核實完成 102 條，產生區塊同步。
+- 沒有 Release、上傳或分享。沒有本專案容器殘留，也沒有 root 擁有的檔案。

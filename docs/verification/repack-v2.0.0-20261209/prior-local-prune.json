@@ -1,0 +1,633 @@
+{
+  "status": "PASS",
+  "authorization": "使用者 2026-12-10：commit + push 然後只留最新版，並確定有推廣影片",
+  "removed_version": "v.1.0.7-20261024",
+  "retained_version": "v.2.0.0-20261209",
+  "file_bytes": 4035123594,
+  "free_before": 208443486208,
+  "free_after": 212314685440,
+  "latest_verified_packages": 6,
+  "latest_promo_verified": true,
+  "latest_promo_videos": [
+    "kol-v.2.0.0-20261209-promo-en-1080p.mp4",
+    "kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4"
+  ],
+  "remote_releases_untouched": true,
+  "files": [
+    {
+      "path": "SHA256SUMS.json",
+      "bytes": 2335,
+      "sha256": "46764ffbc5a3b48c0e91c4d35358d9c8219285a80650da8861091c038a3e1ef8"
+    },
+    {
+      "path": "build-inputs.json",
+      "bytes": 379631,
+      "sha256": "73067ba7c187420a416134a5211dbb6124de93da560de73ed6129f2b5e4cbe63"
+    },
+    {
+      "path": "full/SHA256SUMS.txt",
+      "bytes": 738,
+      "sha256": "65d02bdc7b2847e9bd8ff9166c636a9680164bdba2443fbdc3cd3f91e842cf9c"
+    },
+    {
+      "path": "full/ega/kol-v.1.0.7-20261024-full-ega-linux-x86_64.AppImage",
+      "bytes": 19892728,
+      "sha256": "894b65683f4d3f4dc41670c680b2ed05007e25b5b63b4e628e6590480d153818"
+    },
+    {
+      "path": "full/ega/kol-v.1.0.7-20261024-full-ega-macos-universal.zip",
+      "bytes": 26725787,
+      "sha256": "cd5a89c7505ae7d9b3ff22933f5aa230bc24d8ff22c89766ec96beb5e85c27b3"
+    },
+    {
+      "path": "full/ega/kol-v.1.0.7-20261024-full-ega-windows-amd64.zip",
+      "bytes": 19044359,
+      "sha256": "e9ace03a89b3e87ee6f8d12b87ffecf0bea418c87b7a7921c5bd6ea5377339b6"
+    },
+    {
+      "path": "full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-linux-x86_64.AppImage",
+      "bytes": 1270573560,
+      "sha256": "c248a0981e0cf2578e1437d59aa877c0a61b430515511c67d6c9d34ecda2ccdd"
+    },
+    {
+      "path": "full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-macos-universal.zip",
+      "bytes": 1300894282,
+      "sha256": "ca5afe312840c5a4553e696054527d363ea19207234a6183e3f083d62b25f9d9"
+    },
+    {
+      "path": "full/ega-hd/kol-v.1.0.7-20261024-full-ega-hd-windows-amd64.zip",
+      "bytes": 1293149531,
+      "sha256": "a4582a963091230c4907f6e8d38056dc7f8bddbe2dc501e0cbf5d92b2a20da9a"
+    },
+    {
+      "path": "promo/armour-0.png",
+      "bytes": 918793,
+      "sha256": "df5a98e6b9061f52dc63110f635284700ec7ad0925ae60bd193b98545684d767"
+    },
+    {
+      "path": "promo/armour-1.png",
+      "bytes": 930051,
+      "sha256": "a72bf533bec41b08f1cf9ce8e2efaf9a4f9f8ecc0357a57e96876bfbf5454a53"
+    },
+    {
+      "path": "promo/armour-2.png",
+      "bytes": 930259,
+      "sha256": "b930b7fd4cc6e183f6511e8d9c06dfcf176a3a939769e23b30329d3431c99b00"
+    },
+    {
+      "path": "promo/armour-3.png",
+      "bytes": 626590,
+      "sha256": "b591abf67bebca3272195bf7de9c34d25db138c67fb809aa6c1007ee80d2d91d"
+    },
+    {
+      "path": "promo/armour-4.png",
+      "bytes": 974365,
+      "sha256": "0c3af4c63e743fcb3ea75dceef185dab19a2790a23653e85c7769a21ba59a165"
+    },
+    {
+      "path": "promo/assist-0.png",
+      "bytes": 797324,
+      "sha256": "c9833a44faaf6e032d61064fb6dd33a282932058fb7e96deff40d00552f87fcc"
+    },
+    {
+      "path": "promo/assist-1.png",
+      "bytes": 852112,
+      "sha256": "4395bac70daec2e4820284d123f9c8ef89e8495028c71a7bd743ff8032f30d4f"
+    },
+    {
+      "path": "promo/assist-2.png",
+      "bytes": 860911,
+      "sha256": "8748fdd3cb78347142d9b0dbc83fd6242259f940845e52d155c14a9201be26f5"
+    },
+    {
+      "path": "promo/assist-3.png",
+      "bytes": 863523,
+      "sha256": "e3afc65cdcf06bcc96fb492db6a6e8095d7ef63d82f0e1fab1469f3fa030b54d"
+    },
+    {
+      "path": "promo/assist-4.png",
+      "bytes": 865841,
+      "sha256": "c9d1bdba2684e80f46bb3d475955346b76ad91d12cfb42175912e9d38408df97"
+    },
+    {
+      "path": "promo/assist-resume-0.png",
+      "bytes": 991537,
+      "sha256": "b5b2c360cbf829004d88f2304b4a8108dc108f74b3478e34405567b67c36e3ec"
+    },
+    {
+      "path": "promo/assist-resume-1.png",
+      "bytes": 728014,
+      "sha256": "48e592d849e83ab4fc1b5874d1eacb02647ed44343affc749ab49541b07077fc"
+    },
+    {
+      "path": "promo/assist-resume-2.png",
+      "bytes": 728722,
+      "sha256": "2b3ccc80b4b7d910ebc0ba535937ebe580e96249ed4c5cc350940dfca39d6c1a"
+    },
+    {
+      "path": "promo/assist-resume-3.png",
+      "bytes": 729237,
+      "sha256": "6bb71fca17bf2c71068cced14358deecf1093f77840a66d14c192b4a9e1ce65f"
+    },
+    {
+      "path": "promo/assist-resume-4.png",
+      "bytes": 729446,
+      "sha256": "50526889e44e22cd79ed24fd7553ae886d4dde6215dad8b52e95c2fbeb844c24"
+    },
+    {
+      "path": "promo/assist-save-0.png",
+      "bytes": 701649,
+      "sha256": "27b46838ac96ffdc80737bad72b9da5111d7944e919256a37831dab6ace70cb0"
+    },
+    {
+      "path": "promo/assist-save-1.png",
+      "bytes": 807863,
+      "sha256": "5d95168ff9e27deb1af3462f9f6b06b86cddd244ea41956b7ea8b87a37c08fe6"
+    },
+    {
+      "path": "promo/assist-save-2.png",
+      "bytes": 807742,
+      "sha256": "46813e98be9940b1e9415b9db554299a546d839acb20f1b554ce3cbb81a6abaf"
+    },
+    {
+      "path": "promo/assist-save-3.png",
+      "bytes": 807830,
+      "sha256": "f03e7240610c92b6b1d15708edf3000a7b33145c893d0fd2b2842284d7f6c634"
+    },
+    {
+      "path": "promo/assist-save-4.png",
+      "bytes": 770834,
+      "sha256": "9541a4e1ef69ba945bd43622ef8276e77dd08c8286d0d748c3dd9b3eb0438cfc"
+    },
+    {
+      "path": "promo/attack-0.png",
+      "bytes": 1067108,
+      "sha256": "1f37cf26c1a70e7356cb6ca9c0c62cb43f8f76a57ebbc76ad05a634a0091567d"
+    },
+    {
+      "path": "promo/attack-1.png",
+      "bytes": 1084269,
+      "sha256": "e61218db7f014a6864c6e62a8b6ac7100ac0eeb109f4b805ba3cfd72a002ead9"
+    },
+    {
+      "path": "promo/attack-2.png",
+      "bytes": 1084448,
+      "sha256": "61cdfea4aa10e53049e57c6c4e02769cf22e42ca670e42587a3354432dae5525"
+    },
+    {
+      "path": "promo/attack-3.png",
+      "bytes": 1124438,
+      "sha256": "d77204226693a725b8255138cc90550c056e9d215ebea479376f82366bc40c95"
+    },
+    {
+      "path": "promo/attack-4.png",
+      "bytes": 1123861,
+      "sha256": "3e1a527b1aa84701bfa35857cc616343baeb02ebe580d2434f8237ed4a743659"
+    },
+    {
+      "path": "promo/chapters.json",
+      "bytes": 6464,
+      "sha256": "0c5c85d6a4e401e0d84dcbd9ed84ab8536f46d0b99531c87ad5dfadc59d21103"
+    },
+    {
+      "path": "promo/contact-sheet.png",
+      "bytes": 1948654,
+      "sha256": "b42d70948322eacaecfdecc224a7860f739b44ddd8efbf1339ab9a2e10da6ebd"
+    },
+    {
+      "path": "promo/end-0.png",
+      "bytes": 494930,
+      "sha256": "51f2c01b7af5745de5ad5c5e9194df93622d016e1e53744074148fb01eff7c80"
+    },
+    {
+      "path": "promo/end-1.png",
+      "bytes": 495033,
+      "sha256": "37089c745cf36d6220ab1b3b9de4ea9fb684e11f77bfd2841e85e443a0e97593"
+    },
+    {
+      "path": "promo/end-2.png",
+      "bytes": 495033,
+      "sha256": "37089c745cf36d6220ab1b3b9de4ea9fb684e11f77bfd2841e85e443a0e97593"
+    },
+    {
+      "path": "promo/end-3.png",
+      "bytes": 495017,
+      "sha256": "4e720acf62ef9d0f4cb31bb56ac48a8d68419b63d69b85bd1bcdc2f7331f7fbe"
+    },
+    {
+      "path": "promo/end-4.png",
+      "bytes": 495022,
+      "sha256": "ac952ffc8b78b7cc56efd55a61ef151517f5d169db86c40f48d5e6b3325e7b85"
+    },
+    {
+      "path": "promo/ffprobe.json",
+      "bytes": 3375,
+      "sha256": "c9ae5c3f8abb6f6224afac16ed00cee97d023cf1b4feeeec42608308f756eeb0"
+    },
+    {
+      "path": "promo/frame-analysis.log",
+      "bytes": 7351,
+      "sha256": "5cc97c8498fc8397c53d6f2c45618a5bb0f14f5f5b2ac589a64078a83e6bf66b"
+    },
+    {
+      "path": "promo/hd-0.png",
+      "bytes": 789176,
+      "sha256": "b4af43e14fd4ba1161d4dd258fe12be3f4e64b1228f28b3405fead52a400c4c3"
+    },
+    {
+      "path": "promo/hd-1.png",
+      "bytes": 790513,
+      "sha256": "2c8df408510089fffbad04bf3b8f8a8e1250c3d5c262c53aead70e41f309809e"
+    },
+    {
+      "path": "promo/hd-2.png",
+      "bytes": 809630,
+      "sha256": "53293504116f13abe34ee4267eeb0090a1cc3e92e583f34c113504f8189d184b"
+    },
+    {
+      "path": "promo/hd-3.png",
+      "bytes": 761025,
+      "sha256": "0e7e5cd68147690f2ff3931eb46fcd10cc6bf79623a309361d9d326879531354"
+    },
+    {
+      "path": "promo/hd-4.png",
+      "bytes": 1435354,
+      "sha256": "e9561f5931387d6797df64ee8e3c5a5ba51734bbd361bc09917ff36ce780a516"
+    },
+    {
+      "path": "promo/intro-0.png",
+      "bytes": 657122,
+      "sha256": "1aceee0bd2542380faa42cbd9052f82a8bf8339a9631b79f6aed8377a9fef37a"
+    },
+    {
+      "path": "promo/intro-1.png",
+      "bytes": 657133,
+      "sha256": "822e38c69d07e004d97e88b646f0f20cb78a0a0ee426b5a81a36e74221f99c51"
+    },
+    {
+      "path": "promo/intro-2.png",
+      "bytes": 657052,
+      "sha256": "821576a771d3f6f2f20cccd5fe34c02e2bed631a09b5e49f7f1b28875c90c388"
+    },
+    {
+      "path": "promo/intro-3.png",
+      "bytes": 657169,
+      "sha256": "cb82b59581a256750bc7d182fa6e2e24327a14e9ae143dd50c662f0b12ad2e49"
+    },
+    {
+      "path": "promo/intro-4.png",
+      "bytes": 657052,
+      "sha256": "821576a771d3f6f2f20cccd5fe34c02e2bed631a09b5e49f7f1b28875c90c388"
+    },
+    {
+      "path": "promo/kol-v.1.0.7-20261024-updates-promo-1080p.mp4",
+      "bytes": 13227681,
+      "sha256": "9d191ea5d32da74f0e8035ea03a15074b9a9fa03e811efa07b39a6ff90f42cef"
+    },
+    {
+      "path": "promo/magic-0.png",
+      "bytes": 925336,
+      "sha256": "bb078707f22a30765030731d7676705ffe9585412db7cb3172fdff91c7dd0b19"
+    },
+    {
+      "path": "promo/magic-1.png",
+      "bytes": 993439,
+      "sha256": "ba888087af748587f835c29a00313e43c05526289c4fc3e55df8e18fdb0bd59d"
+    },
+    {
+      "path": "promo/magic-2.png",
+      "bytes": 993351,
+      "sha256": "999f2ed95ed86e9f834f984ebbbf4856f25d68a79c7c044a5e7ef9e4704bd230"
+    },
+    {
+      "path": "promo/magic-3.png",
+      "bytes": 1026253,
+      "sha256": "02312445acb2b8a9da9c9c00d6f7b74e5db6fbd4f71dcdd3963077b126e5aba7"
+    },
+    {
+      "path": "promo/magic-4.png",
+      "bytes": 995749,
+      "sha256": "ce8e9e82351c4ff816c3d7c8038cd04827c5fff6d9bcd5af2cdc30a60c266104"
+    },
+    {
+      "path": "promo/metadata.json",
+      "bytes": 2269,
+      "sha256": "e04b3d10e43484a67544c112cf9388e3cc3e4429df97c6b3991b88aa312b2c02"
+    },
+    {
+      "path": "promo/name-0.png",
+      "bytes": 1714940,
+      "sha256": "769fe19b80d8d74e57beda1ba9dbfdb2ebe08280bce891aa414e8aa1707f6a3b"
+    },
+    {
+      "path": "promo/name-1.png",
+      "bytes": 1730021,
+      "sha256": "76d50e758e64c3dfe004ab43f60608d31b6dd772e6e24e330efa75ff5240ba2c"
+    },
+    {
+      "path": "promo/name-2.png",
+      "bytes": 1730043,
+      "sha256": "54b0c81c201f6bf0d16ed1049a885b00ea206747bb2d7b666d06459fbe48f6ab"
+    },
+    {
+      "path": "promo/name-3.png",
+      "bytes": 1732184,
+      "sha256": "f034e95c052e948af8fb1d7047c66e5f5cc941d433af5a59ebf33d6a89aebf1d"
+    },
+    {
+      "path": "promo/name-4.png",
+      "bytes": 1745724,
+      "sha256": "4225eb30c9ef1f75063021252fe921e56bc0ec622f762cfc0ed8e0eabfd8221c"
+    },
+    {
+      "path": "promo/permanent-0.png",
+      "bytes": 718316,
+      "sha256": "cee849e8511d55a33615983916cf325ab4890fac03b115e5186a3a09aca27ca9"
+    },
+    {
+      "path": "promo/permanent-1.png",
+      "bytes": 719859,
+      "sha256": "ad0ec191753387e995711d22a12351523eb984f86ab4f6ca5f46125be13bb52b"
+    },
+    {
+      "path": "promo/permanent-2.png",
+      "bytes": 720355,
+      "sha256": "074769d984c889ab602986e9f1db1231ac5ae45e3acfde9a4538783226e21ceb"
+    },
+    {
+      "path": "promo/permanent-3.png",
+      "bytes": 715371,
+      "sha256": "8770d97241cf6f98643f9c6712c68cef003fdae9a623708814d28bb073a3287a"
+    },
+    {
+      "path": "promo/permanent-4.png",
+      "bytes": 670077,
+      "sha256": "c0653f4957fc92f0b5566bb942973d95f2fedbbd80fc16990db0ea774234148c"
+    },
+    {
+      "path": "promo/resume-0.png",
+      "bytes": 1232396,
+      "sha256": "f96c333d17355ec872f275e47a0a67e1c05dd1ed9c4c701c1b63194f098d6edd"
+    },
+    {
+      "path": "promo/resume-1.png",
+      "bytes": 1232339,
+      "sha256": "34f024041c4395e5ce697de265d7e95eb475e97fbc84e8d18472ff2821edf86c"
+    },
+    {
+      "path": "promo/resume-2.png",
+      "bytes": 627997,
+      "sha256": "51151da89b82890bc1fe9761fbac81f4b382dfe1a853a3946bf4b11a646b55d7"
+    },
+    {
+      "path": "promo/resume-3.png",
+      "bytes": 627463,
+      "sha256": "2240db8ad9795037433f141e73fd6611a569a739c69aa4edf7ec161667e31f41"
+    },
+    {
+      "path": "promo/resume-4.png",
+      "bytes": 627130,
+      "sha256": "33a62244117e5577310d774f06e2d1d9a246de890f1755ed39e7dc136b92120e"
+    },
+    {
+      "path": "promo/ride-0.png",
+      "bytes": 797217,
+      "sha256": "132aa461521c6e6447da8c0b3527fa0400214d2d75d3d98dc9189215e3698fa6"
+    },
+    {
+      "path": "promo/ride-1.png",
+      "bytes": 798715,
+      "sha256": "e0e347ea2cc920411466af606c1ccb7d29ebf2a7336897407031b110fc817839"
+    },
+    {
+      "path": "promo/ride-2.png",
+      "bytes": 798491,
+      "sha256": "162fda18b4c83592e64f5693c16cbaffc6328372a04e4d822170bc8b452ddb74"
+    },
+    {
+      "path": "promo/ride-3.png",
+      "bytes": 799041,
+      "sha256": "4c38d11e5b371435d51d6750da8e55e1dd5d1366c6fe102de289c4a3acd486ca"
+    },
+    {
+      "path": "promo/ride-4.png",
+      "bytes": 770613,
+      "sha256": "7cf840b0762860199f290d7d11e11cf7693a4deb6b0c1c18289acd25ddff8dd5"
+    },
+    {
+      "path": "promo/save-0.png",
+      "bytes": 878107,
+      "sha256": "7ed51304dafb5d8d3eefc79a59a366f9528d651d01f8ee893cfcd63fa771f262"
+    },
+    {
+      "path": "promo/save-1.png",
+      "bytes": 814768,
+      "sha256": "887d8892fe9cafafd36687c1b9f7898b3c5521552d810bba9109ec6e9ec2981f"
+    },
+    {
+      "path": "promo/save-2.png",
+      "bytes": 823872,
+      "sha256": "8d23ea74774182089f117ed3f7f230f1c3ad4bec493650da592c4bdea5b9fc8a"
+    },
+    {
+      "path": "promo/save-3.png",
+      "bytes": 880760,
+      "sha256": "9ef9c861c8a7311f6506f187211df10fc5a673a16ac11da1e8003825a5f07290"
+    },
+    {
+      "path": "promo/save-4.png",
+      "bytes": 881256,
+      "sha256": "f7cd2bb55f8efbfb66cf139ada0fc4e9bb026dedef62f454d22ba3a85abd074d"
+    },
+    {
+      "path": "promo/sell-0.png",
+      "bytes": 929595,
+      "sha256": "35d7cceb8263f380caca72c802d59c0820445d07f88dd8d1bccfa5511937beed"
+    },
+    {
+      "path": "promo/sell-1.png",
+      "bytes": 930030,
+      "sha256": "4a245e483a15145b68817310ba856db453f19c04beb79ae5d6f5616b7da61f44"
+    },
+    {
+      "path": "promo/sell-2.png",
+      "bytes": 944738,
+      "sha256": "427351006a939404e0ebcb851f92338e66ee91a15db4f151c38af38cd2e0710a"
+    },
+    {
+      "path": "promo/sell-3.png",
+      "bytes": 944836,
+      "sha256": "1b129cecc35e45addb59526a64b6a617729f531f18e14000e946c282da2662fe"
+    },
+    {
+      "path": "promo/sell-4.png",
+      "bytes": 917593,
+      "sha256": "b7626ddd514edd0ffa2cb2a13adfa234c87aa1688d6f03dbae1b081af942fb94"
+    },
+    {
+      "path": "promo/shortcuts-0.png",
+      "bytes": 829706,
+      "sha256": "0c153d9be0b4a68de41b37aeee2e6a95f8e0b4efe851609e7c990d38ae7f1c07"
+    },
+    {
+      "path": "promo/shortcuts-1.png",
+      "bytes": 1197830,
+      "sha256": "6a617932c64881a3a0c5220106623682a270b8076dd3d04d6471f33ab3d034f7"
+    },
+    {
+      "path": "promo/shortcuts-2.png",
+      "bytes": 1197928,
+      "sha256": "9982b4abe43aa26ee0312f2bfd2f611fca54c3eaed9613c902ead1b306af931d"
+    },
+    {
+      "path": "promo/shortcuts-3.png",
+      "bytes": 764656,
+      "sha256": "59a56f7fa7eec20bac103debac0b56b95ae4592c4eace46c0d4563830e647005"
+    },
+    {
+      "path": "promo/shortcuts-4.png",
+      "bytes": 1169468,
+      "sha256": "27116fd77cecf70aa7ffd00d774ae88d378cf36b29a12753b0d2b4c94957821b"
+    },
+    {
+      "path": "promo/switch-0.png",
+      "bytes": 618725,
+      "sha256": "571b8b4f6fa40d22ddc51c7fac8d3d321723dd403f66ac061ff4a02476bfd6cd"
+    },
+    {
+      "path": "promo/switch-1.png",
+      "bytes": 1229991,
+      "sha256": "dd972ee701e604e2936d013b8ae589f5ea528c9d8f154e9b63fbcb6b34c6387f"
+    },
+    {
+      "path": "promo/switch-2.png",
+      "bytes": 1229829,
+      "sha256": "08e956da518e7263ae4747ddd7757dd30556340c2fe86032db4a623960406e1b"
+    },
+    {
+      "path": "promo/switch-3.png",
+      "bytes": 1230036,
+      "sha256": "c0a4602e5b0404c9fe475c6a610c603bb2466c85e4cb6a2825da44bda709d979"
+    },
+    {
+      "path": "promo/switch-4.png",
+      "bytes": 1229839,
+      "sha256": "1f178892f05aadbc37f38b7f55b867868f9fe62a74d3aff9e528b33b04093b7a"
+    },
+    {
+      "path": "promo/toolbar-hd-0.png",
+      "bytes": 1030669,
+      "sha256": "c4a5712892c605b3079ea5c1d36836a705b7942814c57adcfb2170c621026029"
+    },
+    {
+      "path": "promo/toolbar-hd-1.png",
+      "bytes": 1030104,
+      "sha256": "475fcbdd73280f7d402f53939d9cc2ad1dcf6a609b70e4fac126e1074c6a36a2"
+    },
+    {
+      "path": "promo/toolbar-hd-2.png",
+      "bytes": 1030090,
+      "sha256": "aab5cee40ce37b7f492f1ea1c0b07c242b58516739d69c8d53a2764f4bf5767a"
+    },
+    {
+      "path": "promo/toolbar-hd-3.png",
+      "bytes": 1085459,
+      "sha256": "6a608519e2f077b77276def4848ba1aa2220d5fde0fcf76b0e9240de8d31bd35"
+    },
+    {
+      "path": "promo/toolbar-hd-4.png",
+      "bytes": 1153724,
+      "sha256": "d511f3b542dba524ae94e8530d3bcb84903c6b67ca6e50b686b543b910870ef0"
+    },
+    {
+      "path": "promo/walk-0.png",
+      "bytes": 1270811,
+      "sha256": "801fa770566d175ecf8844b6eb79af8ffdf0de7e3561dfcd7a39943f8933ce5a"
+    },
+    {
+      "path": "promo/walk-1.png",
+      "bytes": 1275814,
+      "sha256": "892fedcd86d8f125d38d4315a4b7b8ab71f4b69148986cde13d7b3c03d562a82"
+    },
+    {
+      "path": "promo/walk-2.png",
+      "bytes": 1276755,
+      "sha256": "34f01547e7591431850dcc79e06c44778f77cb980d08d0ec2f63c5814bf30db7"
+    },
+    {
+      "path": "promo/walk-3.png",
+      "bytes": 1277870,
+      "sha256": "e17c02bdaeb0c7bf175d5af9cf255a881e3a21d899302ee69a7399e65069ca6b"
+    },
+    {
+      "path": "promo/walk-4.png",
+      "bytes": 1302045,
+      "sha256": "424bf81f3d7e24484a94d339d3fccebbf32156fa39aef1e791b2e0c3f65b0754"
+    },
+    {
+      "path": "smoke/audio-check.json",
+      "bytes": 211,
+      "sha256": "ecf0bd6c2153102ab071bcdf709f47f41aae3e881050649dbd3c0bb033130190"
+    },
+    {
+      "path": "smoke/category-layout.json",
+      "bytes": 1587,
+      "sha256": "30fdc0ab508688e996fa7f6ecd9de21466bce17d77f94240fb3ba574d7e307f1"
+    },
+    {
+      "path": "smoke/comparisons.json",
+      "bytes": 3331,
+      "sha256": "e2ae3b143ef4c2e741b561b2165150aa47bd8e034cd56b647137c085da43c46e"
+    },
+    {
+      "path": "smoke/kol-v.1.0.7-20261024-full-ega-hd-linux-x86_64-squashfs.log",
+      "bytes": 1142,
+      "sha256": "035bb97457e0e69195887dda0bd53ae85d383f16480d67d230a378ce2310c7ab"
+    },
+    {
+      "path": "smoke/kol-v.1.0.7-20261024-full-ega-linux-x86_64-squashfs.log",
+      "bytes": 1049,
+      "sha256": "bdda0e5c8555ade969a063a0a4411548bcb7d06c8fd92a12c92915334e0a2aad"
+    },
+    {
+      "path": "smoke/linux-runtime.json",
+      "bytes": 1928,
+      "sha256": "a49e49876570121ba2c90f85115e1a1451bc8e773e2b55790b8867663182c774"
+    },
+    {
+      "path": "smoke/macos-structure.json",
+      "bytes": 1799,
+      "sha256": "00cbbe9a3d4a899879833cb76850df56bddda917e575473e2b614b80d7c51ade"
+    },
+    {
+      "path": "smoke/package-content.json",
+      "bytes": 1471,
+      "sha256": "edb3ef8e7bc3c4fff1b4769daaa048096b63b400b8abdfbe893bb9e861aaa685"
+    },
+    {
+      "path": "smoke/prior-local-prune.json",
+      "bytes": 10651,
+      "sha256": "77ff1aeda27caef924278986ee5bcd57eb1a2da91d43797be265a8870c64f2b2"
+    },
+    {
+      "path": "smoke/receipt.json",
+      "bytes": 90014,
+      "sha256": "d45252cc36dc205a45c55f376653d2eedb66c362e748a464a1e4b2f8bb41ab55"
+    },
+    {
+      "path": "smoke/recording-assist.json",
+      "bytes": 61121,
+      "sha256": "bc851e31351e53e987a392a522455a8728c8b2efded50ac5f55b634ba9ec7880"
+    },
+    {
+      "path": "smoke/recording-feedback.json",
+      "bytes": 16272,
+      "sha256": "4ab8921772a61783dc1cd2617c59c7da2b958110b9351ca207f70b5ec52db2f0"
+    },
+    {
+      "path": "smoke/windows-runtime.json",
+      "bytes": 1921,
+      "sha256": "770cc5f8a97552ed2b777bba77b6a7407de7c61ed3888b4d420c03c3a6407527"
+    }
+  ]
+}

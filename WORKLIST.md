@@ -47,11 +47,11 @@ Hall、自由重複挑戰、紙娃娃裝備、訓練上限與敵人線索未在�
 
 目前新增：參考Zeliard的圓潤字型設定；[比較與設定原型](docs/verification/rounded-font-20261024/review/index.html)
 已獲使用者核准，依[SPEC-043](docs/spec/043-rounded-game-font.md)接入並[正式驗收](docs/verification/rounded-font-20261024.md)。
-README設定截圖完成；目前僅開發版新增，既有六包與影片保持。
+README設定截圖完成；V2.0 六包已包含。
 
-本輪`v.1.0.7-20261024`三平台×純EGA／EGA＋HD六包與124秒新影片已完成，見
-[最新交付與驗收](docs/verification/repack-v1.0.7-20261024.md)。影片重新錄製v1.0.6修正及v1.0.7新增功能。
-兩類目錄為`full/ega/`與`full/ega-hd/`；公開引擎Release仍為v1.0.5，完整版與影片僅本機。
+最新交付`v.2.0.0-20261209`三平台×純EGA／EGA＋HD六包與繁中、英文推廣影片已完成，見
+[V2.0 交付與驗收](docs/verification/repack-v2.0.0-20261209.md)。前一版v1.0.7的本機交付已依只留最新版刪除，
+[驗收入口](docs/verification/repack-v1.0.7-20261024.md)保留。兩類目錄為`full/ega/`與`full/ega-hd/`；公開引擎Release仍為v1.0.5，完整版與影片僅本機。
 
 使用者追加核准的[SPEC-042工具列與可選輔助](docs/spec/042-assist-toolbar.md)已接入正式遊戲，
 [規則、工具列、永久角色值及住宿重載驗收](docs/verification/assist-toolbar-20261024.md)與README截圖完成。
@@ -74,7 +74,7 @@ tools/run_python_tool.sh tools/worklist.py verify    # 逐條核實，抓過期�
 
 目前狀態與現行交接見 `CONTEXT.md` 頂部。2026-10-11 使用者授權判斷收尾，
 最多補一次抽樣後製作 v1.0.0 完整版、release 與推廣影片。
-三平台完整版最新交付為`dist-all/v.1.0.7-20261024/full/`；公開v.1.0.5的六個引擎包與校驗碼已正式發布、七附件匿名下載及SHA全符，見[發布入口](docs/verification/release-v1.0.5-20261018.md)；本機操作影片為`v.1.0.7-20261024`。既有13類HD圖形與操作頁、四首配樂及F9／F10驗收範圍見
+三平台完整版最新交付為`dist-all/v.2.0.0-20261209/full/`；公開v.1.0.5的六個引擎包與校驗碼已正式發布、七附件匿名下載及SHA全符，見[發布入口](docs/verification/release-v1.0.5-20261018.md)；本機推廣影片為`v.2.0.0-20261209`繁中與英文兩支。既有13類HD圖形與操作頁、四首配樂及F9／F10驗收範圍見
 [本版收據](docs/verification/release-v1.0.3-20261017.md)。前版保持。
 目前收尾改採 [SPEC-040](docs/spec/040-controlled-scene-acceptance.md)：允許鎖血、提高攻擊及準備場景，
 抵達後確認中文與畫面即可。登記場景[已通過](docs/verification/controlled-scenes-20261011.md)。
@@ -346,6 +346,8 @@ tools/run_python_tool.sh tools/worklist.py verify
 ### 交付與發行
 
 - **v02-appimage-platform-acceptance**（#7） — V02：主機 FUSE、其他平台與推廣交付的驗收
+  2026-12-10 V2.0 推廣交付完成：繁中 130.72 秒、英文 133.40 秒，1920×1080、25 fps，音軌非靜音，黑幀只在 F5 存檔提示章節內；章節、影音與錄影收據見 docs/verification/repack-v2.0.0-20261209.md。六包的 Linux AppRun 與 Wine 實際封包通過，macOS 為結構驗證。主機 FUSE、Windows／macOS 原生仍待驗，本項不結案。
+
   2026-12-08 本機 Linux 入口與完整版共用素材清單、啟動器及雙語說明。三次純 EGA AppImage 建置逐位元組一致，其中一次以空的唯讀 HD 目錄隔離。從含中文與空白的外部目錄免 FUSE 啟動，繁中及英文目錄、日誌及正常退出通過。英文物品小圖和字型切換通過。見 docs/verification/local/issue-7-linux-appimage-20261208/receipt.json。
 
   2026-12-08 復原 macOS 離線建置映像。專案相對路徑及含繁中、空白的外部絕對路徑各獨立建出同一份雙架構執行檔，均通過結構驗證。現行 Linux 與 Wine 的雙語目錄及退出通過。收據 docs/verification/local/issue-7-37-macos-output-20261208/receipt.json。

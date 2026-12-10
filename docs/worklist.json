@@ -180,7 +180,7 @@
       "id": "v02-appimage-platform-acceptance",
       "layer": "release",
       "title": "V02：主機 FUSE、其他平台與推廣交付的驗收",
-      "body": "2026-12-08 本機 Linux 入口與完整版共用素材清單、啟動器及雙語說明。三次純 EGA AppImage 建置逐位元組一致，其中一次以空的唯讀 HD 目錄隔離。從含中文與空白的外部目錄免 FUSE 啟動，繁中及英文目錄、日誌及正常退出通過。英文物品小圖和字型切換通過。見 docs/verification/local/issue-7-linux-appimage-20261208/receipt.json。\n\n2026-12-08 復原 macOS 離線建置映像。專案相對路徑及含繁中、空白的外部絕對路徑各獨立建出同一份雙架構執行檔，均通過結構驗證。現行 Linux 與 Wine 的雙語目錄及退出通過。收據 docs/verification/local/issue-7-37-macos-output-20261208/receipt.json。\n\n2026-12-07 macOS 完整版與引擎包共用啟動路徑、執行權限、Info.plist 及 ICNS 驗證。以既有通用執行檔重播兩種畫風的四個精簡包，兩個驗證入口各拒絕四組重算雜湊的錯誤封包。原生啟動待驗。見 docs/verification/local/issue-37-macos-launch-20261207/receipt.json。\n\n2026-12-07 兩種完整版本的中英文啟動說明補上 F5、F8、獨立戰鬥續玩檔及旅店存檔優先。核對三平台共 12 份生成說明，封包清冊測試 16 項通過。\n\n2026-12-05：修正完整版組裝器，納入現行城鎮資料、29 份物品小圖檔案與三款英文字型授權。Linux 純 EGA 開發候選以解包執行模式從外部目錄開啟英文物品頁。EGA＋HD 候選解包後從外部目錄核對圖像及語系切換。主機 FUSE、其他平台原生與 V2 推廣交付仍依原完成條件。見 CONTEXT 新版完整版製包。\n\n2026-12-04 續驗：v.1.0.7 兩個 Linux AppImage 共用執行器，原貌中英與 HD 繁中解包啟動通過。容器接入 /dev/fuse 及固定版 fusermount3 後仍拒絕掛載，主機 FUSE 待驗。見 WORKLOG 2026-12-04 Linux AppImage 與原版資產清冊續驗。\n\nLinux AppImage v.0.2.2-20260908 已重建：封包內版號、849 筆必要素材與文件、98 次正常建角／保存操作通過；另完成 XDG_CONFIG_HOME 與 HOME/.config 兩組各 95 次不指定 -save 的保存／重載（docs/verification/appimage-v.0.2.2-20260908.md）。主機 FUSE、其他平台與推廣交付仍待驗。 2026-10-01 現行工作樹三平台中間建置續核：Linux／Windows各編譯兩次雜湊一致，Linux仍f969a63f；Windows304890ea在Wine9實際啟動，預設繁中與APPDATA保存、正常標題／六人招募／購買／住宿198個互動按鍵及重載15鍵通過。兩平台199／16筆批次狀態與既有收據完全相同，40組整圖比較0差；保存除saved_at外一致、重載未改檔。macOS universal兩架構、最低11.0、arm64簽章區塊與系統相依核實通過，但尚未實際啟動；Wine不是Windows真機。收據docs/verification/platform-smoke-20261001/receipt.json。只驗當前source資源入口，未建正式封包或版號，本項不結案。\n\n2026-10-11：v.1.0.0-20261011 三平台六個正式包與64秒1080p影片完成。Linux AppImage及Windows實際ZIP的full／資料匯入release啟動通過；macOS雙架構與結構通過但未執行，主機FUSE與真機保持未驗。本項不結案，入口docs/verification/release-v1.0.0-20261011.md。\n\n2026-12-05 F11 依缺少素材或載入失敗顯示各自提示。兩種情況均可用 F2 即時中英往返，並保留原貌畫面及遊戲狀態。完整 HD 的切換及正常建角至住宿重載回歸通過。主機 FUSE 及真機仍待驗。入口 docs/verification/local/issue-7-f11-notices-20261205/receipt.json。\n\n2026-12-06 補齊完整版的中英文啟動說明，核對原貌與 HD 各三平台的啟動、存檔和工具列。六個隔離封包結構及 UTF-8 BOM、CRLF、清冊、macOS 兩份說明副本通過。入口 docs/verification/local/issue-7-bilingual-readmes-20261206/receipt.json。主機 FUSE、Windows／macOS 真機與 V2.0 推廣交付保留原驗收條件。\n\n2026-12-07 完整版驗證要求三平台各兩種畫風，封包內外清冊與實際檔案完全對應。交付收尾重核索引與檔案雜湊。六個精簡資源測試包、十個反例及兩個 Linux 免 FUSE 啟動通過。 收據 docs/verification/local/issue-7-37-package-matrix-20261207/receipt.json。",
+      "body": "2026-12-10 V2.0 推廣交付完成：繁中 130.72 秒、英文 133.40 秒，1920×1080、25 fps，音軌非靜音，黑幀只在 F5 存檔提示章節內；章節、影音與錄影收據見 docs/verification/repack-v2.0.0-20261209.md。六包的 Linux AppRun 與 Wine 實際封包通過，macOS 為結構驗證。主機 FUSE、Windows／macOS 原生仍待驗，本項不結案。\n\n2026-12-08 本機 Linux 入口與完整版共用素材清單、啟動器及雙語說明。三次純 EGA AppImage 建置逐位元組一致，其中一次以空的唯讀 HD 目錄隔離。從含中文與空白的外部目錄免 FUSE 啟動，繁中及英文目錄、日誌及正常退出通過。英文物品小圖和字型切換通過。見 docs/verification/local/issue-7-linux-appimage-20261208/receipt.json。\n\n2026-12-08 復原 macOS 離線建置映像。專案相對路徑及含繁中、空白的外部絕對路徑各獨立建出同一份雙架構執行檔，均通過結構驗證。現行 Linux 與 Wine 的雙語目錄及退出通過。收據 docs/verification/local/issue-7-37-macos-output-20261208/receipt.json。\n\n2026-12-07 macOS 完整版與引擎包共用啟動路徑、執行權限、Info.plist 及 ICNS 驗證。以既有通用執行檔重播兩種畫風的四個精簡包，兩個驗證入口各拒絕四組重算雜湊的錯誤封包。原生啟動待驗。見 docs/verification/local/issue-37-macos-launch-20261207/receipt.json。\n\n2026-12-07 兩種完整版本的中英文啟動說明補上 F5、F8、獨立戰鬥續玩檔及旅店存檔優先。核對三平台共 12 份生成說明，封包清冊測試 16 項通過。\n\n2026-12-05：修正完整版組裝器，納入現行城鎮資料、29 份物品小圖檔案與三款英文字型授權。Linux 純 EGA 開發候選以解包執行模式從外部目錄開啟英文物品頁。EGA＋HD 候選解包後從外部目錄核對圖像及語系切換。主機 FUSE、其他平台原生與 V2 推廣交付仍依原完成條件。見 CONTEXT 新版完整版製包。\n\n2026-12-04 續驗：v.1.0.7 兩個 Linux AppImage 共用執行器，原貌中英與 HD 繁中解包啟動通過。容器接入 /dev/fuse 及固定版 fusermount3 後仍拒絕掛載，主機 FUSE 待驗。見 WORKLOG 2026-12-04 Linux AppImage 與原版資產清冊續驗。\n\nLinux AppImage v.0.2.2-20260908 已重建：封包內版號、849 筆必要素材與文件、98 次正常建角／保存操作通過；另完成 XDG_CONFIG_HOME 與 HOME/.config 兩組各 95 次不指定 -save 的保存／重載（docs/verification/appimage-v.0.2.2-20260908.md）。主機 FUSE、其他平台與推廣交付仍待驗。 2026-10-01 現行工作樹三平台中間建置續核：Linux／Windows各編譯兩次雜湊一致，Linux仍f969a63f；Windows304890ea在Wine9實際啟動，預設繁中與APPDATA保存、正常標題／六人招募／購買／住宿198個互動按鍵及重載15鍵通過。兩平台199／16筆批次狀態與既有收據完全相同，40組整圖比較0差；保存除saved_at外一致、重載未改檔。macOS universal兩架構、最低11.0、arm64簽章區塊與系統相依核實通過，但尚未實際啟動；Wine不是Windows真機。收據docs/verification/platform-smoke-20261001/receipt.json。只驗當前source資源入口，未建正式封包或版號，本項不結案。\n\n2026-10-11：v.1.0.0-20261011 三平台六個正式包與64秒1080p影片完成。Linux AppImage及Windows實際ZIP的full／資料匯入release啟動通過；macOS雙架構與結構通過但未執行，主機FUSE與真機保持未驗。本項不結案，入口docs/verification/release-v1.0.0-20261011.md。\n\n2026-12-05 F11 依缺少素材或載入失敗顯示各自提示。兩種情況均可用 F2 即時中英往返，並保留原貌畫面及遊戲狀態。完整 HD 的切換及正常建角至住宿重載回歸通過。主機 FUSE 及真機仍待驗。入口 docs/verification/local/issue-7-f11-notices-20261205/receipt.json。\n\n2026-12-06 補齊完整版的中英文啟動說明，核對原貌與 HD 各三平台的啟動、存檔和工具列。六個隔離封包結構及 UTF-8 BOM、CRLF、清冊、macOS 兩份說明副本通過。入口 docs/verification/local/issue-7-bilingual-readmes-20261206/receipt.json。主機 FUSE、Windows／macOS 真機與 V2.0 推廣交付保留原驗收條件。\n\n2026-12-07 完整版驗證要求三平台各兩種畫風，封包內外清冊與實際檔案完全對應。交付收尾重核索引與檔案雜湊。六個精簡資源測試包、十個反例及兩個 Linux 免 FUSE 啟動通過。 收據 docs/verification/local/issue-7-37-package-matrix-20261207/receipt.json。",
       "acceptance": "三平台各自驗收通過，推廣交付有影音驗收收據。",
       "verify": {
         "kind": "manual",
@@ -1615,8 +1615,8 @@
         "paths": [
           "tools/run_python_tool.sh"
         ],
-        "pattern": "eob-remake-go:",
-        "note": "已完成，留著當回歸訊號：包裝腳本不再指向鎖版映像時會重新開口。"
+        "pattern": "kol-platform-verify:[0-9.]+-ebiten[0-9.]+-[0-9]{8}-r[0-9]+",
+        "note": "已完成，留著當回歸訊號：包裝腳本不再指向鎖版映像時會重新開口。2026-12-09 舊 eob-remake-go 映像不在，改用本專案 Dockerfile 重建並帶日期與修訂號的 kol-platform-verify 標籤。"
       },
       "issue": 78
     },
@@ -2754,6 +2754,11 @@
       "file": "docs/spec/019-battle-equipment-panel.md",
       "match": "^### 長姓名版面比較 DRAFT|原版 16 字的戰鬥呈現未另作對拍",
       "why": "同一缺口已由 longest-cjk-visual-regression 和 text-layout-remaining-screens 追蹤，沿用兩項驗收。"
+    },
+    {
+      "file": "tools/record_v2_promo.py",
+      "match": "Xvfb 可能還沒銷毀它的同名視窗",
+      "why": "描述前後程序交接的時序競態，程式已等舊視窗消失再啟動；不是待辦。檔案雜湊需與錄影收據 recorder_sha256 一致，不改寫字句。"
     }
   ],
   "current_acceptance": "SPEC-040：受控場景，中文與畫面正確即可；完整原版對拍不阻擋HD。"
