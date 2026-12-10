@@ -2138,6 +2138,36 @@
       "status": "done",
       "blocking_for_current_closeout": false,
       "resolved": "2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。"
+    },
+    {
+      "id": "arena-mouse-targets",
+      "layer": "gap",
+      "title": "競技場對話與領料的滑鼠可點區",
+      "body": "2026-12-10 讀碼發現：InArena 時按鍵改走城鎮那一層（cmd/kol/main.go:596-602），flowTargets 出城後仍回傳野外圖示列（cmd/kol/input.go:208-218）。點擊送出的 ICON:n 被城鎮那一層忽略，換圖示時白框回到第一格，只用滑鼠選不到 NO 與 U-TURN。強推論，未實點驗證。見 SPEC-047 第 4 節。",
+      "acceptance": "Linux 真窗以滑鼠在競技場上場、下注、押注與領料各頁選到 YES、NO、U-TURN；既有鍵盤收據不變。",
+      "verify": {
+        "kind": "present",
+        "paths": [
+          "docs/spec/047-android-touch.md"
+        ],
+        "pattern": "V2\\.0 桌面版同樣受影響",
+        "note": "SPEC-047 第 4 節仍寫著桌面版受影響就是未修。修正並留收據後改寫該節。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "android-touch-port",
+      "layer": "spec",
+      "title": "Android 版觸控操作與封包",
+      "body": "SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期先修 arena-mouse-targets。",
+      "acceptance": "SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。",
+      "verify": {
+        "kind": "manual",
+        "note": "規劃文件與版面草稿不算完成。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
     }
   ],
   "acknowledged_note": "這裡列的是產品碼裡「看起來像待辦、其實不是」的句子。`scan` 會掃出每一個自承還沒做的說法，不是被某個條目的 verify 綁著，就要在這裡寫明為什麼它不是待辦——沒有第三種。這樣「所有未解工作都在 items 裡」才有機械保證，不必靠人記得。",
@@ -2759,6 +2789,16 @@
       "file": "tools/record_v2_promo.py",
       "match": "Xvfb 可能還沒銷毀它的同名視窗",
       "why": "描述前後程序交接的時序競態，程式已等舊視窗消失再啟動；不是待辦。檔案雜湊需與錄影收據 recorder_sha256 一致，不改寫字句。"
+    },
+    {
+      "file": "docs/spec/047-android-touch.md",
+      "match": "手機記憶體尚未量測",
+      "why": "SPEC-047 決策表 D9 的影響欄，陳述選項的已知風險。HD 記憶體量測由 android-touch-port 追蹤，該條為 manual。"
+    },
+    {
+      "file": "docs/spec/047-android-touch.md",
+      "match": "沒有實機試玩，觸控手感與實機效能都未驗證",
+      "why": "使用者於 2026-12-10 選定只用模擬器驗收，這是交付範圍的限制，不是待辦。"
     }
   ],
   "current_acceptance": "SPEC-040：受控場景，中文與畫面正確即可；完整原版對拍不阻擋HD。"

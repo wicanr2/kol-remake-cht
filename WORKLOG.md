@@ -13126,3 +13126,38 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
   - `record_v2_promo.py` 一句描述視窗時序的註解登記為非待辦。檔案未改，以維持錄影收據的 `recorder_sha256`。
   - `worklist.py verify`：未完成 14 條，已核實完成 102 條，產生區塊同步。
 - 沒有 Release、上傳或分享。沒有本專案容器殘留，也沒有 root 擁有的檔案。
+
+## 2026-12-10 清理被取代的映像
+
+- 使用者指示清理舊映像。全域規則禁止 `docker rmi`，認為該清時只列候選；本次由使用者逐項決定，範圍限本專案已被 r2 取代的兩個標籤。
+- 刪除前核對：沒有任何容器使用；`tools/`、`docker/` 的現行鎖版都指向 r2。
+- `docker rmi kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r1 kol-wine-verify:ubuntu-noble-20261209-r1`，未用 `-f`、未用 prune。
+  兩個映像 ID `3275016c879f`、`1fe4d0643c63` 已刪，可用空間增加 1,456,603,136 bytes。
+- 保留的本專案映像：`kol-platform-verify:…-r2`、`kol-wine-verify:…-r2`、`kol-media:…-r1`、`kol-package:…-r1`、`kol-osxcross-go:1.26.7-sdk15.5-r3`。
+
+## 2026-12-10 Android 版觸控操作規劃
+
+- 使用者指示：規劃 Android 版的操作。
+- 讀碼與容器內查核：
+  - 鍵盤與滑鼠都先轉 token，原版本來就收滑鼠（RE-167），觸控點一下可沿用左鍵路徑。
+  - Ebitengine 2.9.9 的 `ebitenmobile` 最低 API 21；`exp/textinput` 不支援 Android；返回鍵沒有對應 ESC。
+  - Go 的 `os.UserConfigDir` 在 Android 程序沒有 `HOME` 時會失敗；遊戲本體在 `main` 套件，ebitenmobile 不能直接綁。
+  - HD 包 727 張 HD 圖 1.29 GB，原貌包解開 41 MB。主機有 `/dev/kvm`，可在 Docker 內跑模擬器。
+- 子代理唯讀盤點各場景只收鍵盤的 token，主要結論已抽查原始碼行號。
+- 讀碼發現競技場對話與領料的滑鼠可點區錯位，桌面版只用滑鼠選不到 NO 與 U-TURN。強推論，未實點驗證，登記為 `arena-mouse-targets`。
+- 新增 `docs/spec/047-android-touch.md`（DRAFT）與版面草稿 SVG，草稿在 playwright 容器的 headless Chrome 轉 PNG 目視檢查。
+- `docs/worklist.json` 新增 `arena-mouse-targets`（綁 SPEC-047 第 4 節）與 `android-touch-port`（manual），D9 影響欄的「尚未量測」登記為非待辦。verify 通過，未完成 16 條、已核實完成 102 條。
+- 沒有改程式，沒有 commit、推送或分享。沒有容器殘留。
+
+## 2026-12-10 SPEC-047 決策選定與推送
+
+- 使用者回覆：D1–D9 全數採用建議；驗收用模擬器，不做實機；commit 並 push。
+- SPEC-047 轉 READY：
+  - 第 6 節改為決策表，記錄選定日期。最低支援版本採 ebitenmobile 預設的 API 21，若 NDK 或 Go 要求更高就跟著提高。
+  - 第 8 節第 1 期標完成；第 5 期由實機試玩改為在模擬器量 HD 記憶體，結果交使用者決定。
+  - 第 9 節加兩種螢幕設定（20:9 2400×1080、16:9 1920×1080，都是 420 dpi），實機項改為「不做實機驗收」；第 10 節寫明手感與實機效能未驗證。
+  - 版面草稿說明文字改為依 D1–D9 選定，在 playwright 容器重轉 PNG 目視確認不溢出。
+- 規格索引、CONTEXT 與 `android-touch-port` 的內文、完成條件同步改寫。第 10 節「沒有實機試玩」一行登記為非待辦。
+  `worklist.py verify`：未完成 16 條，已核實完成 102 條，產生區塊同步。
+- 推送前核對：作者信箱 `wicanr2@gmail.com`；新增檔案只有 Markdown 與 SVG；差異中沒有憑證、公司信箱或 `Claude-Session`；
+  `tools/check_repo_visibility.sh` 回報 public。沒有 root 擁有的檔案，也沒有容器殘留。

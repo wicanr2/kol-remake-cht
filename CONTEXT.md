@@ -78,6 +78,7 @@ V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件
 Hall已查實際`~/cht/eob_123_remake`的收藏與共用寶箱實作；是否移植另行決定。
 約一個月是估計，沒有對外發布日期。Logan測試範圍與版本未約定，沒有聯絡、分享、
 推送或發布授權。V2.0 六包與雙語推廣片已在本機完成，原始碼與驗收文件已推送 origin/main。
+Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY：D1–D9 於 2026-12-10 全數採用建議，驗收只用模擬器，不做實機。第 0 期先修競技場滑鼠可點區。
 
 新增字型設定需求：使用者要求參考`~/cht/zeliard`的圓潤字型。
 已查證工具列本來使用粉圓2.1，遊戲中文使用現有Noto字模；Zeliard字級僅控制工具列及設定頁。
@@ -154,9 +155,9 @@ RE-290 組合候選的雙語 753 點、13554 角色記錄、50 語意欄及 seed
 - **未完成項的權威是 `docs/worklist.json`**，不是 `WORKLIST.md` 的 checkbox。
   核實用 `tools/run_python_tool.sh tools/worklist.py verify`；`WORKLIST.md` 的
   那一節與這幾行數字都由 `render` 產生。
-- 目前 **14 條未完成**（12 條沒有機器訊號、標 `manual`），
+- 目前 **16 條未完成**（13 條沒有機器訊號、標 `manual`），
   另有 102 條已核實完成——後者跑的是回歸檢查，訊號不見了就開口。
-  未完成項的 verify 種類：`manual` 12、`present` 2。
+  未完成項的 verify 種類：`manual` 13、`present` 3。
 <!-- worklist:stats:end -->
 
 下表列出仍開放的工作。本機封包、登記中文場景及GitHub Release已依各自收據結案。
