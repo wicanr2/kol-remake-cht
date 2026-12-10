@@ -13183,3 +13183,5 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
   - 曾在主機誤下一次 `python3 -c 1`，沒有讀寫檔案，違反主機不跑 Python 的規則；其後全部改在容器內。
   - `GOFLAGS=-mod=mod` 跑測試與建置會因 gitignore 的本機草稿改寫 `go.mod`，每次以 `git checkout -- go.mod` 還原。
 - V2.0 六包是修正前建置，未重打包。沒有 commit、推送或分享。
+- 使用者核准後 commit `f2bc6ad4` 並推送 `3d8ce2be..f2bc6ad4`（main）。推送前核對：作者信箱 `wicanr2@gmail.com`；新增檔案只有 Go、Python、Markdown、JSON 與驗收截圖 PNG；
+  差異中沒有憑證、公司信箱、主機家目錄路徑或 `Claude-Session`；`tools/check_repo_visibility.sh` 回報 public。
