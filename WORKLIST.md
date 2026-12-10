@@ -197,11 +197,6 @@ tools/run_python_tool.sh tools/worklist.py verify
   完成條件：經資料方案確認後，固定原始輸入與抽取器將怪物分類帶到結構化資料、任務／伏擊／競技場及法術阻擋；驗相符、不符、低位階界線、舊資料包與保存相容。規則已見SPEC-012，完成聲明限於實際測試，不宣稱原版parity。
   核實：要人判——維持open。現有怪物結構化資料缺分類，角色分類修補及孤立SpellBlocked測試不能取代怪物玩家路徑。資料格式與相容方案待提案確認；本輪沒有更改怪物資料包。
 
-- **arena-mouse-targets** — 競技場對話與領料的滑鼠可點區
-  2026-12-10 讀碼發現：InArena 時按鍵改走城鎮那一層（cmd/kol/main.go:596-602），flowTargets 出城後仍回傳野外圖示列（cmd/kol/input.go:208-218）。點擊送出的 ICON:n 被城鎮那一層忽略，換圖示時白框回到第一格，只用滑鼠選不到 NO 與 U-TURN。強推論，未實點驗證。見 SPEC-047 第 4 節。
-  完成條件：Linux 真窗以滑鼠在競技場上場、下注、押注與領料各頁選到 YES、NO、U-TURN；既有鍵盤收據不變。
-  核實：`docs/spec/047-android-touch.md` 找得到 `V2\.0 桌面版同樣受影響` 就是還沒完
-
 
 ### 接了但沒驗過
 
@@ -351,7 +346,7 @@ tools/run_python_tool.sh tools/worklist.py verify
 ### 規格與文件
 
 - **android-touch-port** — Android 版觸控操作與封包
-  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期先修 arena-mouse-targets。
+  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成，下一步是第 2 期。
   完成條件：SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。
   核實：要人判——規劃文件與版面草稿不算完成。
 
@@ -532,6 +527,7 @@ tools/run_python_tool.sh tools/worklist.py verify
 - **hd-english-live-language** — 開發版HD英文與即時顯示控制：2026-10-28：使用者明確收斂抽驗範圍；七套件整合回歸與既有18份收據核對通過，開發版英文及即時控制有限驗收收尾。限制見驗證頁；沒有新版封包、分享或原版parity聲明。
 - **arena-ingot-smith** — 競技場材料與鐵匠打造完整流程：2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。
 - **item-icons-two-themes** — 原貌與HD所有物品小圖重設計：2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。
+- **arena-mouse-targets** — 競技場對話與領料的滑鼠可點區：2026-12-10 修正 cmd/kol/input.go 的 flowTargets 與 wheelAllowed；arena_mouse_test.go 四項修正前失敗、修正後通過；Linux Xvfb 真窗繁中原貌與 HD 各一份 PASS 收據，見 docs/verification/arena-mouse-20261210.md。鍵盤路徑沒有改，既有鍵盤 GUI 收據未重跑，以 go test 全部通過作回歸。受控場景依 SPEC-040，不宣稱原版 parity；V2.0 六包是修正前建置。
 
 <!-- worklist:end -->
 

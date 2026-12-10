@@ -2143,24 +2143,28 @@
       "id": "arena-mouse-targets",
       "layer": "gap",
       "title": "競技場對話與領料的滑鼠可點區",
-      "body": "2026-12-10 讀碼發現：InArena 時按鍵改走城鎮那一層（cmd/kol/main.go:596-602），flowTargets 出城後仍回傳野外圖示列（cmd/kol/input.go:208-218）。點擊送出的 ICON:n 被城鎮那一層忽略，換圖示時白框回到第一格，只用滑鼠選不到 NO 與 U-TURN。強推論，未實點驗證。見 SPEC-047 第 4 節。",
+      "body": "InArena 時按鍵交給城鎮那一層，flowTargets 出城後卻仍回傳野外圖示列，點第二格以後送出的 ICON:n 被忽略，只用滑鼠選不到 NO 與 U-TURN。2026-12-10 修正：競技場與領料頁改取建築那一套可點區，滾輪只在有清單的頁面有效。見 SPEC-047 第 4 節。",
       "acceptance": "Linux 真窗以滑鼠在競技場上場、下注、押注與領料各頁選到 YES、NO、U-TURN；既有鍵盤收據不變。",
       "verify": {
-        "kind": "present",
+        "kind": "required_in_all",
         "paths": [
-          "docs/spec/047-android-touch.md"
+          "cmd/kol/input.go",
+          "cmd/kol/arena_mouse_test.go",
+          "docs/verification/arena-mouse-20261210/zh-ega/receipt.json",
+          "docs/verification/arena-mouse-20261210/zh-hd/receipt.json"
         ],
-        "pattern": "V2\\.0 桌面版同樣受影響",
-        "note": "SPEC-047 第 4 節仍寫著桌面版受影響就是未修。修正並留收據後改寫該節。"
+        "pattern": "play\\.InArena\\(\\)|\"worklist\": \"arena-mouse-targets\"",
+        "note": "已完成，當回歸訊號：可點區分派、測試與兩份真窗收據都要在。"
       },
-      "status": "open",
-      "blocking_for_current_closeout": false
+      "status": "done",
+      "blocking_for_current_closeout": false,
+      "resolved": "2026-12-10 修正 cmd/kol/input.go 的 flowTargets 與 wheelAllowed；arena_mouse_test.go 四項修正前失敗、修正後通過；Linux Xvfb 真窗繁中原貌與 HD 各一份 PASS 收據，見 docs/verification/arena-mouse-20261210.md。鍵盤路徑沒有改，既有鍵盤 GUI 收據未重跑，以 go test 全部通過作回歸。受控場景依 SPEC-040，不宣稱原版 parity；V2.0 六包是修正前建置。"
     },
     {
       "id": "android-touch-port",
       "layer": "spec",
       "title": "Android 版觸控操作與封包",
-      "body": "SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期先修 arena-mouse-targets。",
+      "body": "SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成，下一步是第 2 期。",
       "acceptance": "SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。",
       "verify": {
         "kind": "manual",
@@ -2799,6 +2803,11 @@
       "file": "docs/spec/047-android-touch.md",
       "match": "沒有實機試玩，觸控手感與實機效能都未驗證",
       "why": "使用者於 2026-12-10 選定只用模擬器驗收，這是交付範圍的限制，不是待辦。"
+    },
+    {
+      "file": "tools/verify_arena_mouse_gui.py",
+      "match": "只驗 Linux Xvfb 真窗，未驗 Windows 與 macOS",
+      "why": "收據 limitations 欄的字串，陳述本次驗收範圍；檔案雜湊需與兩份收據的 verifier_sha256 一致，不改寫。跨平台真機另由既有平台條目追蹤。"
     }
   ],
   "current_acceptance": "SPEC-040：受控場景，中文與畫面正確即可；完整原版對拍不阻擋HD。"

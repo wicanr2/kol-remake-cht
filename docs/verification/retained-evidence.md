@@ -1,5 +1,10 @@
 # 完成比較後的證據保存與清理
 
+新增[競技場與領料頁滑鼠可點區驗收](arena-mouse-20261210.md)及[本機清冊](local/arena-mouse-20261210/retention.json)。
+保存修正版執行檔、十趟真窗輸出（四趟通過；失敗趟含戰鬥步驟未處理、兩次戰敗、卡住後停止與 HD 視窗過大）、遊戲記錄、受控夾具與截圖。
+依本頁的 `retain_workspace.py` 還原 `arena-mouse-20261210`。本批 197 項，原 39053646 bytes、封存 16130084 bytes，SHA-256 為
+`18d32fbc87773150fb702c2efe212dd9ed253817ecc0b5df2bc6872cb45cd826`；同一容器逐檔核對後清除，workplace 為空。
+
 新增[V2.0 六包與雙語推廣片驗收](repack-v2.0.0-20261209.md)及[本機清冊](local/release-v2.0.0-20261209/retention.json)。
 保存驗收與封包執行檔、三趟執行驗證輸出、記憶體診斷、兩份錄影原檔及合成中間檔。
 依本頁的 `retain_workspace.py` 還原 `v2.0.0-20261209`。本批 497 項，原 409933901 bytes、封存 114761600 bytes，SHA-256 為

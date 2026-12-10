@@ -206,7 +206,9 @@ func (g *game) flowTargets() []input.Target {
 			return battleTargets(g.quest.state, cjk)
 		}
 		if g.leftTown() {
-			if g.play != nil && g.play.ShowingSheetOutside() {
+			// 野外打開的資料頁，以及競技場與領料頁（RE-108），畫的都是建築那一套，
+			// 按鍵也交給城鎮那一層；可點區跟著畫面走，不能沿用底下野外的圖示列。
+			if g.play != nil && (g.play.ShowingSheetOutside() || g.play.InArena()) {
 				in := g.play.Inside
 				return insideTargets(in, cjk)
 			}
@@ -302,7 +304,7 @@ func (g *game) wheelAllowed() bool {
 		p := g.play.Inside.ItemPage
 		return !p.Acting && len(p.Message) == 0 && len(p.DropMessage) == 0
 	}
-	if g.leftTown() && !g.play.ShowingSheetOutside() {
+	if g.leftTown() && !g.play.ShowingSheetOutside() && !g.play.InArena() {
 		return g.worldSession != nil && !g.worldSession.Camping && g.worldSession.Prompt == nil
 	}
 	in := g.play.Inside

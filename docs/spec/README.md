@@ -20,7 +20,7 @@ SPEC-002 分為抽取契約與 EGA 集合；各規格與狀態見下表。
 
 | ID | 規格 | 狀態 | 是否授權實作 |
 |---|---|---|---|
-| SPEC-047 | [Android 版觸控操作](047-android-touch.md) | READY | 是，依第 8 節分期，先修第 4 節競技場滑鼠缺口；驗收只用模擬器 |
+| SPEC-047 | [Android 版觸控操作](047-android-touch.md) | READY | 是，依第 8 節分期；第 0 期競技場滑鼠可點區已完成，驗收只用模擬器 |
 | SPEC-046 | [原貌與HD物品小圖重設計](046-item-icons.md) | 限定CONFORMED | 394小圖與370原名映射、正式物品／商店／戰利品／服務頁抽驗；人物身上裝備留後續 |
 | SPEC-045 | [競技場金屬錠與鐵匠打造](045-arena-smith.md) | 限定CONFORMED | 六配方實際打造、裝備、住宿重載；SPEC-040受控勝利、滿背包整理及一次領料；未宣稱自然全旅程或平衡 |
 | SPEC-044 | [HD 英文支援](044-english-support.md) | 限定CONFORMED | 開發版英文、即時四項控制及代表性流程抽驗收尾；[限制與校對](../verification/english-support-20261027.md#開發版英文抽驗收尾)保持，後續玩法待確認 |

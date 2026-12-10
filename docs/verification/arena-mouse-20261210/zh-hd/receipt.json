@@ -1,0 +1,1971 @@
+{
+  "status": "PASS",
+  "spec": "SPEC-047 第 0 期",
+  "worklist": "arena-mouse-targets",
+  "language": "zh-Hant",
+  "graphics": "hd",
+  "seed": 1,
+  "command": [
+    "/work/kol",
+    "-scale",
+    "1",
+    "-seed",
+    "1",
+    "-music",
+    "off",
+    "-log-input",
+    "-lang",
+    "zh-Hant",
+    "-graphics",
+    "hd",
+    "-load",
+    "/work/final2-zh-hd/arena-ready.json",
+    "-save",
+    "/work/final2-zh-hd/save.dat"
+  ],
+  "binary_sha256": "ec9f9009080309894268d8ea99367be5aac47d209ea166a5eae69fcc4ea28759",
+  "verifier_sha256": "28818adcb36a13ef199757456e2d318a431fc7edd79bf6cd90b4950d4b00def0",
+  "fixture": {
+    "source": "docs/verification/local/issue-5-20261205/ega-party.json",
+    "source_sha256": "799ef201371b5c965c24864770b5f55ad3bc4b3cbd8df5aa58573998f5b74f4b",
+    "fixture_sha256": "92a8a31b9802fb100bc2fd927778e0a8a0dd2f6c4e877890fa5a37c462fb92d0",
+    "changes": [
+      "world 改為競技場那一格 (55,13)，次格 (4,4)",
+      "隊伍前兩名對調，由手持近戰武器的一名上場",
+      "隊員 0（WWWWWWWWWWWWWWWW）帳面位階 1 改為 0，實得 1",
+      "隊員 0 七項屬性 [138, 90, 112, 120, 109, 89, 97] 改為 255",
+      "隊員 1（ddduhh）帳面位階 1 改為 0，實得 1"
+    ],
+    "evidence": "SPEC-040 受控場景輸入，不是正常玩家路徑取得資格",
+    "party_before": [
+      "ddduhh",
+      "WWWWWWWWWWWWWWWW"
+    ],
+    "party_after": [
+      "WWWWWWWWWWWWWWWW",
+      "ddduhh"
+    ]
+  },
+  "checks": [
+    {
+      "name": "choose",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "01-choose.png",
+        "sha256": "69c98ebdbcde68bf482205d46f2f9c2eb6abcb6ec45ef0c1b8bba4537bfaef9b"
+      }
+    },
+    {
+      "name": "choose-uturn-framed",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 1,
+      "screenshot": {
+        "file": "02-choose-uturn-framed.png",
+        "sha256": "20510c0d91f9bb4e5aa8b54474ef40127f8d91b78a70b84a29b02b1d49f8f0b2"
+      }
+    },
+    {
+      "name": "left-by-uturn",
+      "world": [
+        55,
+        13
+      ]
+    },
+    {
+      "name": "choose-again",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 0
+    },
+    {
+      "name": "confirm",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "03-confirm.png",
+        "sha256": "744e1a3f0ecbe0763afb17da10a59417ddd60509375d36c9fe48ae92e8418ea5"
+      }
+    },
+    {
+      "name": "confirm-no-framed",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 1,
+      "screenshot": {
+        "file": "04-confirm-no-framed.png",
+        "sha256": "2d21bca4c3725c719100a3f9154f0c0efbae8c9ba6bf0eb172b098179cba79c1"
+      }
+    },
+    {
+      "name": "courage",
+      "icons": [
+        4
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "05-courage.png",
+        "sha256": "ef02e38ef6d23573c789f0969346ec9f801675a0bd2279310f55ca32c06d2931"
+      }
+    },
+    {
+      "name": "left-after-no",
+      "world": [
+        55,
+        13
+      ]
+    },
+    {
+      "name": "choose-third",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 0
+    },
+    {
+      "name": "confirm-fighter",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0
+    },
+    {
+      "name": "tunnel",
+      "icons": [
+        4
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "06-tunnel.png",
+        "sha256": "79e63271e91fba2bbdd0936cb6b734e1cea583b2107c3ee6aff2ce4b80a74152"
+      }
+    },
+    {
+      "name": "bet-ask",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "07-bet-ask.png",
+        "sha256": "dff4d911cf7a57210c96d8873018763fb6139f15e71fe29167581fdba8acd6fd"
+      }
+    },
+    {
+      "name": "bet-who",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "08-bet-who.png",
+        "sha256": "fda8d332af90ea02db30909a8bea51492bf53233fc5148259674fbb5519c1fdd"
+      }
+    },
+    {
+      "name": "bet-ask-after-uturn",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "09-bet-ask-after-uturn.png",
+        "sha256": "dff4d911cf7a57210c96d8873018763fb6139f15e71fe29167581fdba8acd6fd"
+      }
+    },
+    {
+      "name": "bet-who-again",
+      "icons": [
+        10,
+        18
+      ],
+      "selected": 0
+    },
+    {
+      "name": "bet-side",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "11-bet-side.png",
+        "sha256": "ab76c2377f6072d312aa62a359db6cc2949afe6387e4c800e1c993fe1c61c368"
+      }
+    },
+    {
+      "name": "bet-good",
+      "icons": [
+        4
+      ],
+      "selected": 0
+    },
+    {
+      "name": "bet-ask-final",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0
+    },
+    {
+      "name": "material-choose",
+      "icons": [
+        10,
+        20,
+        18
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "13-material-choose.png",
+        "sha256": "1d43d327eb5e09eebbec34e5c34a4b6c196b72f611a41943666672502a093d72"
+      }
+    },
+    {
+      "name": "material-uturn-framed",
+      "icons": [
+        10,
+        20,
+        18
+      ],
+      "selected": 2,
+      "screenshot": {
+        "file": "14-material-uturn-framed.png",
+        "sha256": "0baa1f5a534f74ef38d6b58428340d76e9520844e7ee141394a631c428260dc3"
+      }
+    },
+    {
+      "name": "material-forfeit",
+      "icons": [
+        10,
+        11
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "15-material-forfeit.png",
+        "sha256": "842b010d8370ec4648c0b101122720224c3161a2616b9513b681dbf17acad8a7"
+      }
+    },
+    {
+      "name": "material-choose-again",
+      "icons": [
+        10,
+        20,
+        18
+      ],
+      "selected": 0
+    },
+    {
+      "name": "material-claimed",
+      "icons": [
+        4
+      ],
+      "selected": 0,
+      "screenshot": {
+        "file": "16-material-claimed.png",
+        "sha256": "b2ef065cdd553c600943eb4d8d70c3183545f8a137e3e575973915db56d968b6"
+      }
+    },
+    {
+      "name": "material-to-second-member",
+      "carried_before": [
+        5,
+        0
+      ],
+      "carried_after": [
+        5,
+        1
+      ],
+      "gold_before_fight": [
+        1943,
+        3000
+      ],
+      "gold_after_fight": [
+        1943,
+        2995
+      ]
+    },
+    {
+      "name": "left-after-material",
+      "world": [
+        55,
+        13
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "step": "enter-1",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "choose-uturn-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "choose-uturn-confirm",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "enter-2",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "choose-second-member",
+      "click_canvas": [
+        395,
+        282
+      ],
+      "click_window": [
+        395,
+        330
+      ],
+      "logged_cursor": [
+        395,
+        282
+      ],
+      "tokens": [
+        "D",
+        "RET"
+      ]
+    },
+    {
+      "step": "confirm-no-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "confirm-no",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "courage-spacebar",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "enter-3",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "choose-fighter",
+      "click_canvas": [
+        395,
+        266
+      ],
+      "click_window": [
+        395,
+        314
+      ],
+      "logged_cursor": [
+        395,
+        266
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "confirm-yes",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "tunnel-spacebar",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-yes",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-who-uturn-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "bet-who-uturn",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-yes-again",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-who-second",
+      "click_canvas": [
+        395,
+        282
+      ],
+      "click_window": [
+        395,
+        330
+      ],
+      "logged_cursor": [
+        395,
+        282
+      ],
+      "tokens": [
+        "D",
+        "RET"
+      ]
+    },
+    {
+      "key": "5",
+      "why": "押注金額：金額欄只收鍵盤"
+    },
+    {
+      "step": "bet-amount-submit",
+      "click_canvas": [
+        480,
+        120
+      ],
+      "click_window": [
+        480,
+        168
+      ],
+      "logged_cursor": [
+        480,
+        120
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-side-no-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "bet-side-no",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-good-spacebar",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "bet-no-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "bet-no-fight",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：讀過遭遇頁"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        624,
+        288
+      ],
+      "click_window": [
+        624,
+        336
+      ],
+      "logged_cursor": [
+        624,
+        288
+      ],
+      "tokens": [
+        "CELL:5,3"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        624,
+        288
+      ],
+      "click_window": [
+        624,
+        336
+      ],
+      "logged_cursor": [
+        624,
+        288
+      ],
+      "tokens": [
+        "CELL:5,3"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "step": "battle-target",
+      "click_canvas": [
+        672,
+        288
+      ],
+      "click_window": [
+        672,
+        336
+      ],
+      "logged_cursor": [
+        672,
+        288
+      ],
+      "tokens": [
+        "CELL:5,4"
+      ]
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認目標格"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選攻擊式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認攻擊式"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：移動指令白框"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "greater",
+      "why": "戰鬥：選移動方式或防禦式"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：確認"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：執行指令"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：下一輪／讀訊息"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：讀過結算"
+    },
+    {
+      "key": "Escape",
+      "why": "戰鬥：離開戰利品"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：讀過結算"
+    },
+    {
+      "key": "Return",
+      "why": "戰鬥：讀過結算"
+    },
+    {
+      "step": "material-uturn-select",
+      "click_canvas": [
+        324,
+        543
+      ],
+      "click_window": [
+        324,
+        591
+      ],
+      "logged_cursor": [
+        324,
+        543
+      ],
+      "tokens": [
+        ">",
+        ">"
+      ]
+    },
+    {
+      "step": "material-uturn",
+      "click_canvas": [
+        324,
+        543
+      ],
+      "click_window": [
+        324,
+        591
+      ],
+      "logged_cursor": [
+        324,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "material-forfeit-no-select",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        ">"
+      ]
+    },
+    {
+      "step": "material-forfeit-no",
+      "click_canvas": [
+        228,
+        543
+      ],
+      "click_window": [
+        228,
+        591
+      ],
+      "logged_cursor": [
+        228,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    },
+    {
+      "step": "material-second-member",
+      "click_canvas": [
+        100,
+        339
+      ],
+      "click_window": [
+        100,
+        387
+      ],
+      "logged_cursor": [
+        100,
+        339
+      ],
+      "tokens": [
+        "D",
+        "RET"
+      ]
+    },
+    {
+      "step": "material-done",
+      "click_canvas": [
+        132,
+        543
+      ],
+      "click_window": [
+        132,
+        591
+      ],
+      "logged_cursor": [
+        132,
+        543
+      ],
+      "tokens": [
+        "RET"
+      ]
+    }
+  ],
+  "battle": {
+    "messages": [
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "巨魔",
+        "射出一發，但那裡什麼也",
+        "沒有！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的右臂，造成可怕的",
+        "傷口！"
+      ],
+      [
+        "這一擊的力道把",
+        "巨魔擊得向後倒退，",
+        "他的 大槌掉到了地上！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的右臂，造成可怕的",
+        "傷口！"
+      ],
+      [
+        "這一擊的力道把",
+        "巨魔擊得向後倒退，",
+        "他的 大槌掉到了地上！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 移動了！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方以漂亮的招架",
+        "擋開了攻擊！"
+      ],
+      [
+        "巨魔 揮動 他的",
+        "大槌，攻向",
+        "WWWWWWWWWWWWWWWW，對方擋不",
+        "住這一擊！"
+      ],
+      [
+        "這一擊擊中",
+        "WWWWWWWWWWWWWWWW的左腿，造",
+        "成可怕的傷口！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的胸口，造成可怕的",
+        "傷口！"
+      ],
+      [
+        "這一擊打得",
+        "巨魔暈頭轉向 他的",
+        "掉到了地上！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的左腿，造成可怕的",
+        "傷口！"
+      ],
+      [
+        "巨魔 橫揮 他的",
+        "大槌，攻向",
+        "WWWWWWWWWWWWWWWW，對方擋不",
+        "住這一擊！"
+      ],
+      [
+        "這一擊擊中",
+        "WWWWWWWWWWWWWWWW的胸口，造",
+        "成嚴重的傷口！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，但沒打中 他。"
+      ],
+      [
+        "巨魔 刺出 他的",
+        "大槌，攻向",
+        "WWWWWWWWWWWWWWWW，對方擋不",
+        "住這一擊！"
+      ],
+      [
+        "這一擊擊中",
+        "WWWWWWWWWWWWWWWW的頭部，造",
+        "成嚴重的傷口！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的左腿，造成可怕的",
+        "傷口！"
+      ],
+      [
+        "這一擊打得",
+        "巨魔暈頭轉向 他的",
+        "掉到了地上！"
+      ],
+      [
+        "WWWWWWWWWWWWWWWW 猛揮 他的",
+        "巨劍，攻向",
+        "巨魔，對方擋不住這一擊",
+        "！"
+      ],
+      [
+        "這一擊擊中",
+        "巨魔的胸口，當場斃命！"
+      ],
+      [
+        "你們擊敗了 巨魔!"
+      ],
+      [
+        "你們擊敗了 巨魔!"
+      ],
+      [
+        "你們擊敗了 巨魔!"
+      ],
+      [
+        "你升了一級！",
+        "ddduhh 賭輸了！"
+      ]
+    ]
+  },
+  "keyboard_only": [
+    "押注金額的數字 5",
+    "那一場戰鬥的指令與確認（場景準備；目標格用左鍵點）",
+    "F1／Escape 狀態快照與 F10 首幀回條"
+  ],
+  "screenshots": {
+    "00-arena-door.png": "da2777e59e27619bd9cef4baa391b8e4bf70a9b61c0c502e682a91a1000bb244",
+    "01-choose.png": "69c98ebdbcde68bf482205d46f2f9c2eb6abcb6ec45ef0c1b8bba4537bfaef9b",
+    "02-choose-uturn-framed.png": "20510c0d91f9bb4e5aa8b54474ef40127f8d91b78a70b84a29b02b1d49f8f0b2",
+    "03-confirm.png": "744e1a3f0ecbe0763afb17da10a59417ddd60509375d36c9fe48ae92e8418ea5",
+    "04-confirm-no-framed.png": "2d21bca4c3725c719100a3f9154f0c0efbae8c9ba6bf0eb172b098179cba79c1",
+    "05-courage.png": "ef02e38ef6d23573c789f0969346ec9f801675a0bd2279310f55ca32c06d2931",
+    "06-tunnel.png": "79e63271e91fba2bbdd0936cb6b734e1cea583b2107c3ee6aff2ce4b80a74152",
+    "07-bet-ask.png": "dff4d911cf7a57210c96d8873018763fb6139f15e71fe29167581fdba8acd6fd",
+    "08-bet-who.png": "fda8d332af90ea02db30909a8bea51492bf53233fc5148259674fbb5519c1fdd",
+    "09-bet-ask-after-uturn.png": "dff4d911cf7a57210c96d8873018763fb6139f15e71fe29167581fdba8acd6fd",
+    "10-bet-amount.png": "ac20e194a8fde9da8a83c09c11a847923d4ea5e2b8e7ed7db599fd4cc601e8aa",
+    "11-bet-side.png": "ab76c2377f6072d312aa62a359db6cc2949afe6387e4c800e1c993fe1c61c368",
+    "12-arena-battle.png": "d8f4bc8e397946eef16d919e61222665adec97dff69687a0a7614b8046b4827c",
+    "13-material-choose.png": "1d43d327eb5e09eebbec34e5c34a4b6c196b72f611a41943666672502a093d72",
+    "14-material-uturn-framed.png": "0baa1f5a534f74ef38d6b58428340d76e9520844e7ee141394a631c428260dc3",
+    "15-material-forfeit.png": "842b010d8370ec4648c0b101122720224c3161a2616b9513b681dbf17acad8a7",
+    "16-material-claimed.png": "b2ef065cdd553c600943eb4d8d70c3183545f8a137e3e575973915db56d968b6"
+  },
+  "platform": "Linux Docker/Xvfb",
+  "original_parity_claimed": false,
+  "capture": "正式互動程式（不帶 sceneverify 標籤），左鍵經 X11 事件送入視窗",
+  "rights": "原作衍生遊戲畫面PNG，依2026-10-17公開化決定保存；原作權利未改變",
+  "limitations": [
+    "受控場景（SPEC-040），不是正常取得資格的全旅程",
+    "只驗 Linux Xvfb 真窗，未驗 Windows 與 macOS",
+    "領料頁的 MIRROR 沒有點；押注金額仍需鍵盤",
+    "英文介面未跑；它與中文共用 960×600 文字畫布與同一組可點區"
+  ]
+}

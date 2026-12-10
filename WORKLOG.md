@@ -13161,3 +13161,25 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
   `worklist.py verify`：未完成 16 條，已核實完成 102 條，產生區塊同步。
 - 推送前核對：作者信箱 `wicanr2@gmail.com`；新增檔案只有 Markdown 與 SVG；差異中沒有憑證、公司信箱或 `Claude-Session`；
   `tools/check_repo_visibility.sh` 回報 public。沒有 root 擁有的檔案，也沒有容器殘留。
+
+## 2026-12-10 競技場與領料頁滑鼠可點區（SPEC-047 第 0 期）
+
+- 使用者指示：開始修正 SPEC-047 第 0 期。修完先交使用者看，不 commit、不推送。
+- 修正 `cmd/kol/input.go`：
+  - `flowTargets` 出城後遇到競技場或領料頁，改取建築那一套可點區（圖示列、清單列、領料頁服務清單），不再回傳野外圖示列。
+  - `wheelAllowed` 同步排除競技場，滾輪只在有清單的頁面送 `U`／`D`。
+- 新增 `cmd/kol/arena_mouse_test.go` 四項，中英版面各一輪。修正前四項都失敗，修正後通過。
+  `go test -count=1 ./cmd/kol ./internal/...` 在 `kol-platform-verify:...-r2` 內 xvfb-run 執行，20 個套件通過，結束碼 0。
+- 新增 `tools/verify_arena_mouse_gui.py`，只在 Docker 內跑 Xvfb 真窗，固定 seed 1：
+  - 夾具：複製本機 `issue-5-20261205/ega-party.json`，放到 (55,13)，前兩名對調讓持巨劍者上場，兩名帳面位階降為 0，上場者七項屬性 255。逐項記入收據。
+  - 失敗趟與原因：r1 戰鬥 stage 1 沒有圖示列；r2 上場者持弓只休息而戰敗；r3 對空揮劍戰敗；r4 行動後未選 YES 而卡住，以 `docker stop` 停下自己的容器；r5 未處理防禦姿勢提示。都只改腳本步驟或上場人選，seed 一直是 1。
+  - r6 原貌通過後補收據的平台、擷取方式與權利欄。重跑時 HD 失敗：HD 預設視窗比 Xvfb 螢幕寬，腳本推算的工具列高度錯，點擊落在圖示列上方。改為首幀後把視窗調成 960×648，原貌與 HD 重跑都通過。
+- 收據與截圖收進 `docs/verification/arena-mouse-20261210/`（原貌、HD 各 17 張 PNG），雜湊逐張核對，說明見 `docs/verification/arena-mouse-20261210.md`。
+- SPEC-047 第 4 節改寫為現行行為，刪去第 3 節競技場一列，第 8 節第 0 期標完成。規格索引、CONTEXT、`android-touch-port` 附註同步。
+  `arena-mouse-targets` 改為 done，verify 改綁程式、測試與兩份收據。驗收工具收據限制欄一行登記為非待辦。
+  `worklist.py verify`：未完成 15 條，已核實完成 103 條。
+- 工作區 `workplace/arena-mouse-20261210/` 以 `retain_workspace.py` 封存到 `docs/verification/local/arena-mouse-20261210/`：197 項，原 39053646 bytes、封存 16130084 bytes，SHA-256 `18d32fbc87773150fb702c2efe212dd9ed253817ecc0b5df2bc6872cb45cd826`，核對後清除。
+- 執行邊界：
+  - 曾在主機誤下一次 `python3 -c 1`，沒有讀寫檔案，違反主機不跑 Python 的規則；其後全部改在容器內。
+  - `GOFLAGS=-mod=mod` 跑測試與建置會因 gitignore 的本機草稿改寫 `go.mod`，每次以 `git checkout -- go.mod` 還原。
+- V2.0 六包是修正前建置，未重打包。沒有 commit、推送或分享。
