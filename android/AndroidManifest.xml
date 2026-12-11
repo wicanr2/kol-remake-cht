@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 原貌版 Android 外殼（SPEC-047）。只橫向（D1）；版本碼與版本名由 tools/build_android_apk.sh 交給 aapt2。
+     Activity 重建會讓 GL context 遺失，Ebitengine 遇到就結束程序，所以能自己處理的設定變動都列進 configChanges。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.wicanr2.kolremake.app">
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+    <application
+        android:label="武士傳說"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:hasCode="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|locale|layoutDirection|fontScale|colorMode|fontWeightAdjustment|grammaticalGender|mcc|mnc|touchscreen"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

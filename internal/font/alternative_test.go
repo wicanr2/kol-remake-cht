@@ -13,7 +13,7 @@ func TestLatinTypefaceMetricsFallbackAndRestore(t *testing.T) {
 	originalWidth, _ := f.Measure("Wi武士")
 	chinese, _ := f.Measure("武士")
 	for _, name := range []string{"sourceserif4", "atkinsonhyperlegiblenext", "ibmplexmono"} {
-		face, err := Load("../../cmd/kol/englishfont", name)
+		face, err := Load("../../internal/game/englishfont", name)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -51,11 +51,11 @@ func TestAlternativesPreserveMetricsASCIIAndFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	normal, err := Load("../../cmd/kol/roundedfont", "rounded-16")
+	normal, err := Load("../../internal/game/roundedfont", "rounded-16")
 	if err != nil {
 		t.Fatal(err)
 	}
-	large, err := Load("../../cmd/kol/roundedfont", "rounded-32")
+	large, err := Load("../../internal/game/roundedfont", "rounded-32")
 	if err != nil {
 		t.Fatal(err)
 	}

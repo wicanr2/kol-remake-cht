@@ -18,7 +18,7 @@ import (
 	"github.com/wicanr2/kol-remake-cht/internal/town"
 )
 
-// Scene 是目前的畫面。名稱與 cmd/kol 的場景名相同，繪製端直接照著分派。
+// Scene 是目前的畫面。名稱與 internal/game 的場景名相同，繪製端直接照著分派。
 type Scene string
 
 const (

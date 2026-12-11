@@ -17,7 +17,7 @@ WORKLIST 的 2026-09-03 決策為「忠實＋重複上一指令、快速結算�
 | 動畫速度 | 選敵圓環有獨立呈現計時，每三個 BIOS tick 換一格 | 正式接線及驗收依下節 |
 | 設定保存 | 三項沿用工具列偏好 `toolbar.json` | 舊偏好未記圓環倍率時使用 1× |
 
-相關入口：`cmd/kol/main.go` 的 `battleStep`／住宿 `SaveGame`、
+相關入口：`internal/game/main.go` 的 `battleStep`／住宿 `SaveGame`、
 `internal/battle/planning.go`、`internal/battle/execution.go`、`internal/save/save.go`。
 
 ## 方案 B：重複射擊並換人（CONFORMED，限重製版射擊）

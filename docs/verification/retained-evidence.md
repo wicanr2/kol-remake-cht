@@ -1,5 +1,10 @@
 # 完成比較後的證據保存與清理
 
+新增[Android 骨架模擬器驗收](android-skeleton-20261211.md)及[本機清冊](local/android-skeleton-20261211/retention.json)。
+保存最終 APK、十趟模擬器輸出（logcat、截圖、裝置與 overlay 狀態）、各次建置的中繼資料與主機端紀錄，以及套件搬移後的桌面三平台回歸（AppImage、Windows 執行檔、macOS 執行檔與封面截圖）。簽章金鑰不在其中。
+依本頁的 `retain_workspace.py` 還原 `android-skeleton-20261211` 或 `move-regression-20261211`。本批 337 項，原 191966461 bytes、封存 128140180 bytes，SHA-256 為
+`54c5d5bb4dcd21dc2d260deb89b3eed183175bc69c93c58cad164f41b8303831`；同一容器逐檔核對後清除，workplace 為空。
+
 新增[競技場與領料頁滑鼠可點區驗收](arena-mouse-20261210.md)及[本機清冊](local/arena-mouse-20261210/retention.json)。
 保存修正版執行檔、十趟真窗輸出（四趟通過；失敗趟含戰鬥步驟未處理、兩次戰敗、卡住後停止與 HD 視窗過大）、遊戲記錄、受控夾具與截圖。
 依本頁的 `retain_workspace.py` 還原 `arena-mouse-20261210`。本批 197 項，原 39053646 bytes、封存 16130084 bytes，SHA-256 為

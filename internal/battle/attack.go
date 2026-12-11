@@ -551,7 +551,7 @@ type WeaponSkillRow struct{ Class, Offence, Defence int }
 // `internal/oracle` 的 `TestPartySkillRowFollowsWeaponClass`）。所以戰鬥中撿起
 // 不同種類的武器，技能會跟著換。
 //
-// remake 之前在建戰鬥時選一次就不再換（`cmd/kol` 的 `battleMember`）。
+// remake 之前在建戰鬥時選一次就不再換（`internal/game` 的 `battleMember`）。
 // 怪物那一側不吃這一條——它的技能在本體記錄 `+0x17`，與手上那件無關。
 func (a *Actor) ReloadSkills() {
 	if a.Side != SideParty || len(a.WeaponRows) == 0 {

@@ -14,15 +14,15 @@
 | 規則（用到一兩個資料套件） | `charcreate`→`chardata`；`i18n`→`magic`；`town`→`magic`、`portrait` | 只能依賴括號裡的套件 |
 | 場景串接 | `flow`→`bitmapedit`、`charcreate`、`roster`、`town` | 只看規則，不看畫面 |
 | 對拍輔助 | `oracle`→`battle` | 只讀戰鬥規則 |
-| 畫面 | `font`、`screen`、`ui` | 只有這三個內部套件與 `cmd/kol` 可以依賴 Ebitengine；`ui` 可讀各規則套件 |
-| 最外層 | `cmd/kol` | 可依賴全部；組裝、輸入、存檔時間戳記與隨機 ID 都在這一層 |
+| 畫面 | `font`、`screen`、`ui` | 只有這三個內部套件與最外層可以依賴 Ebitengine；`ui` 可讀各規則套件 |
+| 最外層 | `internal/game`；啟動殼 `cmd/kol`（桌面）、`mobile`（Android） | 可依賴全部；組裝、輸入、存檔時間戳記與隨機 ID 都在 `internal/game`，兩個啟動殼只呼叫它 |
 
-依賴方向單向：`cmd/kol` → 畫面／場景串接 → 規則 → 資料。允許的邊寫在測試的 `allowed` 表裡，
+依賴方向單向：啟動殼 → `internal/game` → 畫面／場景串接 → 規則 → 資料。允許的邊寫在測試的 `allowed` 表裡，
 新增依賴要改那張表，改表就是一次看得見的決定；新增套件要先登記它在哪一層。
 
 [SPEC-039完整裝備接入](039-hd-art-ui.md#完整裝備頁正式接入)沿同一方向共用
 `internal/hdart/equipment.go`的純資料型別：`assets`負責檔案驗證，`ui`只接收型別與已解碼圖片，
-`cmd/kol`組裝既有typed版面推導的記憶體錨點。`ui`不依賴資產載入套件，`assets`不依賴UI；
+`internal/game`組裝既有typed版面推導的記憶體錨點。`ui`不依賴資產載入套件，`assets`不依賴UI；
 原始錨點的Binding欄位排除JSON序列化，規則與v3邊界保持。
 
 ## 固定步進
@@ -31,7 +31,7 @@
   `SetTPS`，也沒有讀 `ActualTPS`／`ActualFPS`。
 - 規則層完全不看時間：沒有任何規則套件引用 `time`，測試會擋 `time.Now`、`Since`、`After`、
   `Tick`、`Sleep`、`NewTimer`、`NewTicker`。回合、季節、天候節拍與戰鬥回合都以事件計數。
-- 動畫與走路節拍只在畫面層與最外層以幀計數（例如 `cmd/kol` 的 `walkTicksPerFrame`）。
+- 動畫與走路節拍只在畫面層與最外層以幀計數（例如 `internal/game` 的 `walkTicksPerFrame`）。
   改變幀率不會改變規則結果，只會改變動畫速度。
 
 ## 可注入的來源
@@ -39,9 +39,9 @@
 | 來源 | 注入點 | 備註 |
 |---|---|---|
 | 亂數 | `title.Rand`、`charcreate.Rand`、`world.Rand`、`battle.Rand` 介面；`town.Session.Rand` 函式 | 預設實作是 `rng.LCG`（原版那一支，RE-132）；測試與玩家路徑以 `-seed`、`-ambush-rolls` 固定 |
-| 時鐘 | 規則層沒有；存檔時間戳記在 `cmd/kol/main.go` 直接讀系統時間 | 只寫進存檔的 `SavedAt`，不影響規則；要對拍時比欄位而不比時間戳記 |
+| 時鐘 | 規則層沒有；存檔時間戳記在 `internal/game/main.go` 直接讀系統時間 | 只寫進存檔的 `SavedAt`，不影響規則；要對拍時比欄位而不比時間戳記 |
 | 輸入 | 規則層收字串 token（`Session.Key`、戰鬥與野外的 token 函式），不收裝置事件 | 鍵盤、滑鼠與 `-play-script` 都先轉成 token，所以同一串 token 能重播 |
-| 隨機 ID | `cmd/kol/creation_commit.go` 用 `crypto/rand` 產新角色的 ID | 最外層；規則層只看已產生的 ID |
+| 隨機 ID | `internal/game/creation_commit.go` 用 `crypto/rand` 產新角色的 ID | 最外層；規則層只看已產生的 ID |
 
 守門測試的例外清單 `clockAndRandom` 只列上面兩個最外層的檔案；列了卻沒有用到會失敗，
 避免清單過期。
@@ -52,7 +52,7 @@
 
 1. 每個內部套件都登記在 `allowed`，表裡也沒有不存在的套件。
 2. 每個檔案的內部依賴都在該套件的允許清單內。
-3. 除了 `cmd/kol`、`ui`、`font`、`screen`，沒有套件依賴 Ebitengine。
+3. 除了最外層（`cmd/kol`、`internal/game`、`mobile`）與 `ui`、`font`、`screen`，沒有套件依賴 Ebitengine。
 4. 除了例外清單，沒有檔案使用 `time.Now` 系列、`math/rand` 或 `crypto/rand`。
 
 負對照：暫時在 `town` 放一個依賴 `battle`、Ebitengine 與 `time.Now` 的檔案，在 `battle`

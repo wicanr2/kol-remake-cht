@@ -15,7 +15,7 @@ p.add_argument('--root', type=Path, required=True)
 p.add_argument('--sources', type=Path, required=True)
 a = p.parse_args()
 assert Path('/.dockerenv').exists()
-dest = a.root/'cmd/kol/englishfont'
+dest = a.root/'internal/game/englishfont'
 assert dest.parent.stat().st_uid == os.getuid()
 dest.mkdir(exist_ok=True)
 sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()

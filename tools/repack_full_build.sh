@@ -13,9 +13,9 @@ cp -a /src/cmd /src/internal /src/go.mod /src/go.sum /tmp/kol-source/
 cd /tmp/kol-source
 go version > /work/$mode-go-version.txt
 if [ "$mode" = native ]; then
-  go build -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$version" -o /work/kol ./cmd/kol > /work/linux-build.log 2>&1
+  go build -trimpath -buildvcs=false -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$version" -o /work/kol ./cmd/kol > /work/linux-build.log 2>&1
   xvfb-run -a /work/kol -version > /work/linux-version.txt
-  GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$version" -o /work/kol.exe ./cmd/kol > /work/windows-build.log 2>&1
+  GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$version" -o /work/kol.exe ./cmd/kol > /work/windows-build.log 2>&1
 elif [ "$mode" = macos ]; then
   eval "$(osxcross-conf)"
   export CGO_ENABLED=1 GOOS=darwin MACOSX_DEPLOYMENT_TARGET=11.0
@@ -25,7 +25,7 @@ elif [ "$mode" = macos ]; then
       amd64) prefix=x86_64-apple-$OSXCROSS_TARGET ;;
     esac
     env GOARCH=$arch CC=$prefix-clang CXX=$prefix-clang++ CGO_CFLAGS=-mmacosx-version-min=11.0 CGO_LDFLAGS=-mmacosx-version-min=11.0 \
-      go build -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$version" -o /tmp/kol-$arch ./cmd/kol > /work/macos-$arch-build.log 2>&1
+      go build -trimpath -buildvcs=false -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$version" -o /tmp/kol-$arch ./cmd/kol > /work/macos-$arch-build.log 2>&1
   done
   prefix=x86_64-apple-$OSXCROSS_TARGET
   $prefix-lipo -create /tmp/kol-arm64 /tmp/kol-amd64 -output /work/kol-macos

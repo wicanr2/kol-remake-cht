@@ -146,9 +146,9 @@ run_stage prepare
 # 發行建置讀取鎖定的 go.mod，二進位的版號由同一組連結參數注入。
 KOL_GO_ENV="GOWORK=off GOOS=linux GOARCH=amd64 CGO_ENABLED=1" \
   "$REPO_ROOT/tools/go_docker.sh" build -mod=readonly -trimpath -buildvcs=false \
-  -ldflags "-X main.buildVersion=$VERSION" -o /src/dist-all/"$VERSION"/full/kol ./cmd/kol
+  -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$VERSION" -o /src/dist-all/"$VERSION"/full/kol ./cmd/kol
 KOL_GO_ENV="GOWORK=off GOOS=windows GOARCH=amd64 CGO_ENABLED=0" \
-  "$REPO_ROOT/tools/go_docker.sh" build -mod=readonly -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$VERSION" \
+  "$REPO_ROOT/tools/go_docker.sh" build -mod=readonly -trimpath -buildvcs=false -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$VERSION" \
   -o /src/dist-all/"$VERSION"/full/kol.exe ./cmd/kol
 KOL_BUILD_VERSION="$VERSION" "$REPO_ROOT/tools/build_macos.sh" "dist-all/$VERSION/full/kol-macos"
 "$REPO_ROOT/tools/verify_macos.sh" "dist-all/$VERSION/full/kol-macos"

@@ -346,9 +346,14 @@ tools/run_python_tool.sh tools/worklist.py verify
 ### 規格與文件
 
 - **android-touch-port** — Android 版觸控操作與封包
-  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成，下一步是第 2 期。
+  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成；第 2 期（遊戲本體移到 internal/game、Android 骨架、原貌素材、路徑）於 2026-12-11 完成，模擬器 20:9 與 16:9 顯示標題頁（docs/verification/android-skeleton-20261211.md）。下一步是第 3 期；Activity 重建會結束程序，列在 SPEC-047 第 10 節，第 4 期處理。
   完成條件：SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。
   核實：要人判——規劃文件與版面草稿不算完成。
+
+- **android-activity-recreate** — Android 版 Activity 重建時程序結束
+  Ebitengine 2.9.9 的 EbitenSurfaceView 在同一程序第二次建立 GL surface 時結束程序。configChanges 擋不住系統替 App 補套 overlay（新裝後立刻開啟已證實；換桌布改系統配色為推論）。2026-12-11 第 2 期模擬器 dev2 20:9-r2 一趟因此結束，記錄見 docs/verification/android-skeleton-20261211.md。屬 SPEC-047 第 4 期生命週期。
+  完成條件：模擬器上新裝後立刻啟動、以及在遊戲中觸發 overlay 變更，App 不會無聲消失；處理方式與玩家看到的結果寫進 SPEC-047 第 7 節並有收據。
+  核實：`docs/spec/047-android-touch.md` 找得到 `Activity 重建時遊戲程序會結束` 就是還沒完
 
 
 ### 交付與發行
@@ -470,7 +475,7 @@ tools/run_python_tool.sh tools/worklist.py verify
 - **save-across-battle-and-clock** — 存檔跨事件與戰鬥階段恢復：戰鬥中途狀態與世界時間：已完成
 - **dist-rebuild-version-number** — 由乾淨輸入重建 `dist-all/<版本>/{full,release,promo}` 的正式版本號：2026-10-12本機新版驗收通過；不關閉原版parity或真機項。 2026-10-14：遠端Issue已附驗收收據並以completed關閉，回讀確認；見docs/verification/release-v1.0.2-20261013/issue-closeout-20261014.json。
 - **dist-package-sha256-verification** — 發行包的 SHA-256 驗收：2026-09-26 verify_packages.py 新增 check_manifest：三包逐檔重算 SHA-256 與大小，並抓清單外的多餘檔與清單列了卻不存在的檔；verify_dist.sh 經由它執行，本機 AppImage 驗收也呼叫 --manifests-only。v.0.2.5 三包通過；竄改、多檔、少檔三個負例皆失敗。舊版 0.2.1 的 full 因 2026-09-04 打包工具排除所有 manifest.json，漏列 assets/ui-font/manifest.json，新檢查會報出，舊交付未改。
-- **world-battle-click-regions** — 野外與戰鬥兩層的滑鼠可點區域：2026-09-11 接上：野外的圖示列、戰鬥規劃段的指令列、戰利品畫面的兩張清單與圖示列都走既有的 iconTargets／input.Row，token 與鍵盤同一套。驗收在 cmd/kol/world_battle_mouse_test.go（四支），正反對照過——拆掉「露營時不列」與「選目標格不列」兩道閘門測試會開口。**選目標格那一層故意不列**：原版那裡收的是座標直接指格（SPEC-010 §3 的 X 0x130…0x250、Y 8…0x98），語意是「指這一格」不是「搬白框幾步」，用 token 序列表達會變成另一回事；另立 battle-target-cursor-click 追。
+- **world-battle-click-regions** — 野外與戰鬥兩層的滑鼠可點區域：2026-09-11 接上：野外的圖示列、戰鬥規劃段的指令列、戰利品畫面的兩張清單與圖示列都走既有的 iconTargets／input.Row，token 與鍵盤同一套。驗收在 internal/game/world_battle_mouse_test.go（四支），正反對照過——拆掉「露營時不列」與「選目標格不列」兩道閘門測試會開口。**選目標格那一層故意不列**：原版那裡收的是座標直接指格（SPEC-010 §3 的 X 0x130…0x250、Y 8…0x98），語意是「指這一格」不是「搬白框幾步」，用 token 序列表達會變成另一回事；另立 battle-target-cursor-click 追。
 - **inn-disband-exit** — 正式的離開遊戲：在旅店把人解散：2026-09-11 核實：town 與 flow 兩層都已接上——住宿即存檔即離隊、隊伍空了問記錄 0x36、答 YES 由 flow 轉回書本目錄（對應原版的 sub_2DB2A("kolbook.exe", 0)）。town 那一側原本就有 TestInnStayQuitsWhenPartyEmpties，這一輪補上 flow 的銜接測試 TestInnDisbandReturnsToContents（含反面對照：quit 只能取走一次）。Ctrl+Q 留著當額外退路——人不一定停在旅店裡。
 - **attack-message-chain-index** — 攻擊致死的 collapse／shatter 分支：已完成
 - **sub-26c5f-damage-line** — 那一句的數字要 sub_26C5F(0x17) 才算得出來：已完成
@@ -502,9 +507,9 @@ tools/run_python_tool.sh tools/worklist.py verify
 - **sheet-items-and-party-portrait** — 角色資料頁的物品（sub_16986）與隊伍立繪（sub_18D61）兩個圖示：2026-09-10 核實：internal/town/itempage.go 的 OpenItemPage 與 internal/town/portrait.go 的 OpenPartyPage 都已實作，立繪疊法在 internal/portrait/（RE-126／127／128）。殘留的 s.note(sheetIconName(...)) 只是資料缺失時的退路，不是未實作標記。自評表也已記為做完，只有這一條沒回頭改。
 - **party-limit-six-boundary** — 隊伍上限六人的邊界：2026-09-10 核實：internal/town/interior.go:64 的 const MaxParty = 6 已在 recruit.go:291（招募）、interior.go:44（進門）與 save/characters.go:191（保存）三處把關。
 - **extraction-docker-image** — 先辨識既有專用 Docker image；缺件才建立有鎖版來源的 Dockerfile：2026-09-10 核實：既有共用映像 eob-remake-go:1.26.7-ebiten2.9.9-audio 已由 tools/go_docker.sh 與 tools/run_python_tool.sh 使用（只讀不改）；缺件的兩個已建 docker/Dockerfile.osxcross-go 與 docker/Dockerfile.package。
-- **wilderness-cloud-animation** — 野外的雲層動畫：2026-09-10 核實：已接進畫面。`internal/world/weather.go:69` 的 Composite 做旋轉，`internal/ui/world.go:45` 的 drawWeather 畫進世界畫面（144／217 兩處呼叫 CompositeGroup(s.Group, s.Phase)），`cmd/kol/main.go:937` 遞增 Phase。G02 那一條已記為做完（SPEC-026 六組天候、128 像素捲雲與正式節拍，正常出城 GUI 只在天空區改變），只有這一條沒回頭改。雨雪的正常 GUI 與原版同相位另見 weather-animation-and-speed。
+- **wilderness-cloud-animation** — 野外的雲層動畫：2026-09-10 核實：已接進畫面。`internal/world/weather.go:69` 的 Composite 做旋轉，`internal/ui/world.go:45` 的 drawWeather 畫進世界畫面（144／217 兩處呼叫 CompositeGroup(s.Group, s.Phase)），`internal/game/main.go:937` 遞增 Phase。G02 那一條已記為做完（SPEC-026 六組天候、128 像素捲雲與正式節拍，正常出城 GUI 只在天空區改變），只有這一條沒回頭改。雨雪的正常 GUI 與原版同相位另見 weather-animation-and-speed。
 - **monster-unarmed-weapon-source** — 怪物徒手那幾手改成照原版：拿手上那件：2026-09-10 依使用者決定照原版實作：`Actor.AttackWeapon` 在 `Side == SideMonster` 時一律回手上那件，`NewQuest` 不再填怪物的 UnarmedWeapon，`unarmedFrom` 連同它唯一的使用者一起移除。`TestMonsterUnarmedFromWorn` 釘的是被推翻的行為，改寫成`TestMonsterUnarmedUsesHeldWeapon`（含隊員反面對照與空手怪物邊界）。SPEC-008 與 SPEC-012 的「兩側都接上了」「不是只完成隊員一側」兩處錯誤斷言已改寫成現況。
-- **save-v1-entry-replacement** — SPEC-023 的保存核心已是正式入口：2026-09-10 核實：`save.go:17` 寫明「正式遊戲使用 CompleteSchema，v1 保留為匯入入口」，`cmd/kol/complete_save.go` 用的就是 `save.Characters`。v1 是刻意保留的匯入路徑，不是還沒取代——`characters.go` 那句「尚未取代正式 v1 入口」是過期斷言，已刪除。
+- **save-v1-entry-replacement** — SPEC-023 的保存核心已是正式入口：2026-09-10 核實：`save.go:17` 寫明「正式遊戲使用 CompleteSchema，v1 保留為匯入入口」，`internal/game/complete_save.go` 用的就是 `save.Characters`。v1 是刻意保留的匯入路徑，不是還沒取代——`characters.go` 那句「尚未取代正式 v1 入口」是過期斷言，已刪除。
 - **region-dat-provenance** — `region1.dat`…`region4.dat` 缺檔的來由：2026-09-11 核實：那五筆是擴充地區，由地區磁片經原版內建的 REGION INSTALLER 裝入，Origin 未曾發行擴充。執行時觀測（開檔序列、模板位址與 KOLBOOK.EXE 靜態偏移逐項對位、原版自己的訊息文字）見 docs/re/20260911-region-installer.md；探針在 tools/oracle/book_startup_test.go 的 KOL_BOOK_REGION_PROBE 模式。
 - **planning-current-slot-semantics** — 規劃逐鍵時 DS:0x9E5A 的語意：2026-09-11 定案：它是走訪參戰者的**索引游標**（IDA `word_37D2A`），規劃、執行與訊息三段各自的迴圈都會設它，不是「輪到誰行動」的權威狀態。寫入監看抓到五個寫入點，其中 0x1F073 正是 SPEC-020 步驟一的收尾。remake 不需要它——輪到誰由 Round.Order 與 Cursor 表達。見 docs/re/20260911-actor-index-cursor.md。
 - **planning-other-commands-unwalked** — 規劃段逐格走完 Theodoric 的指令列：已完成
@@ -527,7 +532,7 @@ tools/run_python_tool.sh tools/worklist.py verify
 - **hd-english-live-language** — 開發版HD英文與即時顯示控制：2026-10-28：使用者明確收斂抽驗範圍；七套件整合回歸與既有18份收據核對通過，開發版英文及即時控制有限驗收收尾。限制見驗證頁；沒有新版封包、分享或原版parity聲明。
 - **arena-ingot-smith** — 競技場材料與鐵匠打造完整流程：2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。
 - **item-icons-two-themes** — 原貌與HD所有物品小圖重設計：2026-10-29依使用者核准範圍及代表性抽驗收尾，見docs/verification/arena-smith-runtime-20261029.json。正式打造／裝備／住宿與受控勝利領料分開記錄，不宣稱自然全旅程、平衡或原版parity。
-- **arena-mouse-targets** — 競技場對話與領料的滑鼠可點區：2026-12-10 修正 cmd/kol/input.go 的 flowTargets 與 wheelAllowed；arena_mouse_test.go 四項修正前失敗、修正後通過；Linux Xvfb 真窗繁中原貌與 HD 各一份 PASS 收據，見 docs/verification/arena-mouse-20261210.md。鍵盤路徑沒有改，既有鍵盤 GUI 收據未重跑，以 go test 全部通過作回歸。受控場景依 SPEC-040，不宣稱原版 parity；V2.0 六包是修正前建置。
+- **arena-mouse-targets** — 競技場對話與領料的滑鼠可點區：2026-12-10 修正 internal/game/input.go 的 flowTargets 與 wheelAllowed；arena_mouse_test.go 四項修正前失敗、修正後通過；Linux Xvfb 真窗繁中原貌與 HD 各一份 PASS 收據，見 docs/verification/arena-mouse-20261210.md。鍵盤路徑沒有改，既有鍵盤 GUI 收據未重跑，以 go test 全部通過作回歸。受控場景依 SPEC-040，不宣稱原版 parity；V2.0 六包是修正前建置。
 
 <!-- worklist:end -->
 

@@ -23,7 +23,7 @@ Issue #90（`wicanr2/kol-remake-cht`）目前要求兩頁有中文畫面與截�
 
 既有來源與落點：
 
-- `cmd/kol/battle_render.go`：2026-09-14 READY 審查時，CJK 分派只涵蓋遭遇與
+- `internal/game/battle_render.go`：2026-09-14 READY 審查時，CJK 分派只涵蓋遭遇與
   主戰場，戰利品／法術清單仍落到英文 renderer 再放大；後續實作已補。
 - `internal/ui/battle.go`：英文 renderer 的框、標題、列、選中樣式與戰利品圖示列。
 - `internal/battle/spoils.go`：`SpoilBox`、`SpoilList`、兩階段標題與 `SpoilIcons`。
@@ -87,7 +87,7 @@ Issue #90（`wicanr2/kol-remake-cht`）目前要求兩頁有中文畫面與截�
 
 升 CONFORMED 前必須全部通過：
 
-1. `cmd/kol/battle_render.go` 對 `StageSpoils`、`PromptSpell`、`PromptAffect` 皆
+1. `internal/game/battle_render.go` 對 `StageSpoils`、`PromptSpell`、`PromptAffect` 皆
    分派至 CJK renderer；英文分派與狀態機測試保持通過。
 2. 新增純幾何／輸入測試，覆蓋中文戰利品列、法術列、正負效果列、選中 token、列間
    不重疊與 CJK 畫布邊界。
@@ -112,7 +112,7 @@ Issue #90（`wicanr2/kol-remake-cht`）目前要求兩頁有中文畫面與截�
 - 戰利品物品與角色兩頁：`docs/verification/cjk-ui/battle-spoils-winning-receipt.json`；
   固定 seed 39、六人存檔、觀察用怪物與任務地點資料，第 22 回合勝利後擷取。
   收據延伸驗證取消清單後返回野外及英中結束狀態一致。
-- `cmd/kol/world_battle_mouse_test.go` 覆蓋清單列、token、CJK 座標、列間重疊與
+- `internal/game/world_battle_mouse_test.go` 覆蓋清單列、token、CJK 座標、列間重疊與
   畫布邊界；2026-09-24 Docker 內完整 Go 測試通過。
 - 字模覆蓋 5,785 筆文字、缺字 0；`docs/verification/cjk-ui/text-fit.json`
   的文字安全矩形 9,301 項失敗 0。這些只證明重製版中文顯示範圍，

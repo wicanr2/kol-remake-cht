@@ -83,9 +83,9 @@ def create(*letters):
     key('Return','Return','Return','Return','Down','Return','Return',game=True)
 def input_field(x,y,value):
     click(x,y)
-    manifest=json.loads((root/'cmd/kol/toolbarfont/manifest.json').read_text())['fonts'][0]
+    manifest=json.loads((root/'internal/game/toolbarfont/manifest.json').read_text())['fonts'][0]
     glyphs={g['codepoint']:g for g in manifest['glyphs']}
-    atlas=Image.open(root/'cmd/kol/toolbarfont/toolbar.png').convert('RGBA')
+    atlas=Image.open(root/'internal/game/toolbarfont/toolbar.png').convert('RGBA')
     left=454;top={280:270,340:330,400:390}[y]
     def visible(expected):
         width=180;template=Image.new('RGBA',(width,20),(42,52,70,255));pen=0
@@ -200,15 +200,15 @@ try:
         (out/'chapters.json').write_text(json.dumps(chapters,ensure_ascii=False,indent=2)+'\n')
     checks.append('新程序無-load重載、輔助重設關閉、EGA與HD切換、F7/F9/F10/F12、回到人物頁')
     # 確認正式PNG字模涵蓋全部工具列介面文案。
-    manifest=json.loads((root/'cmd/kol/toolbarfont/manifest.json').read_text())
+    manifest=json.loads((root/'internal/game/toolbarfont/manifest.json').read_text())
     chars={chr(g['codepoint']) for g in manifest['fonts'][0]['glyphs']}
-    source=(root/'cmd/kol/toolbar.go').read_text()
+    source=(root/'internal/game/toolbar.go').read_text()
     literals=''.join(json.loads(s) for s in re.findall(r'"(?:[^"\\]|\\.)*"',source))
     assert all(c in chars for c in literals if ord(c)>=0x3000)
     program={str(f.relative_to(root)):sha(f) for d in ('cmd','internal') for f in sorted((root/d).rglob('*.go'))}
     program.update({n:sha(root/n) for n in ('go.mod','go.sum')})
-    program.update({str(f.relative_to(root)):sha(f) for f in sorted((root/'cmd/kol/toolbarfont').glob('*')) if f.is_file()})
-    receipt=dict(status='PASS',spec='docs/spec/042-assist-toolbar.md',binary_sha256=sha(binary),verifier_sha256=sha(Path(__file__)),program_inputs=program,seed=1,platform='Linux Docker/Xvfb',original_parity_claimed=False,checks=checks,actions=actions,screenshots={f.name:sha(f) for f in out.glob('*.png')},save_sha256=sha(save),source_zip_sha256=sha(root/'Knights-of-legend.zip'),rights='原作衍生遊戲畫面PNG，依2026-10-17公開化決定保存；原作權利未改變',capture='正式互動程式X11畫面，frame為actions序號；沒有使用原版oracle',font_source_sha256=sha(root/'cmd/kol/toolbarfont/source.json'))
+    program.update({str(f.relative_to(root)):sha(f) for f in sorted((root/'internal/game/toolbarfont').glob('*')) if f.is_file()})
+    receipt=dict(status='PASS',spec='docs/spec/042-assist-toolbar.md',binary_sha256=sha(binary),verifier_sha256=sha(Path(__file__)),program_inputs=program,seed=1,platform='Linux Docker/Xvfb',original_parity_claimed=False,checks=checks,actions=actions,screenshots={f.name:sha(f) for f in out.glob('*.png')},save_sha256=sha(save),source_zip_sha256=sha(root/'Knights-of-legend.zip'),rights='原作衍生遊戲畫面PNG，依2026-10-17公開化決定保存；原作權利未改變',capture='正式互動程式X11畫面，frame為actions序號；沒有使用原版oracle',font_source_sha256=sha(root/'internal/game/toolbarfont/source.json'))
     (out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(dict(status='PASS',checks=checks),ensure_ascii=False))
 finally:

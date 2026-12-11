@@ -100,7 +100,7 @@ Linux 原貌受控敗北也已核對第二輪開頭的 F5 續玩。兩條路徑�
 
 ## 接線前確認的實作缺口
 
-`cmd/kol/main.go` 的 `buildSave`／`savedParty` 與 `internal/save/save.go` 只保存
+`internal/game/main.go` 的 `buildSave`／`savedParty` 與 `internal/save/save.go` 只保存
 部分隊伍欄位。`town.Member`／`town.Sheet` 中實際存在而未完整往返的狀態包括：
 
 | 垂直鏈 | 需要保存及還原的內容 | 既有依據 |

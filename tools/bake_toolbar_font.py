@@ -19,7 +19,7 @@ assert Path('/.dockerenv').exists()
 sha = lambda b: hashlib.sha256(b).hexdigest()
 assert sha(a.font.read_bytes()) == '9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825'
 assert sha(a.license.read_bytes()) == '5df6de36ba2fe26119ac161edbed97c62a9da3c1493f6930b9d9af7f5c93004b'
-out = a.root/'cmd/kol/toolbarfont'
+out = a.root/'internal/game/toolbarfont'
 assert out.parent.stat().st_uid == os.getuid()
 out.mkdir(exist_ok=True)
 chars = set(chr(i) for i in range(32,127))
@@ -29,7 +29,7 @@ if old.exists():
 with (a.root/'docs/i18n/interface.tsv').open() as source:
     for row in csv.DictReader(source, delimiter='\t'):
         chars.update(row['en'] + row['zh-Hant'])
-for name in ('cmd/kol/toolbar.go','cmd/kol/game_font.go','internal/town/assistance.go'):
+for name in ('internal/game/toolbar.go','internal/game/game_font.go','internal/town/assistance.go'):
     for literal in re.findall(r'"(?:[^"\\]|\\.)*"',(a.root/name).read_text()):
         chars.update(c for c in json.loads(literal) if ord(c) >= 0x3000)
 chars.add('…')

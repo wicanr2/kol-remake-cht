@@ -52,7 +52,7 @@
   三種戰鬥輔助的啟用狀態。損壞或缺檔回預設並說明，不影響讀取遊戲保存。
 - 系統字型離線轉PNG，執行期只讀PNG及manifest，保留粉圓OFL來源、版本與SHA。
   生成入口為 `tools/bake_toolbar_font.py`，以 `--root`、`--font`、`--license` 指定專案、
-  固定粉圓2.1來源與OFL。輸出在 `cmd/kol/toolbarfont/`，由程式內嵌，三平台皆不需安裝字型。
+  固定粉圓2.1來源與OFL。輸出在 `internal/game/toolbarfont/`，由程式內嵌，三平台皆不需安裝字型。
 
 ## 驗收
 

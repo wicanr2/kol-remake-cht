@@ -262,7 +262,7 @@ def seal():
         reviewed_pngs=pictures, program_inputs=inputs,
         verification_tool_sha256=sha(Path(__file__)),
         binaries={n: sha(OUT / n) for n in ('kol-normal', 'kol-sceneverify')},
-        tests=['go test ./cmd/... ./internal/...', 'go test -tags sceneverify ./cmd/kol ./internal/battle',
+        tests=['go test ./cmd/... ./internal/...', 'go test -tags sceneverify ./internal/game ./internal/battle',
                'go test ./internal/ui -run TestCJKEndingTextOutsidePictures -count=1'],
         cli_guard_checks=[{key: row[key] for key in ('name', 'exit_code', 'passed')} for row in guard_results],
         hd_browser_checks=hd_checks, formal_save_written=False,

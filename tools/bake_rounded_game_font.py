@@ -57,8 +57,8 @@ for scale in (1, 2):
 outputs['manifest.json'] = sha(a.out / 'manifest.json')
 record = dict(font='jf open 粉圓 2.1', source_sha256=sha(a.font),
               source_url='https://github.com/justfont/open-huninn-font/releases/download/v2.1/jf-openhuninn-2.1.ttf',
-              license='OFL-1.1', license_path='cmd/kol/toolbarfont/OFL.txt',
-              license_sha256=sha(a.root / 'cmd/kol/toolbarfont/OFL.txt'),
+              license='OFL-1.1', license_path='internal/game/toolbarfont/OFL.txt',
+              license_sha256=sha(a.root / 'internal/game/toolbarfont/OFL.txt'),
               original_manifest_sha256=sha(base_path), generator='tools/bake_rounded_game_font.py',
               generator_sha256=sha(Path(__file__)), outputs=outputs,
               method='4x supersampling; fixed original baseline/advance; grayscale alpha; PNG only at runtime',

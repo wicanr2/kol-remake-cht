@@ -1,0 +1,99 @@
+{
+  "schema": "kol-android-emulator-smoke/1",
+  "spec": "docs/spec/047-android-touch.md",
+  "phase": 2,
+  "gate": "模擬器安裝後顯示標題頁，中文正常",
+  "date": "2026-12-11",
+  "result": "PASS",
+  "apk": {
+    "version": "v.2.0.0-android-dev-20261211",
+    "theme": "ega",
+    "sha256": "cda1b3f7f5303c97db60211b69ee5a523e2524939e3a1794a5b833f9fabf1330",
+    "bytes": 42393659,
+    "aar_sha256": "d1f8f17cfcc841762c141df8e19e7b340a25ee335b70e97859021c060957dec6",
+    "abis": ["arm64-v8a", "x86_64"],
+    "min_sdk": 21,
+    "target_sdk": 35,
+    "signature": "apksigner verify：v1、v2、v3 通過；本機側載金鑰",
+    "assets": {
+      "files": 984,
+      "bytes": 21723435,
+      "list_sha256": "ce152bccd47ef8912a2b46ff2e056281a35abddd50390a193b793d0667718b04",
+      "baseline": "docs/verification/release-v1.0.3-20261017/build-inputs.json"
+    },
+    "source_commit": "4e02c0a7e30a7ebc678759c81168e3a1644463e1 加上本輪未提交的第 2 期變更",
+    "go_mod_changed_by_bind": false,
+    "go_sum_changed_by_bind": false
+  },
+  "image": {
+    "tag": "kol-android:1.26.7-ebiten2.9.9-sdk35-20261211-r1",
+    "id": "sha256:46fcd0d5b4002aede6921f242d93fcd4ba70a352abc6bbcab83c7b03248c7e20",
+    "sdk_installed_sha256": "074023921ddb18197a708795889b8eca1f75b391564ead71122b69a5abe97a96"
+  },
+  "tools": {
+    "docker/Dockerfile.android": "3cc6f1d80af3e0eab08c10a68356d37b2e96023291e51fb5768fdc450feec6b5",
+    "tools/build_android.sh": "4a7de13f46d00b3c48788f73f11e2fc6d88aca902ca460785ae5dbd378ce1a41",
+    "tools/build_android_apk.sh": "04801d5412704eb0bf0cd07745d564724e6a84a090c0e19050c6971e00680e20",
+    "tools/stage_android_assets.py": "e12e7c7ab0baa7711a4bc4c56980b627c24270c1f596a99f36e517ce4e0e1f54",
+    "tools/android_emulator_smoke.sh": "48a5c4fa848b735a2d46da2bf773b223b2c8e45314188101d910f0192e045d2b",
+    "tools/android_emulator_smoke_in_container.sh": "59afa8f616bfc3937002ca5bd7f003b074015bc6c9cf31a98128440aea239966",
+    "android/AndroidManifest.xml": "9be02770cd748776e150b998510a5b233e6ec131da8ad4e2f4aabe400999107f",
+    "android/java/io/github/wicanr2/kolremake/app/MainActivity.java": "292ef434b5ceafe6b853bbc46686133128f257045d6657207139ec8ab5fb878e",
+    "mobile/mobile.go": "725b51cc030e6d36bc09534a7f63731bd307fc2bbe0dfb331bf78dcd241735f0"
+  },
+  "emulator": {
+    "system_image": "system-images;android-35;google_apis;x86_64",
+    "device_profile": "pixel_6，覆寫 hw.lcd.width／height／density",
+    "gpu": "swiftshader_indirect",
+    "options": "-no-window -no-audio -no-snapshot -cores 2 -memory 3072，KVM",
+    "locale": "zh-TW（persist.sys.locale，設定後整機重開）",
+    "hide_error_dialogs": "20:9 為 1；16:9 讀回 null，該趟沒有出現 ANR 對話框",
+    "launch": "adb install 後等 30 秒再 am start（見 SPEC-047 第 10 節 Activity 重建）"
+  },
+  "runs": [
+    {
+      "name": "zh-20x9",
+      "physical_size": "1080x2400",
+      "density": 420,
+      "insets_px": {"left": 128, "top": 0, "right": 0, "bottom": 63},
+      "outside_dp": "865x387",
+      "extract_ms": 6855,
+      "logcat": [
+        "kol: 素材核對通過，遊戲已載入",
+        "kol: updates=1 draws=0 ... outside=865x387 scene=flow:title title_frame=0 ... layout=960x648"
+      ],
+      "end_state": "pid 3678 存活；mCurrentFocus 為 MainActivity；沒有 context loss、沒有 Activity 重建、沒有 ANR",
+      "shots": [
+        {"file": "zh-20x9/01-title-origin.png", "taken_at_s": 90, "size": "2400x1080",
+         "sha256": "ecf4fb9408a0c23179a4ca8fc8d2a4eb43bd854bf22ffc0d5488a37a8845c020",
+         "checked": "工具列十顆中文按鈕；字幕「ORIGIN 出品」；右下「配樂 開F9」「畫面 F10」；遊戲區避開左側瀏海與下方手勢列"},
+        {"file": "zh-20x9/02-title-credits.png", "taken_at_s": 120, "size": "2400x1080",
+         "sha256": "cc248787a148a03ca204237e7e3b6167d3a0c14addf4387dc3e85960473f80ad",
+         "checked": "字幕「Dallas Snell 與 Alan Gardner 製作」；「製作」與右下「配樂 開F9」框上緣重疊；桌面版用同一畫布座標，推論同樣重疊"}
+      ]
+    },
+    {
+      "name": "zh-16x9",
+      "physical_size": "1080x1920",
+      "density": 420,
+      "insets_px": {"left": 128, "top": 0, "right": 0, "bottom": 63},
+      "outside_dp": "682x387",
+      "extract_ms": 5213,
+      "logcat": [
+        "kol: 素材核對通過，遊戲已載入",
+        "kol: updates=601 draws=600 tps=7.7 fps=7.7 outside=682x387 scene=flow:title title_frame=23 drawn=true draw_err=<nil>"
+      ],
+      "end_state": "pid 3829 存活；mCurrentFocus 為 MainActivity；沒有 context loss、沒有 Activity 重建、沒有 ANR",
+      "shots": [
+        {"file": "zh-16x9/01-title-origin.png", "taken_at_s": 90, "size": "1920x1080",
+         "sha256": "774cf66ac85d00dcf6819d42dc068d6f85ea055d2cb83dbffcd5cc0e40ff76a0",
+         "checked": "同 20:9，畫面依 682x387 dp 縮放"},
+        {"file": "zh-16x9/02-title-credits.png", "taken_at_s": 120, "size": "1920x1080",
+         "sha256": "1553eb6c21a53cd4341f82193a153ee29109565ac99ac6ffa32aeb55032f6d2a",
+         "checked": "同 20:9"}
+      ]
+    }
+  ],
+  "rights": "模擬器擷取的執行畫面 PNG，含原作衍生畫面，依 2026-10-17 公開化決定保存；原作權利未改變。APK、logcat 與失敗趟紀錄只留本機。",
+  "limits": "只驗啟動到標題頁與中文顯示；沒有觸控、沒有聲音輸出（-no-audio）、沒有正常路徑與生命週期。模擬器軟體繪圖，tps／fps 不代表實機。"
+}

@@ -6,8 +6,8 @@
 
 ## 證據與審查
 
-- 已證實的程式缺口：`cmd/kol/main.go` 僅在明確 `-load` 時讀取保存；
-  `cmd/kol/input.go` 僅替招募清單建立滑鼠目標；`town.Session.acceptInside`
+- 已證實的程式缺口：`internal/game/main.go` 僅在明確 `-load` 時讀取保存；
+  `internal/game/input.go` 僅替招募清單建立滑鼠目標；`town.Session.acceptInside`
   缺圖示 11 分派；`battle.chooseAttackForm` 缺 `sub_24A02` 等待層。
 - 原版輸入為 `KOLTOWN-unpacked.EXE`，SHA-256
   `01f6f9a95c4adf8e9da59fa83bae57aa282e5576767b41bfc2f23302aeb9d1d2`。

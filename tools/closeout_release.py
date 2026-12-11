@@ -209,7 +209,7 @@ def native():
                GOMODCACHE='/tmp/mod', GOCACHE='/tmp/gocache', GOPATH='/tmp/gopath')
     for name, more in (('kol', {}), ('kol.exe', dict(GOOS='windows', GOARCH='amd64', CGO_ENABLED='0'))):
         run(['go', 'build', '-trimpath', '-buildvcs=false', '-ldflags',
-             '-X main.buildVersion=' + VERSION, '-o', str(OUT / 'full' / name), './cmd/kol'],
+             '-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=' + VERSION, '-o', str(OUT / 'full' / name), './cmd/kol'],
             cwd=stage, env=dict(env, **more), log=OUT / 'smoke' / (name + '-build.log'))
         print('BUILD', name, sha(OUT / 'full' / name), flush=True)
     formal_checks(env)

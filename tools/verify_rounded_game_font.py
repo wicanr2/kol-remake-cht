@@ -248,7 +248,7 @@ try:
     program = {str(f.relative_to(root)): sha(f) for d in ('cmd', 'internal') for f in sorted((root / d).rglob('*.go'))}
     program.update({n: sha(root / n) for n in ('go.mod', 'go.sum')})
     for folder in ('toolbarfont', 'roundedfont'):
-        program.update({str(f.relative_to(root)): sha(f) for f in sorted((root / 'cmd/kol' / folder).glob('*')) if f.is_file()})
+        program.update({str(f.relative_to(root)): sha(f) for f in sorted((root / 'internal/game' / folder).glob('*')) if f.is_file()})
     receipt = dict(status='PASS', spec='docs/spec/043-rounded-game-font.md', binary_sha256=sha(binary),
                    verifier_sha256=sha(Path(__file__)), program_inputs=program, seed=1,
                    platform='Linux Docker/Xvfb', checks=checks, actions=actions,

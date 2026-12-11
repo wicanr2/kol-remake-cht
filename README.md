@@ -170,8 +170,8 @@ V2.0 的 F8 另提供重複射擊、未接敵快轉，以及選敵圓環的 1×�
 `toolbar.json`另存輸入偏好，不保存戰鬥輔助啟用狀態，也不改變`save.dat`格式。
 本功能依玩家提供的修改說明實作；對方倉庫為空，沒有合併對方程式碼。
 
-工具列字型使用粉圓2.1，離線轉為PNG後內嵌；[來源與雜湊](cmd/kol/toolbarfont/source.json)
-及[OFL授權](cmd/kol/toolbarfont/OFL.txt)隨程式保存。
+工具列字型使用粉圓2.1，離線轉為PNG後內嵌；[來源與雜湊](internal/game/toolbarfont/source.json)
+及[OFL授權](internal/game/toolbarfont/OFL.txt)隨程式保存。
 
 ### 遊戲字型設定
 
@@ -187,11 +187,11 @@ Atkinson Hyperlegible Next及IBM Plex Mono。中英分別記住選擇，預設�
 - 工具列及設定頁使用粉圓。Esc返回遊戲，返回後先放開按鍵。
 
 三款現代英文字型採固定OFL來源，離線烘成PNG，不需安裝字型。
-[字模、來源與授權](cmd/kol/englishfont/source.json)及[重生工具](tools/bake_english_fonts.py)隨專案保存。
+[字模、來源與授權](internal/game/englishfont/source.json)及[重生工具](tools/bake_english_fonts.py)隨專案保存。
 原版點陣沿合法匯入的原作字模，不嵌入引擎；缺少的標點沿現有字模並記錄。
 
 字型偏好不改角色存檔，也不需要住宿保存。來源採用與Zeliard相同的jf open粉圓2.1，
-離線產生兩種尺寸的PNG後內嵌，不需安裝字型。[來源與雜湊](cmd/kol/roundedfont/source.json)、
+離線產生兩種尺寸的PNG後內嵌，不需安裝字型。[來源與雜湊](internal/game/roundedfont/source.json)、
 [初版規格](docs/spec/043-rounded-game-font.md)與[初版驗收](docs/verification/rounded-font-20261024.md)另列。
 英文與字級的後續範圍見[英文支援規格](docs/spec/044-english-support.md)。
 

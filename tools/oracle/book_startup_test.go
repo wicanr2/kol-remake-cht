@@ -1785,7 +1785,7 @@ func probeTownDoor21(t *testing.T, o *oracle.Oracle) {
 // 耐力／疲勞與亂數種子改成隨機的值（固定種子的測試用 PRNG，不是遊戲的亂數），然後從原版自己的
 // 入口 `Call(sub_2374C, 行動者)`，記下每一次 `rand(n)` 的 n、結束後的亂數狀態、三個結果全域
 // （`word_31122` 指令、`word_30A78` 攻擊選項、`word_30916` 防禦選項）與行動者記錄。
-// remake 那一側（`cmd/kol/original_ai_fuzz_test.go`）拿同一份原始位元組建狀態、跑 `PlanEnemy`，
+// remake 那一側（`internal/game/original_ai_fuzz_test.go`）拿同一份原始位元組建狀態、跑 `PlanEnemy`，
 // 比擲骰序列、亂數狀態與寫回的欄位。原版呼叫失敗的組（超出指令預算等）也記下來，不靜靜略過。
 func fuzzEnemyAI(t *testing.T, o *oracle.Oracle, at func(uint32) oracle.Addr, snap *oracle.State, actor, n int) map[string]any {
 	t.Helper()

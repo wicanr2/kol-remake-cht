@@ -13185,3 +13185,43 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
 - V2.0 六包是修正前建置，未重打包。沒有 commit、推送或分享。
 - 使用者核准後 commit `f2bc6ad4` 並推送 `3d8ce2be..f2bc6ad4`（main）。推送前核對：作者信箱 `wicanr2@gmail.com`；新增檔案只有 Go、Python、Markdown、JSON 與驗收截圖 PNG；
   差異中沒有憑證、公司信箱、主機家目錄路徑或 `Claude-Session`；`tools/check_repo_visibility.sh` 回報 public。
+
+## 2026-12-11 Android 骨架（SPEC-047 第 2 期）
+
+- 使用者指示：開始第 2 期（套件搬移、Android 骨架、原貌素材、路徑），閘門是「模擬器安裝後顯示標題頁，中文正常；桌面三平台回歸通過」。
+  三項選擇都採建議：建 Android 映像時開網路並含模擬器、接受 SDK 授權；`git mv cmd/kol internal/game`；不用 Gradle。
+- 建置映像 `docker/Dockerfile.android`：
+  - 基底 `golang:1.26.7-bookworm`（digest 鎖定），JDK 17、cmdline-tools 17093898（SHA-1 核對）、platform-tools、build-tools 36.1.0、platforms;android-35、NDK 27.3.13750724、emulator、`system-images;android-35;google_apis;x86_64`、`ebitenmobile@v2.9.9`。
+  - 建置時以 `yes | sdkmanager --licenses` 接受 SDK 授權，下載約 9 GB；只有建映像這一步開網路。
+  - 標籤 `kol-android:1.26.7-ebiten2.9.9-sdk35-20261211-r1`，ID `sha256:46fcd0d5b4002aede6921f242d93fcd4ba70a352abc6bbcab83c7b03248c7e20`，13.4 GB。映像內有已裝套件清冊與暖機綁定的 go.mod／go.sum。
+- 套件搬移：
+  - `cmd/kol` 的 87 個 Go 檔與三個字型目錄以 `git mv` 移到 `internal/game`（`package game`）。`main()` 改為 `run(args, start)`，桌面由 `game.Main()` 開視窗，行動版由 `game.NewMobile(configDir)` 取回遊戲物件。
+  - 新 `cmd/kol/main.go` 只呼叫 `game.Main()`。存檔與工具列偏好的目錄改由 `userConfigDir()` 決定。
+  - 版本注入改為 `-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion`，七支建置與收尾工具同步；字型烘焙與驗收工具的路徑改到 `internal/game`。
+  - 現行文件（README、CONTEXT、規格、worklist）以 `cmd/kol/<檔名>` → `internal/game/<檔名>` 改寫；歷史收據不改。SPEC-038 分層表改為 `internal/game` 最外層，啟動殼 `cmd/kol` 與 `mobile`。`internal/layers` 測試加入最外層三套件。
+- Android 骨架：`mobile/`（素材清單核對、延後到 Update 載入、每十秒一行狀態到 logcat）、`android/`（manifest 與 `MainActivity`）、`tools/stage_android_assets.py`、`tools/build_android.sh` 與 `tools/build_android_apk.sh`（javac、d8、aapt2、zipalign、apksigner）、`tools/android_emulator_smoke.sh`。
+  簽章金鑰在容器內產生，放在 gitignore 的 `build/android/signing/`。
+- 建置失敗與修正：
+  - ebitenmobile 把 Go 註解寫進產生的 Java，javac 以 US-ASCII 讀而失敗；容器內改設 `LC_ALL=C.UTF-8` 與 `-Dfile.encoding=UTF-8`。
+  - Go 模組快取唯讀，清理工作目錄前先 `chmod -R u+w`。
+  - aapt2 不認得 `fontWeightAdjust`，正確名稱是 `fontWeightAdjustment`。
+- 模擬器：十趟，最後兩趟（同一 APK 的 20:9 與 16:9）通過，收據 `docs/verification/android-skeleton-20261211.md`。過程中的真因：
+  - 以重啟框架切換語言時，系統在 App 啟動後才套導覽列 overlay，Activity 重建，Ebitengine 遇到第二個 GL surface 結束程序。改為整機重開並等 overlay 啟用；`configChanges` 列入全部可宣告的變動。
+  - 畫面全黑：沒有呼叫 `go.Seq.setContext`，Ebitengine 讀不到密度而為 0，Layout 收到的尺寸是 int64 最小值。補上呼叫後 20:9 為 865×387 dp。
+  - 新裝 App 被系統補套 overlay 時 Activity 仍會重建；無法宣告，寫入 SPEC-047 第 10 節並開 `android-activity-recreate`，第 4 期處理。煙霧測試改為安裝後等 30 秒再啟動。
+  - API 35 畫到螢幕邊緣，手勢列切掉標題最下一行；外框依 `WindowInsets` 內縮（左 128、下 63 px）。
+  - Activity 在 GL 建立前重建時，兩條解壓執行緒寫同一目錄；改為同一程序逐條進行。
+  - 主機負載高時系統 UI 出現 ANR 對話框，`hide_error_dialogs` 擋不住；截圖前若焦點在 ANR 視窗就按返回。
+- 最終 APK `v.2.0.0-android-dev-20261211`（原貌版，arm64-v8a 與 x86_64，min 21、target 35）SHA-256 `cda1b3f7f5303c97db60211b69ee5a523e2524939e3a1794a5b833f9fabf1330`，42393659 bytes；素材 984 檔、21723435 bytes。綁定時 go.mod／go.sum 不再被改動。APK 含原作素材，只在本機側載。
+- 桌面三平台回歸（搬移後，加入診斷函式前）：
+  - Linux AppImage 建置成功，xvfb-run 下 `-version` 印出 `v.2.0.0-20261211`；Windows `CGO_ENABLED=0` 執行檔在 Wine 下印出同一版本；macOS 交叉建置與 `verify_macos.sh` 四道結構檢查通過，執行檔含版本字串兩處。
+  - Linux 與 Windows 的 `-scene cover` 截圖 SHA-256 都是 `2f3126398d179d592f72a955d041b69aed8335dcb5383abf903c13f32451dc82`，與搬移前相同。
+- 觀察：製作群頁字幕「製作」與右下「配樂 開F9」框上緣重疊，兩者是 960×600 畫布上的固定座標，推論桌面版同樣重疊，未擷取桌面畫面核對。未修改。
+- 規格與清單：SPEC-047 第 1、7、8、9、10 節改寫為現況；規格索引、CONTEXT 同步。`worklist.py verify`：未完成 16 條，已核實完成 103 條。
+- 收尾驗證（最終程式碼）：`go test -count=1` 涵蓋 `internal/` 20 個套件與 `mobile` 全部通過；`go vet ./cmd/... ./internal/... ./mobile/...` 只有 `internal/ui/bitmap_editor.go` 兩處既有的未具名欄位警告（本輪未改該檔）；Windows `CGO_ENABLED=0` 建置成功。`./...` 會掃進 gitignore 的 `docs/verification/local/` 舊草稿，那些套件建置失敗與本輪無關。
+- 工作區 `workplace/move-regression-20261211/` 與 `workplace/android-skeleton-20261211/`（各趟模擬器輸出、建置中繼資料、最終 APK、主機端紀錄）以 `retain_workspace.py` 封存到 `docs/verification/local/android-skeleton-20261211/`：337 項，原 191966461 bytes、封存 128140180 bytes，SHA-256 `54c5d5bb4dcd21dc2d260deb89b3eed183175bc69c93c58cad164f41b8303831`，核對後清除，workplace 為空。`build/android/` 只留最終建置 dev6 與本機簽章金鑰。沒有 root 擁有的檔案，也沒有容器殘留。
+- 勘誤：2026-12-10 一節寫「`GOFLAGS=-mod=mod` 會因 gitignore 的本機草稿改寫 `go.mod`」，真因是 `music.go` 直接匯入 `github.com/jfreymuth/oggvorbis`，go.mod 卻把它標成 indirect。本輪 go.mod 改為直接相依，go.sum 補上綁定需要的 18 行雜湊，沒有版本變動。
+- 執行邊界：
+  - 本輪三次在主機誤下 Python：`python3 --version`、`python3 -`（stdin 為空）、`python3 -c 1`，都沒有讀寫檔案，違反主機不跑 Python 的規則。其餘分析、建置、測試與模擬器都在容器內。
+  - 模擬器容器帶 `--device /dev/kvm`、`--network none`、3 CPU、6 GB；一次只跑一個容器。
+  - 沒有 commit、推送或分享。

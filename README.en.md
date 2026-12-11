@@ -86,7 +86,7 @@ In V2.0, F8 also offers repeat shot, fast out of contact, and target ring playba
 
 With no manually saved language choice, interactive startup detects the system language. Chinese locales use Traditional Chinese; other unsupported languages fall back to English. A saved manual choice takes precedence over the system, and explicit `-lang` takes precedence over saved preferences. F2 can restore following the system.
 
-Chinese offers the current font and the rounded jf Open Huninn font. English offers those choices plus the original bitmap font, **Source Serif 4**, **Atkinson Hyperlegible Next**, and **IBM Plex Mono**. The default remains the current font. Modern fonts are baked offline into PNG atlases; no system font installation is required. Their [sources and licenses](cmd/kol/englishfont/source.json) are retained with the project.
+Chinese offers the current font and the rounded jf Open Huninn font. English offers those choices plus the original bitmap font, **Source Serif 4**, **Atkinson Hyperlegible Next**, and **IBM Plex Mono**. The default remains the current font. Modern fonts are baked offline into PNG atlases; no system font installation is required. Their [sources and licenses](internal/game/englishfont/source.json) are retained with the project.
 
 Text size is an upper preference, not a promise that every field renders at 150%. Long passages reflow or shrink to fit their safe areas. Dense native grids are capped at 100%; 80% and 90% can still make them smaller. Some Original/EGA dialogue retains the original line breaks.
 

@@ -53,7 +53,7 @@ exec timeout "${KOL_MAC_TIMEOUT:-1800}" docker run --rm \
     export MACOSX_DEPLOYMENT_TARGET=$KOL_MACOS_MIN
     link_flags=()
     if [ -n "${KOL_BUILD_VERSION:-}" ]; then
-      link_flags=(-ldflags "-X main.buildVersion=$KOL_BUILD_VERSION")
+      link_flags=(-ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$KOL_BUILD_VERSION")
     fi
     for arch in arm64 amd64; do
       case $arch in

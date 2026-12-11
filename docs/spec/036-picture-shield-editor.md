@@ -154,7 +154,7 @@ PC 版程式沒有這些分支（ESC 在 PC 版是切換模式），以程式為
 ## remake 實作與驗證
 
 - 規則：`internal/bitmapedit`（按鍵、滑鼠、四支變換、存檔問句）；畫面 `ui/bitmap_editor.go`；
-  書本流程 `flow.SceneEditPick`／`SceneEditor`；取圖與寫回 `cmd/kol/bitmap_edit.go`。
+  書本流程 `flow.SceneEditPick`／`SceneEditor`；取圖與寫回 `internal/game/bitmap_edit.go`。
 - 存檔 `kol-save-v3` 的 `picture`／`shield`（SPEC-023）。
 - 沒有滑鼠驅動那一條的畫法（白框改色、游標閃爍）照做，鍵盤操作才看得到游標；閃爍週期
   原版是校正過的忙等迴圈，remake 取約每 10 幀換一次相位（`hardware-spec approximation`）。

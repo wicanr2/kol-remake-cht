@@ -256,7 +256,7 @@ func BattleSpoilsCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	return drawSpoilIconsCJK(dst, sprites, s, sc)
 }
 
-// BattleSpellListCJK 畫中文模式的法術／正負效果清單。rows 已由 cmd/kol 依狀態機
+// BattleSpellListCJK 畫中文模式的法術／正負效果清單。rows 已由 internal/game 依狀態機
 // 選好；法術名保持資料原文，正負效果文字則沿用已翻譯的 KOLDATA。
 func BattleSpellListCJK(dst *ebiten.Image, sprites Sprites, tiles *BattleTiles,
 	f *font.Font, t Translator, s *battle.State, title []town.Segment,

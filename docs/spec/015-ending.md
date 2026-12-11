@@ -61,12 +61,12 @@ ENDTXT 有 18 筆，這裡用掉 17 筆（0…0x10）；**最後一筆沒有任�
 ## 4. remake 的落點
 
 `internal/ending`（七段的資料、矩形換算、觸發判準、播到第幾段），
-`internal/ui/ending.go`（畫圖與文字），`cmd/kol` 的 `sceneEnding`。
+`internal/ui/ending.go`（畫圖與文字），`internal/game` 的 `sceneEnding`。
 `tools/extract_character_roster.py` 多帶一個 `progress` 欄位，就是 `[0x1DD]`
 起那五格。
 
 2026-09-08 現況訂正：`town.Member.Progress`、城鎮任務回報與 SPEC-023 的 v2 保存／
-還原均已接線。`cmd/kol/main.go` 的 `armEnding` 只在戰鬥收尾且 `QuestDone != 0`
+還原均已接線。`internal/game/main.go` 的 `armEnding` 只在戰鬥收尾且 `QuestDone != 0`
 時檢查 `ending.AnyTriggered`；`endingReached` 回讀已啟動旗標，繪製與輸入切入七段結局。
 所以不再是只能用 `-scene ending` 直接播。直接播放收據仍只證明七段呈現，
 不能證明從正常建角完成任務到結局的完整鏈；最新版本這條正常路徑仍待驗收。

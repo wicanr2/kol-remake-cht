@@ -58,7 +58,7 @@
 
 ## 呼叫點審查
 
-- `internal/battle`、`internal/town` 與 `cmd/kol` 裡的原名仍參與任務物品完整記錄比較、
+- `internal/battle`、`internal/town` 與 `internal/game` 裡的原名仍參與任務物品完整記錄比較、
   背包／戰利品狀態、商店貨品身分及存檔；這些欄位不得翻譯。戰鬥代換碼的
   `battle.Speaker` 是即將印出的訊息快照，可只翻譯其中怪物名與裝備名；
   玩家姓名、玩家命名法術照輸入顯示。整句含控制碼或數值的不做全域字串取代。

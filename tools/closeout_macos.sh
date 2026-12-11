@@ -17,7 +17,7 @@ for arch in arm64 amd64; do
     amd64) prefix=x86_64-apple-$OSXCROSS_TARGET ;;
   esac
   env GOARCH=$arch CC=$prefix-clang CXX=$prefix-clang++ CGO_CFLAGS=-mmacosx-version-min=11.0 CGO_LDFLAGS=-mmacosx-version-min=11.0 \
-    go build -trimpath -buildvcs=false -ldflags "-X main.buildVersion=$version" -o /tmp/kol-$arch ./cmd/kol >"/out/smoke/macos-$arch-build.log" 2>&1
+    go build -trimpath -buildvcs=false -ldflags "-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion=$version" -o /tmp/kol-$arch ./cmd/kol >"/out/smoke/macos-$arch-build.log" 2>&1
 done
 prefix=x86_64-apple-$OSXCROSS_TARGET
 $prefix-lipo -create /tmp/kol-arm64 /tmp/kol-amd64 -output /out/full/kol-macos

@@ -683,7 +683,7 @@ func TestProbeShieldConditions(t *testing.T) {
 // 16-bit 是攻防。比對的是手上武器的種類 byte（`+0x3D`，也就是武器格 `+0x30`
 // 的 `+0x0D`）。
 //
-// **remake 在建戰鬥時選一次就不再換**（`cmd/kol` 的 `battleMember`），所以撿起
+// **remake 在建戰鬥時選一次就不再換**（`internal/game` 的 `battleMember`），所以撿起
 // 不同種類的武器之後技能還是舊那一列。這一條先問原版：選列的規則是什麼、
 // 種類不在四列裡時算多少。
 func TestPartySkillRowFollowsWeaponClass(t *testing.T) {

@@ -15,7 +15,7 @@
 本次採字型切換，沒有增加字級設定。原型與來源雜湊保存於定版原型收據。
 粉圓TTF SHA-256為`9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825`，
 OFL授權SHA-256為`5df6de36ba2fe26119ac161edbed97c62a9da3c1493f6930b9d9af7f5c93004b`。
-沿用既有[字型來源與授權](../../cmd/kol/toolbarfont/source.json)。
+沿用既有[字型來源與授權](../../internal/game/toolbarfont/source.json)。
 
 ## 玩家介面與狀態
 

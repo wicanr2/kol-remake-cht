@@ -53,7 +53,7 @@ def program_inputs(root):
     # 工具列及可選遊戲字模編入執行檔，須與Go來源一起接受驗收及追蹤。
     for family in ('toolbarfont', 'roundedfont', 'englishfont'):
         result.update({str(p.relative_to(root)): sha(p)
-                       for p in sorted((root / 'cmd/kol' / family).iterdir()) if p.is_file()})
+                       for p in sorted((root / 'internal/game' / family).iterdir()) if p.is_file()})
     return result
 
 
@@ -93,12 +93,12 @@ def resource_inputs(baseline, theme='ega-hd'):
 
 
 def package_document_paths():
-    paths = ['LICENSE', 'cmd/kol/toolbarfont/OFL.txt', 'cmd/kol/toolbarfont/source.json',
-             'cmd/kol/roundedfont/source.json', 'cmd/kol/englishfont/source.json',
+    paths = ['LICENSE', 'internal/game/toolbarfont/OFL.txt', 'internal/game/toolbarfont/source.json',
+             'internal/game/roundedfont/source.json', 'internal/game/englishfont/source.json',
              'docs/i18n', 'docs/manual', 'docs/re/title-sequence.json',
              'docs/re/town-inn-sample.json', 'docs/re/town-outdoor-sample.json',
              'docs/re/ida-fingerprints/KOLBOOK-character-writer-summary.json']
-    paths.extend(str(path.relative_to(ROOT)) for path in sorted((ROOT / 'cmd/kol/englishfont').glob('OFL-*.txt')))
+    paths.extend(str(path.relative_to(ROOT)) for path in sorted((ROOT / 'internal/game/englishfont').glob('OFL-*.txt')))
     return paths
 
 
@@ -417,7 +417,7 @@ def verify(args):
             assert (base / 'VERSION').read_text().strip() == args.version
             assert (base / 'LICENSE').read_bytes() == (ROOT / 'LICENSE').read_bytes()
             for name in package_document_paths():
-                if name.startswith('cmd/kol/englishfont/'):
+                if name.startswith('internal/game/englishfont/'):
                     assert sha(base / name) == inputs['program_inputs'][name], name
             readmes = package_readmes(args.version, row['graphics'], row['platform'])
             listed = {item['path'] for item in manifest['files']}

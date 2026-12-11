@@ -17,7 +17,7 @@ import (
 const module = "github.com/wicanr2/kol-remake-cht/"
 
 // allowed 是每個套件**允許**依賴的專案內套件。表裡沒有的依賴一律失敗：新增依賴要改這張表，
-// 而改表就是一次看得見的決定。`cmd/kol` 是最外層，可以依賴全部。
+// 而改表就是一次看得見的決定。最外層（outermost）可以依賴全部。
 var allowed = map[string][]string{
 	// 資料與規則：彼此獨立，沒有 UI、沒有 Ebitengine。
 	"internal/assets":     {"internal/hdart"},
@@ -53,16 +53,20 @@ var allowed = map[string][]string{
 	},
 }
 
+// outermost 是最外層：桌面啟動、遊戲本體與 Android 綁定，可以依賴全部內部套件。
+var outermost = map[string]bool{"cmd/kol": true, "internal/game": true, "mobile": true}
+
 // presentation 是可以依賴 Ebitengine 的套件（含最外層）。
 var presentation = map[string]bool{
-	"cmd/kol": true, "internal/font": true, "internal/screen": true, "internal/ui": true,
+	"cmd/kol": true, "internal/game": true, "mobile": true,
+	"internal/font": true, "internal/screen": true, "internal/ui": true,
 }
 
 // clockAndRandom 記下規則層以外**目前**直接讀時鐘或亂數的檔案。規則層一律不准；
 // 這兩處在最外層：存檔時間戳記與新角色的隨機 ID。
 var clockAndRandom = map[string][]string{
-	"cmd/kol/main.go":            {"time.Now"},
-	"cmd/kol/creation_commit.go": {"crypto/rand"},
+	"internal/game/main.go":            {"time.Now"},
+	"internal/game/creation_commit.go": {"crypto/rand"},
 }
 
 var bannedTime = map[string]bool{
@@ -96,7 +100,7 @@ type parsed struct {
 	files map[string]*ast.File // 相對專案根的路徑 → 語法樹
 }
 
-// load 讀 internal/* 與 cmd/kol 的非測試檔。
+// load 讀 internal/*、cmd/kol 與 mobile 的非測試檔。
 func load(t *testing.T) map[string]*parsed {
 	t.Helper()
 	base := root(t)
@@ -110,7 +114,7 @@ func load(t *testing.T) map[string]*parsed {
 			dirs = append(dirs, "internal/"+e.Name())
 		}
 	}
-	dirs = append(dirs, "cmd/kol")
+	dirs = append(dirs, "cmd/kol", "mobile")
 	out := map[string]*parsed{}
 	fset := token.NewFileSet()
 	for _, d := range dirs {
@@ -153,7 +157,7 @@ func imports(f *ast.File) []string {
 func TestEveryPackageHasALayer(t *testing.T) {
 	pkgs := load(t)
 	for d := range pkgs {
-		if d == "cmd/kol" {
+		if outermost[d] {
 			continue
 		}
 		if _, ok := allowed[d]; !ok {
@@ -171,7 +175,7 @@ func TestEveryPackageHasALayer(t *testing.T) {
 func TestDependencyDirection(t *testing.T) {
 	pkgs := load(t)
 	for d, p := range pkgs {
-		if d == "cmd/kol" {
+		if outermost[d] {
 			continue
 		}
 		ok := map[string]bool{}
@@ -201,7 +205,7 @@ func TestOnlyPresentationImportsEbiten(t *testing.T) {
 		for rel, f := range p.files {
 			for _, imp := range imports(f) {
 				if strings.HasPrefix(imp, "github.com/hajimehoshi/ebiten") {
-					t.Errorf("%s 依賴 %s：只有 cmd/kol、ui、font、screen 可以碰 Ebitengine", rel, imp)
+					t.Errorf("%s 依賴 %s：只有最外層與 ui、font、screen 可以碰 Ebitengine", rel, imp)
 				}
 			}
 		}

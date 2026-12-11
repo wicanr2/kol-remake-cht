@@ -7,7 +7,7 @@
 # 產出的 battle-terrain.json；隊員 fixture 由 prepare_battle_state_fixture.py
 # 產在 workplace/planning-parity-20260911/party-fixture.json。
 #
-# cmd/kol 連著 Ebitengine，套件初始化就要連得上 X（即使測試根本不開視窗），
+# internal/game 連著 Ebitengine，套件初始化就要連得上 X（即使測試根本不開視窗），
 # 所以照樣要 Xvfb。
 set -euo pipefail
 
@@ -48,6 +48,6 @@ exec timeout "${KOL_TEST_TIMEOUT:-900}" docker run --rm \
     Xvfb :94 -screen 0 1280x800x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
     for _ in $(seq 1 50); do [ -e /tmp/.X11-unix/X94 ] && break; sleep 0.1; done
     export DISPLAY=:94
-    go test ./cmd/kol/ -run TestOriginalNormal -v -count=1 2>&1 | grep -vE "^XGB"
+    go test ./internal/game/ -run TestOriginalNormal -v -count=1 2>&1 | grep -vE "^XGB"
     go test ./internal/bitmapedit/ -run TestOriginalEditor -v -count=1
   '

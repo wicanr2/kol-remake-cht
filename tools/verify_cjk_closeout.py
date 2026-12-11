@@ -65,7 +65,7 @@ def inventory():
         version='v.1.0.0-20261011', binary_sha256=sha(BIN), program_inputs=source,
         plans=plans, enums=enums, original_seed=1,
         original_seed_setup='既有正常入口工具：旅店招呼後、任何招募／野外亂數前，DS+0x1600/0x1602；規劃比較點另明示重新對齊。',
-        display_difference_policy='僅 battle.exec_text 與 battle.encounter_text 顯示文字可以不同；來源 cmd/kol/main.go exportTraceStep。其他狀態差異全部列出。',
+        display_difference_policy='僅 battle.exec_text 與 battle.encounter_text 顯示文字可以不同；來源 internal/game/main.go exportTraceStep。其他狀態差異全部列出。',
         fail='崩潰、缺譯、缺字、非顯示差異或未訪分支均不得列為全部中文通過',
         limits='展示／觀察輸入與正常新遊戲分列；缺資料不能跳過後稱全覆蓋；不覆寫已交付包。'))
     print('INVENTORY', len(source), 'program inputs;', len(plans), 'plans', flush=True)

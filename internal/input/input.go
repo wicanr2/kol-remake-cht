@@ -1,7 +1,7 @@
 // Package input 把 Ebitengine 的鍵盤與滑鼠事件翻成遊戲的操作 token。
 //
 // 這裡只放與輸入裝置無關的那一半：可點區域怎麼算、點中之後送哪幾個 token。
-// 讀鍵盤與讀滑鼠的那一半在 `cmd/kol/input.go`，因為 Ebitengine 的套件初始化需要
+// 讀鍵盤與讀滑鼠的那一半在 `internal/game/input.go`，因為 Ebitengine 的套件初始化需要
 // 開得起視窗，混在一起這裡就無法在無頭容器內測試。
 //
 // 遊戲的每一層狀態機（`flow.Flow`、`town.Session`、`battle.State`）都只認 token，

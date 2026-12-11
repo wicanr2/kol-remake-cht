@@ -9,21 +9,21 @@
 
 | 項目 | 事實 | 出處 |
 |---|---|---|
-| 輸入模型 | 鍵盤與滑鼠都先轉成 token（`U` `D` `L` `R` `RET` `ESC` `BS` `SPACE` `<` `>`、字母、數字），再交給各狀態機 | `cmd/kol/input.go:24-108` |
+| 輸入模型 | 鍵盤與滑鼠都先轉成 token（`U` `D` `L` `R` `RET` `ESC` `BS` `SPACE` `<` `>`、字母、數字），再交給各狀態機 | `internal/game/input.go:24-108` |
 | 滑鼠 | 左鍵點中可點區送該區 token，點空白處送 fallback（多半是 `RET`）；右鍵送 `SPACE`；滾輪送 `U`／`D`，只在可捲清單與地圖有效；地圖上點擊依隊伍位置轉成八方位一步 | `input.go:113-171`、`input.go:289-312`；右鍵依原版 RE-167 |
 | 原版滑鼠 | 原版本來就收滑鼠，右鍵在其他條件不成立時回空白鍵 | `docs/re/RESEARCH-LOG.md:11185`（RE-167） |
-| 工具列 | 上緣 48 px（以 960 寬計）十顆按鈕；另有 F1、F2、F3、F4、F5、F7、F8、F9、F10、F11、F12 與 Ctrl+Q | `cmd/kol/live_controls.go:13-17`、`toolbar.go:432-440`、`live_controls.go:187-230`、`main.go:1861-1863` |
+| 工具列 | 上緣 48 px（以 960 寬計）十顆按鈕；另有 F1、F2、F3、F4、F5、F7、F8、F9、F10、F11、F12 與 Ctrl+Q | `internal/game/live_controls.go:13-17`、`toolbar.go:432-440`、`live_controls.go:187-230`、`main.go:1861-1863` |
 | 畫布 | 原貌 320×200；中文與英文介面放大 3 倍成 960×600；比例都是 16:10 | `internal/book/layout_cjk.go:14` |
-| 存檔與偏好 | 都放在 `os.UserConfigDir()` 底下的 `kol-remake-cht/` | `main.go:2945-2955`、`toolbar.go:58-64` |
+| 存檔與偏好 | 都放在 `userConfigDir()` 底下的 `kol-remake-cht/`；桌面用 `os.UserConfigDir()`，Android 用 App 傳入的私有目錄 | `internal/game/entry.go:36-41`、`main.go:2945-2955`、`toolbar.go:58-64` |
 | 素材 | 以相對路徑讀，找不到時改到執行檔旁邊 | `main.go:2921-2940` |
-| 程式結構 | 遊戲本體在 `cmd/kol` 的 `main` 套件，89 個檔案約 58,000 行 | `cmd/kol/` |
+| 程式結構 | 遊戲本體在 `internal/game`（`package game`），旗標解析與批次模式也在這裡；`cmd/kol` 只呼叫 `game.Main()`，Android 由 `mobile` 呼叫 `game.NewMobile` | `internal/game/entry.go`、`cmd/kol/main.go`、`mobile/mobile.go` |
 | Ebitengine 2.9.9 | `ebitenmobile bind` 產生 Android AAR，最低 API 21；有多點觸控 API（`AppendTouchIDs`、`TouchPosition`、`inpututil.AppendJustPressedTouchIDs`、`TouchPressDuration`） | 模組快取 `cmd/ebitenmobile/main.go:89`、`input.go:363-379`、`inpututil/inpututil.go:544-628` |
 | 文字輸入法 | `exp/textinput` 只支援 Windows、macOS 與網頁 | 模組快取 `exp/textinput/textinput.go:18` |
 | 返回鍵 | 只有 Android 鍵碼 111（ESC）對應 `KeyEscape`；返回鍵（鍵碼 4）沒有對應，`EbitenView.onKeyDown` 對所有鍵回 `true` 把它吃掉 | 模組快取 `mobile/ebitenmobileview/keys_android.go:86`、`cmd/ebitenmobile/_files/EbitenView.java:136-142` |
 | 設定目錄 | Go 在 Android 上走 Linux 分支，要有 `XDG_CONFIG_HOME` 或 `HOME`，App 程序通常兩者都沒有 | Go 1.26.7 `os/file.go:557` |
 | 素材體積 | 原貌包解開 41 MB，其中執行檔 20 MB；HD 包 1.33 GB，其中 727 張 HD 圖 1.29 GB | `dist-all/v.2.0.0-20261209/full/` 的 Windows zip |
 
-ebitenmobile 只能綁定非 `main` 套件，所以遊戲本體要先搬出 `cmd/kol`。
+ebitenmobile 只能綁定非 `main` 套件，所以遊戲本體放在 `internal/game`，由 `mobile` 綁定。
 
 ## 2. 觸控對應原則
 
@@ -74,7 +74,7 @@ ebitenmobile 只能綁定非 `main` 套件，所以遊戲本體要先搬出 `cmd
 可點區也取建築那一套：`flowTargets` 出城後遇到競技場或領料頁，回傳圖示列、清單列與領料頁的服務清單（`input.go:208-214`）；滾輪只在有清單的頁面有效（`input.go:307`）。
 只用滑鼠就能在上場、確認、下注、押注與領料各頁選到 YES、NO、U-TURN。
 
-2026-12-10 修正並驗證，見[驗收紀錄](../verification/arena-mouse-20261210.md)：單元測試 `cmd/kol/arena_mouse_test.go`，Linux 真窗原貌與 HD 各一份收據。
+2026-12-10 修正並驗證，見[驗收紀錄](../verification/arena-mouse-20261210.md)：單元測試 `internal/game/arena_mouse_test.go`，Linux 真窗原貌與 HD 各一份收據。
 V2.0 六包是修正前建置，下次打包才包含本修正。押注金額仍只收鍵盤，觸控補法在第 3 期（第 3 節「賭場金額」）。
 
 ## 5. 版面
@@ -120,15 +120,18 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 
 ## 7. 技術做法
 
-- **套件**：遊戲本體從 `cmd/kol` 搬到可匯入的套件，`cmd/kol/main.go` 只留桌面啟動與批次旗標。新增 `mobile/` 套件給 ebitenmobile 綁定。
+- **套件**：遊戲本體在 `internal/game`。`cmd/kol/main.go` 只呼叫 `game.Main()`；`mobile/` 給 ebitenmobile 綁定，素材核對後以 `game.NewMobile` 取回遊戲物件。行動平台才在 `init` 登記遊戲，桌面版的 `mobile.SetGame` 會直接 panic。
 - **觸控讀取**：手勢分類寫成不碰 Ebitengine 的純函式，放在 `internal/input`，在無頭容器裡可以測。輸出沿用既有 token。
 - **情境鍵**：依目前狀態（問句種類、文字欄、數字欄）算出可用按鍵，由 Go 畫在兩側欄。桌面加一個顯示情境鍵的旗標，用滑鼠點按代替觸控，先在 Xvfb 驗證。
-- **路徑**：Java 端把 `getFilesDir()` 傳給 Go。存檔、偏好與回合存檔改由同一個函式決定目錄，取代現有兩處 `os.UserConfigDir()`。
-- **素材**：原貌素材放進 APK 的 `assets/`。首次啟動或版本變更時解到 App 儲存區，依 manifest 核對 SHA-256 後再切換工作目錄。runtime 仍只讀 PNG 與 OGG。
+- **啟動**：`MainActivity` 先呼叫 `go.Seq.setContext`，Ebitengine 才能經 JNI 讀螢幕密度；少了這步密度是 0，畫面全黑。接著在背景執行緒解素材，完成後呼叫 `Mobile.start`；遊戲在下一次 Update 載入。
+- **安全區**：EbitenView 放在黑底外框裡。API 30 起外框依 `WindowInsets` 的系統列與瀏海範圍內縮，遊戲畫面不進入手勢列；API 29 以下視窗本來就排在系統列之內。兩側欄（第 3 期）也畫在內縮後的範圍裡。
+- **路徑**：Java 傳兩個目錄給 Go：素材目錄 `getFilesDir()/assets-<lastUpdateTime>`，設定目錄 `getFilesDir()/config`。存檔與偏好的目錄都由 `userConfigDir()`（`internal/game/entry.go`）決定：行動版用 App 傳入的設定目錄，桌面版仍是 `os.UserConfigDir()`。系統語言由 Java 以 `Locale.toLanguageTag()` 傳入，Go 設成 `LANG`，沿用既有的語言偵測。
+- **素材**：APK 的 `assets/kol/` 放與 EGA 完整版相同的素材組（`tools/stage_android_assets.py`），`kol-android-assets.tsv` 逐行列 SHA-256、位元組與相對路徑。首次啟動或 App 更新後（`lastUpdateTime` 改變），Java 把素材解到新目錄，寫入 `.complete` 再刪舊目錄。Go 依清單逐檔核對大小與 SHA-256，全數相符才切換工作目錄、建立遊戲；不符就在畫面印出原因。runtime 仍只讀 PNG 與 OGG。
+- **設定變動**：Activity 重建會遺失 GL context，Ebitengine 遇到就結束程序。manifest 的 `configChanges` 列入建置工具允許的全部設定變動，由遊戲自己依新尺寸重排。
 - **返回鍵**：Activity 的返回回呼呼叫 Go 端函式，依 D7 送 token。
 - **背景**：EbitenView 已在 `onPause`／`onResume` 暫停與恢復遊戲，另外確認音樂停止。
 - **架構**：手機用 arm64-v8a；模擬器驗收另出 x86_64。
-- **建置 image**：新增 `docker/Dockerfile.android`，含 JDK、Android SDK 命令列工具、平台、build-tools、NDK 與 Gradle 快取。版本在建 image 時查證並鎖定。只有建 image 時開網路，建置 APK 用 `--network none`。
+- **建置 image**：`docker/Dockerfile.android` 含 JDK 17、Android SDK 命令列工具、platform 35、build-tools 36.1.0、NDK 27.3.13750724、模擬器與 API 35 x86_64 系統映像。不用 Gradle，以 javac、d8、aapt2、zipalign、apksigner 組 APK（使用者於 2026-12-11 選定）。只有建 image 時開網路，建置 APK 與跑模擬器用 `--network none`。
 - **簽章**：本機側載用的簽章金鑰在容器內產生，不進 Git。
 
 ## 8. 分期與閘門
@@ -137,7 +140,7 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 |---|---|---|
 | 0 | 修第 4 節競技場可點區 | 桌面滑鼠可選 YES、NO、U-TURN，Linux 真窗收據；2026-12-10 完成 |
 | 1 | 使用者選定第 6 節 | 2026-12-10 完成，本規格轉 READY |
-| 2 | 套件搬移、Android 骨架、原貌素材、路徑 | 模擬器安裝後顯示標題頁，中文正常；桌面三平台回歸通過 |
+| 2 | 套件搬移、Android 骨架、原貌素材、路徑 | 模擬器安裝後顯示標題頁，中文正常；桌面三平台回歸通過；2026-12-11 完成（[收據](../verification/android-skeleton-20261211.md)） |
 | 3 | 第 3 節可點區、情境鍵、遊戲內鍵盤、☰ 選單、手勢 | 第 3 節每一列都有觸控路徑，模擬器自動點按逐項通過 |
 | 4 | 正常路徑與生命週期 | 見第 9 節 |
 | 5 | 評估 HD | 模擬器量 HD 版記憶體，結果交使用者決定 HD 是否出 Android 版與發行方式 |
@@ -148,13 +151,14 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 - **螢幕設定**：20:9 的 2400×1080、420 dpi 驗兩側欄；16:9 的 1920×1080、420 dpi 驗下緣後備列。觸控目標與文字大小用截圖換算成 dp 檢查。
 - **系統版本**：主要驗收用建 image 時鎖定的一個近期 API；API 21 只驗安裝、啟動與讀檔。
 - **正常路徑**：啟動、用觸控建角命名、城鎮購買與訓練、出城、戰鬥中回答逃跑與撿取、住宿存檔、強制停止、重開讀檔。
-- **生命週期**：切到主畫面再回來、強制停止後重開、背景時音樂停止。
+- **生命週期**：切到主畫面再回來、強制停止後重開、背景時音樂停止、Activity 重建（見第 10 節）。
 - **桌面回歸**：共用可點區的修改要在 Linux 與 Wine 重跑既有滑鼠與鍵盤收據。
 - **不做實機驗收**：使用者於 2026-12-10 選定。手感與實際握持時的可讀性沒有驗證。
 
 ## 10. 限制
 
 - 模擬器用軟體繪圖，效能與記憶體數字不代表實機。
+- Activity 重建時遊戲程序會結束。Ebitengine 2.9.9 的 `EbitenSurfaceView` 在同一程序第二次建立 GL surface 時視為 context 遺失並結束程序（嚴格還原選項在此版未啟用）。`configChanges` 擋得住旋轉、語言、深色模式等設定變動，擋不住系統替 App 補套 overlay（logcat 記為 `ApplicationInfo updating`，新增的路徑含導覽列 overlay 與系統配色 `com.android.systemui-*.frro`）。模擬器上新裝後立刻啟動曾因此結束（已證實）；換桌布使系統配色改變時應該也會觸發（推論，未驗證）。第 4 期處理，處理前上次住宿或 F5 之後的進度會遺失。
 - 沒有實機試玩，觸控手感與實機效能都未驗證。
 - HD 版的記憶體需求未量測；模擬器的數字只作第 5 期參考。
 - 原作素材的散布授權未確認。含素材的 APK 只在本機側載，不上傳、不建 Release。

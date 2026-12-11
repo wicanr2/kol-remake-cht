@@ -64,7 +64,7 @@ def build(args, temporary, package_date):
                GOCACHE=str(temporary / 'go-cache'), GOMODCACHE='/go/pkg/mod')
     with (out / "build.log").open("w") as log:
         run(['/usr/local/go/bin/go', 'build', '-mod=readonly', '-trimpath', '-buildvcs=false',
-             '-ldflags', f'-X main.buildVersion={args.version}', '-o', binary, './cmd/kol'],
+             '-ldflags', f'-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion={args.version}', '-o', binary, './cmd/kol'],
             cwd=source, env=env, stdout=log, stderr=subprocess.STDOUT)
 
     stage_resources(app, resources)

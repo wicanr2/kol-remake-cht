@@ -332,7 +332,7 @@ sys.exit(79)
         calls = [json.loads(line) for line in self.marker.read_text().splitlines()]
         self.assertEqual(len(calls), 3)
         for platform, args in calls[:2]:
-            self.assertEqual(args[args.index("-ldflags") + 1], f"-X main.buildVersion={VERSION}")
+            self.assertEqual(args[args.index("-ldflags") + 1], f"-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion={VERSION}")
             self.assertIn("-mod=readonly", args)
             self.assertIn("-buildvcs=false", args)
         self.assertEqual(calls[0][0], "GOWORK=off GOOS=linux GOARCH=amd64 CGO_ENABLED=1")
@@ -389,7 +389,7 @@ with open(os.environ["KOL_TEST_MARKER"], "a") as log:
             self.assertEqual([call[0] for call in calls], ["arm64", "amd64"])
             for arch, args in calls:
                 if version:
-                    self.assertEqual(args[args.index("-ldflags") + 1], f"-X main.buildVersion={version}")
+                    self.assertEqual(args[args.index("-ldflags") + 1], f"-X github.com/wicanr2/kol-remake-cht/internal/game.buildVersion={version}")
                 else:
                     self.assertNotIn("-ldflags", args)
 
