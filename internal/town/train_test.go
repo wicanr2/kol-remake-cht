@@ -102,6 +102,9 @@ func TestAwardLearnsNewSkill(t *testing.T) {
 	if s.Inside.Dialog[0] != "How many Offensive Skill" {
 		t.Fatalf("問句是 %q", s.Inside.Dialog)
 	}
+	if !s.TrainingCount() {
+		t.Fatal("問點數時 TrainingCount 應為真")
+	}
 	s.TrainCount(3)
 	if got := s.Inside.Dialog[1]; !strings.HasSuffix(got, "3"+TextCaret) {
 		t.Fatalf("打了 3 之後畫的是 %q", got)
@@ -117,6 +120,9 @@ func TestAwardLearnsNewSkill(t *testing.T) {
 	}
 	if s.Inside.Dialog[0] != `"Let's train!"` {
 		t.Fatalf("最後一句是 %q", s.Inside.Dialog)
+	}
+	if s.TrainingCount() {
+		t.Fatal("練完那一句等空白鍵時 TrainingCount 應為假")
 	}
 }
 
@@ -172,5 +178,24 @@ func TestAwardLearnedEnough(t *testing.T) {
 	yes(s)
 	if s.Inside.Dialog[0] != `"You've learned enough!"` {
 		t.Fatalf("畫的是 %q", s.Inside.Dialog)
+	}
+}
+
+// 點數不夠的那一句等空白鍵時不再問點數；觸控的數字情境鍵跟著收起（SPEC-047 第 3 節）。
+func TestTrainingCountEndsAtNoPointsMessage(t *testing.T) {
+	s := trainSession(t, 3000)
+	s.Party[0].Sheet.AdventurePoints = 0
+	s.StartAward()
+	yes(s)       // 付學費
+	s.Continue() // 讀完「要練哪一門」
+	yes(s)       // 長劍
+	yes(s)       // 攻擊
+	if !s.TrainingCount() {
+		t.Fatal("問點數時 TrainingCount 應為真")
+	}
+	s.TrainCount(1)
+	yes(s)
+	if s.TrainingCount() {
+		t.Fatalf("點數不夠那一句 %q 等空白鍵時 TrainingCount 應為假", s.Inside.Dialog)
 	}
 }

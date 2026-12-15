@@ -1119,6 +1119,9 @@ type game struct {
 	walkTick           int
 	walkMouseDirection string
 	movementGate       input.MovementGate
+	// ptr 是這一幀的指標輸入（pointer.go）；touch 不為 nil 時是觸控版面（touch.go）。
+	ptr   pointerState
+	touch *touchUI
 	markerStep         int
 	canvas             *screen.Canvas
 	// hd只控制最後呈現；規則、文字及保存沿既有畫布。
@@ -1237,6 +1240,9 @@ func (g *game) snapshot() map[string]any {
 		row["scene"] = "flow:" + string(g.flow.Scene)
 	default:
 		row["scene"] = string(g.scene)
+	}
+	if g.touch != nil {
+		row["touch"] = g.touchSnapshot()
 	}
 	if g.flow != nil && g.flow.Editor != nil {
 		// 點陣圖編輯器（SPEC-036）：模式、白框、顏色、游標、筆、已修改、問句與圖的雜湊。
@@ -1854,6 +1860,7 @@ func (g *game) Update() error {
 		return nil
 	}
 	if g.interactive {
+		g.readPointer()
 		if err := g.advanceMusic(); err != nil {
 			return err
 		}
@@ -2087,6 +2094,8 @@ func (g *game) updateInteractive() error {
 		g.editBlink++
 		tokens = g.editorTokens()
 	}
+	// 觸控的情境鍵、鍵盤與返回鍵直接送 token（touch.go）。
+	tokens = append(tokens, g.touchTokens()...)
 	if len(g.notice) > 0 {
 		if len(tokens) > 0 {
 			g.notice = nil
@@ -2126,6 +2135,15 @@ func (g *game) updateInteractive() error {
 		if full {
 			g.notice = g.saveNotice("full")
 		}
+	}
+	// 觸控驗收：每批輸入處理完記一份狀態快照，模擬器只靠 logcat 就能核對每一下的結果。
+	if g.touch != nil && g.logInput && len(tokens) > 0 {
+		g.displayEvent("touch-state")
+	}
+	// 讀完存檔、遊戲區排好之後記一次，驗收工具等到這一筆才開始點，主機忙時載入慢也不會點空。
+	if g.touch != nil && g.logInput && !g.touch.ready && !g.deskRect().Empty() {
+		g.touch.ready = true
+		g.displayEvent("touch-ready")
 	}
 	if g.flow.Scene != flow.SceneTitle && g.titleSound != nil && g.titleSound.frame != -1 {
 		g.titleSound.stop()
@@ -2843,7 +2861,10 @@ func (g *game) drawGame(dst *ebiten.Image) {
 	g.drawn = true
 }
 
-func (g *game) Layout(int, int) (int, int) {
+func (g *game) Layout(ow, oh int) (int, int) {
+	if g.touch != nil {
+		return g.layoutTouch(ow, oh)
+	}
 	if g.interactive {
 		return g.desktopSize()
 	}
@@ -3115,6 +3136,8 @@ func run(args []string, start func(g *game, width, height int) error) {
 	interfaceTextPath := flag.String("interface-text", "docs/i18n/interface.tsv", "重製版雙語介面文字")
 	logInput := flag.Bool("log-input", false,
 		"互動遊玩時把每個輸入 token 與當時的畫面印到 stderr，供輸入驗收判讀")
+	touchFlag := flag.String("touch-ui", "",
+		"桌面模擬 Android 觸控版面（SPEC-047），格式 寬x高@密度，例如 1371x617@1.5；滑鼠左鍵當手指")
 	_ = flag.CommandLine.Parse(args)
 	if err := validateSceneVerification(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -4943,8 +4966,18 @@ func run(args []string, start func(g *game, width, height int) error) {
 	if g.interactive {
 		windowHeight += 48 * bounds.Dx() * *scaleFlag / 960
 	}
+	windowWidth := bounds.Dx() * *scaleFlag
+	if *touchFlag != "" && g.interactive {
+		w, h, dp, err := parseTouchFlag(*touchFlag)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+		g.enableTouch(dp, true)
+		windowWidth, windowHeight = w, h
+	}
 	// 桌面版由 start 開視窗跑到關閉；行動版只取回遊戲物件，交給 ebitenmobile。
-	if err := start(g, bounds.Dx()**scaleFlag, windowHeight); err != nil {
+	if err := start(g, windowWidth, windowHeight); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

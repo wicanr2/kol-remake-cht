@@ -29,7 +29,7 @@ if old.exists():
 with (a.root/'docs/i18n/interface.tsv').open() as source:
     for row in csv.DictReader(source, delimiter='\t'):
         chars.update(row['en'] + row['zh-Hant'])
-for name in ('internal/game/toolbar.go','internal/game/game_font.go','internal/town/assistance.go'):
+for name in ('internal/game/toolbar.go','internal/game/game_font.go','internal/game/touch.go','internal/town/assistance.go'):
     for literal in re.findall(r'"(?:[^"\\]|\\.)*"',(a.root/name).read_text()):
         chars.update(c for c in json.loads(literal) if ord(c) >= 0x3000)
 chars.add('…')

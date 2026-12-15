@@ -8,6 +8,7 @@ import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -52,6 +53,8 @@ public class MainActivity extends Activity {
         final File data = new File(getFilesDir(), "assets-" + installStamp());
         final File config = new File(getFilesDir(), "config");
         final String language = Locale.getDefault().toLanguageTag();
+        // 模擬器驗收用 `am start --ez log_input true` 把觸控與輸入 token 印到 logcat；正式啟動沒有這個值。
+        final boolean logInput = getIntent().getBooleanExtra("log_input", false);
         // 複製約 20 MB 素材，不放在介面執行緒上。
         new Thread(new Runnable() {
             @Override
@@ -61,7 +64,7 @@ public class MainActivity extends Activity {
                     synchronized (MainActivity.class) {
                         extract(data);
                     }
-                    Mobile.start(data.getAbsolutePath(), config.getAbsolutePath(), language);
+                    Mobile.start(data.getAbsolutePath(), config.getAbsolutePath(), language, logInput);
                 } catch (IOException e) {
                     Log.e(TAG, "素材解壓失敗", e);
                 }
@@ -93,6 +96,27 @@ public class MainActivity extends Activity {
             });
         }
         return frame;
+    }
+
+    /**
+     * 系統返回鍵與返回手勢交給遊戲（SPEC-047 D7），不結束 Activity。EbitenView 取得焦點時會吃掉所有按鍵，
+     * 所以在 Activity 分派前攔下；放開時才送一次。
+     */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                Mobile.back();
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        Mobile.back();
     }
 
     @Override

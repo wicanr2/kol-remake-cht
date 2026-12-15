@@ -346,9 +346,14 @@ tools/run_python_tool.sh tools/worklist.py verify
 ### 規格與文件
 
 - **android-touch-port** — Android 版觸控操作與封包
-  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成；第 2 期（遊戲本體移到 internal/game、Android 骨架、原貌素材、路徑）於 2026-12-11 完成，模擬器 20:9 與 16:9 顯示標題頁（docs/verification/android-skeleton-20261211.md）。下一步是第 3 期；Activity 重建會結束程序，列在 SPEC-047 第 10 節，第 4 期處理。
+  SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成；第 2 期（遊戲本體移到 internal/game、Android 骨架、原貌素材、路徑）於 2026-12-11 完成，模擬器 20:9 與 16:9 顯示標題頁（docs/verification/android-skeleton-20261211.md）。第 3 期（可點區、情境鍵、遊戲內鍵盤、☰ 選單、手勢）於 2026-12-11 完成，模擬器 20:9、16:9 與桌面 Xvfb 各 201 步逐項通過（docs/verification/android-touch-20261211.md）。下一步是第 4 期：正常路徑、存讀檔與生命週期；Activity 重建會結束程序，列在 SPEC-047 第 10 節。
   完成條件：SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。
   核實：要人判——規劃文件與版面草稿不算完成。
+
+- **android-touch-overlay-layout** — Android 版情境鍵與鍵盤蓋住遊戲文字
+  第 3 期驗收截圖可見：20:9 的遊戲內鍵盤是半透明面板，蓋住 MOUTH 問句與建角、法術名稱下方的文字；16:9 的下緣情境鍵列蓋住訊息框，☰ 與返回蓋住左上第一位隊員的肖像與名字。鍵盤回顯的游標 _ 像破折號。屬版面取捨，依 CLAUDE.md 先做截圖原型再由使用者選。記錄見 docs/verification/android-touch-20261211.md 觀察一節。
+  完成條件：使用者選定處理方式；改版後 MOUTH 問句、訊息框與左上肖像在 20:9 與 16:9 都看得到，SPEC-047 第 5 節寫明系統鍵位置，觸控驗收重跑通過。
+  核實：要人判——等使用者看截圖原型後決定；決定前不改版面。
 
 - **android-activity-recreate** — Android 版 Activity 重建時程序結束
   Ebitengine 2.9.9 的 EbitenSurfaceView 在同一程序第二次建立 GL surface 時結束程序。configChanges 擋不住系統替 App 補套 overlay（新裝後立刻開啟已證實；換桌布改系統配色為推論）。2026-12-11 第 2 期模擬器 dev2 20:9-r2 一趟因此結束，記錄見 docs/verification/android-skeleton-20261211.md。屬 SPEC-047 第 4 期生命週期。

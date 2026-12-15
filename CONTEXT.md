@@ -78,7 +78,7 @@ V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件
 Hall已查實際`~/cht/eob_123_remake`的收藏與共用寶箱實作；是否移植另行決定。
 約一個月是估計，沒有對外發布日期。Logan測試範圍與版本未約定，沒有聯絡、分享、
 推送或發布授權。V2.0 六包與雙語推廣片已在本機完成，原始碼與驗收文件已推送 origin/main。
-Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY：D1–D9 於 2026-12-10 全數採用建議，驗收只用模擬器，不做實機。第 0 期競技場滑鼠可點區已於 2026-12-10 修正，Linux 真窗原貌與 HD 驗證通過（[紀錄](docs/verification/arena-mouse-20261210.md)）；V2.0 六包是修正前建置。第 2 期於 2026-12-11 完成：遊戲本體移到 `internal/game`，`cmd/kol` 只剩桌面啟動，`mobile` 給 ebitenmobile 綁定；原貌版 APK 在 API 35 模擬器 20:9 與 16:9 顯示標題頁，中文正常（[紀錄](docs/verification/android-skeleton-20261211.md)）。APK 含原作素材，只在本機側載。Activity 重建時程序會結束，列在 SPEC-047 第 10 節待第 4 期處理。
+Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY：D1–D9 於 2026-12-10 全數採用建議，驗收只用模擬器，不做實機。第 0 期競技場滑鼠可點區已於 2026-12-10 修正，Linux 真窗原貌與 HD 驗證通過（[紀錄](docs/verification/arena-mouse-20261210.md)）；V2.0 六包是修正前建置。第 2 期於 2026-12-11 完成：遊戲本體移到 `internal/game`，`cmd/kol` 只剩桌面啟動，`mobile` 給 ebitenmobile 綁定；原貌版 APK 在 API 35 模擬器 20:9 與 16:9 顯示標題頁，中文正常（[紀錄](docs/verification/android-skeleton-20261211.md)）。第 3 期於 2026-12-11 完成：第 3 節每一列都有觸控路徑（可點區、情境鍵、遊戲內英文鍵盤、☰ 選單與返回鍵、長按、上下滑、地圖點按），模擬器 20:9、16:9 與桌面 Xvfb 各 201 步逐項通過（[收據](docs/verification/android-touch-20261211.md)）。截圖可見鍵盤與 16:9 下緣列蓋住遊戲文字，等使用者選處理方式（`android-touch-overlay-layout`）。APK 含原作素材，只在本機側載。下一步是第 4 期正常路徑、存讀檔與生命週期；Activity 重建時程序會結束，列在 SPEC-047 第 10 節。
 
 新增字型設定需求：使用者要求參考`~/cht/zeliard`的圓潤字型。
 已查證工具列本來使用粉圓2.1，遊戲中文使用現有Noto字模；Zeliard字級僅控制工具列及設定頁。
@@ -155,9 +155,9 @@ RE-290 組合候選的雙語 753 點、13554 角色記錄、50 語意欄及 seed
 - **未完成項的權威是 `docs/worklist.json`**，不是 `WORKLIST.md` 的 checkbox。
   核實用 `tools/run_python_tool.sh tools/worklist.py verify`；`WORKLIST.md` 的
   那一節與這幾行數字都由 `render` 產生。
-- 目前 **16 條未完成**（13 條沒有機器訊號、標 `manual`），
+- 目前 **17 條未完成**（14 條沒有機器訊號、標 `manual`），
   另有 103 條已核實完成——後者跑的是回歸檢查，訊號不見了就開口。
-  未完成項的 verify 種類：`manual` 13、`present` 3。
+  未完成項的 verify 種類：`manual` 14、`present` 3。
 <!-- worklist:stats:end -->
 
 下表列出仍開放的工作。本機封包、登記中文場景及GitHub Release已依各自收據結案。
@@ -180,6 +180,9 @@ RE-290 組合候選的雙語 753 點、13554 角色記錄、50 語意欄及 seed
 | mouse-original-semantics | 回答兩次點擊、右鍵、世界點擊三處原有取捨，依選擇實作與驗收 |
 | character-creation-boundary-parity | 重名政策及滿槽／名稱邊界確認，SPEC-005／023 審查後正式修正 |
 | hd-art-ui | 已完成13類HD、中文、F10、保存回歸及本版六包驗收；真機仍依獨立項目 |
+| android-touch-port | SPEC-047 第 4 期：模擬器正常路徑、存讀檔、生命週期收據與桌面回歸 |
+| android-touch-overlay-layout | 鍵盤與 16:9 下緣列蓋住遊戲文字；先做截圖原型，由使用者選處理方式 |
+| android-activity-recreate | Activity 重建時程序結束；第 4 期處理並補收據 |
 
 HD採已核准的1920×1200原比例，各批完成範圍以目前狀態表及正式收據為準。
 全量圖形與新版封包已依[SPEC-039](docs/spec/039-hd-art-ui.md)交付閘門通過，不重新開啟已確認選項。

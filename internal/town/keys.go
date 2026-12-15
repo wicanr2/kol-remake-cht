@@ -235,3 +235,19 @@ func (s *Session) Key(token string) bool {
 	}
 	return true
 }
+
+// PartyDigitsAccepted 表示目前畫面收 1…6 選隊員：資料頁與物品頁換人，物品頁問「給誰」時選
+// 收件人。判斷與 Key 相同，觸控版據此顯示標隊員名字的情境鍵（SPEC-047 第 3 節）。
+func (s *Session) PartyDigitsAccepted() bool {
+	if s.Asking() || s.SpellNameTyping() || s.BettingAmount() {
+		return false
+	}
+	if s.ShowingItemPage() {
+		p := s.Inside.ItemPage
+		if p.GiftConfirm || len(p.DropMessage) > 0 && !p.DropConfirm || len(p.Message) > 0 {
+			return false
+		}
+		return p.Giving || !p.Acting
+	}
+	return s.ShowingSheet() && !s.ShowingPartyPage() && !s.ShowingQuestList() && !s.ShowingSpellList()
+}

@@ -1,5 +1,10 @@
 # 完成比較後的證據保存與清理
 
+新增[Android 觸控逐項驗收](android-touch-20261211.md)及[本機清冊](local/android-touch-20261211/retention.json)。
+保存四版 APK 與建置中繼資料、模擬器 20:9 與 16:9 各趟輸出（logcat、每步截圖與快照、裝置狀態）、桌面 Xvfb 各趟情境輸出（含失敗趟）、主機端紀錄與工具列重烤用的開源字型原檔。簽章金鑰不在其中；最終 APK 另留在 `build/android/touch4-20261211/`。
+依本頁的 `retain_workspace.py` 還原 `android-touch-20261211`、`touch-xvfb-20261211` 或 `touch-font-20261211`。本批 1659 項，原 772876323 bytes、封存 374143192 bytes，SHA-256 為
+`cbcd6ae1f42bdda3a922ef8b4765a9bfb44efc15f6f57ec42dc7866d68a162c7`；同一容器逐檔核對後清除，workplace 為空。
+
 新增[Android 骨架模擬器驗收](android-skeleton-20261211.md)及[本機清冊](local/android-skeleton-20261211/retention.json)。
 保存最終 APK、十趟模擬器輸出（logcat、截圖、裝置與 overlay 狀態）、各次建置的中繼資料與主機端紀錄，以及套件搬移後的桌面三平台回歸（AppImage、Windows 執行檔、macOS 執行檔與封面截圖）。簽章金鑰不在其中。
 依本頁的 `retain_workspace.py` 還原 `android-skeleton-20261211` 或 `move-regression-20261211`。本批 337 項，原 191966461 bytes、封存 128140180 bytes，SHA-256 為

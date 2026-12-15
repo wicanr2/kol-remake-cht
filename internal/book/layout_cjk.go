@@ -74,6 +74,14 @@ var CJKTextBox = struct {
 	RightX: 528, RightY: 48, RightW: 408, RightH: 522,
 }
 
+// CJKContents 是中文目錄頁七個項目的排法：第 i 項（從 0 起）的頂端在 ItemY + i×ItemStep，
+// 項目文字從 CJKTextBox.RightX 起，編號靠右對齊到 NumberRight。點選範圍也用這一份。
+var CJKContents = struct{ ItemY, ItemStep, NumberRight int }{
+	ItemY: CJKTextBox.RightY + 60, ItemStep: 54,
+	// 紙張右緣在原版 x=303，目錄數字留在 x=294 以內，避開裝飾邊。
+	NumberRight: 294 * CJKScale,
+}
+
 // CJKConfirm 是中文模式的刪除確認視窗。位置與尺寸是原版視窗放大三倍之後再加高，
 // 讓兩行 16×16 中文字上下各留 8 px；投影厚度與偏移同樣是原版的兩倍。
 // 這一份和其他中文版面一樣是 remake 自訂的，不對拍。

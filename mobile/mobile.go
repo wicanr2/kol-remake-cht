@@ -30,6 +30,7 @@ const AssetList = "kol-android-assets.tsv"
 type boot struct {
 	mu                       sync.Mutex
 	dataDir, configDir, lang string
+	logInput                 bool
 	requested                bool
 	inner                    ebiten.Game
 	err                      error
@@ -41,16 +42,21 @@ type boot struct {
 var app = &boot{}
 
 // Start 由 Java 在素材解完後呼叫一次。dataDir 是素材根目錄，configDir 放存檔與偏好，
-// languageTag 是系統語言（例如 zh-TW），交給遊戲的語言偵測。
-func Start(dataDir, configDir, languageTag string) {
+// languageTag 是系統語言（例如 zh-TW），交給遊戲的語言偵測。logInput 由啟動 Intent 的
+// `log_input` 決定，為真時把觸控與輸入 token 印到 logcat，供模擬器驗收判讀。
+func Start(dataDir, configDir, languageTag string, logInput bool) {
 	app.mu.Lock()
 	defer app.mu.Unlock()
 	if app.requested {
 		return
 	}
-	app.dataDir, app.configDir, app.lang = dataDir, configDir, languageTag
+	app.dataDir, app.configDir, app.lang, app.logInput = dataDir, configDir, languageTag, logInput
 	app.requested = true
 }
+
+// Back 是系統返回鍵，由 Activity 的返回回呼在介面執行緒呼叫；遊戲在下一次 Update 依 D7 處理。
+// 遊戲還沒載入時沒有作用。
+func Back() { game.RequestBack() }
 
 // Dummy 讓 gobind 一定有可匯出的函式；Java 端不呼叫。
 func Dummy() {}
@@ -63,7 +69,7 @@ func (b *boot) Update() error {
 		if !ready {
 			return nil
 		}
-		b.inner, b.err = load(b.dataDir, b.configDir, b.lang)
+		b.inner, b.err = load(b.dataDir, b.configDir, b.lang, b.logInput)
 		if b.err != nil {
 			fmt.Fprintln(os.Stderr, "kol:", b.err)
 		} else {
@@ -106,7 +112,7 @@ func (b *boot) Layout(w, h int) (int, int) {
 }
 
 // load 核對素材清單後切到素材目錄，再以預設旗標建立遊戲。
-func load(dataDir, configDir, lang string) (ebiten.Game, error) {
+func load(dataDir, configDir, lang string, logInput bool) (ebiten.Game, error) {
 	if err := VerifyAssets(dataDir); err != nil {
 		return nil, err
 	}
@@ -119,7 +125,7 @@ func load(dataDir, configDir, lang string) (ebiten.Game, error) {
 	if lang != "" {
 		_ = os.Setenv("LANG", lang)
 	}
-	return game.NewMobile(configDir)
+	return game.NewMobile(configDir, logInput)
 }
 
 // VerifyAssets 依素材清單逐檔核對大小與 SHA-256；缺檔、多出路徑跳脫或雜湊不符都失敗。

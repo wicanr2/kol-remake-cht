@@ -329,7 +329,7 @@ func (g *game) toolbarAction(i int) {
 }
 
 func (g *game) resizeToolbarWindow() {
-	if !g.interactive {
+	if !g.interactive || g.touch != nil {
 		return
 	}
 	w, _ := ebiten.WindowSize()
@@ -390,8 +390,8 @@ func (g *game) characterAction(i int) {
 }
 
 // 回到遊戲前等待全部鍵鈕釋放，避免方向鍵／Enter 穿透到遭遇與世界移動。
-func toolbarInputHeld() bool {
-	return len(inpututil.AppendPressedKeys(nil)) > 0 || ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft) || ebiten.IsMouseButtonPressed(ebiten.MouseButtonRight)
+func (g *game) toolbarInputHeld() bool {
+	return len(inpututil.AppendPressedKeys(nil)) > 0 || g.ptr.held || g.ptr.rightHeld
 }
 func (g *game) updateToolbar() (bool, error) {
 	t := &g.toolbar
@@ -422,10 +422,10 @@ func (g *game) updateToolbar() (bool, error) {
 		t.ready = true
 	}
 	g.syncAssistance()
-	x, y := ebiten.CursorPosition()
+	x, y := g.ptr.x, g.ptr.y
 	w, _ := g.desktopSize()
 	p := image.Pt(x*960/w, y*960/w)
-	click := inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft)
+	click := g.ptr.left
 	if g.updateLiveControls(p, click) {
 		return true, nil
 	}
@@ -444,7 +444,7 @@ func (g *game) updateToolbar() (bool, error) {
 		if t.quick || t.character || t.help || t.paused || g.displaySettings.Open {
 			t.release = false
 		} else {
-			if !toolbarInputHeld() {
+			if !g.toolbarInputHeld() {
 				t.release = false
 				if g.logInput {
 					fmt.Println("toolbar-input-ready")
@@ -546,6 +546,15 @@ func (g *game) Draw(dst *ebiten.Image) {
 		g.drawGame(dst)
 		return
 	}
+	if g.touch != nil {
+		g.drawTouch(dst)
+		return
+	}
+	g.drawDesktop(dst)
+}
+
+// drawDesktop 畫桌面版面：上方工具列、下方遊戲區。dst 的大小是 desktopSize。
+func (g *game) drawDesktop(dst *ebiten.Image) {
 	t := &g.toolbar
 	b := g.outputCanvas().Image().Bounds()
 	if t.gameLayer == nil || t.gameLayer.Bounds() != b {

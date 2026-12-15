@@ -231,7 +231,7 @@ func (g *game) updateLiveControls(p image.Point, click bool) bool {
 			return false
 		}
 	}
-	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
+	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.ptr.right {
 		t.menu = 0
 		t.release = true
 		g.displayEvent("live-back")

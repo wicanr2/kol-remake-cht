@@ -42,20 +42,26 @@ func userConfigDir() (string, error) {
 
 // NewMobile 以預設旗標在目前工作目錄載入資料，回傳交給 ebitenmobile 的遊戲物件，不開視窗。
 // 呼叫前工作目錄要已經是素材所在處；configDir 是 App 的私有目錄，存檔與偏好放在這裡。
-// 旗標登記在全域 flag.CommandLine，一個程序只能呼叫一次。
-func NewMobile(configDir string) (ebiten.Game, error) {
+// 旗標登記在全域 flag.CommandLine，一個程序只能呼叫一次。行動版一律是觸控版面（SPEC-047）；
+// logInput 為真時把觸控與輸入 token 印到 stderr（logcat），供模擬器驗收判讀。
+func NewMobile(configDir string, logInput bool) (ebiten.Game, error) {
 	if configDir == "" {
 		return nil, errors.New("行動版要指定設定目錄")
 	}
 	configDirOverride = configDir
+	var args []string
+	if logInput {
+		args = []string{"-log-input"}
+	}
 	var out *game
-	run(nil, func(g *game, _, _ int) error {
+	run(args, func(g *game, _, _ int) error {
 		out = g
 		return nil
 	})
 	if out == nil {
 		return nil, errors.New("預設旗標沒有進入互動模式")
 	}
+	out.enableTouch(1, false)
 	return out, nil
 }
 

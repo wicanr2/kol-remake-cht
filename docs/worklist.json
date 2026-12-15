@@ -1967,12 +1967,13 @@
       "verify": {
         "kind": "required_in_all",
         "paths": [
+          "internal/game/pointer.go",
           "internal/game/input.go",
           "internal/input/input.go",
           "internal/input/movement.go",
           "docs/spec/010-combat-commands.md"
         ],
-        "pattern": "inpututil\\.IsMouseButtonJustPressed\\(ebiten\\.MouseButtonRight\\) \\{\\s*out = append\\(out, \"SPACE\"\\)|if index == cursor \\{\\s*tokens = append\\(tokens, \"RET\"\\)|func MapDirection\\(|#106 三項依原版操作"
+        "pattern": "right:\\s*inpututil\\.IsMouseButtonJustPressed\\(ebiten\\.MouseButtonRight\\)|if g\\.ptr\\.right \\{\\s*out = append\\(out, \"SPACE\"\\)|if index == cursor \\{\\s*tokens = append\\(tokens, \"RET\"\\)|func MapDirection\\(|#106 三項依原版操作"
       },
       "issue": 106,
       "blocking_for_current_closeout": false,
@@ -2164,11 +2165,24 @@
       "id": "android-touch-port",
       "layer": "spec",
       "title": "Android 版觸控操作與封包",
-      "body": "SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成；第 2 期（遊戲本體移到 internal/game、Android 骨架、原貌素材、路徑）於 2026-12-11 完成，模擬器 20:9 與 16:9 顯示標題頁（docs/verification/android-skeleton-20261211.md）。下一步是第 3 期；Activity 重建會結束程序，列在 SPEC-047 第 10 節，第 4 期處理。",
+      "body": "SPEC-047 READY：觸控沿用滑鼠路徑，原版只收按鍵的問句改用情境鍵，命名用遊戲內英文鍵盤。D1–D9 於 2026-12-10 全數採用建議；不做實機驗收，只用模擬器。第 0 期 arena-mouse-targets 已於 2026-12-10 完成；第 2 期（遊戲本體移到 internal/game、Android 骨架、原貌素材、路徑）於 2026-12-11 完成，模擬器 20:9 與 16:9 顯示標題頁（docs/verification/android-skeleton-20261211.md）。第 3 期（可點區、情境鍵、遊戲內鍵盤、☰ 選單、手勢）於 2026-12-11 完成，模擬器 20:9、16:9 與桌面 Xvfb 各 201 步逐項通過（docs/verification/android-touch-20261211.md）。下一步是第 4 期：正常路徑、存讀檔與生命週期；Activity 重建會結束程序，列在 SPEC-047 第 10 節。",
       "acceptance": "SPEC-047 第 8 節各期閘門：模擬器在 20:9 與 16:9 兩種螢幕自動點按逐項通過、正常路徑與生命週期收據、桌面回歸。",
       "verify": {
         "kind": "manual",
         "note": "規劃文件與版面草稿不算完成。"
+      },
+      "status": "open",
+      "blocking_for_current_closeout": false
+    },
+    {
+      "id": "android-touch-overlay-layout",
+      "layer": "spec",
+      "title": "Android 版情境鍵與鍵盤蓋住遊戲文字",
+      "body": "第 3 期驗收截圖可見：20:9 的遊戲內鍵盤是半透明面板，蓋住 MOUTH 問句與建角、法術名稱下方的文字；16:9 的下緣情境鍵列蓋住訊息框，☰ 與返回蓋住左上第一位隊員的肖像與名字。鍵盤回顯的游標 _ 像破折號。屬版面取捨，依 CLAUDE.md 先做截圖原型再由使用者選。記錄見 docs/verification/android-touch-20261211.md 觀察一節。",
+      "acceptance": "使用者選定處理方式；改版後 MOUTH 問句、訊息框與左上肖像在 20:9 與 16:9 都看得到，SPEC-047 第 5 節寫明系統鍵位置，觸控驗收重跑通過。",
+      "verify": {
+        "kind": "manual",
+        "note": "等使用者看截圖原型後決定；決定前不改版面。"
       },
       "status": "open",
       "blocking_for_current_closeout": false
@@ -2826,6 +2840,26 @@
       "file": "tools/verify_arena_mouse_gui.py",
       "match": "只驗 Linux Xvfb 真窗，未驗 Windows 與 macOS",
       "why": "收據 limitations 欄的字串，陳述本次驗收範圍；檔案雜湊需與兩份收據的 verifier_sha256 一致，不改寫。跨平台真機另由既有平台條目追蹤。"
+    },
+    {
+      "file": "internal/game/book_targets.go",
+      "match": "字型還沒載入（單元測試）時退回每字 8 px",
+      "why": "說明單元測試沒有載入字型時的退路，是現行行為。"
+    },
+    {
+      "file": "internal/input/input.go",
+      "match": "點到還沒反白的清單列時送的 token",
+      "why": "描述 SPEC-047 D4 的兩段確認：還沒反白的列先反白，是規格行為。"
+    },
+    {
+      "file": "internal/input/input.go",
+      "match": "只是點到還沒反白的清單列時先送 Preview",
+      "why": "同上，TapHit 的規格行為（SPEC-047 D4）。"
+    },
+    {
+      "file": "tools/verify_touch.py",
+      "match": "還沒量到 tps（剛啟動那一份快照是 0）就當作遊戲的額定 60",
+      "why": "驅動器對剛啟動快照 tps 為 0 的處理，是現行行為；檔案雜湊記在觸控驗收收據，不改寫。"
     }
   ],
   "current_acceptance": "SPEC-040：受控場景，中文與畫面正確即可；完整原版對拍不阻擋HD。"

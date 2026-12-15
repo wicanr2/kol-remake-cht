@@ -82,6 +82,17 @@ type trainState struct {
 // Training 回報現在是不是停在訓練的畫面。
 func (s *Session) Training() bool { return s.train != nil }
 
+// TrainingCount 表示停在「要練幾點」那一格，等 1…5 與 Return。練完或點數不夠的那一句
+// 還在等空白鍵時不算（觸控情境鍵依此顯示數字鍵，SPEC-047 第 3 節）。
+func (s *Session) TrainingCount() bool {
+	return s.train != nil && s.train.stage == trainCount && !s.waitingSpacebar()
+}
+
+func (s *Session) waitingSpacebar() bool {
+	in := s.Inside
+	return in != nil && len(in.Icons) == 1 && in.Icons[0] == IconSprite(IconSpacebar)
+}
+
 // StartAward 是按下 AWARD。
 func (s *Session) StartAward() {
 	if s.Mode != ModeInside || s.Inside == nil || s.door == nil {

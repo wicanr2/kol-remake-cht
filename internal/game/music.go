@@ -264,7 +264,7 @@ func (g *game) musicDiagnostics() {
 }
 func (g *game) updateMusicControls() bool {
 	x, y := g.cursorPosition()
-	clicked := g.strings != nil && inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) && image.Pt(x, y).In(ui.MusicControl)
+	clicked := g.strings != nil && g.ptr.left && image.Pt(x, y).In(ui.MusicControl)
 	if !inpututil.IsKeyJustPressed(ebiten.KeyF9) && !clicked {
 		return false
 	}

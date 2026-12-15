@@ -135,9 +135,9 @@ func (g *game) editorTokens() []string {
 	if g.strings != nil {
 		x, y = x/3, y/3
 	}
-	pressed := ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft)
+	pressed := g.ptr.held
 	switch {
-	case inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft):
+	case g.ptr.left:
 		out = append(out, fmt.Sprintf("CLICK:%d,%d", x, y))
 		g.editMouse = editorMouse{held: true, lastX: x, lastY: y}
 	case pressed && g.editMouse.held && (x != g.editMouse.lastX || y != g.editMouse.lastY) && x < 185 && y < 165:

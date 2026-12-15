@@ -442,6 +442,9 @@ func testGiveItemConfirmation(t *testing.T, confirmation string) {
 	if !s.Inside.ItemPage.Giving {
 		t.Fatal("應該在問給誰")
 	}
+	if !s.PartyDigitsAccepted() {
+		t.Fatal("問給誰時應顯示選隊員鍵")
+	}
 	before, err := json.Marshal(s.Party)
 	if err != nil {
 		t.Fatal(err)
@@ -455,6 +458,9 @@ func testGiveItemConfirmation(t *testing.T, confirmation string) {
 	s.Key("2")
 	if !s.Inside.ItemPage.GiftConfirm || s.Inside.ItemPage.Giving || len(s.Inside.ItemPage.GiftMessage) == 0 {
 		t.Fatal("選收件人應保留明細及完成訊息等待確認")
+	}
+	if s.PartyDigitsAccepted() {
+		t.Fatal("等確認時不應顯示選隊員鍵")
 	}
 	wantIcons(t, s, IconSpacebar)
 	for _, ignored := range []string{"D", "U", "1", "2", "ESC"} {

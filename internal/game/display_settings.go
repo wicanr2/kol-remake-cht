@@ -34,7 +34,7 @@ func (g *game) displayEvent(action string) {
 func (g *game) updateDisplaySettings() bool {
 	toggle := inpututil.IsKeyJustPressed(ebiten.KeyF10)
 	x, y := g.cursorPosition()
-	clicked := inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft)
+	clicked := g.ptr.left
 	if toggle || clicked && image.Pt(x, y).In(ui.DisplayControls.Button) {
 		g.toggleDisplayPanel()
 		g.displayEvent("toggle")
@@ -43,12 +43,12 @@ func (g *game) updateDisplaySettings() bool {
 	if !g.displaySettings.Open {
 		return false
 	}
-	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
+	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.ptr.right {
 		g.displaySettings.Open = false
 		g.displayEvent("back")
 		return true
 	}
-	x, y = ebiten.CursorPosition()
+	x, y = g.ptr.x, g.ptr.y
 	w, _ := g.desktopSize()
 	g.updateDesktopDisplay(image.Pt(x*960/w, y*960/w), clicked)
 	return true

@@ -31,6 +31,14 @@ func (s *Session) SpellNameTyping() bool {
 	return s.SpellEditing() && s.scroll.edit.typing != nil
 }
 
+// SpellNameInput 是名稱欄目前打的字；不在名稱輸入時回空字串。
+func (s *Session) SpellNameInput() string {
+	if !s.SpellNameTyping() {
+		return ""
+	}
+	return *s.scroll.edit.typing
+}
+
 // showSpellPicker 是選單第 1 列：先列出這名隊員的法術，選一筆才進編輯頁
 // （`0x178FB`…`0x17A82`）。
 func (s *Session) showSpellPicker() {

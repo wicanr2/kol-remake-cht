@@ -102,3 +102,19 @@ func TestDigitsSwitchSheetAndEquipmentKeepOutsideReturn(t *testing.T) {
 		}
 	}
 }
+
+// 觸控版的 1…6 情境鍵只在資料頁出現；戶外地圖的 1…6 由肖像可點區負責。
+func TestPartyDigitsAcceptedOnSheet(t *testing.T) {
+	s := outsideSheetSession(t)
+	if s.PartyDigitsAccepted() {
+		t.Fatal("戶外地圖不顯示選隊員鍵")
+	}
+	s.Key("2")
+	if !s.ShowingSheet() || !s.PartyDigitsAccepted() {
+		t.Fatal("資料頁應收 1…6 換人")
+	}
+	openItems(s)
+	if !s.ShowingItemPage() || !s.PartyDigitsAccepted() {
+		t.Fatal("物品頁沒在動作時應收 1…6 換人")
+	}
+}

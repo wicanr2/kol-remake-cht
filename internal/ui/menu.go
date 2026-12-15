@@ -27,13 +27,13 @@ func ContentsCJK(dst *ebiten.Image, sprites Sprites, f *font.Font, t Translator)
 	l := book.CJKTextBox
 	text(dst, f, l.RightX, l.RightY, t.T("Contents"), book.ColourValue)
 	items := []string{"Credits", "Foreword", "Dedication", "Install new region", "Character options", "Play the game", "Run the intro"}
+	c := book.CJKContents
 	for i, item := range items {
-		y := l.RightY + 60 + i*54
+		y := c.ItemY + i*c.ItemStep
 		text(dst, f, l.RightX, y, t.T(item), book.ColourValue)
 		number := strconv.Itoa(i + 1)
 		width, _ := f.Measure(number)
-		// 紙張右緣在原版 x=303，目錄數字留在 x=294 以內，避開裝飾邊。
-		text(dst, f, 294*book.CJKScale-width, y, number, book.ColourValue)
+		text(dst, f, c.NumberRight-width, y, number, book.ColourValue)
 	}
 	return nil
 }

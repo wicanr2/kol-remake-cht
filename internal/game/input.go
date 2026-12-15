@@ -114,22 +114,31 @@ func (g *game) mouseTokens(targets []input.Target, fallback string) []string {
 	var out []string
 	x, y := g.cursorPosition()
 	mapClick := g.updateMapMouseDirection(x, y)
-	if _, dy := ebiten.Wheel(); dy != 0 && g.wheelAllowed() {
+	if dy := g.ptr.wheel; dy != 0 && g.wheelAllowed() {
+		tok := "D"
 		if dy > 0 {
-			out = append(out, "U")
-		} else {
-			out = append(out, "D")
+			tok = "U"
+		}
+		for i := 0; i < max(1, g.ptr.wheelSteps); i++ {
+			out = append(out, tok)
 		}
 	}
-	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonRight) {
+	if g.ptr.right {
 		out = append(out, "SPACE")
 	}
-	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
-		if mapClick {
+	// 觸控在地圖上按住：依鍵盤長按的節拍再走一步，方向跟著手指（SPEC-047 第 2 節）。
+	if g.ptr.walk && mapClick && g.walkMouseDirection != "" {
+		out = append(out, g.walkMouseDirection)
+	}
+	if g.ptr.left {
+		switch {
+		case mapClick:
 			if g.walkMouseDirection != "" {
 				out = append(out, g.walkMouseDirection)
 			}
-		} else {
+		case g.ptr.tap:
+			out = append(out, input.TapHit(targets, x, y, fallback)...)
+		default:
 			out = append(out, input.Hit(targets, x, y, fallback)...)
 		}
 	}
@@ -180,6 +189,20 @@ func (g *game) flowTargets() []input.Target {
 	}
 	cjk := g.strings != nil
 	switch g.flow.Scene {
+	case flow.SceneContents:
+		return contentsTargets(cjk)
+	case flow.SceneSelect:
+		return rosterRowTargets(len(g.flow.Roster.Occupied()), g.flow.SelectCursor, cjk)
+	case flow.SceneEditPick:
+		return rosterRowTargets(len(g.flow.Roster.Occupied()), g.flow.EditCursor, cjk)
+	case flow.SceneDelete:
+		// 確認視窗開著時只收 Y／N（情境鍵），清單不可點。
+		if g.flow.Remove == nil || g.flow.Remove.Confirm {
+			return nil
+		}
+		return rosterRowTargets(len(g.flow.Remove.List()), g.flow.Remove.Cursor, cjk)
+	case flow.SceneNewChar:
+		return newCharTargets(g.flow.Create, cjk, g.measureText, g.translate)
 	case flow.SceneMenu:
 		x, y, step, w := book.CharacterOptionsList.X, book.CharacterOptionsList.Y,
 			book.CharacterOptionsList.Step, 120
@@ -364,7 +387,8 @@ func insideTargets(in *town.Inn, cjk bool) []input.Target {
 					w = 24 * scale
 				}
 				row := input.Row(field.Col*town.CellWidth*scale, field.Row*scale, w, h, 0, 0, "U", "D")
-				row.Tokens = input.Row(0, 0, 0, 0, i, p.Cursor, "U", "D").Tokens
+				r := input.Row(0, 0, 0, 0, i, p.Cursor, "U", "D")
+				row.Tokens, row.Preview = r.Tokens, r.Preview
 				out = append(out, confirmRow(row, in.Selected))
 			}
 		}

@@ -45,7 +45,7 @@ ebitenmobile 只能綁定非 `main` 套件，所以遊戲本體放在 `internal/
 
 ## 3. 只能靠鍵盤的操作與補法
 
-以下操作目前只能用鍵盤完成，滑鼠點不到，觸控也會卡住。
+下表的操作，遊戲邏輯只收鍵盤按鍵，原本滑鼠點不到。觸控依「觸控補法」一欄送出同樣的按鍵，遊戲邏輯不變；每一列由哪幾步驗到見[觸控驗收收據](../verification/android-touch-20261211.md)。
 
 | 場景 | 只收的鍵 | 觸控補法 | 出處 |
 |---|---|---|---|
@@ -121,8 +121,15 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 ## 7. 技術做法
 
 - **套件**：遊戲本體在 `internal/game`。`cmd/kol/main.go` 只呼叫 `game.Main()`；`mobile/` 給 ebitenmobile 綁定，素材核對後以 `game.NewMobile` 取回遊戲物件。行動平台才在 `init` 登記遊戲，桌面版的 `mobile.SetGame` 會直接 panic。
-- **觸控讀取**：手勢分類寫成不碰 Ebitengine 的純函式，放在 `internal/input`，在無頭容器裡可以測。輸出沿用既有 token。
-- **情境鍵**：依目前狀態（問句種類、文字欄、數字欄）算出可用按鍵，由 Go 畫在兩側欄。桌面加一個顯示情境鍵的旗標，用滑鼠點按代替觸控，先在 Xvfb 驗證。
+- **觸控讀取**：手勢分類寫成不碰 Ebitengine 的純函式（`internal/input/touch.go` 的 `TouchTracker`），在無頭容器裡可以測，輸出沿用既有 token。
+  - 只追一根手指。放開時與按下處相差 10 dp 內算點一下，位置取按下處。
+  - 按住 30 次更新不動算長按，送 `SPACE`（D6）。
+  - 上下滑每 24 dp 送一格滾輪，手指往上推送 `D`。一次更新滑過幾格就送幾個 token（`pointerState.wheelSteps`），更新慢時不少捲。
+  - 地圖連走與編輯器畫布用 `Claim` 接手整次按壓，不再分類。
+- **指標**：滑鼠與觸控共用 `pointerState`（`internal/game/pointer.go`），可點區、兩步確認與滾輪只有一份。
+- **情境鍵**：`contextKeys`（`internal/game/touch_keys.go`）依目前狀態（問句種類、文字欄、數字欄）算出可用按鍵，由 Go 畫在兩側欄或下緣列。隊員鍵標「編號 名字」，名字超過 8 字只留前 8 字加 `..`。訓練點數鍵只在問點數時出現，點數不夠那一句等空白鍵時收起（`Session.TrainingCount`）。
+- **桌面觸控模式**：`-touch-ui 寬x高@密度` 以觸控版面開視窗，用滑鼠點按代替觸控，先在 Xvfb 驗證。
+- **驗收快照**：觸控模式加 `-log-input` 時，每批輸入處理完記一筆 `display action=touch-state` 與快照。快照的 `touch` 節記情境鍵與其位置、可點區、鍵盤、系統鍵、畫布到螢幕的換算、幀率、押注金額與戰場指令列，驗收工具只靠這一節決定點哪裡。Android 的 Go 標準輸出進 logcat（tag `GoLog`），每行切成 1024 bytes，工具先接回整行。
 - **啟動**：`MainActivity` 先呼叫 `go.Seq.setContext`，Ebitengine 才能經 JNI 讀螢幕密度；少了這步密度是 0，畫面全黑。接著在背景執行緒解素材，完成後呼叫 `Mobile.start`；遊戲在下一次 Update 載入。
 - **安全區**：EbitenView 放在黑底外框裡。API 30 起外框依 `WindowInsets` 的系統列與瀏海範圍內縮，遊戲畫面不進入手勢列；API 29 以下視窗本來就排在系統列之內。兩側欄（第 3 期）也畫在內縮後的範圍裡。
 - **路徑**：Java 傳兩個目錄給 Go：素材目錄 `getFilesDir()/assets-<lastUpdateTime>`，設定目錄 `getFilesDir()/config`。存檔與偏好的目錄都由 `userConfigDir()`（`internal/game/entry.go`）決定：行動版用 App 傳入的設定目錄，桌面版仍是 `os.UserConfigDir()`。系統語言由 Java 以 `Locale.toLanguageTag()` 傳入，Go 設成 `LANG`，沿用既有的語言偵測。
@@ -141,13 +148,13 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 | 0 | 修第 4 節競技場可點區 | 桌面滑鼠可選 YES、NO、U-TURN，Linux 真窗收據；2026-12-10 完成 |
 | 1 | 使用者選定第 6 節 | 2026-12-10 完成，本規格轉 READY |
 | 2 | 套件搬移、Android 骨架、原貌素材、路徑 | 模擬器安裝後顯示標題頁，中文正常；桌面三平台回歸通過；2026-12-11 完成（[收據](../verification/android-skeleton-20261211.md)） |
-| 3 | 第 3 節可點區、情境鍵、遊戲內鍵盤、☰ 選單、手勢 | 第 3 節每一列都有觸控路徑，模擬器自動點按逐項通過 |
+| 3 | 第 3 節可點區、情境鍵、遊戲內鍵盤、☰ 選單、手勢 | 第 3 節每一列都有觸控路徑，模擬器自動點按逐項通過；2026-12-11 完成，20:9、16:9 與桌面各 201 步（[收據](../verification/android-touch-20261211.md)） |
 | 4 | 正常路徑與生命週期 | 見第 9 節 |
 | 5 | 評估 HD | 模擬器量 HD 版記憶體，結果交使用者決定 HD 是否出 Android 版與發行方式 |
 
 ## 9. 驗收
 
-- **模擬器**：主機有 `/dev/kvm`，Android 模擬器在 Docker 內以 KVM 執行。用 `adb shell input tap／swipe` 送觸控，`screencap` 擷取畫面，`logcat` 收 token 紀錄。受控場景沿用 [SPEC-040](040-controlled-scene-acceptance.md)。
+- **模擬器**：主機有 `/dev/kvm`，Android 模擬器在 Docker 內以 KVM 執行。用 `adb shell input motionevent` 送按下、移動與放開，`screencap` 擷取畫面，`logcat` 收 token 紀錄與快照。`tools/android_touch_verify.sh` 開模擬器、裝 APK，依序跑 `tools/verify_touch.py` 的情境；同一支工具在桌面以 `-touch-ui` 與 Xvfb 跑同樣的情境。受控場景沿用 [SPEC-040](040-controlled-scene-acceptance.md)。
 - **螢幕設定**：20:9 的 2400×1080、420 dpi 驗兩側欄；16:9 的 1920×1080、420 dpi 驗下緣後備列。觸控目標與文字大小用截圖換算成 dp 檢查。
 - **系統版本**：主要驗收用建 image 時鎖定的一個近期 API；API 21 只驗安裝、啟動與讀檔。
 - **正常路徑**：啟動、用觸控建角命名、城鎮購買與訓練、出城、戰鬥中回答逃跑與撿取、住宿存檔、強制停止、重開讀檔。
@@ -158,6 +165,8 @@ Android 開發者文件建議觸控目標至少 48×48 dp（[無障礙指引](ht
 ## 10. 限制
 
 - 模擬器用軟體繪圖，效能與記憶體數字不代表實機。
+- 觸控狀態每次更新讀一次。軟體繪圖加上主機負載時，模擬器每秒只有 0.3–7 次更新，比一次更新還短的點按會被漏掉；驗收工具依快照記下的 tps 拉長按住時間，沒有反應就加倍再按。實機的更新頻率未量。
+- 文字多的畫面在軟體繪圖下更新特別慢，桌面 Xvfb 也一樣；第 4、5 期量測。
 - Activity 重建時遊戲程序會結束。Ebitengine 2.9.9 的 `EbitenSurfaceView` 在同一程序第二次建立 GL surface 時視為 context 遺失並結束程序（嚴格還原選項在此版未啟用）。`configChanges` 擋得住旋轉、語言、深色模式等設定變動，擋不住系統替 App 補套 overlay（logcat 記為 `ApplicationInfo updating`，新增的路徑含導覽列 overlay 與系統配色 `com.android.systemui-*.frro`）。模擬器上新裝後立刻啟動曾因此結束（已證實）；換桌布使系統配色改變時應該也會觸發（推論，未驗證）。第 4 期處理，處理前上次住宿或 F5 之後的進度會遺失。
 - 沒有實機試玩，觸控手感與實機效能都未驗證。
 - HD 版的記憶體需求未量測；模擬器的數字只作第 5 期參考。

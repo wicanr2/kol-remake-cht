@@ -23,6 +23,9 @@ import "image"
 type Target struct {
 	Rect   image.Rectangle
 	Tokens []string
+	// Preview 是觸控點到還沒反白的清單列時送的 token：只移反白、不確認（SPEC-047 D4）。
+	// 空的表示這一格點一下就照 Tokens 送。
+	Preview []string
 }
 
 // Row 是清單類畫面常見的那種可點區域：從 (x, y) 起、每列高 step 的第 i 列，
@@ -38,9 +41,14 @@ func Row(x, y, w, step, index, cursor int, up, down string) Target {
 	for i := cursor; i < index; i++ {
 		tokens = append(tokens, down)
 	}
+	var preview []string
+	if index != cursor {
+		preview = append([]string(nil), tokens...)
+	}
 	return Target{
-		Rect:   image.Rect(x, y+index*step, x+w, y+index*step+step),
-		Tokens: append(tokens, "RET"),
+		Rect:    image.Rect(x, y+index*step, x+w, y+index*step+step),
+		Tokens:  append(tokens, "RET"),
+		Preview: preview,
 	}
 }
 
@@ -68,6 +76,24 @@ func Hit(targets []Target, cursorX, cursorY int, fallback string) []string {
 	p := image.Pt(cursorX, cursorY)
 	for _, t := range targets {
 		if p.In(t.Rect) {
+			return t.Tokens
+		}
+	}
+	if fallback != "" {
+		return []string{fallback}
+	}
+	return nil
+}
+
+// TapHit 是觸控點一下的命中判斷。與 Hit 相同，只是點到還沒反白的清單列時先送 Preview：
+// 第一下移反白，再點同一列才確認（SPEC-047 D4）。
+func TapHit(targets []Target, x, y int, fallback string) []string {
+	p := image.Pt(x, y)
+	for _, t := range targets {
+		if p.In(t.Rect) {
+			if len(t.Preview) > 0 {
+				return t.Preview
+			}
 			return t.Tokens
 		}
 	}

@@ -434,6 +434,14 @@ func (s *Session) BettingAmount() bool {
 	return s.arena != nil && s.arena.stage == arenaBetAmount
 }
 
+// BetDigits 是金額欄目前打了的數字。
+func (s *Session) BetDigits() string {
+	if !s.BettingAmount() {
+		return ""
+	}
+	return string(s.arena.digits)
+}
+
 // LeaveArena 收掉競技場的對話，回到野外。
 func (s *Session) LeaveArena() {
 	s.arena = nil
