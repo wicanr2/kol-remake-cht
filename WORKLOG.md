@@ -13276,4 +13276,22 @@ workplace為空、專案無root-owned產物，所有一次性Docker容器已移�
   - `py_compile` 在 `tools/__pycache__/` 寫了 .pyc（gitignore），已刪。之後容器內設 `PYTHONDONTWRITEBYTECODE=1`，但 `python3 -I` 會忽略 `PYTHON*` 環境變數：核對還原副本時 import `retain_workspace` 又寫了 `retain_workspace.cpython-311.pyc`，已刪。要禁寫 .pyc 用 `-B`。
   - 容器一律 `--rm`、帶記憶體、CPU、pids 與外層逾時；模擬器 `--device /dev/kvm`、`--network none`、3 CPU、6 GB；一次只跑一個重的容器。
 - 證據保存：APK 中繼目錄 touch1–3 移入 workplace，touch4 複製一份，連同 `touch-xvfb-20261211`、`touch-font-20261211` 以 `retain_workspace.py` 封存到 `docs/verification/local/android-touch-20261211/`（1659 項，原 772876323 bytes、封存 374143192 bytes，SHA-256 `cbcd6ae1f42b…`），同一容器逐檔核對後清除；workplace 為空，`build/android/` 留 dev6、touch4 與簽章目錄。
-- 沒有 commit、推送或分享。
+- 使用者核准後 commit `5a509127` 並推送 `b5712a2c..5a509127`（main）。推送前核對：作者信箱 `wicanr2@gmail.com`；62 個檔案，新增 12 張模擬器執行畫面 PNG 與總收據，沒有 APK、簽章金鑰、字型原檔、workplace 或本機封存；差異中沒有公司信箱、主機家目錄路徑或 `Claude-Session`；`tools/check_repo_visibility.sh` 回報 public。
+
+## 2026-12-15 V2.1 六包與雙語推廣片
+
+- 使用者：「本週先這樣 確定足夠打包」。問答選正式打包新版、APK 不放、推廣片重錄。版號 `v.2.1.0-20261215` 取自問題選項的例子，來源 `5a509127`；工作樹只有 WORKLOG 未提交，不屬程式輸入。
+- 打包閘門：`repack_full_variants.py prepare` 要求程式來源與驗收收據一致，V2.0 之後程式改過，先重跑 `tools/verify_live_controls.py`。
+  - 第一次用 `kol-platform-verify` 映像，缺 ffmpeg（x11grab 擷取畫格）失敗；改用 `kol-package` 映像。
+  - 以版號重編後驗收 PASS：209 筆操作、43 張畫格、524 份程式來源，驗證工具與 V2.0 相同。與 V2.0 畫格相比 26 張相同、17 張最大差 1。
+- 六包：prepare（524 程式、1773 素材，素材自 V2.0 未變）、三平台建置、assemble、verify、Linux／Wine 實際封包、finish 全部 PASS。
+  - 重編的 Linux 與 Windows 執行檔和驗收版逐位元組相同。
+  - 4 GiB 上限、無交換：Linux 峰值 3.37 GiB；Windows 到上限，`max` 5230 次為頁快取回收，OOM kill 0。
+  - EGA 最大像素差 0、HD 1；Wine 音訊 284 秒、峰值 16936、末秒靜音；macOS 雙架構最低 11.0。
+- 推廣片：`tools/compose_v2_promo.py` 版號檢查放寬到 `v.2.x.y`，片頭字卡由版號取「V2.1」，「新功能實錄」改為「功能實錄」。
+  繁中 119.52 秒、英文 120.20 秒，章節與夾具同 V2.0。比 V2.0 短，差在戰鬥回合：按鍵與結束狀態相同，原始錄影 42.8 秒變 23.7 秒，推論是主機負載不同。
+- 刪除 V2.0 本機交付：先重核 V2.1 六包與兩支影片雜湊、影片完整解碼，清冊 151 個檔案、4,101,727,956 bytes。
+- 文件：`docs/verification/repack-v2.1.0-20261215.md` 與收據目錄（驗收 43 張畫格、六包與推廣片收據、刪除清冊）；README 中英文、CONTEXT、worklist `v02-appimage-platform-acceptance`、retained-evidence。
+- 工作區：先刪實際封包驗證解開的四份封包副本與 Wine prefix，共 3,474,463,380 bytes；其餘 480 項封存到 `docs/verification/local/release-v2.1.0-20261215/`（SHA-256 `d04c8fa17330…`），逐檔核對後清除，workplace 為空。
+- 容器都 `--rm`；音訊容器 `kol-v210-audio` 隨工作結束移除。沒有 root 擁有檔，主機沒有跑 Python。
+- 沒有 commit、推送、Release 或分享。

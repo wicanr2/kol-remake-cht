@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Docker限定：以 tools/record_v2_promo.py 的雙語真窗錄影合成 V2.0 繁中與英文推廣片。
+"""Docker限定：以 tools/record_v2_promo.py 的雙語真窗錄影合成 V2 系列繁中與英文推廣片（V2.0 起）。
 
 每種語言一支 1920x1080、25 fps 的影片：片頭字卡、十段實錄、片尾字卡，配樂為 HD 主題曲。
 版型沿用 tools/compose_update_promo.py：遊戲畫面等比放大到 900 高，下方字幕列，
@@ -41,8 +41,8 @@ TEXT = {
             'battle-round': '戰鬥回合',
             'battle-save': 'F5 在回合開頭保存戰鬥',
             'battle-resume': '重新啟動，回到同一回合'},
-        intro=['V2.0 新功能實錄', '英文介面・字型字級・鐵匠打造・戰鬥輔助・回合存檔'],
-        intro_caption='V2.0 新功能實錄',
+        intro=['{label} 功能實錄', '英文介面・字型字級・鐵匠打造・戰鬥輔助・回合存檔'],
+        intro_caption='{label} 功能實錄',
         end=['Windows ／ Linux ／ macOS', '純 EGA 完整版　｜　EGA＋HD 完整版', '戰鬥輔助預設關閉，可隨時於 F8 開關'],
         end_caption='三平台，純 EGA 與 EGA＋HD 兩類完整版',
         condition='受控夾具・實際鍵鼠操作',
@@ -59,8 +59,8 @@ TEXT = {
             'battle-round': 'A battle round',
             'battle-save': 'F5 saves the battle at the start of a round',
             'battle-resume': 'Restart and continue from the same round'},
-        intro=['V2.0 feature tour', 'English UI · fonts and text size · smithing · battle assists · round saves'],
-        intro_caption='V2.0 feature tour',
+        intro=['{label} feature tour', 'English UI · fonts and text size · smithing · battle assists · round saves'],
+        intro_caption='{label} feature tour',
         end=['Windows / Linux / macOS', 'EGA full edition  |  EGA+HD full edition', 'Battle assists are off by default; toggle them with F8'],
         end_caption='Three platforms, EGA and EGA+HD full editions',
         condition='Controlled fixtures · real keyboard and mouse input',
@@ -98,7 +98,12 @@ def main():
     assert set(captures) == set(TEXT), captures
     inputs = json.loads((a.out / 'build-inputs.json').read_text())
     version = inputs['version']
-    assert re.fullmatch(r'v\.2\.0\.0-\d{8}', version)
+    assert re.fullmatch(r'v\.2\.\d+\.\d+-\d{8}', version)
+    # 片頭字卡標示主次版號，例如 v.2.1.0-20261215 為 V2.1。
+    label = 'V' + '.'.join(version[2:].split('-')[0].split('.')[:2])
+    for text_set in TEXT.values():
+        text_set['intro'] = [line.format(label=label) for line in text_set['intro']]
+        text_set['intro_caption'] = text_set['intro_caption'].format(label=label)
     binary = inputs['binaries']['linux-x86_64']['sha256']
     promo = a.out / 'promo'
     promo.mkdir(exist_ok=True)

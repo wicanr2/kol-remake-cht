@@ -364,6 +364,8 @@ tools/run_python_tool.sh tools/worklist.py verify
 ### 交付與發行
 
 - **v02-appimage-platform-acceptance**（#7） — V02：主機 FUSE、其他平台與推廣交付的驗收
+  2026-12-15 V2.1 六包與推廣片：即時控制驗收重跑通過，六包的 Linux AppRun 與 Wine 實際封包在 4 GiB 上限通過，macOS 為結構驗證；推廣片以新版重錄，繁中 119.52 秒、英文 120.20 秒，收據見 docs/verification/repack-v2.1.0-20261215.md。主機 FUSE、Windows／macOS 原生仍待驗，本項不結案。
+
   2026-12-10 V2.0 推廣交付完成：繁中 130.72 秒、英文 133.40 秒，1920×1080、25 fps，音軌非靜音，黑幀只在 F5 存檔提示章節內；章節、影音與錄影收據見 docs/verification/repack-v2.0.0-20261209.md。六包的 Linux AppRun 與 Wine 實際封包通過，macOS 為結構驗證。主機 FUSE、Windows／macOS 原生仍待驗，本項不結案。
 
   2026-12-08 本機 Linux 入口與完整版共用素材清單、啟動器及雙語說明。三次純 EGA AppImage 建置逐位元組一致，其中一次以空的唯讀 HD 目錄隔離。從含中文與空白的外部目錄免 FUSE 啟動，繁中及英文目錄、日誌及正常退出通過。英文物品小圖和字型切換通過。見 docs/verification/local/issue-7-linux-appimage-20261208/receipt.json。

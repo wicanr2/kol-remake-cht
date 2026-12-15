@@ -1,6 +1,6 @@
 # 《武士傳說》重製目前狀態
 
-更新日期：2026-12-11。
+更新日期：2026-12-15。
 
 | 項目 | 目前狀態與入口 |
 |---|---|
@@ -61,13 +61,14 @@
 | 驗證 | 八相關套件通過，素材套件限新增載入器測試；正式鍵鼠打造、裝備、住宿與冷重載通過。勝利／戰利品／滿背包整理／一次領料採SPEC-040鎖血及傷害20倍、seed1；中英與兩主題抽驗通過 |
 | 資源與存檔 | 197款／394小圖／26圖集、370原名映射；缺名稱有布袋與一次記錄，損壞圖集拒絕載入。v3格式未改，舊v3與新成品保存重載通過；v1／v2沿既有測試 |
 | 限制 | 固定seed正式GUI自然戰鬥有落敗；未驗自然勝利領料再回城住宿的連續旅程、全部配方GUI、全量物品外觀、整段經濟、Windows／macOS真機或原版parity |
-| 本機交付 | `v.2.0.0-20261209` 六包及繁中、英文推廣片已在本機完成，見 [V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。依使用者「只留最新版」的決定，`v.1.0.7-20261024` 本機交付已於 2026-12-10 刪除，[刪除清冊](docs/verification/repack-v2.0.0-20261209/prior-local-prune.json)保留 123 個檔案的雜湊。公開引擎仍 v.1.0.5；完整版與影片沒有上傳、分享或發布，Logan 版本與範圍未約定 |
+| 本機交付 | `v.2.1.0-20261215` 六包及繁中、英文推廣片已在本機完成，見 [V2.1 交付](docs/verification/repack-v2.1.0-20261215.md)。依使用者「只留最新版」的決定，`v.2.0.0-20261209` 本機交付已於 2026-12-15 刪除，[刪除清冊](docs/verification/repack-v2.1.0-20261215/prior-local-prune.json)保留 151 個檔案的雜湊。公開引擎仍 v.1.0.5；完整版與影片沒有上傳、分享或發布，Logan 版本與範圍未約定 |
+| V2.1 交付 | 使用者 2026-12-15 指示正式打包新版，來源 `5a509127`；APK 不放，推廣片重錄。即時控制驗收重跑通過，六包重編執行檔與驗收版逐位元組相同；Linux 與 Wine 實際封包在 4 GiB 上限通過，OOM kill 0。桌面版相對 V2.0 只多競技場與領料頁滑鼠修正。Windows／macOS 真機仍待驗。[交付文件](docs/verification/repack-v2.1.0-20261215.md) |
 | V2.0 交付 | 依使用者 2026-12-09 指示打包，來源 `4c10480e`。打包前修正每幀暫時紋理未釋放造成的 HD 往返記憶體上漲，Wine 五次往返由 4.22 GB 降為 2.46 GB（v1.0.7 為 2.59 GB）。Linux 與 Wine 實際封包在 4 GiB 上限內通過，`/tmp` 改綁磁碟，原因與量測見交付文件。開放 issue 未在本輪重新盤點；Windows／macOS 真機仍待驗。[交付文件](docs/verification/repack-v2.0.0-20261209.md) |
 | 建置映像 | 舊的 `eob-remake-go`、`eob-ui-review`、打包、Wine 與 macOS 映像及其上游於 2026-12-09 已不在，改由 `docker/` 的本專案 Dockerfile 重建，工具預設值已指向新標籤。驗證 `kol-platform-verify:1.26.7-ebiten2.9.9-20261209-r2`（Go 1.26.7、Xvfb、xdotool、ImageMagick、numpy、Pillow）；打包 `kol-package:1.26.7-ebiten2.9.9-20261209-r1`（以驗證映像為底，加 mksquashfs 4.5.1、FFmpeg 5.1.9 與原雜湊的 AppImage runtime）；Wine `kol-wine-verify:ubuntu-noble-20261209-r2`（Wine 9.0，加 xdotool、x11-utils 供真窗驗證）；錄影與音訊 `kol-media:1.26.7-ebiten2.9.9-20261209-r1`（以打包映像為底，加 PulseAudio）；macOS `kol-osxcross-go:1.26.7-sdk15.5-r3`（trixie、預編 osxcross SDK 15.5，只留本機）。三平台冒煙通過：AppImage 連建兩次雜湊相同，Wine 與 AppImage 截圖相同，macOS 靜態四道全過 |
 | 工作區 | 完整工作區、失敗、候選執行檔及來源由[本機保存入口](docs/verification/retained-evidence.md)保存；清理與雜湊見收據及WORKLOG。使用者未提交內容保持 |
 
-V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件與快轉倍率。原始素材、原始輸入及歷史收據保持。
-新版交付根目錄為`dist-all/v.2.0.0-20261209/`；歷程只寫[WORKLOG](WORKLOG.md)。
+V2.1 推廣片沿用 V2.0 的章節與夾具重錄，為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件與快轉倍率。原始素材、原始輸入及歷史收據保持。
+新版交付根目錄為`dist-all/v.2.1.0-20261215/`；歷程只寫[WORKLOG](WORKLOG.md)。
 使用者於2026-10-24明確要求只留最新版，2026-12-10 再次確認；v1.0.6、v1.0.7 本機交付已刪除，歷史清冊及遠端Release／tag保留。
 
 ## 目前作業方向
@@ -77,8 +78,8 @@ V2.0 推廣片為受控夾具上的實際鍵鼠錄影，畫面標示錄製條件
 回饋就當作原版事實。已有競技場、護甲調整、疲勞／免怯戰及永久角色輔助，避免重做。
 Hall已查實際`~/cht/eob_123_remake`的收藏與共用寶箱實作；是否移植另行決定。
 約一個月是估計，沒有對外發布日期。Logan測試範圍與版本未約定，沒有聯絡、分享、
-推送或發布授權。V2.0 六包與雙語推廣片已在本機完成，原始碼與驗收文件已推送 origin/main。
-Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY：D1–D9 於 2026-12-10 全數採用建議，驗收只用模擬器，不做實機。第 0 期競技場滑鼠可點區已於 2026-12-10 修正，Linux 真窗原貌與 HD 驗證通過（[紀錄](docs/verification/arena-mouse-20261210.md)）；V2.0 六包是修正前建置。第 2 期於 2026-12-11 完成：遊戲本體移到 `internal/game`，`cmd/kol` 只剩桌面啟動，`mobile` 給 ebitenmobile 綁定；原貌版 APK 在 API 35 模擬器 20:9 與 16:9 顯示標題頁，中文正常（[紀錄](docs/verification/android-skeleton-20261211.md)）。第 3 期於 2026-12-11 完成：第 3 節每一列都有觸控路徑（可點區、情境鍵、遊戲內英文鍵盤、☰ 選單與返回鍵、長按、上下滑、地圖點按），模擬器 20:9、16:9 與桌面 Xvfb 各 201 步逐項通過（[收據](docs/verification/android-touch-20261211.md)）。截圖可見鍵盤與 16:9 下緣列蓋住遊戲文字，等使用者選處理方式（`android-touch-overlay-layout`）。APK 含原作素材，只在本機側載。下一步是第 4 期正常路徑、存讀檔與生命週期；Activity 重建時程序會結束，列在 SPEC-047 第 10 節。
+推送或發布授權。V2.1 六包與雙語推廣片已在本機完成。
+Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY：D1–D9 於 2026-12-10 全數採用建議，驗收只用模擬器，不做實機。第 0 期競技場滑鼠可點區已於 2026-12-10 修正，Linux 真窗原貌與 HD 驗證通過（[紀錄](docs/verification/arena-mouse-20261210.md)）；V2.1 六包已包含此修正。第 2 期於 2026-12-11 完成：遊戲本體移到 `internal/game`，`cmd/kol` 只剩桌面啟動，`mobile` 給 ebitenmobile 綁定；原貌版 APK 在 API 35 模擬器 20:9 與 16:9 顯示標題頁，中文正常（[紀錄](docs/verification/android-skeleton-20261211.md)）。第 3 期於 2026-12-11 完成：第 3 節每一列都有觸控路徑（可點區、情境鍵、遊戲內英文鍵盤、☰ 選單與返回鍵、長按、上下滑、地圖點按），模擬器 20:9、16:9 與桌面 Xvfb 各 201 步逐項通過（[收據](docs/verification/android-touch-20261211.md)）。截圖可見鍵盤與 16:9 下緣列蓋住遊戲文字，等使用者選處理方式（`android-touch-overlay-layout`）。APK 含原作素材，只在本機側載。下一步是第 4 期正常路徑、存讀檔與生命週期；Activity 重建時程序會結束，列在 SPEC-047 第 10 節。
 
 新增字型設定需求：使用者要求參考`~/cht/zeliard`的圓潤字型。
 已查證工具列本來使用粉圓2.1，遊戲中文使用現有Noto字模；Zeliard字級僅控制工具列及設定頁。
@@ -89,7 +90,7 @@ Android 版觸控操作 [SPEC-047](docs/spec/047-android-touch.md) 已轉 READY�
 重生入口為[原型工具](tools/prototype_rounded_font.py)與[正式字模工具](tools/bake_rounded_game_font.py)。
 
 前一版 `v.1.0.7-20261024` 六包及124秒影片的建置、錄影與實際封包驗收見[v1.0.7 入口](docs/verification/repack-v1.0.7-20261024.md)。
-目前交付為 `v.2.0.0-20261209`，見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。完整版與影片只留本機，沒有新增Release或移動tag。
+目前交付為 `v.2.1.0-20261215`，見[V2.1 交付](docs/verification/repack-v2.1.0-20261215.md)；前一版 V2.0 見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。完整版與影片只留本機，沒有新增Release或移動tag。
 
 已將使用者確認的工具列與永久強化原型接入正式遊戲，依[SPEC-042](docs/spec/042-assist-toolbar.md)實作並驗收。
 網友倉庫為空，使用者已同意依文字說明處理，沒有合併對方程式碼。
@@ -168,7 +169,7 @@ RE-290 組合候選的雙語 753 點、13554 角色記錄、50 語意欄及 seed
 |---|---|
 | matching-koltown-binary | 接續Town5與Book五個CODE函式；依seed-compiler-units.json保留全部真實CODE物件與CODE／DATA獨立核對器，遊戲對拍暫停 |
 | v01-full-battle-parity | 受阻持物與任務亂數前綴已閉合；補正常整場結算與保存同狀態、舊H名稱及跨場H |
-| v02-appimage-platform-acceptance | 主機 FUSE、Windows／macOS 真機及 V2.0 的六包與雙語推廣片待驗 |
+| v02-appimage-platform-acceptance | 主機 FUSE、Windows／macOS 真機及 V2.1 的六包與雙語推廣片待驗 |
 | dosgolem-gui-ai-acceptance | 取得成功怪物拾取的正常原版 GUI；有限反制／側翼／撤退不結案整項 |
 | asset-inventory-format-spec | #22 三種圖片格式的規格與驗收齊備。EGA 是現行顯示方式，CGA／Hercules 列為後續選項。 |
 | text-layout-remaining-screens | 遭遇框、戰報卷軸、最長建角名牌及 14 筆野外標籤已量測，靜態檢查共 9,760 項通過。接續其他城鎮、世界、戰鬥欄位。[版面收據](docs/verification/local/issue-34-40-20261202/layout-and-nameplate-receipt.json) |

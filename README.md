@@ -6,9 +6,10 @@
 Ebitengine，執行期只讀經可重現流程抽出的 PNG；正式音訊使用 Ogg Vorbis。標題雷聲已通過人耳驗收與[正常播放驗證](docs/verification/audio/README.md)。
 
 目前提供書本與建角、組隊、城鎮與世界探索、戰鬥、任務、結局及 kol-save-v3 保存。
-本機完整版為 `v.2.0.0-20261209`，Linux、Windows、macOS 各提供純 EGA 與 EGA＋HD，共六包。
+本機完整版為 `v.2.1.0-20261215`，Linux、Windows、macOS 各提供純 EGA 與 EGA＋HD，共六包。
 三平台引擎包與完整版均採按需讀圖及動態釋放；引擎包須自行匯入合法資料。
-V2.0 包含[v1.0.6修正、v1.0.7工具列與可選輔助](docs/verification/repack-v1.0.7-20261024.md)及下列新功能，並錄製繁中與英文推廣影片，見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。
+V2.1 沿用 V2.0 全部功能，修正競技場與領料頁的滑鼠可點區，並以新版重錄繁中與英文推廣影片，見[V2.1 交付](docs/verification/repack-v2.1.0-20261215.md)。
+V2.0 包含[v1.0.6修正、v1.0.7工具列與可選輔助](docs/verification/repack-v1.0.7-20261024.md)及下列新功能，見[V2.0 交付](docs/verification/repack-v2.0.0-20261209.md)。
 工具列可即時切換：F2語言、F3字型、F4字級、F11原貌／HD。
 下拉選單可用滑鼠或方向鍵與Enter操作，Esc返回，偏好獨立保存。英文沿用原版文字；
 字級提供80至150%，長段落重排，密集原生格線限制到100%。
@@ -25,8 +26,13 @@ V2.0 另加入競技場升階賽材料獎品、六種鐵匠配方，以及原貌
 
 ## 更新重點
 
-V2.0 完整版包含以下三版的修正與新增功能，純 EGA 與 EGA＋HD 均適用。
+V2.1 完整版包含以下各版的修正與新增功能，純 EGA 與 EGA＋HD 均適用。
 公開 v1.0.5 引擎包尚未包含這些更新；本機完整版入口見[開始遊玩](#開始遊玩)。
+
+### V2.1：競技場與領料頁的滑鼠操作
+
+出城後的競技場與領料頁，滑鼠點得到 NO 與 U-TURN，領料頁可點列領取（[驗收](docs/verification/arena-mouse-20261210.md)）。
+Android 版觸控操作仍在開發，未隨本版交付，規格見 [SPEC-047](docs/spec/047-android-touch.md)。
 
 ### V2.0：英文介面、字型字級、鐵匠打造與戰鬥加速
 
@@ -115,18 +121,18 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 <summary>本機完整版，已含遊戲與配樂資料</summary>
 
 完整版含原作衍生資料，只留本機。純EGA約27至38 MB，EGA＋HD約1.28至1.31 GB。
-兩類分別放在`full/ega/`與`full/ega-hd/`，各有三平台封包；[SHA-256清冊](dist-all/v.2.0.0-20261209/SHA256SUMS.json)可核對下載。
+兩類分別放在`full/ega/`與`full/ega-hd/`，各有三平台封包；[SHA-256清冊](dist-all/v.2.1.0-20261215/SHA256SUMS.json)可核對下載。
 
 | 平台 | 純 EGA | EGA＋HD | 開啟方式 |
 |---|---|---|---|
-| Linux x86_64 | [AppImage，約 28 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage) | [AppImage，約 1.28 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage) | `chmod +x` 後執行；沒有 FUSE 可加 `--appimage-extract-and-run` |
-| Windows AMD64 | [ZIP，約 27 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip) | [ZIP，約 1.30 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip) | 解壓後開啟 `kol.exe` |
-| macOS ARM64／Intel | [universal ZIP，約 38 MB](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip) | [universal ZIP，約 1.31 GB](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip) | 開啟 `武士傳說.app`；只有建置與結構驗收 |
+| Linux x86_64 | [AppImage，約 28 MB](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-linux-x86_64.AppImage) | [AppImage，約 1.28 GB](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-linux-x86_64.AppImage) | `chmod +x` 後執行；沒有 FUSE 可加 `--appimage-extract-and-run` |
+| Windows AMD64 | [ZIP，約 27 MB](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-windows-amd64.zip) | [ZIP，約 1.30 GB](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-windows-amd64.zip) | 解壓後開啟 `kol.exe` |
+| macOS ARM64／Intel | [universal ZIP，約 38 MB](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-macos-universal.zip) | [universal ZIP，約 1.31 GB](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-macos-universal.zip) | 開啟 `武士傳說.app`；只有建置與結構驗收 |
 
 </details>
 
-[繁中推廣影片，131秒](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4)與
-[英文版，133秒](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-en-1080p.mp4)
+[繁中推廣影片，120秒](dist-all/v.2.1.0-20261215/promo/kol-v.2.1.0-20261215-promo-zh-Hant-1080p.mp4)與
+[英文版，120秒](dist-all/v.2.1.0-20261215/promo/kol-v.2.1.0-20261215-promo-en-1080p.mp4)
 實際操作城鎮與旅店、F2語言、F3字型與F4字級、F11畫面切換、鐵匠打造、任務遭遇、F8戰鬥輔助、
 戰鬥回合、F5回合存檔及重新啟動續玩，也只留本機。
 [既有Release](https://github.com/wicanr2/kol-remake-cht/releases)與tag保持；本機交付只保留本頁最新版。
@@ -137,7 +143,7 @@ Linux／Wine實際封包開場、組隊與F10已在4 GiB記憶體上限驗證；
 
 ## 工具列與可選輔助
 
-`v.2.0.0-20261209`本機六包已包含上方工具列與可選輔助；公開v1.0.5引擎包尚未包含。
+`v.2.1.0-20261215`本機六包已包含上方工具列與可選輔助；公開v1.0.5引擎包尚未包含。
 規格見 [SPEC-042](docs/spec/042-assist-toolbar.md)。
 [操作與保存驗收](docs/verification/assist-toolbar-20261024.md)附正式程式截圖及測試範圍。
 

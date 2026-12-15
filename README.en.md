@@ -6,16 +6,17 @@ A clean rewrite of Origin Systems' *Knights of Legend*, built with Go and Ebiten
 
 The remake includes character creation, party management, towns, world travel, tactical combat, quests, endings, and `kol-save-v3` saves. English text reuses the original English sources where available.
 
-**English support, modern font choices, live language controls, smithing, and faster combat options are included in the local V2.0 full packages. The public v1.0.5 engine downloads do not include them yet.** Representative English player flows have passed validation; the [English support specification](docs/spec/044-english-support.md) records the scope and remaining limitations.
+**English support, modern font choices, live language controls, smithing, and faster combat options are included in the local V2.1 full packages. The public v1.0.5 engine downloads do not include them yet.** Representative English player flows have passed validation; the [English support specification](docs/spec/044-english-support.md) records the scope and remaining limitations.
 
 ## Versions and current status
 
 | Version | Availability | Contents |
 |---|---|---|
 | `v.1.0.5-20261018` | Public engine downloads | Requires legally obtained, extracted game data. Includes the earlier EGA/HD presentation and music controls. |
-| `v.2.0.0-20261209` | Local full packages | Six packages across Linux, Windows, and macOS, with EGA-only and EGA+HD variants. Adds live language, font, text-size, and graphics controls; automatic system-language detection; arena material rewards, six smithing recipes, item icons for both themes; repeat shot, fast out of contact, target ring speed, and round-start battle saves. Also includes the v1.0.6 player fixes and the v1.0.7 toolbar and optional assists. |
+| `v.2.1.0-20261215` | Local full packages | Same features as V2.0, with mouse targets fixed on the arena and requisition pages after leaving town. The Android touch port is still in development and is not included. |
+| `v.2.0.0-20261209` | Superseded local packages | Six packages across Linux, Windows, and macOS, with EGA-only and EGA+HD variants. Adds live language, font, text-size, and graphics controls; automatic system-language detection; arena material rewards, six smithing recipes, item icons for both themes; repeat shot, fast out of contact, target ring speed, and round-start battle saves. Also includes the v1.0.6 player fixes and the v1.0.7 toolbar and optional assists. |
 
-Arena promotion victories award ingots, and weapon smiths offer six fixed weapon and armour recipes using one character's materials and gold. Crafted equipment uses the existing save format. [SPEC-045](docs/spec/045-arena-smith.md) records the rules and validation limits. Item icons cover both Original/EGA and HD themes; equipment drawn on the character will be handled later. These features are included in the local V2.0 packages. See [CONTEXT.md](CONTEXT.md) for current status.
+Arena promotion victories award ingots, and weapon smiths offer six fixed weapon and armour recipes using one character's materials and gold. Crafted equipment uses the existing save format. [SPEC-045](docs/spec/045-arena-smith.md) records the rules and validation limits. Item icons cover both Original/EGA and HD themes; equipment drawn on the character will be handled later. These features are included in the local V2.0 and V2.1 packages. See [CONTEXT.md](CONTEXT.md) for current status.
 
 Native Windows and macOS acceptance remains incomplete. Linux and Wine package checks ran in Docker; macOS packages received build and structure checks. These checks do not establish native macOS gameplay support or full original-game parity.
 
@@ -39,13 +40,13 @@ Full packages contain game-derived data and remain local. They are not public re
 
 | Platform | EGA-only | EGA+HD | Launch |
 |---|---|---|---|
-| Linux x86_64 | [AppImage](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage) | [AppImage](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage) | Make executable with `chmod +x`, then run. Where FUSE is unavailable, use `--appimage-extract-and-run`. |
-| Windows AMD64 | [ZIP](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip) | [ZIP](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip) | Extract, then open `kol.exe`. |
-| macOS ARM64 / Intel | [Universal ZIP](dist-all/v.2.0.0-20261209/full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip) | [Universal ZIP](dist-all/v.2.0.0-20261209/full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip) | Open `武士傳說.app`. Native gameplay has not been validated. |
+| Linux x86_64 | [AppImage](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-linux-x86_64.AppImage) | [AppImage](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-linux-x86_64.AppImage) | Make executable with `chmod +x`, then run. Where FUSE is unavailable, use `--appimage-extract-and-run`. |
+| Windows AMD64 | [ZIP](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-windows-amd64.zip) | [ZIP](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-windows-amd64.zip) | Extract, then open `kol.exe`. |
+| macOS ARM64 / Intel | [Universal ZIP](dist-all/v.2.1.0-20261215/full/ega/kol-v.2.1.0-20261215-full-ega-macos-universal.zip) | [Universal ZIP](dist-all/v.2.1.0-20261215/full/ega-hd/kol-v.2.1.0-20261215-full-ega-hd-macos-universal.zip) | Open `武士傳說.app`. Native gameplay has not been validated. |
 
-The macOS application is unsigned. The Chinese installation notes describe first-launch handling under System Settings → Privacy & Security. Package manifests are in [SHA256SUMS.json](dist-all/v.2.0.0-20261209/SHA256SUMS.json); the [V2.0 package validation](docs/verification/repack-v2.0.0-20261209.md) (in Chinese) records the actual platform coverage.
+The macOS application is unsigned. The Chinese installation notes describe first-launch handling under System Settings → Privacy & Security. Package manifests are in [SHA256SUMS.json](dist-all/v.2.1.0-20261215/SHA256SUMS.json); the [V2.1 package validation](docs/verification/repack-v2.1.0-20261215.md) (in Chinese) records the actual platform coverage.
 
-The [English promo video](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-en-1080p.mp4) (133 seconds) and [Traditional Chinese version](dist-all/v.2.0.0-20261209/promo/kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4) (131 seconds) also remain local. They show real keyboard and mouse play: the town and inn, F2 language, F3 font and F4 text size, F11 graphics, smithing, a quest encounter, F8 combat assists, a combat round, an F5 round save, and resuming after a restart. The existing GitHub releases and tags are unchanged.
+The [English promo video](dist-all/v.2.1.0-20261215/promo/kol-v.2.1.0-20261215-promo-en-1080p.mp4) (120 seconds) and [Traditional Chinese version](dist-all/v.2.1.0-20261215/promo/kol-v.2.1.0-20261215-promo-zh-Hant-1080p.mp4) (120 seconds) also remain local. They show real keyboard and mouse play: the town and inn, F2 language, F3 font and F4 text size, F11 graphics, smithing, a quest encounter, F8 combat assists, a combat round, an F5 round save, and resuming after a restart. The existing GitHub releases and tags are unchanged.
 
 ### Saving and loading
 

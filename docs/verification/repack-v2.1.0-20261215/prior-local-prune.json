@@ -1,0 +1,774 @@
+{
+  "status": "PASS",
+  "authorization": "使用者 2026-12-15 選「正式打包新版」（選項說明：依只留最新版，V2.0 本機交付之後要刪）；只留最新版另見 2026-10-24、2026-12-10 指示",
+  "removed_version": "v.2.0.0-20261209",
+  "retained_version": "v.2.1.0-20261215",
+  "file_bytes": 4101727956,
+  "free_before": 104483831808,
+  "free_after": 108586098688,
+  "latest_verified_packages": 6,
+  "latest_promo_verified": true,
+  "latest_promo_videos": [
+    "kol-v.2.1.0-20261215-promo-zh-Hant-1080p.mp4",
+    "kol-v.2.1.0-20261215-promo-en-1080p.mp4"
+  ],
+  "latest_promo_full_decode": true,
+  "remote_releases_untouched": true,
+  "files": [
+    {
+      "path": "SHA256SUMS.json",
+      "bytes": 2107,
+      "sha256": "9fe5f2ba99ca539a69a291a659cf5e947bfea8ef6bca5400f047547f1d4c7640"
+    },
+    {
+      "path": "build-inputs.json",
+      "bytes": 390805,
+      "sha256": "9cae206a88d007fa788510aadd05b7ebd53ccdebddf271f87a255edd5b739fa5"
+    },
+    {
+      "path": "full/SHA256SUMS.txt",
+      "bytes": 738,
+      "sha256": "6c4d640f7e2da3f7ee91db26b04dd5bdf2ad49b64d2f3ddde8812e9e0bb9ae0f"
+    },
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-linux-x86_64.AppImage",
+      "bytes": 27752952,
+      "sha256": "4b556b64419651991855916f36868e4510db5f025f46e5c2e74bee78aef8b2ec"
+    },
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-macos-universal.zip",
+      "bytes": 38354783,
+      "sha256": "18e5ce71bad047fe96332dafbb548b1406acdebbf15aceaaeee78c86f28e4ce1"
+    },
+    {
+      "path": "full/ega/kol-v.2.0.0-20261209-full-ega-windows-amd64.zip",
+      "bytes": 26927346,
+      "sha256": "28692404de7b81e18c5e8a0b562fa4274e3a059b1063da7af642e82170243ccb"
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64.AppImage",
+      "bytes": 1278429688,
+      "sha256": "ffd48540b8229bc868a5c2a6c76f68368a2964d34e202976780c6c1084be7694"
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-macos-universal.zip",
+      "bytes": 1312523608,
+      "sha256": "57d4c9d01d773bc51ec98afaade736e2b3b8e5021f780d2de362651fcdba64fb"
+    },
+    {
+      "path": "full/ega-hd/kol-v.2.0.0-20261209-full-ega-hd-windows-amd64.zip",
+      "bytes": 1301032789,
+      "sha256": "c9052ca3bfcdac1660506c07944d4b8aca6d6e31f62c9fc41b04da2d560f9e64"
+    },
+    {
+      "path": "promo/en/battle-assists-0.png",
+      "bytes": 1076734,
+      "sha256": "a756d5ee499da2ace04b1eee6cd4d9b61debafc574e763c1049c9dbd556948a6"
+    },
+    {
+      "path": "promo/en/battle-assists-1.png",
+      "bytes": 1081605,
+      "sha256": "7aec793d9e8e28834f46c53d09cc67adc24472e08b2b33e2370980c1732b8f98"
+    },
+    {
+      "path": "promo/en/battle-assists-2.png",
+      "bytes": 1085543,
+      "sha256": "27c3d93b8e3463af3b14653a49a49412b40638222d468cf65142ae57c13c561d"
+    },
+    {
+      "path": "promo/en/battle-assists-3.png",
+      "bytes": 1091241,
+      "sha256": "11ec05c68b07e83a92d2aa65afdfacb552e221de234698c024751c44e86c65ef"
+    },
+    {
+      "path": "promo/en/battle-assists-4.png",
+      "bytes": 1090544,
+      "sha256": "351c8db56d0f17711ebc7d7f17415e0c036c11466cafb1104a36d4f64e7a1290"
+    },
+    {
+      "path": "promo/en/battle-resume-0.png",
+      "bytes": 1241477,
+      "sha256": "605d194e0de8f290703ee5655542611b1390531a808f5aa4984575de0f7abfff"
+    },
+    {
+      "path": "promo/en/battle-resume-1.png",
+      "bytes": 1241359,
+      "sha256": "676f88d39f8fcd59a2447725efe073756a38a40c1698ee05720c09e6ed1218a7"
+    },
+    {
+      "path": "promo/en/battle-resume-2.png",
+      "bytes": 1241428,
+      "sha256": "c71f403b1a1a5ce34e20e0571ee687b21bb526656cf0922c71f5e10654bebd9a"
+    },
+    {
+      "path": "promo/en/battle-resume-3.png",
+      "bytes": 1241429,
+      "sha256": "819e2fbf96007a7f268cdb76ad47bc2dc1ae0f1c1349f34971ea7b0b575e8377"
+    },
+    {
+      "path": "promo/en/battle-resume-4.png",
+      "bytes": 1241407,
+      "sha256": "ea36210d057cbb1fdc38c9ae1292a4ada6f5717a8782c9a9301e50fbb9f76559"
+    },
+    {
+      "path": "promo/en/battle-round-0.png",
+      "bytes": 1220492,
+      "sha256": "d010b50c1e58037c47b5c671f0524dfe8484ab398c2c0b558e94a8500590b3e6"
+    },
+    {
+      "path": "promo/en/battle-round-1.png",
+      "bytes": 1229554,
+      "sha256": "f9306ee21e5b18f7ef07d9a0a0e2484db999af3be0ae13396f063550e2c6c340"
+    },
+    {
+      "path": "promo/en/battle-round-2.png",
+      "bytes": 1241419,
+      "sha256": "5d678e0eee4c7075e12abb3fde6fd6002d62ef4779ed672176bc8113d098fd12"
+    },
+    {
+      "path": "promo/en/battle-round-3.png",
+      "bytes": 1241642,
+      "sha256": "7baa7e149eb442adcb104468d3bd5b0b5940c15785c0a3fd4493198a0116c2e9"
+    },
+    {
+      "path": "promo/en/battle-round-4.png",
+      "bytes": 1358006,
+      "sha256": "9130718750a2cae17198eeaec1394f0b09cade86b0c69e50623dee7ab7bce544"
+    },
+    {
+      "path": "promo/en/battle-save-0.png",
+      "bytes": 1240343,
+      "sha256": "74c2e4479e86a90223bdf8355dc7a2ab5b0d27e03edfaddb3b7c947526e823d7"
+    },
+    {
+      "path": "promo/en/battle-save-1.png",
+      "bytes": 1240332,
+      "sha256": "8af5d8c8750cba59766f133d3db10a12938f52b935d3bb7f961de414b6bcd6c4"
+    },
+    {
+      "path": "promo/en/battle-save-2.png",
+      "bytes": 1240302,
+      "sha256": "ccb42fca74e7129fe32cc0d016e701c4b09741ad5a545d8e953e19d4e2d9bc98"
+    },
+    {
+      "path": "promo/en/battle-save-3.png",
+      "bytes": 148017,
+      "sha256": "ef2babfca94102498d54d822aa08b45db3efe61252437db1edd5a8e170627939"
+    },
+    {
+      "path": "promo/en/battle-save-4.png",
+      "bytes": 148017,
+      "sha256": "ef2babfca94102498d54d822aa08b45db3efe61252437db1edd5a8e170627939"
+    },
+    {
+      "path": "promo/en/chapters.json",
+      "bytes": 5831,
+      "sha256": "7ebcb89ef8dfe26e18a6f6369097e1dd76d0fec1a36a2cb169e44ea4150ef9be"
+    },
+    {
+      "path": "promo/en/contact-sheet.png",
+      "bytes": 852476,
+      "sha256": "9986b8092781e7a32f3016917dbd8c41bfc5f2243beb1949f63a8fa081a94d87"
+    },
+    {
+      "path": "promo/en/end-0.png",
+      "bytes": 477953,
+      "sha256": "dc93de9f1e58de8d9588bb6bcccbabc000a6fc4acf78deadaa7ad27ab4a20fa7"
+    },
+    {
+      "path": "promo/en/end-1.png",
+      "bytes": 478007,
+      "sha256": "1dfe6834ab424074babfdd2db8b505196435783e22f2cbe78ffa78714fc4b866"
+    },
+    {
+      "path": "promo/en/end-2.png",
+      "bytes": 478007,
+      "sha256": "1dfe6834ab424074babfdd2db8b505196435783e22f2cbe78ffa78714fc4b866"
+    },
+    {
+      "path": "promo/en/end-3.png",
+      "bytes": 478009,
+      "sha256": "8288d96c1704806dc6de9cded26071aecc95874ab6a272d8b36f8a43d3a050f7"
+    },
+    {
+      "path": "promo/en/end-4.png",
+      "bytes": 477983,
+      "sha256": "7158077ef64dcbe4a963e216e7e9da25ac64bd517bedd4ffe0eeed20865f9fee"
+    },
+    {
+      "path": "promo/en/ffprobe.json",
+      "bytes": 3387,
+      "sha256": "eacfeb9fa06e73f5082e09e4a43a922de7bb721bfda0e6b64ff8e901fce98952"
+    },
+    {
+      "path": "promo/en/font-size-0.png",
+      "bytes": 733547,
+      "sha256": "dfb7e7f3efcf660b1862820e46bde99ea105834cc5830af7695131aeba12312c"
+    },
+    {
+      "path": "promo/en/font-size-1.png",
+      "bytes": 740472,
+      "sha256": "4b8ef71e0f122b15066de845a3cc35807d5afba5e78bd30229730d120b5631b0"
+    },
+    {
+      "path": "promo/en/font-size-2.png",
+      "bytes": 706591,
+      "sha256": "530c5325bf51947e6c7f37ccc279148b5c407f87c0537858c42a3d5280876b1b"
+    },
+    {
+      "path": "promo/en/font-size-3.png",
+      "bytes": 776364,
+      "sha256": "157798fde79021294d953384d6a7a8a1b109af1e963aaf138a9e0e0761a6db5f"
+    },
+    {
+      "path": "promo/en/font-size-4.png",
+      "bytes": 764027,
+      "sha256": "a9a4cbc93af4e3ed76afc672eaf168f822693897c0e42ce358a55e3c9aab9b2b"
+    },
+    {
+      "path": "promo/en/forge-0.png",
+      "bytes": 1196666,
+      "sha256": "7e933d041d7becce48bcc67e4111bb8c2d4d18563afab3cbf472bccab51e31ee"
+    },
+    {
+      "path": "promo/en/forge-1.png",
+      "bytes": 633630,
+      "sha256": "f45bf729642149454d3032d594159bb3b75b5530d8ce1328e4a95c62092554b3"
+    },
+    {
+      "path": "promo/en/forge-2.png",
+      "bytes": 339959,
+      "sha256": "5313174c732f422d6e59a595ebab179119a542d0ea1b24bbf2400f8420ccf76d"
+    },
+    {
+      "path": "promo/en/forge-3.png",
+      "bytes": 327419,
+      "sha256": "65509392450e82464724b8dfaf5340dd7eb90854e4908c300eded12e771117b8"
+    },
+    {
+      "path": "promo/en/forge-4.png",
+      "bytes": 341911,
+      "sha256": "b38557620e4aaf9c784b6d5580c724e2b1ac9eb8cd14fa76a761061f576dca89"
+    },
+    {
+      "path": "promo/en/frame-analysis.log",
+      "bytes": 5264,
+      "sha256": "32417eaa0eaef6f4855420ba4da264305c3cd86506acb0b11729322aa2b59e54"
+    },
+    {
+      "path": "promo/en/graphics-0.png",
+      "bytes": 729179,
+      "sha256": "ae4d13e59db0b8239a12daa7d179616104dc0e8a82a2d0abaed49b76a265792a"
+    },
+    {
+      "path": "promo/en/graphics-1.png",
+      "bytes": 978331,
+      "sha256": "4ee05134ec199dfacbcee1dd5da00898d7c7e5c79ba7c1d5587a4c34a25564b4"
+    },
+    {
+      "path": "promo/en/graphics-2.png",
+      "bytes": 978331,
+      "sha256": "4ee05134ec199dfacbcee1dd5da00898d7c7e5c79ba7c1d5587a4c34a25564b4"
+    },
+    {
+      "path": "promo/en/graphics-3.png",
+      "bytes": 713170,
+      "sha256": "a279efcf7a2343ad1e65502b694820c578ba54986c156200e21080a1fd2354b8"
+    },
+    {
+      "path": "promo/en/graphics-4.png",
+      "bytes": 715537,
+      "sha256": "5a011909471a86f42ecbabaa9cb96c2346bc499eb13617ce9e77a79906e20dc9"
+    },
+    {
+      "path": "promo/en/intro-0.png",
+      "bytes": 431695,
+      "sha256": "281b9b6453fd32390f91d97b5366f346d566e1d51733fcb72df9d0dba80f6853"
+    },
+    {
+      "path": "promo/en/intro-1.png",
+      "bytes": 431284,
+      "sha256": "fb0de2d0da73cccff6efb0ed595bf61cf830bc53009e00252e3f0b3179df817d"
+    },
+    {
+      "path": "promo/en/intro-2.png",
+      "bytes": 431424,
+      "sha256": "c3a5ea41d9273c526083fcfc70b68186c2d00bf4e672d56906604430cbcfcfd3"
+    },
+    {
+      "path": "promo/en/intro-3.png",
+      "bytes": 431733,
+      "sha256": "f574a00783aabb4835517211565d37865ebf7b30832f493261c4bdd4addb7fbe"
+    },
+    {
+      "path": "promo/en/intro-4.png",
+      "bytes": 431424,
+      "sha256": "c3a5ea41d9273c526083fcfc70b68186c2d00bf4e672d56906604430cbcfcfd3"
+    },
+    {
+      "path": "promo/en/language-0.png",
+      "bytes": 736666,
+      "sha256": "51dd6f7e8786f7f1d4af5fd4fbb42b07fb3e72c2f2a3ec40b754297bff86b4ed"
+    },
+    {
+      "path": "promo/en/language-1.png",
+      "bytes": 740326,
+      "sha256": "2eaaa302ed38dd904f331c380d6b1cce6c15b58d53dcd44b1cc9d41c80943f68"
+    },
+    {
+      "path": "promo/en/language-2.png",
+      "bytes": 735113,
+      "sha256": "cd2293e87ebfc19ada4e70288b82f9390cf8ab94190ff1d28e3a034821db0be4"
+    },
+    {
+      "path": "promo/en/language-3.png",
+      "bytes": 744462,
+      "sha256": "58ce35e2469eb604d986c018fbe02c70dea67a7511f5dfd8ef71a4301cea4d22"
+    },
+    {
+      "path": "promo/en/language-4.png",
+      "bytes": 757391,
+      "sha256": "a1163fbb92620a323000ea20715bb62ada82f5457fc89afc81088f18c9d4191b"
+    },
+    {
+      "path": "promo/en/metadata.json",
+      "bytes": 1814,
+      "sha256": "e310796c4ea163be74e0d8cd7e9e1f328f0400239adef3851a9745aa48db1e7f"
+    },
+    {
+      "path": "promo/en/quest-encounter-0.png",
+      "bytes": 1352920,
+      "sha256": "9eeefe87db3308f3ce6ed54af1c7aefb6dd860806e6d294574ec658dcbd89a35"
+    },
+    {
+      "path": "promo/en/quest-encounter-1.png",
+      "bytes": 587021,
+      "sha256": "f96d3129482762da88b2f41ff288855055a4f5014fcd23af5523e1bd6711bb33"
+    },
+    {
+      "path": "promo/en/quest-encounter-2.png",
+      "bytes": 273746,
+      "sha256": "6a7382582c3de0c2d6ff8fe23b701e21b52691f136f791a54737183b6ae7bd5f"
+    },
+    {
+      "path": "promo/en/quest-encounter-3.png",
+      "bytes": 276428,
+      "sha256": "4bebc3ce0594a1e4cbdde0d76294e88cd8b7e7dbcafb8d95c4bf52a23140e4c5"
+    },
+    {
+      "path": "promo/en/quest-encounter-4.png",
+      "bytes": 1241820,
+      "sha256": "35c1d69d25e8459c803651af0c6e29f954d787b903e99e7a97b48b8df1cdc9da"
+    },
+    {
+      "path": "promo/en/town-inn-0.png",
+      "bytes": 1366949,
+      "sha256": "a182356157d19566b3a54efc97caaa204945fdedaf25f38188cc94c36370a378"
+    },
+    {
+      "path": "promo/en/town-inn-1.png",
+      "bytes": 1264264,
+      "sha256": "d8b4f1916207037e13c6728b7d0afd7d429de6c106eed113cf5b4b30499e068f"
+    },
+    {
+      "path": "promo/en/town-inn-2.png",
+      "bytes": 742610,
+      "sha256": "b4af4f4782e4a23854441ddc750edd6dd91814c0e201915576e26e7941d76492"
+    },
+    {
+      "path": "promo/en/town-inn-3.png",
+      "bytes": 727895,
+      "sha256": "2eecda3558c78bd9bb72859f4dee7d2a8f8cf9c1f6d7bfdb4a2ed8b90abf0c52"
+    },
+    {
+      "path": "promo/en/town-inn-4.png",
+      "bytes": 727915,
+      "sha256": "c1a52129b3930c301f5bb9dc6b10bfcaa905d350dbc21d2a6390a17f2c84ea78"
+    },
+    {
+      "path": "promo/kol-v.2.0.0-20261209-promo-en-1080p.mp4",
+      "bytes": 8150258,
+      "sha256": "20142865f16dcb3aaae905242f4099e99c7a1d5cd172318943c82cf5d5d0c94c"
+    },
+    {
+      "path": "promo/kol-v.2.0.0-20261209-promo-zh-Hant-1080p.mp4",
+      "bytes": 8015589,
+      "sha256": "9ef04169e812e95c8827b9e42d8b55aa1a2dff44463c22a66686d1ce79de7ab8"
+    },
+    {
+      "path": "promo/metadata.json",
+      "bytes": 875,
+      "sha256": "de89cd1c6b55210caddeba4f8adaad3eb73d8305a7f99cb2921474f4af3a9d54"
+    },
+    {
+      "path": "promo/zh-Hant/battle-assists-0.png",
+      "bytes": 1090110,
+      "sha256": "d40b4e8446fec86112e7e5644a1628a25b58833a9ccd9b3a64e0f9ad6c48a4bf"
+    },
+    {
+      "path": "promo/zh-Hant/battle-assists-1.png",
+      "bytes": 1094315,
+      "sha256": "a2be9acb588d77adec4cff2fb8154b8ae22e441907c8292122703641198405b4"
+    },
+    {
+      "path": "promo/zh-Hant/battle-assists-2.png",
+      "bytes": 1097340,
+      "sha256": "f9bb9c785b53ddce2879da508d0212601a8d915ee941173df10704c556c65ee3"
+    },
+    {
+      "path": "promo/zh-Hant/battle-assists-3.png",
+      "bytes": 1102027,
+      "sha256": "1501a07d93b4676b152ac1155192f0e8cda66fa38f9b17eac0ebad2aa72cf5e9"
+    },
+    {
+      "path": "promo/zh-Hant/battle-assists-4.png",
+      "bytes": 1101201,
+      "sha256": "269d3d4ff74a1445eb44234e10ae04481d3c51a1f7b57478c95cb5398083e6de"
+    },
+    {
+      "path": "promo/zh-Hant/battle-resume-0.png",
+      "bytes": 1236899,
+      "sha256": "ad7e841bc3f4ba6275889cab8dfe236dcea0b1d106534925213514efe0284d36"
+    },
+    {
+      "path": "promo/zh-Hant/battle-resume-1.png",
+      "bytes": 1236925,
+      "sha256": "2118eb65e67e26d9cb6561f6debdeab78aa143998ffc22422faabed1413e7bc5"
+    },
+    {
+      "path": "promo/zh-Hant/battle-resume-2.png",
+      "bytes": 1236951,
+      "sha256": "f52e73b5866b179c522c115327de5aba610a4284df201392a4b49d2dfb180b2a"
+    },
+    {
+      "path": "promo/zh-Hant/battle-resume-3.png",
+      "bytes": 1236925,
+      "sha256": "2118eb65e67e26d9cb6561f6debdeab78aa143998ffc22422faabed1413e7bc5"
+    },
+    {
+      "path": "promo/zh-Hant/battle-resume-4.png",
+      "bytes": 1236920,
+      "sha256": "cd67ed737dd43706941c663c49b1b9ca4d4b32de495af0ab2a2b0a449ef7ad04"
+    },
+    {
+      "path": "promo/zh-Hant/battle-round-0.png",
+      "bytes": 1222468,
+      "sha256": "272485c53d5c230e7e25fdfdd6c1bc7616579b21f08bd744dcdaf22d7a241aac"
+    },
+    {
+      "path": "promo/zh-Hant/battle-round-1.png",
+      "bytes": 1240497,
+      "sha256": "b50178fb691bf565635a5e5c50378699ffc6fab14c2af7fc5156927bb155e7bf"
+    },
+    {
+      "path": "promo/zh-Hant/battle-round-2.png",
+      "bytes": 1241143,
+      "sha256": "63e51fdca2e13a4a5acd01c78103d0f34834b6367ba22e30bfb384a1ce6173bd"
+    },
+    {
+      "path": "promo/zh-Hant/battle-round-3.png",
+      "bytes": 1228580,
+      "sha256": "2b7af599f365fa00dd1dbb997a8f170b52f7f78f16c3e7d7cc9379ac06863bd5"
+    },
+    {
+      "path": "promo/zh-Hant/battle-round-4.png",
+      "bytes": 1366756,
+      "sha256": "5cb74d82478031fe9cfd46e0b7fba715c613a4510370e6e228e3a8b652c84c04"
+    },
+    {
+      "path": "promo/zh-Hant/battle-save-0.png",
+      "bytes": 1238376,
+      "sha256": "4c4b604819d4e5685b3db2ee2f98511079b23b52aee826d250721d48964a51c2"
+    },
+    {
+      "path": "promo/zh-Hant/battle-save-1.png",
+      "bytes": 1238349,
+      "sha256": "721cd9061604d12d09f1bdc30656634fb2c0963c97e98486829378cf76001622"
+    },
+    {
+      "path": "promo/zh-Hant/battle-save-2.png",
+      "bytes": 140377,
+      "sha256": "3a045475e732af4cbf09be43aad3450752e220fa0f76afec7a48e4dd20dce24a"
+    },
+    {
+      "path": "promo/zh-Hant/battle-save-3.png",
+      "bytes": 140318,
+      "sha256": "5e2a9ba0bf79b44ef4da64cfe13c9a00c2cba1cdea8a3c757cf60343fab32b92"
+    },
+    {
+      "path": "promo/zh-Hant/battle-save-4.png",
+      "bytes": 140274,
+      "sha256": "e0305b2b6cf6de89555625230340d42fd538889f782df6f09c039988f54cffc4"
+    },
+    {
+      "path": "promo/zh-Hant/chapters.json",
+      "bytes": 5787,
+      "sha256": "dbcd1aeaafff6d22dcfffd301113473aa11e3adc3a8ddefdbd0c1f2d76fa7012"
+    },
+    {
+      "path": "promo/zh-Hant/contact-sheet.png",
+      "bytes": 752684,
+      "sha256": "4caa547a81e4d6914408e3df86b69b1d00f5c45aa8e578fee07471556a98ef28"
+    },
+    {
+      "path": "promo/zh-Hant/end-0.png",
+      "bytes": 485974,
+      "sha256": "3001cea0d44568c7f388369471945e92e5ed70550ce29b1e7b42a53a816ef508"
+    },
+    {
+      "path": "promo/zh-Hant/end-1.png",
+      "bytes": 485921,
+      "sha256": "e94692186d8442ab0e4480b2572155c12f7a931e158fc1f7d1a9d98a38506283"
+    },
+    {
+      "path": "promo/zh-Hant/end-2.png",
+      "bytes": 485921,
+      "sha256": "e94692186d8442ab0e4480b2572155c12f7a931e158fc1f7d1a9d98a38506283"
+    },
+    {
+      "path": "promo/zh-Hant/end-3.png",
+      "bytes": 485918,
+      "sha256": "f5d0c43142a04260cf82e30f7acecae627e37103747e33c67bfb04bd8932799a"
+    },
+    {
+      "path": "promo/zh-Hant/end-4.png",
+      "bytes": 485901,
+      "sha256": "71379525dd0c4fc9ecde5d47fe51cda14787765f64761648c327aca6df033266"
+    },
+    {
+      "path": "promo/zh-Hant/ffprobe.json",
+      "bytes": 3392,
+      "sha256": "3ba26e675aea79a27b388c4b60b070302121385fd5f47fed6d6e0984bd8327a8"
+    },
+    {
+      "path": "promo/zh-Hant/font-size-0.png",
+      "bytes": 715891,
+      "sha256": "1c228856524831f979d8bf6af406c48d2e2279091d87b8b8a7624385d717e09c"
+    },
+    {
+      "path": "promo/zh-Hant/font-size-1.png",
+      "bytes": 724534,
+      "sha256": "9844661209f2efdd056ab6cede61b9f02ff49016a1fca6582df0e370752bcb2a"
+    },
+    {
+      "path": "promo/zh-Hant/font-size-2.png",
+      "bytes": 756917,
+      "sha256": "6eba6ee8b9d866df8146aa5294ac0e8d2b4569656505ac1ed8c5add7265a5bd7"
+    },
+    {
+      "path": "promo/zh-Hant/font-size-3.png",
+      "bytes": 718617,
+      "sha256": "d8407a946ec1ffe3da30244c4d31fc8dd629442486f492de0e8eb6d2b05c5f37"
+    },
+    {
+      "path": "promo/zh-Hant/font-size-4.png",
+      "bytes": 750466,
+      "sha256": "5191299c2f459aa60cb5ef479d0213739b105934eae4c242d6bfc0effc394af3"
+    },
+    {
+      "path": "promo/zh-Hant/forge-0.png",
+      "bytes": 1198839,
+      "sha256": "1299450596a633b8e4f3a2a5417fec0406d1dc94a8e79f6d0a6e73fbf5bbb218"
+    },
+    {
+      "path": "promo/zh-Hant/forge-1.png",
+      "bytes": 620195,
+      "sha256": "03e7788440b4e13d3d3e935ea66845d1775864d3c11462e80a5be8af5be32d42"
+    },
+    {
+      "path": "promo/zh-Hant/forge-2.png",
+      "bytes": 337678,
+      "sha256": "c349494381e7a1a4e1c1063dd379ae7edcc78813ff3525fd7d5229be5ef222ab"
+    },
+    {
+      "path": "promo/zh-Hant/forge-3.png",
+      "bytes": 328141,
+      "sha256": "8f13db2bd4025d0ef618ea477b44729880e684b31695073993c4a33e881e282e"
+    },
+    {
+      "path": "promo/zh-Hant/forge-4.png",
+      "bytes": 344843,
+      "sha256": "cbf7a2369447d2669962c5fd44d174b27d39f0caa0e1b6ea605935a8f612fcb0"
+    },
+    {
+      "path": "promo/zh-Hant/frame-analysis.log",
+      "bytes": 5091,
+      "sha256": "99ca8aebca0ef7ff62deb3c2e1369205e699a11b524e0415dab8ea2912e0d06f"
+    },
+    {
+      "path": "promo/zh-Hant/graphics-0.png",
+      "bytes": 718503,
+      "sha256": "d3a71190ca723598359bc1922cd93a4801048d971100cd21ad3ae6657d3d5acf"
+    },
+    {
+      "path": "promo/zh-Hant/graphics-1.png",
+      "bytes": 988618,
+      "sha256": "a0708eec2ce3ea1aac9920b77a7c9b7e6ee8046fe93a311fec5d0b8fd3291af7"
+    },
+    {
+      "path": "promo/zh-Hant/graphics-2.png",
+      "bytes": 988643,
+      "sha256": "8590626d550881cdefb1a710d74d7e3f75b4cf93c21b14b4bcfc35664373184f"
+    },
+    {
+      "path": "promo/zh-Hant/graphics-3.png",
+      "bytes": 709001,
+      "sha256": "4582fdc50d7e5ca3a73337b66e66b6b72caaf27ecdee2278fff8f5a712889cea"
+    },
+    {
+      "path": "promo/zh-Hant/graphics-4.png",
+      "bytes": 709560,
+      "sha256": "e1df222f4279eae0b217f3babc6dfcd1ae0b9e3b27d3beed5aea604d8e59e8b1"
+    },
+    {
+      "path": "promo/zh-Hant/intro-0.png",
+      "bytes": 505895,
+      "sha256": "fe342aacdfe34499b06388f1ed5174e3a780b337c2222d0f7e083048456df6ad"
+    },
+    {
+      "path": "promo/zh-Hant/intro-1.png",
+      "bytes": 505777,
+      "sha256": "fd1bee472e79bf12c129e62bf14328a092f436689b8a6720d2b706ee92f95b3e"
+    },
+    {
+      "path": "promo/zh-Hant/intro-2.png",
+      "bytes": 505623,
+      "sha256": "6e91983ac67f08e8ec7d77386365fb66d8837b42423b5e53599243325d73cc9e"
+    },
+    {
+      "path": "promo/zh-Hant/intro-3.png",
+      "bytes": 505497,
+      "sha256": "824366b260f1ffec2ea3077b9713df6a4dccfd7424acafdeb6cee6927d419771"
+    },
+    {
+      "path": "promo/zh-Hant/intro-4.png",
+      "bytes": 505630,
+      "sha256": "e450e81cdc974614f53e891ae5d2ecc5db66e9a8fb41f61b967ff3dcc9147c82"
+    },
+    {
+      "path": "promo/zh-Hant/language-0.png",
+      "bytes": 715890,
+      "sha256": "f514e2aa8482fc1c7bf71545c3ea2df6dc48fcaac3ba2f505d156f6a9b162e81"
+    },
+    {
+      "path": "promo/zh-Hant/language-1.png",
+      "bytes": 721862,
+      "sha256": "88b1be2fc0469609998dfd6b92eb28d3aca2d3db43624fbbd223da934903b4d5"
+    },
+    {
+      "path": "promo/zh-Hant/language-2.png",
+      "bytes": 736771,
+      "sha256": "1386bdde1b9f2ff4981d3b90cf957ea0e1596247c4c4e688e857d4b16bc5833e"
+    },
+    {
+      "path": "promo/zh-Hant/language-3.png",
+      "bytes": 737117,
+      "sha256": "346fb520e956cd693cdae20e0ab28dd17ab060507335ba06f6c68077d1e6776f"
+    },
+    {
+      "path": "promo/zh-Hant/language-4.png",
+      "bytes": 736389,
+      "sha256": "8d08acbe88dac9eb1c4ee8c4ae78c45125788b25441eca6ba5edb4003754f78a"
+    },
+    {
+      "path": "promo/zh-Hant/metadata.json",
+      "bytes": 1825,
+      "sha256": "fa061e609c12fd8ad43dc23825c8b17ab2502ac3e5eff59407ced30f5c5d7627"
+    },
+    {
+      "path": "promo/zh-Hant/quest-encounter-0.png",
+      "bytes": 1357583,
+      "sha256": "6713ceb08dfaade6df2c63d914abf85e8a439bfc6c6a8bdc27c3630f6e6a6324"
+    },
+    {
+      "path": "promo/zh-Hant/quest-encounter-1.png",
+      "bytes": 553248,
+      "sha256": "43b5b8ac5c597fb9ac3a2d86fc1ee9a545129e18cc482e21a9ed1f00412b7eac"
+    },
+    {
+      "path": "promo/zh-Hant/quest-encounter-2.png",
+      "bytes": 553992,
+      "sha256": "807c3ae746e2e483862d6b06855f756821f42e6a48dcac9573c754ec2a79c116"
+    },
+    {
+      "path": "promo/zh-Hant/quest-encounter-3.png",
+      "bytes": 265524,
+      "sha256": "aa292fdd177f07d204a23b763c3ebc9368a0da8ece5ba5923ae5afa7fad457da"
+    },
+    {
+      "path": "promo/zh-Hant/quest-encounter-4.png",
+      "bytes": 1232917,
+      "sha256": "574922a3df87059718005a0ad8329c5164b37b1010c7f25332b08591736fc647"
+    },
+    {
+      "path": "promo/zh-Hant/town-inn-0.png",
+      "bytes": 1372426,
+      "sha256": "6d2bf98fadd2d0478bfad6cefa4d0d3dd1cd9b66236bd1fe7eb68c48d5fe7543"
+    },
+    {
+      "path": "promo/zh-Hant/town-inn-1.png",
+      "bytes": 1372327,
+      "sha256": "99e8e94e0eb49ce766f4f4a04d43c8214184db05f36471af59950a86527a1255"
+    },
+    {
+      "path": "promo/zh-Hant/town-inn-2.png",
+      "bytes": 756349,
+      "sha256": "7036c97d049af1f143eead63b313e07a394692c59a1322820d6761f544078fad"
+    },
+    {
+      "path": "promo/zh-Hant/town-inn-3.png",
+      "bytes": 713251,
+      "sha256": "29bfe1cd603096bb79239390f4534cd94520b1646e167425aebeba508d8b6e3e"
+    },
+    {
+      "path": "promo/zh-Hant/town-inn-4.png",
+      "bytes": 721636,
+      "sha256": "54cf7356382c9d1c9797f6ccb04f25355c673e5d48406a4c9d9861ecf2c3f48d"
+    },
+    {
+      "path": "smoke/audio-check.json",
+      "bytes": 212,
+      "sha256": "5f2f0cd5ac1d373c8d3eff87664ae17d23353e460d9a1fdfd2ad9cbf6dfff0d5"
+    },
+    {
+      "path": "smoke/comparisons.json",
+      "bytes": 3331,
+      "sha256": "e2ae3b143ef4c2e741b561b2165150aa47bd8e034cd56b647137c085da43c46e"
+    },
+    {
+      "path": "smoke/kol-v.2.0.0-20261209-full-ega-hd-linux-x86_64-squashfs.log",
+      "bytes": 1174,
+      "sha256": "c004a61a58a589d5516702da43e14edf6119e3bff38fe0209b1f13a8b081c8ab"
+    },
+    {
+      "path": "smoke/kol-v.2.0.0-20261209-full-ega-linux-x86_64-squashfs.log",
+      "bytes": 1159,
+      "sha256": "3ab61d53e897df6e77fd32fbed19e28b3c4b5f31dbf294b138ba1f98f8bbeafd"
+    },
+    {
+      "path": "smoke/linux-runtime.json",
+      "bytes": 1928,
+      "sha256": "47989c5cdc2acfd00550a982a3b6f32bdd131e85a1e7d438ca91300fe0d6055c"
+    },
+    {
+      "path": "smoke/macos-structure.json",
+      "bytes": 1799,
+      "sha256": "c714198a6af14ff0a0ccb0bbfdeb57eef4d9734f71bdfb02ddcc3fdc15a41f06"
+    },
+    {
+      "path": "smoke/package-content.json",
+      "bytes": 1565,
+      "sha256": "57f7239a39797a50e4e6ff91256bf4ffa8ef5015c3275a93d751497a0e3428e0"
+    },
+    {
+      "path": "smoke/receipt.json",
+      "bytes": 74172,
+      "sha256": "638f6424b56700a6adc67feb50aae9af561ff71ec95744d4a5d04f68709674ec"
+    },
+    {
+      "path": "smoke/windows-runtime.json",
+      "bytes": 1921,
+      "sha256": "499477a2eb64710f27efa8fec764a4147baca7bf907a59e8f7a574139d4da75e"
+    }
+  ]
+}

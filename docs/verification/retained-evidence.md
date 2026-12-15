@@ -1,5 +1,10 @@
 # 完成比較後的證據保存與清理
 
+新增[V2.1 六包與推廣片](repack-v2.1.0-20261215.md)及[本機清冊](local/release-v2.1.0-20261215/retention.json)。
+保存兩次即時控制驗收建置（第一次缺 ffmpeg 失敗）、驗收與封包執行檔、建置與組裝中間檔、Linux／Windows 實際封包驗證輸出與保存、隔離音訊錄音、兩份錄影原檔及合成中間檔。實際封包驗證解開的封包副本與 Wine prefix 在封存前刪除，可由保留的封包與映像重建。
+依本頁的 `retain_workspace.py` 還原 `pack-check-20261215`。本批 480 項，原 286143180 bytes、封存 133818548 bytes，SHA-256 為
+`d04c8fa173300099dac263958a6c6edd3797a194dd956f1a09a7ac9bac7b55ea`；同一容器逐檔核對後清除，workplace 為空。
+
 新增[Android 觸控逐項驗收](android-touch-20261211.md)及[本機清冊](local/android-touch-20261211/retention.json)。
 保存四版 APK 與建置中繼資料、模擬器 20:9 與 16:9 各趟輸出（logcat、每步截圖與快照、裝置狀態）、桌面 Xvfb 各趟情境輸出（含失敗趟）、主機端紀錄與工具列重烤用的開源字型原檔。簽章金鑰不在其中；最終 APK 另留在 `build/android/touch4-20261211/`。
 依本頁的 `retain_workspace.py` 還原 `android-touch-20261211`、`touch-xvfb-20261211` 或 `touch-font-20261211`。本批 1659 項，原 772876323 bytes、封存 374143192 bytes，SHA-256 為
